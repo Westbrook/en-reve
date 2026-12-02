@@ -1,6 +1,6 @@
 import { FloatingSurface } from './floating-surface.js';
 import { popoverTemplate } from './template.js';
-import { controlStyles } from '@en-reve/styles/controls.js';
+import { buttonStyles } from '@en-reve/styles/buttons.js';
 import { typographyStyles } from '@en-reve/styles/foundations.js';
 
 /**
@@ -45,7 +45,7 @@ import { typographyStyles } from '@en-reve/styles/foundations.js';
  * @cssprop --en-overlay-border-color - Surface border.
  */
 export class EnPopover extends FloatingSurface {
-  static override styles = [...FloatingSurface.styles, typographyStyles, controlStyles];
+  static override styles = [...FloatingSurface.styles, typographyStyles, buttonStyles];
   static override properties = {
     ...FloatingSurface.properties,
     arrow: {type: Boolean, reflect: true},

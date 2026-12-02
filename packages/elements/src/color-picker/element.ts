@@ -8,7 +8,6 @@ import type { EnColorPlane } from '../color-plane.js';
 import { EnElement } from '../internal/en-element.js';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { controlStyles, formStyles } from '@en-reve/styles/controls.js';
 import { colorPickerStyles } from '@en-reve/styles/color-picker.js';
 
 import { normalizeHexColor, toHex, toHSL, fromHSL, type HSL, type RGBA } from './color.js';
@@ -76,7 +75,7 @@ export class EnColorPicker extends EnElement {
     invalidMessage: { attribute: 'invalid-message' , useDefault:true}, disabled: { type: Boolean, reflect: true },
     draft: { state: true }, invalid: { state: true }, paintReady: {state:true},
   };
-  static override styles = [foundationStyles, blockHostStyles, controlStyles, formStyles, colorPickerStyles];
+  static override styles = [foundationStyles, blockHostStyles, colorPickerStyles];
   private color = '#000000';
   private revision = 0;
   private authorError = false;
