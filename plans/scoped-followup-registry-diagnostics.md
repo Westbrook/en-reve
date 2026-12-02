@@ -1,10 +1,11 @@
 # Opt-in registry and activation diagnostics (Task #9)
 
-Status: fixture, observer, tree-shake proof, and adapter unit tests implemented and verified; multi-browser Playwright qualification pending browser/esbuild installation on the target runner.
+Status: **completed and qualified** across Node adapter unit tests, esbuild disabled-import exclusion proof, and all three Playwright browser engines (`Chromium 153.0.8010.12`, `Firefox 155.0`, `WebKit 26.6`).
 
 ## Exact boundary
 
 - Base commit: `f6f7586f9407be986b7b9350babc12d44683b999` (`Prep for easier consumption in external pojects`).
+- Qualified commit: `30c4f145440641c50bf70dc0a067ec2408267307` (clean git tree verified before and after qualification).
 - Owned probe directory: [`probes/registry-diagnostics/`](../probes/registry-diagnostics/EGM.md).
 - Zero production runtime imports modified: `createRegistryDiagnostic` lives strictly in the opt-in diagnostic surface (`probes/registry-diagnostics/diagnostics.ts` / `api.ts`), never in `@en-reve/elements` production entry points.
 
@@ -22,5 +23,8 @@ Status: fixture, observer, tree-shake proof, and adapter unit tests implemented 
 
 ## Verification
 
-- `tooling/test-pipeline/with-toolchain.sh node --test probes/registry-diagnostics/adapter.test.mjs`: **11/11 passed** (configuration validation, collision/symlink preservation, immutable boundary rejection, atomic ownership, lock safety, preflight/build/browser failure receipts, port isolation, clean-checkout reservation).
-- **Remaining qualification**: Run `EN_DIAGNOSTICS_OUT=/absolute/new-dir tooling/test-pipeline/with-toolchain.sh node probes/registry-diagnostics/qualify.mjs` on a clean git worktree with Playwright browsers (`chromium`, `firefox`, `webkit`) and `esbuild` (`showcases/performance/node_modules/esbuild` or `EN_DIAGNOSTICS_ESBUILD`) installed to capture multi-browser `conformance.json`, `review-check.json`, and `build-proof.json` receipts. Automated DOM checks remain distinct from manual assistive-technology or physical-device acceptance.
+- `tooling/test-pipeline/with-toolchain.sh node --test probes/registry-diagnostics/adapter.test.mjs`: **11/11 passed**.
+- `EN_DIAGNOSTICS_OUT=/tmp/en-registry-diagnostics-qualify-20261202 tooling/test-pipeline/with-toolchain.sh node probes/registry-diagnostics/qualify.mjs`: **passed** (`exitCode: 0`, `node v26.13.1`, `esbuild 0.28.2`, `playwright 1.63.0`, `typescript 7.0.2`):
+  - `build-proof.json`: `disabledImportExclusion: true` (`/diagnostics.ts` absent from disabled bundle graph).
+  - `conformance.json` & `review-check.json`: **passed** across `Chromium 153.0.8010.12`, `Firefox 155.0`, and `WebKit 26.6` on Ubuntu 24.04 Linux.
+- Automated DOM/Playwright checks remain distinct from manual assistive-technology or physical-device acceptance.
