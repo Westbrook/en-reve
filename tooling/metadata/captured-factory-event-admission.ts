@@ -55,7 +55,7 @@ function checkEventAdmission(program:any,callable:any,owner:any,moduleOwner:bool
   // Scan nested function bodies too: a recognized but unproved emission is a
   // refusal below, rather than silently disappearing from an empty call list.
   if((ts.isIdentifier(node)||ts.isPropertyAccessExpression(node)||ts.isElementAccessExpression(node))&&
-    !(node.parent.name===node&&!ts.isShorthandPropertyAssignment(node.parent))) {
+    !('name' in node.parent&&node.parent.name===node&&!ts.isShorthandPropertyAssignment(node.parent))) {
     if(classify(node)&&(!ts.isCallExpression(node.parent)||node.parent.expression!==node))throw new Error('Factory dispatch reference escapes its direct call');
   }
   if(ts.isCallExpression(node)&&classify(node.expression))candidateCalls.set(key(descriptor(node)),node);

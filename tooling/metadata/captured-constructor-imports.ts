@@ -29,7 +29,9 @@ export function captureConstructorImports(program:any,rootNames:readonly string[
     let specifier=relative(dirname(scope.fileName),target.fileName).replaceAll('\\','/').replace(/\.(?:d\.)?[cm]?tsx?$/,match=>match.includes('mts')?'.mjs':match.includes('cts')?'.cjs':'.js');
     if(!specifier.startsWith('.'))specifier='./'+specifier;
     const syntax=ts.createSourceFile('__constructor_import_mode.ts',`type __Edge=typeof import(${JSON.stringify(specifier)}).${exported.name};`,scope.languageVersion,true);
-    const usage=syntax.statements[0].type.argument.literal;
+    const first=syntax.statements[0];
+    if(!first||!ts.isTypeAliasDeclaration(first)||!ts.isImportTypeNode(first.type)||!ts.isLiteralTypeNode(first.type.argument))throw new Error('Constructor import mode syntax failed');
+    const usage=first.type.argument.literal;
     const mode=program.getModeForUsageLocation(scope,usage),key=JSON.stringify([scope.fileName,specifier,mode??null]);
     if(!edges.has(key)) {
       if(edges.size>=256)throw new Error('Constructor import capture exceeds256 source-owned edges');
@@ -58,7 +60,9 @@ export function captureConstructorImports(program:any,rootNames:readonly string[
     if(!specifier||specifier.startsWith('/')||specifier.includes('\\'))return;
     function resolveSymbol(from:any,spec:string) {
       const syntax=ts.createSourceFile('__event_import_mode.ts',`type __Edge=import(${JSON.stringify(spec)}).${name};`,from.languageVersion,true);
-      const mode=program.getModeForUsageLocation(from,syntax.statements[0].type.argument.literal);
+      const first=syntax.statements[0];
+      if(!first||!ts.isTypeAliasDeclaration(first)||!ts.isImportTypeNode(first.type)||!ts.isLiteralTypeNode(first.type.argument))return undefined;
+      const mode=program.getModeForUsageLocation(from,first.type.argument.literal);
       const cache=ts.createModuleResolutionCache(recordingHost.getCurrentDirectory(),recordingHost.getCanonicalFileName,program.getCompilerOptions());
       const resolved=ts.resolveModuleName(spec,from.fileName,program.getCompilerOptions(),recordingHost,cache,undefined,mode).resolvedModule;
       const target=resolved&&program.getSourceFile(resolved.resolvedFileName),module=target&&checker.getSymbolAtLocation(target);
@@ -115,7 +119,7 @@ export function captureConstructorImports(program:any,rootNames:readonly string[
       }
       if(end<0||end-prefix[0].length>65536)continue;
       const parsed=ts.createSourceFile('__event_edges.ts',`type __Edge=${raw.slice(prefix[0].length,end)};`,owner.getSourceFile().languageVersion,true);
-      if(parsed.parseDiagnostics.length||parsed.statements.length!==1||!ts.isTypeAliasDeclaration(parsed.statements[0]))continue;
+      if((parsed as {parseDiagnostics?:unknown[]}).parseDiagnostics?.length||parsed.statements.length!==1||!ts.isTypeAliasDeclaration(parsed.statements[0]))continue;
       const entity=(name:any,meaning:number):any=>{
         if(ts.isIdentifier(name))return unalias(checker.resolveName(name.text,owner,meaning|ts.SymbolFlags.Alias,false));
         const left=entity(name.left,meaning|ts.SymbolFlags.Namespace);

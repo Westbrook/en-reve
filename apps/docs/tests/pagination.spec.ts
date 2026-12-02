@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 
 const path = '/api-examples/pagination.html?progress-report';
 const pager = (page: Page) => page.locator('#api-pagination');
@@ -94,7 +94,7 @@ test('numbered-page activation and external changes preserve native keyboard foc
 
 test('phone width RTL and enlarged text retain reachable controls without overflow', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 }); await open(page);
-	await page.locator('html').evaluate(node => { node.dir = 'rtl'; node.style.fontSize = '24px'; });
+	await page.locator('html').evaluate((node: HTMLElement) => { node.dir = 'rtl'; node.style.fontSize = '24px'; });
 	await pager(page).evaluate(element => Object.assign(element, { pageCount: 10000, page: 5000 }));
 	expect(await pager(page).getByRole('button').count()).toBeLessThanOrEqual(9);
 	await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
@@ -343,7 +343,7 @@ test('icon slots retain native button names, updates, activation and RTL default
 	await expect(next.locator('svg')).toBeVisible();
 	const direction = () => next.locator('svg').evaluate(node => ({ rotate: getComputedStyle(node).rotate, transform: getComputedStyle(node).transform, parentRotate: getComputedStyle(node.parentElement!).rotate, parentTransform: getComputedStyle(node.parentElement!).transform }));
 	const ltr = await direction();
-	await navigation.evaluate(node => { node.dir = 'rtl'; });
+	await navigation.evaluate((node: HTMLElement) => { node.dir = 'rtl'; });
 	expect(await direction()).not.toEqual(ltr);
 	await expect(next).toHaveAccessibleName('Next page');
 	await navigation.evaluate(node => { node.setAttribute('next-label', 'Page suivante'); });
@@ -474,7 +474,7 @@ test('compact themed controls retain natural arrow sizes and handle long slotted
 		expect(widths.previous).toBeLessThan(widths.host/4);expect(widths.next).toBeCloseTo(widths.previous,1);
 	}
 	await page.setViewportSize({width:390,height:844});
-	await mobile.evaluate(node=>{
+	await mobile.evaluate((node:HTMLElement)=>{
 		node.dir='rtl';node.style.fontSize='200%';
 		const el=node as HTMLElement & {previousLabel:string;nextLabel:string;statusLabel:string};el.previousLabel='Vorherige Ergebnisse';el.nextLabel='Weiter';el.statusLabel='Ergebnisseite {page} von {pages}';
 		const previous=document.createElement('span');previous.slot='previous';previous.textContent=el.previousLabel;
@@ -570,7 +570,7 @@ for (const stage of ['render', 'updated'] as const) {
 			customElements.define(`en-pagination-reentrant-${where}`, ReentrantPagination as unknown as CustomElementConstructor);
 			const host = new ReentrantPagination();
 			host.id = 'reentrant-pagination'; host.pageCount = 12;
-			document.body.append(host); await host.updateComplete;
+			document.body.append(host as unknown as Node); await host.updateComplete;
 			const panel = host.shadowRoot.querySelector('[popover]');
 			const before = host.renders;
 			host.armed = true; host.requestUpdate(); host.performUpdate();
@@ -681,7 +681,7 @@ test('settled disabled native opening keeps disabled controls and closes on late
 	const result = await page.evaluate(async () => {
 		const host = document.createElement('en-pagination') as any;
 		host.id = 'disabled-native'; host.pageCount = 12; host.disabled = true;
-		document.body.append(host); await host.updateComplete;
+		document.body.append(host as unknown as Node); await host.updateComplete;
 		const panel = host.shadowRoot.querySelector('[popover]') as HTMLElement;
 		const input = panel.querySelector('input')!;
 		panel.showPopover();
@@ -704,7 +704,7 @@ async function createEditingPager(page: Page) {
 		(window as any).paginationEditingEvents = { changes: [], inputs: [] };
 		host.addEventListener('en-change', (event: CustomEvent) => (window as any).paginationEditingEvents.changes.push(event.detail));
 		host.addEventListener('en-input', (event: CustomEvent) => (window as any).paginationEditingEvents.inputs.push(event.detail));
-		document.body.append(host); await host.updateComplete;
+		document.body.append(host as unknown as Node); await host.updateComplete;
 	});
 	return page.locator('#editing-pagination');
 }

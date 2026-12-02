@@ -126,8 +126,9 @@ export async function generateCandidateCem(options: GenerateOptions) {
       if (extendsType) {
         if (!ts.isIdentifier(extendsType.expression)) throw new Error('Unqualified callable superclass: ' + sourcePath(context.sourceFile) + '#' + node.name.text);
         // Superclass resolution uses our own Program and its own AST, never the upstream checker with foreign nodes.
+        const nodeName = node.name.text;
         const authoredSource = parsed.getSourceFile(context.filePath);
-        const authoredClass = authoredSource?.statements.filter(ts.isClassDeclaration).find(statement => statement.name?.text === node.name.text);
+        const authoredClass = authoredSource?.statements.filter(ts.isClassDeclaration).find(statement => statement.name?.text === nodeName);
         const authoredExtends = authoredClass?.heritageClauses?.find((clause: any) => clause.token === ts.SyntaxKind.ExtendsKeyword)?.types[0];
         if (!authoredExtends || !ts.isIdentifier(authoredExtends.expression)) throw new Error('Superclass source correspondence missing: ' + sourcePath(context.sourceFile) + '#' + node.name.text);
         superclass = candidateSuperclass(authoredExtends.expression, parsed, selected, sourcePath);
@@ -211,7 +212,7 @@ export async function generateCandidateCem(options: GenerateOptions) {
   const accessorType = (node: any, source: any) => {
     if (node.getSourceFile() !== source || parsed.getSourceFile(source.fileName) !== source) throw new Error('Accessor belongs to a different compiler program.');
     if (ts.isSetAccessorDeclaration(node)) {
-      const getter = node.parent.members.find((member: any) => ts.isGetAccessorDeclaration(member) && member.name.getText() === node.name.getText());
+      const getter = ts.isClassLike(node.parent) ? node.parent.members.find((member): member is ts.GetAccessorDeclaration => ts.isGetAccessorDeclaration(member) && member.name.getText() === node.name.getText()) : undefined;
       if (getter && !checker.isTypeAssignableTo(checker.getReturnTypeOfSignature(checker.getSignatureFromDeclaration(getter)!), checker.getTypeAtLocation(node.parameters[0]!))) {
         throw new Error(`Accessor getter/setter type disagreement: ${sourcePath(source)}#${node.name.getText()}`);
       }

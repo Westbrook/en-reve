@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 const host = (page: Page) => page.locator('#large-carousel');
 async function load(page: Page) {
     await page.goto('/api-examples/carousel.html');

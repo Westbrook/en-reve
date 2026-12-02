@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 
 const exampleURL = '/api-examples/command-surfaces.html';
 const tags = ['en-toolbar', 'en-menu', 'en-menu-item', 'en-command-palette'] as const;
@@ -33,7 +33,7 @@ async function openSettings(page: Page) {
 	await expect(page.locator('en-workflows-app')).not.toHaveAttribute('data-ssr');
 	await expect(settings(page).locator('#settings-command-toolbar').getByRole('toolbar')).toBeVisible();
 	await expect.poll(() => settings(page).locator('en-toolbar, en-menu, en-menu-item').evaluateAll(elements => elements.every(element => {
-		const registry = 'customElementRegistry' in element ? (element as any).customElementRegistry : element.ownerDocument.defaultView!.customElements;
+		const registry = (element as Element & { customElementRegistry?: CustomElementRegistry }).customElementRegistry ?? element.ownerDocument.defaultView!.customElements;
 		const definition = registry?.get(element.localName);
 		return Boolean(definition && element instanceof definition && (element as any).hasUpdated);
 	}))).toBe(true);
@@ -43,7 +43,7 @@ async function expectDormantSettingsPalette(page: Page) {
 	const palette = settings(page).locator('#settings-command-palette');
 	await expect(palette).toHaveCount(1);
 	expect(await palette.evaluate(element => {
-		const registry = 'customElementRegistry' in element ? (element as any).customElementRegistry : element.ownerDocument.defaultView!.customElements;
+		const registry = (element as Element & { customElementRegistry?: CustomElementRegistry }).customElementRegistry ?? element.ownerDocument.defaultView!.customElements;
 		return !registry?.get(element.localName) && !('updateComplete' in element);
 	})).toBe(true);
 	// Code loading stays dormant while the closed SSR body is already present.
@@ -68,7 +68,7 @@ async function chooseSettingsPalette(page: Page, query: string, command: string)
 	const original = await palette.elementHandle();
 	await settings(page).getByRole('button', { name: 'Search commands', exact: true }).click();
 	await expect.poll(() => palette.evaluate((element, previous) => {
-		const registry = 'customElementRegistry' in element ? (element as any).customElementRegistry : element.ownerDocument.defaultView!.customElements;
+		const registry = (element as Element & { customElementRegistry?: CustomElementRegistry }).customElementRegistry ?? element.ownerDocument.defaultView!.customElements;
 		const definition = registry?.get(element.localName);
 		return Boolean(element === previous && definition && element instanceof definition && (element as any).hasUpdated);
 	}, original)).toBe(true);
@@ -382,7 +382,7 @@ for (const mode of ['auto', 'tab'] as const) {
 		// group does not prevent them, rather than imposing Windows caret rules.
 		await query.evaluate(input => {
 			(window as any).mixedEndpointKeys = [];
-			input.addEventListener('keydown', event => { if (event.key === 'Home' || event.key === 'End') (window as any).mixedEndpointKeys.push([event.key, event.defaultPrevented]); });
+			input.addEventListener('keydown', (event: Event) => { const key = (event as KeyboardEvent).key; if (key === 'Home' || key === 'End') (window as any).mixedEndpointKeys.push([key, event.defaultPrevented]); });
 		});
 		await query.press('Home');
 		await expect(query).toBeFocused();

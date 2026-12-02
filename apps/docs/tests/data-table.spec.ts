@@ -70,7 +70,7 @@ test('CSSOM invalidation retains a visible key and supports a subsequent distant
  await start(page);await virtual(page);const surface=table(page);
  await surface.evaluate((el:any)=>el.scrollToKey('study-500',{block:'start',container:'nearest',behavior:'instant'}));
  await expect(surface.locator('[data-en-virtual-key="study-500"]')).toBeVisible();
- await expect.poll(()=>surface.evaluate(async(el:any)=>{const positions=[];for(let i=0;i<12;i++){await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));positions.push(el.scrollElement.scrollTop);}return positions.slice(-6).every(value=>value===positions.at(-1));})).toBe(true);
+ await expect.poll(()=>surface.evaluate(async(el:any)=>{const positions:number[]=[];for(let i=0;i<12;i++){await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));positions.push(el.scrollElement.scrollTop);}return positions.slice(-6).every(value=>value===positions.at(-1));})).toBe(true);
  const anchor=()=>surface.evaluate((el:any)=>{const top=el.shadowRoot.querySelector('thead').getBoundingClientRect().bottom,bottom=el.scrollElement.getBoundingClientRect().bottom;for(const row of el.shadowRoot.querySelectorAll('[data-en-virtual-key]')){const rect=row.getBoundingClientRect();if(rect.bottom>top+1&&rect.top<bottom)return {key:row.dataset.enVirtualKey,offset:rect.top-top};}return null;});
  const before=await anchor();expect(before).not.toBeNull();
  await page.getByRole('button',{name:'Change CSSOM density',exact:true}).click();

@@ -388,7 +388,7 @@ test('segmented child labels have one Tab entry and arrow navigation follows RTL
 	await expectSelection(page, fields[1], 'light');
 	await page.keyboard.press('Tab');
 	await expect(page.locator('#after')).toBeFocused();
-	await page.locator('#appearance').evaluate(host => { host.dir = 'rtl'; });
+	await page.locator('#appearance').evaluate((host: HTMLElement) => { host.dir = 'rtl'; });
 	await page.locator('#between').focus();
 	await page.keyboard.press('Tab');
 	await expect(page.getByRole('radio', { name: 'Light mode', exact: true })).toBeFocused();

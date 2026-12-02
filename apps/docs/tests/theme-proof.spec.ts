@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {emulationLimits} from './theme-proof-exceptions.js';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 import {readFile} from 'node:fs/promises';
 const directions=['editorial','precision','studio'];
 async function ready(page:any,direction='editorial',mode='light'){

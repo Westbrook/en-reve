@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 
 test('card hydration retains supplied regions and reconciles later slot changes', async ({ page }) => {
 	let release!: () => void;

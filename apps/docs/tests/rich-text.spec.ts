@@ -1,5 +1,5 @@
 import {test,expect,type Page} from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 const url='/api-examples/rich-text.html';
 const host=(page:Page)=>page.locator('#rich-brief');
 const box=(page:Page)=>host(page).getByRole('textbox');

@@ -16,7 +16,7 @@ test('isolated mixed demo applies edits and retains a usable narrow RTL layout',
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.goto(route);
 	await page.waitForFunction(() => customElements.get('en-toolbar'));
-	await page.locator('html').evaluate(element => element.dir = 'rtl');
+	await page.locator('html').evaluate((element: HTMLElement) => element.dir = 'rtl');
 	const title = page.getByRole('textbox', { name: 'Study title', exact: true });
 	await title.fill('Night study');
 	await title.press('Home');
@@ -52,7 +52,7 @@ for (const theme of ['spectrum-inspired', 'fluent-inspired', 'astryx-inspired', 
 		await page.getByRole('combobox', { name: 'Inspired theme', exact: true }).selectOption(theme);
 		await expect(page.getByRole('status', { name: 'Theme result' })).toContainText('applied');
 		await page.setViewportSize({ width: 390, height: 844 });
-		await page.locator('html').evaluate(element => element.dir = 'rtl');
+		await page.locator('html').evaluate((element: HTMLElement) => element.dir = 'rtl');
 		for (const appearance of ['light', 'dark']) {
 			await page.getByRole('combobox', { name: 'Appearance', exact: true }).selectOption(appearance);
 			const title = page.getByRole('textbox', { name: 'Study title', exact: true });

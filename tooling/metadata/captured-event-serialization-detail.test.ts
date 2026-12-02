@@ -8,7 +8,7 @@ test('captured serialization binds a module reintroduction after factory suppres
  const source=code.replace('export class Leaf extends M(Base){}',`\n/** @internalEvent changed */\nexport class Middle extends M(Base){}\n/** @fires {CustomEvent<number>} changed */\nexport class Leaf extends Middle{}`);
  await fixture({'main.ts':source},f=>{
   const result=f.serialize(),event=row(result,'Leaf').events[0],proof=result.proofs.facets.find((entry:any)=>entry.declaration==='Leaf'&&entry.facet==='events');
-  const middle=f.sources[0].statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name.text==='Middle'),leaf=f.sources[0].statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name.text==='Leaf');
+  const middle=f.sources[0].statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name?.text==='Middle'),leaf=f.sources[0].statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name?.text==='Leaf');
   assert.equal(ts.getJSDocTags(middle).filter((tag:any)=>tag.tagName.text==='internalEvent').length,1);assert.equal(ts.getJSDocTags(leaf).filter((tag:any)=>tag.tagName.text==='fires').length,1);assert.equal(row(result,'Middle').events[0].privacy,'private');
   assert.equal(event.privacy,undefined);assert.equal(event.type.text,'CustomEvent<number>');assert.equal(proof.eventContract.detail,'number');assert.equal(proof.eventDispatch,undefined);assert.equal(result.validate().constructorFacets,result.proofs.facets.length);
  });

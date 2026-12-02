@@ -4,8 +4,12 @@ import assert from 'node:assert/strict';
 test('base imports without a browser and exposes inherited reactive size metadata', async () => {
   assert.equal(globalThis.document, undefined);
   const { EnElement } = await import('../../../dist/internal/en-element.js');
-  class SizeFixture extends EnElement {}
-  SizeFixture.finalize();
+  class SizeFixture extends EnElement {
+    static ensureFinalized() {
+      this.finalize();
+    }
+  }
+  SizeFixture.ensureFinalized();
   const untouched = new SizeFixture();
   assert.equal(untouched.size, 'medium');
   assert.equal(untouched.hasAttribute('size'), false);

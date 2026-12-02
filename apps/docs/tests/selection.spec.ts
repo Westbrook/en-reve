@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 
 const workflows = [
 	{ id: 'sso', label: 'Sign-in', path: '/workflows', file: '/workflows.html' },

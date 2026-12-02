@@ -34,7 +34,7 @@ test('veto and same-value author writes supersede gestures without stale rollbac
   const box=(await plane.boundingBox())!;await page.mouse.move(box.x+30,box.y+30);await page.mouse.down();await picker.evaluate((el:any)=>el.value=el.value);await page.mouse.move(box.x+80,box.y+80);await page.mouse.up();await expect(picker).toHaveJSProperty('value','#00ff00');
 });
 test('RTL plane maps increasing saturation toward inline end; narrow forced colors retain native equivalents',async({page})=>{
-  await page.setViewportSize({width:390,height:844});const picker=await fixture(page,'#ff0000');await picker.evaluate(el=>el.dir='rtl');
+  await page.setViewportSize({width:390,height:844});const picker=await fixture(page,'#ff0000');await picker.evaluate((el:HTMLElement)=>el.dir='rtl');
   const plane=picker.locator('[part=plane]');await plane.scrollIntoViewIfNeeded();const box=(await plane.boundingBox())!;expect(box.width).toBeLessThan(390);
   await plane.click({position:{x:box.width*.75,y:box.height*.5}});const saturation=Number(await picker.getByRole('slider',{name:'Saturation',exact:true}).inputValue());expect(saturation).toBeGreaterThan(24);expect(saturation).toBeLessThan(26);
   await page.emulateMedia({forcedColors:'active'});const value=picker.getByRole('slider',{name:'Value',exact:true});await value.focus();await value.press('End');expect(await value.inputValue()).toBe('100');

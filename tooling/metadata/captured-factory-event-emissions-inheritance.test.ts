@@ -40,7 +40,7 @@ test('factory direct emission audits InstanceType constructor dependencies befor
 test('factory direct emission separates exact lexical constructor capture from emitted constructor values',async()=>{
  const inspect=(f:any,name:string)=>{
   const annotation=checkCapturedFactoryAnnotationScope(f.program,f.callable,f.owner,f.tag),semantic=capturedFactoryAnnotationSemantics(annotation,f.program,f.callable,f.owner,f.tag);
-  const original=f.callable.body.statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name.text===name),replayed=semantic.probe.mapReplayNode(original);
+  const original=f.callable.body.statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name?.text===name),replayed=semantic.probe.mapReplayNode(original);
   const parameter=semantic.checker.getTypeAtLocation(semantic.probe.mapReplayNode(f.callable.typeParameters[0])),type=semantic.checker.getTypeAtLocation(replayed.name);
   assert.equal((original.typeParameters?.length??0)===0,true);
   assert.equal(type.target.outerTypeParameters.length===1,true);

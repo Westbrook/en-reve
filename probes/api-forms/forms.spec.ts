@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import type {} from '@en-reve/elements';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/probes/api-forms/fixture.html');

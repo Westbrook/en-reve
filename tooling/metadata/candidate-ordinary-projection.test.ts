@@ -38,7 +38,8 @@ async function fixture(files: Record<string, string>, run: (f: any) => unknown) 
     const row = (name: string, file = 'main.ts') => entries.find(entry => entry.node === node(name, file))!.declaration as any;
     const tag = (name: string, value: string, file = 'main.ts') => {
       Object.assign(row(name, file), {tagName: value, customElement: true});
-      definitions.push({node: node(name, file), source: node(name, file).getSourceFile(), edge: {
+      const target = node(name, file); assert.ok(target);
+      definitions.push({node: target, source: target.getSourceFile(), edge: {
         kind: 'custom-element-definition', name: value, declaration: {module: file, name}}});
     };
     const bind = () => bindOrdinaryProjection(program, sources, root, cohort, entries, definitions);

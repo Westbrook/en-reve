@@ -37,9 +37,10 @@ export function serializeConstructorComposition(program: any, sources: any[], ro
     if (matches.length!==1 || matches[0].source!==path) throw new Error('Selected source has no exact extracted module');
     return [source,path];
   }));
-  const modulePath = (source:any) => {
-    if (!sourceModules.has(source) || program.getSourceFile(source.fileName)!==source) throw new Error('Public source descriptor must belong to a selected module');
-    return sourceModules.get(source);
+  const modulePath = (source:any): string => {
+    const value = sourceModules.get(source);
+    if (value === undefined || program.getSourceFile(source.fileName)!==source) throw new Error('Public source descriptor must belong to a selected module');
+    return value;
   };
   const publicSource = (descriptor:any) => {
     const source=program.getSourceFile(descriptor.fileName);
@@ -79,7 +80,7 @@ export function serializeConstructorComposition(program: any, sources: any[], ro
     if (text === undefined) return undefined;
     if (typeof text !== 'string' || !text.trim()) throw new Error('Constructor type must be an authored or compiler string');
     const syntax = ts.createSourceFile('__constructor_contract_type.ts', `type __Contract = ${text};`, ts.ScriptTarget.Latest, true);
-    if (syntax.parseDiagnostics.length || syntax.statements.length !== 1 || !ts.isTypeAliasDeclaration(syntax.statements[0])) throw new Error('Invalid constructor contract type syntax');
+    if ((syntax as {parseDiagnostics?: unknown[]}).parseDiagnostics?.length || syntax.statements.length !== 1 || !ts.isTypeAliasDeclaration(syntax.statements[0])) throw new Error('Invalid constructor contract type syntax');
     const names: any[] = [];
     const transformed = ts.transform(syntax.statements[0].type, [(context: any) => {
       const visit = (node: any): any => {
@@ -93,7 +94,7 @@ export function serializeConstructorComposition(program: any, sources: any[], ro
             let first=name;while(ts.isQualifiedName(first))first=first.left;
             const binds=(binding:any):boolean=>ts.isIdentifier(binding)?binding.text===first.text:
               (ts.isObjectBindingPattern(binding)||ts.isArrayBindingPattern(binding)) && binding.elements.some((item:any)=>!ts.isOmittedExpression(item)&&binds(item.name));
-            for(let parent=node.parent;parent && parent!==syntax;parent=parent.parent) {
+            for(let parent: any = node.parent; parent && parent!==syntax; parent=parent.parent) {
               if(parent.parameters?.some((parameter:any)=>binds(parameter.name)))throw new Error('Method-local type queries require a lexical type adapter');
             }
           }
@@ -111,7 +112,7 @@ export function serializeConstructorComposition(program: any, sources: any[], ro
           typeChecks.push(()=>{
             if (entity(name,sourceScope,meaning)!==symbol || hash(symbol.declarations.map(sourceDescriptor))!==hash(declarations)) throw new Error('Authored type symbol correspondence changed');
           });
-          const args = node.typeArguments?.map((argument: any) => ts.visitNode(argument, visit));
+          const args = node.typeArguments ? ts.factory.createNodeArray(node.typeArguments.map((argument: any) => ts.visitNode(argument, visit) as any)) : undefined;
           if (entity(name, outputScope,meaning) === symbol) {
             typeChecks.push(()=>{if(entity(name,outputScope,meaning)!==symbol)throw new Error('Emitted type symbol correspondence changed');});
             return ts.isTypeReferenceNode(node) ? ts.factory.updateTypeReferenceNode(node,name,args) : ts.factory.updateTypeQueryNode(node,name,args);

@@ -43,8 +43,7 @@ function checkEventVisibility(program:any,callable:any,owner:any,tag:any,root:an
   if(program.getSourceFile(node.getSourceFile().fileName)!==node.getSourceFile())throw new Error('Event visibility annotation is not an exact original node');
   const visit=(current:any)=>{
    if(ts.isTypeReferenceNode(current)||ts.isTypeQueryNode(current)||ts.isImportTypeNode(current)||ts.isExpressionWithTypeArguments(current)) {
-    const expression=ts.isExpressionWithTypeArguments(current)?current.expression:undefined;
-    const name=expression?(ts.isCallExpression(expression)?expression.expression:expression):ts.isTypeReferenceNode(current)?current.typeName:ts.isTypeQueryNode(current)?current.exprName:current.qualifier;
+    const name=ts.isExpressionWithTypeArguments(current)?(ts.isCallExpression(current.expression)?current.expression.expression:current.expression):ts.isTypeReferenceNode(current)?current.typeName:ts.isTypeQueryNode(current)?current.exprName:current.qualifier;
     const symbol=name&&original.getSymbolAtLocation(name);if(!symbol)throw new Error('Event visibility has an unresolved authored symbol');checkOriginal(symbol);
    }
    ts.forEachChild(current,visit);

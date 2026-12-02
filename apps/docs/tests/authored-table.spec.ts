@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { createReviewDraft } from '@en-reve/tokens';
 import { collectThemeCSSDeclarations } from '../../../packages/tokens/dist/css.js';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 
 const path = '/api-examples/authored-table.html?progress-report';
 

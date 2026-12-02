@@ -19,9 +19,10 @@ async function fixture(input:Record<string,string>,run:(f:any)=>unknown) {
   for(const [name,text]of Object.entries(input)){await mkdir(dirname(join(root,name)),{recursive:true});await writeFile(join(root,name),text);}
   const capture=createCapturedConstructorCompilerProgram(Object.keys(input).map(name=>join(root,name)),options),program=capture.program;
   const source=program.getSourceFile(join(root,'factory.ts')),main=program.getSourceFile(join(root,'main.ts'));
-  const callable=source.statements.find((node:any)=>ts.isFunctionDeclaration(node)&&node.name.text==='M');let owner:any;
+  assert.ok(source);assert.ok(main);
+  const callable=source.statements.find((node:any)=>ts.isFunctionDeclaration(node)&&node.name?.text==='M');let owner:any;
   const visit=(node:any)=>{if(ts.isClassExpression(node)&&ts.getJSDocTags(node).length)owner=node;ts.forEachChild(node,visit);};visit(callable);
-  const tag=ts.getJSDocTags(owner).find((node:any)=>node.tagName.text==='fires'),leaf=main.statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name.text==='Leaf');
+  const tag=ts.getJSDocTags(owner).find((node:any)=>node.tagName.text==='fires'),leaf=main.statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name?.text==='Leaf');
   const own=()=>projectCapturedFactoryEventType(program,callable,owner,tag),project=(step=2)=>projectCapturedFactoryEventType(program,callable,owner,tag,leaf,step);
   await run({root,capture,program,source,main,callable,owner,tag,leaf,own,project});
  }finally{await rm(root,{recursive:true,force:true});}
@@ -88,6 +89,8 @@ test('event projection preserves substituted string literals and captured import
  'base.ts':files['base.ts'],'main.ts':`import {M} from './factory.js';import {Base} from './base.js';export class Leaf extends M<typeof Base,"literal-payload">(Base){}`,
 },f=>{
  const result=f.project();assert.match(result.receipt.type,/import\("\.\/factory\.js"\)\.Detail<"literal-payload">/);
- const parsed=ts.createSourceFile('roundtrip.ts','type Check='+result.receipt.type,ts.ScriptTarget.Latest,true),node=parsed.statements[0].type.typeArguments[0];
+ const parsed=ts.createSourceFile('roundtrip.ts','type Check='+result.receipt.type,ts.ScriptTarget.Latest,true),first=parsed.statements[0];
+ assert.ok(first&&ts.isTypeAliasDeclaration(first));
+ const node=(first.type as any).typeArguments[0];
  assert.equal(node.argument.literal.text,'./factory.js');assert.equal(node.typeArguments[0].literal.text,'literal-payload');
 }));

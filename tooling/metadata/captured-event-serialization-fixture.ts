@@ -18,7 +18,7 @@ export async function fixture(files:Record<string,string>,run:(f:any)=>unknown) 
   for(const [name,text]of Object.entries(files)){await mkdir(dirname(join(root,name)),{recursive:true});await writeFile(join(root,name),text);}
   const capture=createCapturedEventCompilerProgram(Object.keys(files).map(name=>join(root,name)),options),program=capture.program;
   assert.deepEqual(program.getSemanticDiagnostics().map((d:any)=>({code:d.code,text:ts.flattenDiagnosticMessageText(d.messageText,' ')})),[]);
-  const sources=Object.keys(files).map(name=>program.getSourceFile(join(root,name))),roots=sources.flatMap(source=>source.statements.filter(ts.isClassDeclaration));
+  const sources=Object.keys(files).map(name=>{const sf=program.getSourceFile(join(root,name));assert.ok(sf);return sf;}),roots=sources.flatMap(source=>source.statements.filter(ts.isClassDeclaration));
   const extract=()=>extractConstructorOrigins(program,sources,root,roots,false,undefined,capture),serialize=()=>serializeConstructorComposition(program,sources,roots,extract());
   await run({root,capture,program,sources,roots,extract,serialize});
  }finally{await rm(root,{recursive:true,force:true});}

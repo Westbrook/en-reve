@@ -89,7 +89,7 @@ export async function readEventContracts(packageRoot: string, sources: string[],
     const source = program.getSourceFile(absolute)!;
     const classSymbols = new Map<number, any>();
     for (const origin of file.classes) {
-      const node = source.statements.find((node:any) => ts.isClassDeclaration(node) &&
+      const node = source.statements.find((node): node is ts.ClassDeclaration => ts.isClassDeclaration(node) &&
         node.getStart(source) === origin.start && node.end === origin.end && node.name?.text === origin.name);
       const symbol = node?.name && checker.getSymbolAtLocation(node.name);
       if (!symbol || !symbol.declarations?.includes(node)) throw new Error('Event class has no exact Program identity: ' + absolute + '#' + origin.name);
@@ -100,8 +100,10 @@ export async function readEventContracts(packageRoot: string, sources: string[],
     const errors = program.getSemanticDiagnostics(source).filter((d: any) => d.start >= file.length);
     if (errors.length) throw new Error(ts.formatDiagnostics(errors, {getCanonicalFileName: (f: string) => f, getCurrentDirectory: () => packageRoot, getNewLine: () => '\n'}));
     for (const [index, entry] of file.entries.entries()) {
-      const alias = source.statements.find((node: any) => ts.isTypeAliasDeclaration(node) && node.name.text === `__EnEvent${index}`);
+      const alias = source.statements.find((node): node is ts.TypeAliasDeclaration => ts.isTypeAliasDeclaration(node) && node.name.text === `__EnEvent${index}`);
+      if (!alias) throw new Error('Event type alias missing: ' + entry.source + '#' + entry.className + '.' + entry.name);
       const type = checker.getTypeFromTypeNode(alias.type), detail = type.getProperty('detail');
+      if (!detail) throw new Error('Event type has no detail property: ' + entry.source + '#' + entry.className + '.' + entry.name);
       const symbol = classSymbols.get(entry.origin.start);
       if (!symbol) throw new Error('Event annotation has no owning class');
       const classDetails = details.get(symbol) ?? new Map<string, any>();
@@ -128,7 +130,7 @@ export async function readEventContracts(packageRoot: string, sources: string[],
           if (options && ts.isObjectLiteralExpression(options)) {
             const override = options.properties.find((p: any) => p.name?.getText() === 'eventName');
             if (override) {
-              if (override.initializer && ts.isStringLiteral(override.initializer)) name = override.initializer.text;
+              if (ts.isPropertyAssignment(override) && ts.isStringLiteral(override.initializer)) name = override.initializer.text;
               else {ts.forEachChild(node,visit);return;} // Generic event-name adapters retain family tests.
             }
           }
@@ -141,6 +143,7 @@ export async function readEventContracts(packageRoot: string, sources: string[],
               const property = argument.properties.find((p: any) => p.name?.getText() === key);
               const expectedProperty = variant.getProperty(key);
               if (!property || !expectedProperty) return key === 'reason' && !property;
+              if (!ts.isShorthandPropertyAssignment(property) && !ts.isPropertyAssignment(property)) return false;
               const actual = checker.getTypeAtLocation(ts.isShorthandPropertyAssignment(property) ? property.name : property.initializer);
               return checker.isTypeAssignableTo(actual, checker.getTypeOfSymbolAtLocation(expectedProperty, node));
             }));

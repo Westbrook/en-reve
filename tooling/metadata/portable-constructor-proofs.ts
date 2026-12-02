@@ -66,12 +66,12 @@ export function portableConstructorProofs(program: any, sources: readonly any[],
     const syntax = ts.createSourceFile('__portable_constructor_type.ts',
       (returnContract ? 'declare function __Type(): ' : 'type __Type = ') + text + ';', ts.ScriptTarget.Latest, true);
     const declaration = syntax.statements[0];
-    if (syntax.parseDiagnostics.length || syntax.statements.length !== 1 || !declaration?.type
-      || !(returnContract ? ts.isFunctionDeclaration(declaration) : ts.isTypeAliasDeclaration(declaration))) {
+    const declarationType = declaration && (returnContract ? (ts.isFunctionDeclaration(declaration) ? declaration.type : undefined) : (ts.isTypeAliasDeclaration(declaration) ? declaration.type : undefined));
+    if ((syntax as {parseDiagnostics?: unknown[]}).parseDiagnostics?.length || syntax.statements.length !== 1 || !declarationType) {
       throw new Error('Portable type must contain one valid ' + (returnContract ? 'return contract' : 'type expression'));
     }
     const imports: any[] = [];
-    const transformed = ts.transform(declaration.type, [(context: any) => {
+    const transformed = ts.transform(declarationType, [(context: any) => {
       const visit = (node: any): any => {
         if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument) && ts.isStringLiteral(node.argument.literal)
           && isAbsolute(node.argument.literal.text)) {

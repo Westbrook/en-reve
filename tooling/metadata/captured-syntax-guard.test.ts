@@ -4,7 +4,7 @@ import {ts} from './compiler-api.mjs';
 import {guardParsedSources} from './captured-compiler-program.ts';
 
 const code='/** Public class. @fires {CustomEvent<string>} changed */\nexport class First { value=1; }\nexport class Second {}';
-const parse=(text=code)=>ts.createSourceFile('input.ts',text,ts.ScriptTarget.ES2022,true,ts.ScriptKind.TS);
+const parse=(text=code):any=>ts.createSourceFile('input.ts',text,ts.ScriptTarget.ES2022,true,ts.ScriptKind.TS);
 function rejectsMutation(change:(source:any)=>void,text=code) {
  const source=parse(text),guard=guardParsedSources([source]);guard();
  change(source);assert.throws(guard,/parsed structure changed|plain serializable values/);
@@ -47,7 +47,7 @@ test('parsed syntax guards reject inserted removed and reordered children',()=>{
 
 test('parsed syntax guards retain node-array identity bounds and trailing comma state',()=>{
  rejectsMutation(source=>{
-  const original=source.statements,replacement=ts.factory.createNodeArray([...original]);
+  const original=source.statements,replacement:any=ts.factory.createNodeArray([...original]);
   for(const key of ['pos','end','hasTrailingComma'])replacement[key]=original[key];
   source.statements=replacement;
  });
@@ -72,7 +72,7 @@ test('parsed syntax guards retain reference directive values arrays and item ide
 
 test('parsed syntax guards retain JSDoc tag and authored comment payload changes',()=>{
  const text='/**\n * Original documentation.\n * @fires {CustomEvent<string>} changed\n */\nexport class First {}';
- rejectsMutation(source=>{const tag=ts.getJSDocTags(source.statements[0])[0];assert.equal(tag.tagName.text,'fires');tag.tagName.escapedText='event';},text);
+ rejectsMutation(source=>{const tag:any=ts.getJSDocTags(source.statements[0])[0];assert.equal(tag.tagName.text,'fires');tag.tagName.escapedText='event';},text);
  rejectsMutation(source=>{assert.equal(source.statements[0].jsDoc.length,1);source.statements[0].jsDoc[0].comment='Changed documentation.';},text);
 });
 
@@ -103,8 +103,8 @@ test('parsed syntax guards retain structured JSDoc comment arrays and ordered li
  rejectsMutation(source=>{
   const doc=source.statements[0].jsDoc[0],original=doc.comment;
   assert.ok(Array.isArray(original));assert.ok(original.length>1);
-  const replacement=[...original];
-  for(const key of ['pos','end','hasTrailingComma'])replacement[key]=original[key];
+  const replacement:any=[...original];
+  for(const key of ['pos','end','hasTrailingComma'])replacement[key]=(original as any)[key];
   doc.comment=replacement;
  },text);
  rejectsMutation(source=>{
@@ -133,7 +133,8 @@ test('parsed syntax guards reject foreign Program roots despite an inherited som
  try {
   const file=join(directory,'main.ts');await writeFile(file,'export const value=1;');
   const capture=createCapturedCompilerProgram([file],{noEmit:true,strict:true,skipLibCheck:true,target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext,moduleResolution:ts.ModuleResolutionKind.Bundler,types:[],lib:['lib.es5.d.ts']});
-  const sources=capture.program.getSourceFiles(),source=capture.program.getSourceFile(file),index=sources.indexOf(source);
+  const sources=capture.program.getSourceFiles() as any[],source=capture.program.getSourceFile(file) as any,index=sources.indexOf(source);
+  assert.ok(source);
   assert.ok(index>=0);const originalPrototype=Object.getPrototypeOf(sources),prototype=Object.create(originalPrototype);let calls=0;
   Object.defineProperty(prototype,'some',{value(){calls++;return false;}});
   Object.setPrototypeOf(sources,prototype);

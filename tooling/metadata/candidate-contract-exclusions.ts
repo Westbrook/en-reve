@@ -17,7 +17,8 @@ export function candidateContractExclusions(manifest: any, sources: any[], sourc
       }
       if (name !== 'properties' || !(ts.getCombinedModifierFlags(member) & ts.ModifierFlags.Static)) continue;
       const options = ts.isGetAccessorDeclaration(member)
-        ? member.body?.statements.find((statement: any) => ts.isReturnStatement(statement))?.expression : member.initializer;
+        ? member.body?.statements.find((statement: any) => ts.isReturnStatement(statement))?.expression
+        : ts.isPropertyDeclaration(member) ? member.initializer : undefined;
       if (!options || !ts.isObjectLiteralExpression(options)) continue;
       for (const property of options.properties) {
         const propertyName = nameOf(property.name);

@@ -20,14 +20,14 @@ export async function readDefinitionGraph(packageRoot: string): Promise<SourceDe
   async function load(file: string) {
     if (modules.has(file)) return modules.get(file);
     const source = ts.createSourceFile(file, await readFile(file, 'utf8'), ts.ScriptTarget.Latest, true);
-    if (source.parseDiagnostics.length) throw new Error(`Invalid definition TypeScript: ${file}`);
+    if ((source as {parseDiagnostics?: unknown[]}).parseDiagnostics?.length) throw new Error(`Invalid definition TypeScript: ${file}`);
     const bindings = new Map<string, any>();
     const imports = new Map<string, {file: string; name: string}>();
     for (const statement of source.statements) {
       if (ts.isVariableStatement(statement)) for (const declaration of statement.declarationList.declarations) {
         if (ts.isIdentifier(declaration.name)) bindings.set(declaration.name.text, declaration.initializer);
       }
-      if (ts.isImportDeclaration(statement) && statement.importClause?.namedBindings && ts.isNamedImports(statement.importClause.namedBindings)) {
+      if (ts.isImportDeclaration(statement) && ts.isStringLiteral(statement.moduleSpecifier) && statement.importClause?.namedBindings && ts.isNamedImports(statement.importClause.namedBindings)) {
         for (const item of statement.importClause.namedBindings.elements) imports.set(item.name.text, {
           file: statement.moduleSpecifier.text, name: (item.propertyName ?? item.name).text,
         });
@@ -60,7 +60,7 @@ export async function readDefinitionGraph(packageRoot: string): Promise<SourceDe
     if (!node || !ts.isObjectLiteralExpression(node)) throw new Error(`Definition must be a literal object or named reference: ${file}`);
     const properties = new Map<string, any>();
     for (const property of node.properties) {
-      if (!ts.isPropertyAssignment(property) || !['tagName', 'elementClass', 'dependencies'].includes(property.name.text) || properties.has(property.name.text)) throw new Error(`Unsupported definition property: ${file}`);
+      if (!ts.isPropertyAssignment(property) || (!ts.isIdentifier(property.name) && !ts.isStringLiteral(property.name)) || !['tagName', 'elementClass', 'dependencies'].includes(property.name.text) || properties.has(property.name.text)) throw new Error(`Unsupported definition property: ${file}`);
       properties.set(property.name.text, unwrap(property.initializer));
     }
     const tag = properties.get('tagName'), constructor = properties.get('elementClass'), dependencies = properties.get('dependencies');
@@ -107,7 +107,7 @@ export async function verifyDefinitionEntries(packageRoot: string) {
     const imports = new Map<string, {name: string; module: string}>();
     const calls: any[] = [];
     for (const statement of source.statements) {
-      if (ts.isImportDeclaration(statement) && statement.importClause?.namedBindings && ts.isNamedImports(statement.importClause.namedBindings)) {
+      if (ts.isImportDeclaration(statement) && ts.isStringLiteral(statement.moduleSpecifier) && statement.importClause?.namedBindings && ts.isNamedImports(statement.importClause.namedBindings)) {
         for (const binding of statement.importClause.namedBindings.elements) imports.set(binding.name.text, {
           name: (binding.propertyName ?? binding.name).text, module: statement.moduleSpecifier.text,
         });
@@ -118,7 +118,7 @@ export async function verifyDefinitionEntries(packageRoot: string) {
     const helper = call && ts.isIdentifier(call.expression) ? imports.get(call.expression.text) : undefined;
     const [registry, reference] = call?.arguments ?? [];
     const imported = reference && ts.isIdentifier(reference) ? imports.get(reference.text) : undefined;
-    if (source.parseDiagnostics.length || calls.length !== 1 || imports.size !== 2 || call.arguments.length !== 2
+    if ((source as {parseDiagnostics?: unknown[]}).parseDiagnostics?.length || calls.length !== 1 || imports.size !== 2 || call.arguments.length !== 2
       || helper?.name !== 'registerDefinition' || helper.module !== '@en-reve/primitives/interactions/registration.js'
       || !registry || !ts.isIdentifier(registry) || registry.text !== 'customElements'
       || imported?.name !== name || imported.module !== `../definitions/${file.replace(/\.ts$/, '.js')}`) {

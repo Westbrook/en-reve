@@ -51,11 +51,11 @@ export function M<T extends Constructor>(Parent:T){return (
 /** @fires {CustomEvent<Detail|Public>} changed */
 class extends Parent{});}export class Leaf extends M(Base){}`);
   const capture=createCapturedCompilerProgram([path],{strict:true,noEmit:true,skipLibCheck:true,target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext,moduleResolution:ts.ModuleResolutionKind.Bundler,types:[],lib:['lib.es2022.d.ts','lib.dom.d.ts']}),program=capture.program;semanticPrecondition(program);
-  const source=program.getSourceFile(path),external=program.getSourceFile(join(packageRoot,'index.d.ts'));assert.equal(program.isSourceFileFromExternalLibrary(external),true);
+  const source=program.getSourceFile(path),external=program.getSourceFile(join(packageRoot,'index.d.ts'));assert.ok(source);assert.ok(external);assert.equal(program.isSourceFileFromExternalLibrary(external),true);
   const callable=source.statements.find((node:any)=>ts.isFunctionDeclaration(node));let owner:any;const visit=(node:any)=>{if(ts.isClassExpression(node))owner=node;ts.forEachChild(node,visit);};visit(callable);
   const result=checkCapturedEventVisibility(program,callable,owner,ts.getJSDocTags(owner)[0]);assert.ok(result.receipt.references.some((entry:any)=>entry.name==='ClassDetail'));
   const code=await readFile(path,'utf8');await writeFile(path,code.replace('export class Public extends ClassDetail{}','type LocalHidden=string;export class Public extends ClassDetail{override value:LocalHidden="own"}'));
-  const next=createCapturedCompilerProgram([path],program.getCompilerOptions()).program;semanticPrecondition(next);const nextSource=next.getSourceFile(path),nextCallable=nextSource.statements.find((node:any)=>ts.isFunctionDeclaration(node));let nextOwner:any;const find=(node:any)=>{if(ts.isClassExpression(node))nextOwner=node;ts.forEachChild(node,find);};find(nextCallable);
+  const next=createCapturedCompilerProgram([path],program.getCompilerOptions()).program;semanticPrecondition(next);const nextSource=next.getSourceFile(path);assert.ok(nextSource);const nextCallable=nextSource.statements.find((node:any)=>ts.isFunctionDeclaration(node));let nextOwner:any;const find=(node:any)=>{if(ts.isClassExpression(node))nextOwner=node;ts.forEachChild(node,find);};find(nextCallable);
   assert.throws(()=>checkCapturedEventVisibility(next,nextCallable,nextOwner,ts.getJSDocTags(nextOwner)[0]),/unexported type or value: LocalHidden/);
  }finally{await rm(root,{recursive:true,force:true});}
 });
@@ -76,8 +76,8 @@ test('event visibility uses exact selected ownership for imported local named bo
   await writeFile(path,`import type {Detail} from './detail.js';${code}`);await writeFile(detailPath,'type Hidden=string;export interface Detail {value:Hidden}');
   for(const selected of [false,true]) {
    const capture=createCapturedCompilerProgram(selected?[path,detailPath]:[path],{strict:true,noEmit:true,skipLibCheck:true,target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext,moduleResolution:ts.ModuleResolutionKind.Bundler,types:[],lib:['lib.es2022.d.ts','lib.dom.d.ts']}),program=capture.program;semanticPrecondition(program);
-   assert.equal(program.isSourceFileFromExternalLibrary(program.getSourceFile(detailPath)),false);assert.equal(capture.receipt.roots.includes(detailPath),selected);
-   const source=program.getSourceFile(path),callable=source.statements.find((node:any)=>ts.isFunctionDeclaration(node));let owner:any;const visit=(node:any)=>{if(ts.isClassExpression(node))owner=node;ts.forEachChild(node,visit);};visit(callable);
+   const detailSource=program.getSourceFile(detailPath);assert.ok(detailSource);assert.equal(program.isSourceFileFromExternalLibrary(detailSource),false);assert.equal(capture.receipt.roots.includes(detailPath),selected);
+   const source=program.getSourceFile(path);assert.ok(source);const callable=source.statements.find((node:any)=>ts.isFunctionDeclaration(node));let owner:any;const visit=(node:any)=>{if(ts.isClassExpression(node))owner=node;ts.forEachChild(node,visit);};visit(callable);
    const check=()=>checkCapturedEventVisibility(program,callable,owner,ts.getJSDocTags(owner)[0]);
    if(selected)assert.throws(check,/unexported type or value: Hidden/);else assert.equal(check().assertOriginal(),true);
   }

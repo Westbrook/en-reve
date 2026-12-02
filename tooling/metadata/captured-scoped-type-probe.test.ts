@@ -13,8 +13,9 @@ async function fixture(code:string,run:(f:any)=>unknown) {
  const root=await realpath(await mkdtemp(join(tmpdir(),'cem-scoped-probe-')));
  try {
   const path=join(root,'main.ts');await writeFile(path,code);const capture=createCapturedCompilerProgram([path],options),program=capture.program,source=program.getSourceFile(path);
+  assert.ok(source);
   let callable:any;for(const node of source.statements){if(ts.isFunctionDeclaration(node)&&node.name?.text==='M')callable=node;
-   if(ts.isVariableStatement(node))for(const entry of node.declarationList.declarations)if(entry.name.text==='M')callable=entry.initializer;}
+   if(ts.isVariableStatement(node))for(const entry of node.declarationList.declarations)if(ts.isIdentifier(entry.name)&&entry.name.text==='M')callable=entry.initializer;}
   await run({root,path,capture,program,source,callable,probe:(text:string)=>capture.replayScopedTypeProbe(callable,text)});
  }finally{await rm(root,{recursive:true,force:true});}
 }
@@ -33,16 +34,16 @@ test('scoped probe keeps generic payload expressions and annotation detail in on
  prefix+`export function M<T extends Constructor>(Parent:T){return class extends Parent {send(value:T,wrong:number){return value;}};}export class Leaf extends M(Base){}`,
  f=>{const probe=f.probe('Envelope<T>'),checker=probe.program.getTypeChecker(),type=checker.getTypeFromTypeNode(probe.typeNode);
   const expected=checker.getTypeOfSymbolAtLocation(type.getProperty('detail'),probe.typeNode);let method:any;
-  const visit=(node:any)=>{if(ts.isMethodDeclaration(node)&&node.name.text==='send')method=node;ts.forEachChild(node,visit);};visit(probe.callable);
+  const visit=(node:any)=>{if(ts.isMethodDeclaration(node)&&ts.isIdentifier(node.name)&&node.name.text==='send')method=node;ts.forEachChild(node,visit);};visit(probe.callable);
   assert.equal(checker.getTypeAtLocation(method.parameters[0])===expected,true);
   assert.equal(checker.isTypeAssignableTo(checker.getTypeAtLocation(method.parameters[1]),expected),false);
-}));
+ }));
 
 test('scoped probe preserves returned class private brands and consuming signatures without adding runtime members',async()=>fixture(
  prefix+`export function M<T extends Constructor>(Parent:T){return class Named extends Parent {#secret=1;get value(){return this.#secret;}};}export class Leaf extends M(Base){}`,
  f=>{const probe=f.probe('Envelope<InstanceType<T>>'),checker=probe.program.getTypeChecker();
-  const prior=f.source.statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name.text==='Leaf');
-  const leaf=probe.program.getSourceFile(f.path).statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name.text==='Leaf');
+  const prior=f.source.statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name?.text==='Leaf');
+  const leaf=probe.program.getSourceFile(f.path).statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name?.text==='Leaf');
   assert.deepEqual(checker.getTypeAtLocation(leaf).getProperties().map((symbol:any)=>symbol.declarations?.[0]?.name?.getText()??symbol.name).sort(),f.program.getTypeChecker().getTypeAtLocation(prior).getProperties().map((symbol:any)=>symbol.declarations?.[0]?.name?.getText()??symbol.name).sort());
   const call=leaf.heritageClauses[0].types[0].expression;
   assert.equal(probe.mapOriginalNode(checker.getResolvedSignature(call).getDeclaration())===f.callable,true);

@@ -164,7 +164,7 @@ export function extractConstructorOrigins(program: any, sources: any[], sourceRo
       if (side.has(name) && side.get(name) !== isStatic) throw new Error('Own extractor requires distinct static/instance names until member-key composition is integrated');
       side.set(name, isStatic);
     }
-    const context = {program, filePath: source.fileName, sourceFile: source, sourceText: source.text, checker, typeParsing: 'public'};
+    const context = {program, filePath: source.fileName, sourceFile: source, sourceText: source.text, checker, typeParsing: 'public' as const};
     const litOwned = isLit(origin);
     const policy = constructorOriginPolicies(node, litOwned);
     const native = extractOwnVanillaClass(node, context);
@@ -176,7 +176,7 @@ export function extractConstructorOrigins(program: any, sources: any[], sourceRo
       if (declaration.tagName) throw new Error('A returned mixin class cannot own a custom-element registration');
       const callable = origin.factory.callable, authored = origin.factory.declaration;
       const factoryDoc = parseCemClassTags(authored);
-      const facetKeys = ['attributes','properties','slots','cssParts','cssProperties','cssStates','events','tagName','omitInherited'];
+      const facetKeys = ['attributes','properties','slots','cssParts','cssProperties','cssStates','events','tagName','omitInherited'] as const;
       if (facetKeys.some(key => factoryDoc[key] !== undefined) || ts.getJSDocTags(authored).some((tag: any) => ['outputAttribute','internalEvent'].includes(tag.tagName.text))) throw new Error('Factory-level facet tags require an explicit callable/implementation composition adapter');
       if (!declaration.description) declaration.description = getJSDocInfo(authored).description || undefined;
       let statement = authored;
@@ -260,7 +260,8 @@ export function extractConstructorOrigins(program: any, sources: any[], sourceRo
           if (declaration.tagName && declaration.tagName !== tag.text) throw new Error('Registry tag disagrees with authored class tag');
           registered.set(target, tag.text); registeredTags.add(tag.text); callableRegistrationTags.add(tag.text);
           if (origin) {declaration.tagName = tag.text; declaration.customElement = true;}
-          const reference = origin?.reference ?? {name: target.name.text, module: sourcePath(target.getSourceFile())};
+          if (!origin && !target.name) throw new Error('Registry constructor requires a named class');
+          const reference = origin?.reference ?? {name: target.name!.text, module: sourcePath(target.getSourceFile())};
           modulesBySource.get(source)!.exports.push({kind:'custom-element-definition', name:tag.text, declaration:{...reference}});
         }
       }

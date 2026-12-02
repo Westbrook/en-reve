@@ -186,7 +186,7 @@ test('date columns and weekday labels align with navigation edges in either dire
  for(const width of [1440,390,320]) {
   await page.setViewportSize({width,height:900});
   for(const dir of ['ltr','rtl']) {
-   await p.evaluate((el,dir)=>el.dir=dir,dir);await p.locator('#picker-trigger').click();
+   await p.evaluate((el:HTMLElement,dir)=>el.dir=dir,dir);await p.locator('#picker-trigger').click();
    const c=p.locator('en-calendar');
    const first=c.locator('tbody tr').first().locator('td').first().locator('button');const last=c.locator('tbody tr').first().locator('td').last().locator('button');
    const previous=c.locator('en-button[exportparts="control:previous"]').getByRole('button');const next=c.locator('en-button[exportparts="control:next"]').getByRole('button');

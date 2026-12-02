@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 const url = '/api-examples/carousel.html';
 const media = (p: Page) => p.locator('#media-carousel');
 const cards = (p: Page) => p.locator('#card-carousel');

@@ -15,6 +15,7 @@ async function fixture(code:string,run:(value:any)=>unknown,extra:Record<string,
   try {
     for(const [name,text] of Object.entries({'main.ts':code,...extra})){const path=join(root,name);await mkdir(dirname(path),{recursive:true});await writeFile(path,text);}
     const file=join(root,'main.ts'),capture=createCapturedCompilerProgram([file],options),program=capture.program,source=program.getSourceFile(file);
+    assert.ok(source);
     const callable=source.statements.find((node:any)=>ts.isFunctionDeclaration(node)&&node.name?.text==='M');
     await run({root,file,capture,program,source,callable,probe:(text:string,args:string[])=>capture.replayFunctionReturnProbe(callable,text,args)});
   }finally{await rm(root,{recursive:true,force:true});}

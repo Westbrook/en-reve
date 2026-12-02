@@ -70,7 +70,7 @@ test('load-only preparation coalesces and scoped template activation contains up
 test('adopting a pending boundary into another document prevents later upgrade',async({page})=>{
  await open(page,'shadow.html?hold');await page.evaluate(()=>{const f=(window as any).fixture;f.pending=f.islands[0].activate().then(()=>'',(e:Error)=>e.name);});
  await expect.poll(()=>page.evaluate(()=>(window as any).fixture.attempts)).toBe(1);
- expect(await page.evaluate(async()=>{const f=(window as any).fixture,other=document.implementation.createHTMLDocument();other.body.append(other.adoptNode(document.getElementById('first')));f.release();return await f.pending;})).toBe('AbortError');
+ expect(await page.evaluate(async()=>{const f=(window as any).fixture,other=document.implementation.createHTMLDocument();other.body.append(other.adoptNode(document.getElementById('first')!));f.release();return await f.pending;})).toBe('AbortError');
  expect(await page.evaluate(()=>(window as any).fixture.islands[0].state)).toBe('error');
 });
 

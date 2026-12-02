@@ -68,7 +68,7 @@ for (const config of [
   { width: 390, height: 844, dir: 'rtl', appearance: 'light' },
 ]) test(`first keyboard open and retained controls ${config.width}/${config.dir}/${config.appearance}`, async ({ page }) => {
   await page.setViewportSize(config); await mount(page);
-  await page.locator('html').evaluate((html, config) => { html.dir = config.dir; html.dataset.enAppearance = config.appearance; }, config);
+  await page.locator('html').evaluate((html: HTMLElement, config) => { html.dir = config.dir; html.dataset.enAppearance = config.appearance; }, config);
   expect(await page.locator('html').evaluate(html => getComputedStyle(html).colorScheme)).toBe(config.appearance);
   const viewer = page.locator('#viewer'), trigger = page.locator('#open');
   await expect(viewer.locator('en-carousel')).toHaveCount(1);
@@ -215,7 +215,7 @@ test('automatic failed-native probe selects the actual global registry for gener
     const initialCarousel = viewer.shadowRoot.querySelector('en-carousel'), siblingCarousel = sibling.shadowRoot.querySelector('en-carousel'); viewer.show(); await api.settle(document);
     const carousel = viewer.shadowRoot.querySelector('en-carousel');
     return { mode: scope.mode, owner: scope.registry === customElements, probed: (window as any).mediaNativeProbeAttempts > 0,
-      initiallyConstructed: !!initialCarousel, retained: initialCarousel === carousel, generated: carousel instanceof customElements.get('en-carousel'),
+      initiallyConstructed: !!initialCarousel, retained: initialCarousel === carousel, generated: carousel instanceof customElements.get('en-carousel')!,
       document: carousel.ownerDocument === document, siblingRetained: !!siblingCarousel && siblingCarousel === sibling.shadowRoot.querySelector('en-carousel') && !sibling.open };
   });
   expect(result).toEqual({ mode: 'global', owner: true, probed: true, initiallyConstructed: true, retained: true, generated: true, document: true, siblingRetained: true });
@@ -232,8 +232,8 @@ for (const warm of [false, true]) test(`native scoped ${warm ? 'previously opene
     const sourceListeners = new Set(), targetListeners = new Set();
     const watch = (doc: Document, listeners: Set<unknown>) => {
       const add = doc.addEventListener, remove = doc.removeEventListener;
-      doc.addEventListener = function (type: any, listener: any, options: any) { if (type === 'visibilitychange') listeners.add(listener); return add.call(this, type, listener, options); } as typeof add;
-      doc.removeEventListener = function (type: any, listener: any, options: any) { if (type === 'visibilitychange') listeners.delete(listener); return remove.call(this, type, listener, options); } as typeof remove;
+      doc.addEventListener = function (this: Document, type: any, listener: any, options: any) { if (type === 'visibilitychange') listeners.add(listener); return add.call(this, type, listener, options); } as typeof add;
+      doc.removeEventListener = function (this: Document, type: any, listener: any, options: any) { if (type === 'visibilitychange') listeners.delete(listener); return remove.call(this, type, listener, options); } as typeof remove;
       return () => { doc.addEventListener = add; doc.removeEventListener = remove; };
     };
     const stopSource = watch(document, sourceListeners), stopTarget = watch(target, targetListeners);

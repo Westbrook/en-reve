@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 
 test('authored menu buttons retain decorative carets and exact accessible names', async ({ page }) => {
 	const cases = [

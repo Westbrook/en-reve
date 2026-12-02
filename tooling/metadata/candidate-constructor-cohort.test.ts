@@ -93,7 +93,7 @@ export class Leaf extends M(Base){static{throw new Error('authored code executed
 
 test('the default heritage guard continues rejecting callables until integration is qualified',async()=>fixture({'main.ts':factory+'export class Leaf extends M(Base){}'},f=>{
   assert.throws(()=>rejectCallableHeritage(f.program,f.sources,f.path),/CEM_UNSUPPORTED_CALLABLE_HERITAGE/);
-  const base=f.sources[0].statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name.text==='Base');
+  const base=f.sources[0].statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name?.text==='Base');
   assert.doesNotThrow(()=>rejectCallableHeritage(f.program,f.sources,f.path,[base]));
 }));
 

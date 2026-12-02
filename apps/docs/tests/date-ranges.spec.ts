@@ -117,6 +117,6 @@ test('reverse hover preview joins without altering selected semantics and keyboa
  await expect(host.locator('[part~="range-band"]:not([aria-hidden="true"])')).toHaveCount(0);
  await date(host,'2026-09-24').focus();await page.keyboard.press('ArrowRight');
  await expect(date(host,'2026-09-25')).toBeFocused();
- await expect.poll(()=>date(host,'2026-09-25').evaluate(el=>getComputedStyle(el).zIndex)).toBe('1');
+ await expect.poll(()=>date(host,'2026-09-25').evaluate((el:Element)=>getComputedStyle(el).zIndex)).toBe('1');
  await page.keyboard.press('Escape');await expect(host.locator('[part~="range-band-preview"]')).toHaveCount(0);
 });

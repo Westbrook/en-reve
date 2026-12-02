@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 
 const fixture = '/packages/elements/src/swatch/tests/index.html';
 type FixtureEvent = { id: string; type: string; detail: unknown; cancelable: boolean; composed: boolean; bubbles: boolean };

@@ -677,7 +677,7 @@ export class Leaf extends Public {}
     const extracted=f.build(true),own=f.row(extracted,'Public'),member=own.members.find((row:any)=>row.name==='value'),attribute=own.attributes.find((row:any)=>row.name==='value');
     assert.match(member.parsedType,/left/,'Precondition: suppressed field has an expanded alias');
     const expected=resolveMeaningfulParsedTypeFromText(type,f.sources[0],f.program.getTypeChecker());
-    if(type==='number')assert.equal(expected,undefined);else assert.match(expected,/1.*2/);
+    if(type==='number')assert.equal(expected,undefined);else{assert.ok(expected);assert.match(expected,/1.*2/);}
     assert.equal(attribute.type,type);assert.equal(attribute.parsedType,expected);assert.equal(attribute.fieldName,undefined);assert.equal(attribute.default,'9');
     const c=constructorContractComposition(f.program,f.sources,extracted),composed=entry(c.compose(f.declaration('Leaf')),'attributes','value');
     assert.equal(composed.metadata.type,type);assert.equal(composed.metadata.parsedType,expected);assert.equal(composed.metadata.fieldName,undefined);assert.equal(c.provenanceOf(composed).semanticMember,undefined);

@@ -62,7 +62,7 @@ test('fallback paint preserves P3 storage and alpha checkerboards in narrow RTL 
     CSS.supports=((...args:string[])=>args.some(arg=>arg.includes('display-p3'))?false:(original as any)(...args)) as typeof CSS.supports;
   });
   await page.setViewportSize({width:390,height:844});
-  const picker=await fixture(page);await picker.evaluate(el=>el.dir='rtl');
+  const picker=await fixture(page);await picker.evaluate((el:HTMLElement)=>el.dir='rtl');
   await expect(picker.locator('[part=gamut-message]')).toContainText('Showing an sRGB fallback');
   const preview=await picker.locator('[part=preview]').getAttribute('style');expect(preview).toContain('rgba(');expect(preview).not.toContain('display-p3');
   const gradients=await picker.locator('en-color-slider').evaluateAll(els=>els.map(el=>el.shadowRoot!.querySelector('[part=gradient]')!.getAttribute('style')));

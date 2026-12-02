@@ -172,18 +172,20 @@ for (const method of [
   const expectedAssert = name.startsWith('assert'), expectedThis = name.endsWith('Ready');
   for (const [text, receiver] of [[proof.metadata.return.type,'this'],[member.return.type.text,'Leaf']]) {
     const syntax = ts.createSourceFile('return.ts', 'declare function contract(value:unknown): '+text+';', ts.ScriptTarget.Latest, true);
-    assert.equal(syntax.parseDiagnostics.length,0);
-    const predicate = syntax.statements[0].type;
-    assert.ok(ts.isTypePredicateNode(predicate));
+    assert.equal((syntax as {parseDiagnostics?: unknown[]}).parseDiagnostics?.length ?? 0,0);
+    const first = syntax.statements[0];
+    assert.ok(first && ts.isFunctionDeclaration(first));
+    const predicate = first.type;
+    assert.ok(predicate && ts.isTypePredicateNode(predicate));
     assert.equal(Boolean(predicate.assertsModifier),expectedAssert);
     assert.equal(predicate.parameterName.kind,expectedThis ? ts.SyntaxKind.ThisType : ts.SyntaxKind.Identifier);
-    if (!expectedThis) {assert.equal(predicate.parameterName.text,'value');assert.equal(predicate.type.kind,ts.SyntaxKind.StringKeyword);}
+    if (!expectedThis) {assert.ok(ts.isIdentifier(predicate.parameterName));assert.equal(predicate.parameterName.text,'value');assert.ok(predicate.type);assert.equal(predicate.type.kind,ts.SyntaxKind.StringKeyword);}
     else {
-      assert.ok(ts.isIntersectionTypeNode(predicate.type));assert.equal(predicate.type.types.length,2);
+      assert.ok(predicate.type && ts.isIntersectionTypeNode(predicate.type));assert.equal(predicate.type.types.length,2);
       assert.equal(predicate.type.types[0].getText(syntax),receiver);
       const refinement = predicate.type.types[1];assert.ok(ts.isTypeLiteralNode(refinement));assert.equal(refinement.members.length,1);
-      const ready = refinement.members[0];assert.equal(ready.name.text,'ready');assert.equal(ready.questionToken,undefined);
-      assert.ok(ts.isLiteralTypeNode(ready.type));assert.equal(ready.type.literal.kind,ts.SyntaxKind.TrueKeyword);
+      const ready = refinement.members[0];assert.ok(ready && ts.isPropertySignature(ready) && ts.isIdentifier(ready.name));assert.equal(ready.name.text,'ready');assert.equal(ready.questionToken,undefined);
+      assert.ok(ready.type && ts.isLiteralTypeNode(ready.type));assert.equal(ready.type.literal.kind,ts.SyntaxKind.TrueKeyword);
     }
   }
 }));

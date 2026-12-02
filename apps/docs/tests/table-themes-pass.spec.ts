@@ -24,7 +24,7 @@ for (const theme of ['spectrum-inspired', 'fluent-inspired', 'astryx-inspired', 
 		await page.getByRole('combobox', { name: 'Density', exact: true }).selectOption('compact');
 		await expect(choice).toBeChecked();
 		await page.setViewportSize({ width: 390, height: 844 });
-		await page.locator('html').evaluate(node => node.dir = 'rtl');
+		await page.locator('html').evaluate((node: HTMLElement) => node.dir = 'rtl');
 		await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
 		await demo.locator('en-table').scrollIntoViewIfNeeded();
 		await expect(choice).toBeChecked();

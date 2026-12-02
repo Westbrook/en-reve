@@ -30,7 +30,7 @@ for (const width of [1440, 390]) {
 				};
 				const phases = [];
 				for (const key of ['asset-09000', 'asset-00001']) {
-					const frames = [];
+					const frames: Array<{ position: number; mounted: number; visible: (string | undefined)[] }> = [];
 					const accepted = node.controller.scrollToKey(key, { behavior: 'smooth', container: 'nearest' });
 					for (let index = 0; index < 240; index++) {
 						await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
