@@ -2,12 +2,11 @@ import { ChildUpgrades } from '../internal/child-upgrades.js';
 import { interactionAvailable } from '../internal/interaction-availability.js';
 import { tabsTemplate } from './template.js';
 import { EnElement } from '../internal/en-element.js';
-import type { PropertyValues } from 'lit';
+import { css, type PropertyValues } from 'lit';
 import { createValueModel } from '@en-reve/primitives/state/value.js';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import { SignalController } from '@en-reve/primitives/interactions/signal-controller.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { selectionStyles } from '@en-reve/styles/selection.js';
 import type { EnTab } from '../tab/tab.js';
 import type { EnTabPanel } from '../tab-panel/tab-panel.js';
 
@@ -30,7 +29,14 @@ export class EnTabs extends EnElement {
     orientation: { type: String, reflect: true },
     activation: { type: String, reflect: true },
   };
-  static override styles = [foundationStyles, blockHostStyles, selectionStyles];
+  static override styles = [foundationStyles, blockHostStyles, css`
+    .en-tabs { min-inline-size: 0; isolation: isolate; }
+    .en-tab-list { position: relative; display: flex; flex-wrap: wrap; gap: var(--en-space-1, 0.25rem); min-inline-size: 0; border-block-end: var(--en-border-width, 1px) solid var(--en-color-line, rgb(214 220 228 / 1)); }
+    .en-tab-list > slot { display: contents; }
+    .en-tab-list:focus-within { z-index: 1; }
+    .en-tab-list > slot::slotted(:focus-within), .en-tab-list > .en-tab:focus-within { z-index: 1; }
+    .en-tab-list[aria-orientation='vertical'], .en-tab-list[data-orientation='vertical'] { flex-direction: column; border-block-end: 0; border-inline-end: var(--en-border-width, 1px) solid var(--en-color-line, rgb(214 220 228 / 1)); }
+  `];
   declare label: string;
   declare orientation: 'horizontal' | 'vertical';
   declare activation: 'automatic' | 'manual';

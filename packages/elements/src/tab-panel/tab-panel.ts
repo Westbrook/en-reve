@@ -2,7 +2,6 @@ import { tabPanelTemplate } from './template.js';
 import { css } from 'lit';
 import { EnElement } from '../internal/en-element.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { selectionStyles } from '@en-reve/styles/selection.js';
 
 /**
  * A persistent tab panel owned by en-tabs. Inactive content stays mounted and is hidden.
@@ -12,9 +11,10 @@ import { selectionStyles } from '@en-reve/styles/selection.js';
  */
 export class EnTabPanel extends EnElement {
   static override properties = { value: { type: String, reflect: true } };
-  static override styles = [foundationStyles, blockHostStyles, selectionStyles, css`
+  static override styles = [foundationStyles, blockHostStyles, css`
     :host { display: block; }
     :host([hidden]) { display: none !important; }
+    .en-tab-panel { min-inline-size: 0; padding-block: var(--en-space-4, 1rem); }
   `];
   declare value: string;
 
