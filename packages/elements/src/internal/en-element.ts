@@ -1,5 +1,5 @@
 import { LitElement, type PropertyValues, type PropertyDeclarations } from 'lit';
-import { registryCreationScope } from '../element-scope.js';
+import { registryCreationScope } from './registry-scope.js';
 import { elementRegistry, recordConnectionDocument, releaseConnectionDocument } from './element-registry.js';
 import { StaticStylesController } from '@en-reve/primitives/interactions/static-styles.js';
 
@@ -130,19 +130,25 @@ export class EnElement<Events extends { [K in keyof Events]: Event } = {}> exten
   protected override createRenderRoot(): HTMLElement | DocumentFragment {
     const requested = this.getRenderRegistry();
     const existing = this.shadowRoot;
-    const actual = existing && 'customElementRegistry' in existing ? existing.customElementRegistry : undefined;
-    if (existing && requested !== undefined && requested !== (actual === undefined ? this.ownerDocument?.defaultView?.customElements : actual)) {
-      throw new Error('The explicitly requested render registry conflicts with the existing shadow root.');
-    }
-    let registry = existing && actual !== undefined ? actual : requested !== undefined ? requested : elementRegistry(this);
+    const global = this.ownerDocument?.defaultView?.customElements;
     if (requested === undefined && !existing && !this.#attachedRoot && !this.renderRoot &&
-      (this.constructor as typeof EnElement).shadowRootOptions.customElementRegistry === undefined) {
-      registry = this.#containingRenderCreationRegistry() ?? registry;
-    }
-    if (registry !== undefined && this.ownerDocument?.defaultView) {
-      this.renderOptions.creationScope = registryCreationScope(this.ownerDocument, existing ? this.#creationRegistry(existing, registry) : registry);
-      // Do not create the root before super: Lit hydration detects existing DSD here.
-      this.#renderRegistry = registry;
+      global && this.customElementRegistry === global) {
+      this.renderOptions.creationScope = this.ownerDocument;
+    } else {
+      const actual = existing && 'customElementRegistry' in existing ? existing.customElementRegistry : undefined;
+      if (existing && requested !== undefined && requested !== (actual === undefined ? global : actual)) {
+        throw new Error('The explicitly requested render registry conflicts with the existing shadow root.');
+      }
+      let registry = existing && actual !== undefined ? actual : requested !== undefined ? requested : elementRegistry(this);
+      if (requested === undefined && !existing && !this.#attachedRoot && !this.renderRoot &&
+        (this.constructor as typeof EnElement).shadowRootOptions.customElementRegistry === undefined) {
+        registry = this.#containingRenderCreationRegistry() ?? registry;
+      }
+      if (registry !== undefined && this.ownerDocument?.defaultView) {
+        this.renderOptions.creationScope = registryCreationScope(this.ownerDocument, existing ? this.#creationRegistry(existing, registry) : registry);
+        // Do not create the root before super: Lit hydration detects existing DSD here.
+        this.#renderRegistry = registry;
+      }
     }
     try {
       return super.createRenderRoot();

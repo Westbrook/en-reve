@@ -1,9 +1,9 @@
 /** A null scoped registry is intentionally uninitialized, never the document registry. */
 export function elementRegistry(element: Element): CustomElementRegistry | null | undefined {
   const scoped = element as Element & { customElementRegistry?: CustomElementRegistry | null };
+  if ('customElementRegistry' in scoped) return scoped.customElementRegistry;
   const root = element.getRootNode() as Node & { customElementRegistry?: CustomElementRegistry | null };
-  return 'customElementRegistry' in scoped ? scoped.customElementRegistry
-    : 'customElementRegistry' in root ? root.customElementRegistry
+  return 'customElementRegistry' in root ? root.customElementRegistry
     : element.ownerDocument.defaultView?.customElements;
 }
 
