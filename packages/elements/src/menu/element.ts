@@ -312,10 +312,12 @@ export class EnMenu extends FloatingSurface {
     this.placementController.sync();
   }
   private available(item:HTMLElement):boolean{
-    if(!item.isConnected || !item.getClientRects().length)return false;
+    if(!this.open && !this.shown)return false;
+    if(!item.isConnected)return false;
     let node:Node|null=item;
     while(node){if(node instanceof this.ownerDocument.defaultView!.HTMLElement && (node.hidden || node.inert))return false;
       node=('assignedSlot' in node && (node as Element).assignedSlot)||node.parentNode||('host' in node?(node as ShadowRoot).host:null);}
+    if(!item.getClientRects().length)return false;
     return this.ownerDocument.defaultView?.getComputedStyle(item).visibility!=='hidden';
   }
   private readonly readChildren=():void=>{

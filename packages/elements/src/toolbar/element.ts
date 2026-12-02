@@ -39,6 +39,8 @@ export class EnToolbar extends EnElement {
   private readonly roving: RovingFocusController;
   private readonly upgrades = new ChildUpgrades(this, () => this.refresh());
   private initialized = false;
+  private layoutReady = false;
+  private layoutFrame?: number;
 
   constructor() {
     super();
@@ -49,8 +51,12 @@ export class EnToolbar extends EnElement {
     this.roving = new RovingFocusController(this, {
       items: () => this.items(),
       get orientation() { return host.orientation === 'vertical' ? 'vertical' : 'horizontal'; },
-      isDisabled: item => item.matches(':disabled, [disabled], [loading], [aria-disabled="true"], [hidden], [inert]')
-        || !item.getClientRects().length || item.ownerDocument.defaultView?.getComputedStyle(item).visibility === 'hidden',
+      isDisabled: item => {
+        if (item.matches(':disabled, [disabled], [loading], [aria-disabled="true"], [hidden], [inert]')) return true;
+        if (item.style.display === 'none' || item.style.visibility === 'hidden') return true;
+        if (!host.layoutReady) return false;
+        return !item.getClientRects().length || item.ownerDocument.defaultView?.getComputedStyle(item).visibility === 'hidden';
+      },
       claimTabStop: claimFocusParticipant,
       keydownCapture: true,
       recoverFocus: true,
@@ -95,7 +101,8 @@ export class EnToolbar extends EnElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    const Observer = this.ownerDocument.defaultView?.MutationObserver;
+    const view = this.ownerDocument.defaultView;
+    const Observer = view?.MutationObserver;
     if (Observer) {
       this.observer = new Observer(() => this.refresh());
       this.observer.observe(this, {
@@ -103,8 +110,29 @@ export class EnToolbar extends EnElement {
         attributeFilter: ['disabled', 'loading', 'aria-disabled', 'hidden', 'inert', 'slot', 'style', 'class', 'type', 'href', 'controls', 'role', 'contenteditable', 'tabindex'],
       });
     }
-    this.refresh();
+    this.addEventListener('focusin', this.enableLayoutChecks, true);
+    this.addEventListener('keydown', this.enableLayoutChecks, true);
+    if (view?.requestAnimationFrame) {
+      this.layoutFrame = view.requestAnimationFrame(() => {
+        this.layoutFrame = undefined;
+        this.layoutReady = true;
+        this.refresh();
+      });
+    } else {
+      this.layoutReady = true;
+    }
+    this.observeButtonUpgrade();
   }
+
+  private readonly enableLayoutChecks = (): void => {
+    if (this.layoutReady) return;
+    this.layoutReady = true;
+    if (this.layoutFrame !== undefined) {
+      this.ownerDocument.defaultView?.cancelAnimationFrame(this.layoutFrame);
+      this.layoutFrame = undefined;
+    }
+    this.refresh();
+  };
 
   private observeButtonUpgrade(): void {
     this.upgrades.watch(Array.from(this.children).filter(item => ['en-button', 'en-toggle-button'].includes(item.localName)));
@@ -113,6 +141,13 @@ export class EnToolbar extends EnElement {
   override disconnectedCallback(): void {
     this.observer?.disconnect();
     this.observer = undefined;
+    this.removeEventListener('focusin', this.enableLayoutChecks, true);
+    this.removeEventListener('keydown', this.enableLayoutChecks, true);
+    if (this.layoutFrame !== undefined) {
+      this.ownerDocument.defaultView?.cancelAnimationFrame(this.layoutFrame);
+      this.layoutFrame = undefined;
+    }
+    this.layoutReady = false;
     super.disconnectedCallback();
   }
 
