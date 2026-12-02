@@ -22,9 +22,28 @@ function observeLabels(root: ReferenceRoot | null, listener: Listener): () => vo
   let entry = roots.get(root);
   if (!entry) {
     const listeners = new Set<Listener>();
+    const hasLabel = (nodes: NodeList): boolean => {
+      for (const node of nodes) {
+        if (node.nodeType !== 1) continue;
+        const el = node as Element;
+        if (el.localName === 'label' || el.querySelector('label')) return true;
+      }
+      return false;
+    };
     const observer = new Observer(records => {
-      if (!records.some(record => record.type === 'attributes' ||
-        [...record.addedNodes, ...record.removedNodes].some(node => node.nodeType === 1))) return;
+      let relevant = false;
+      for (const record of records) {
+        if (record.type === 'attributes') {
+          if (record.attributeName === 'for' || (record.target as Element).localName === 'label' || root.querySelector('label')) {
+            relevant = true;
+            break;
+          }
+        } else if (hasLabel(record.addedNodes) || hasLabel(record.removedNodes)) {
+          relevant = true;
+          break;
+        }
+      }
+      if (!relevant) return;
       for (const notify of [...listeners]) if (listeners.has(notify)) notify();
     });
     observer.observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['id', 'for'] });

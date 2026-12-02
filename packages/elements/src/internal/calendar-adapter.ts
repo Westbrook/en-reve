@@ -83,6 +83,8 @@ export function calendarAdapter(id: string, locale = 'en'): CalendarAdapter {
     if (fields.calendar !== id || fields.era !== era || !/^M(0[1-9]|1[0-2])$/.test(fields.monthCode)) throw new RangeError('Invalid calendar fields.');
     return checked({ year: fields.year - offset, month: Number(fields.monthCode.slice(1)), day: fields.day });
   }
+  const asciiDayDigits = id === 'gregory' && /^en(?:[-_]|$)/i.test(locale);
+  const formattedCache = new Map<string, string>();
   const adapter: CalendarAdapter = {
     id, minimum, maximum, supported, toFields, fromFields, dayIdentity,
     daysInMonth: (fields: CalendarFields) => { const date = fromFields({ ...fields, day: 1 }); return daysInMonth(date.year, date.month); },
@@ -91,8 +93,16 @@ export function calendarAdapter(id: string, locale = 'en'): CalendarAdapter {
     grid: (date: CalendarDate, options: CalendarGridOptions) => monthGrid(checked(date), options).map(day => day.date && !supported(day.date) ? { date: undefined, value: '', inMonth: false, disabled: true } : day),
     format: (date: CalendarDate, options: Intl.DateTimeFormatOptions) => {
       checked(date);
+      if (asciiDayDigits && options.day === 'numeric' && !options.weekday && !options.year && !options.month && !options.era) {
+        return String(date.day);
+      }
+      const key = `${date.year}-${date.month}-${date.day}|${optionsKey(options)}`;
+      const hit = formattedCache.get(key);
+      if (hit !== undefined) return hit;
       scratch.setUTCFullYear(date.year, date.month - 1, date.day);
-      return formatter(options).format(scratch);
+      const formatted = formatter(options).format(scratch);
+      if (formattedCache.size < 256) formattedCache.set(key, formatted);
+      return formatted;
     },
   };
   if (adapterCache.size < 32) adapterCache.set(cacheKey, adapter);
