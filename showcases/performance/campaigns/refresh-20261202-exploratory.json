@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "kind": "current",
+  "systems": [
+    "radix-react",
+    "fluent-react",
+    "spectrum-react",
+    "astryx-react",
+    "shadcn-react",
+    "fluent-web-components",
+    "spectrum-web-components",
+    "en-reve",
+    "web-awesome"
+  ],
+  "profiles": [
+    "desktop",
+    "mobile"
+  ],
+  "caches": [
+    "cold",
+    "warm"
+  ],
+  "seed": 20261202,
+  "suites": [
+    "load",
+    "startup",
+    "interactions",
+    "diagnostic"
+  ],
+  "samples": 5,
+  "calendarSamples": 5,
+  "preparedSamples": 5,
+  "lighthouseSamples": 1,
+  "memorySamples": 1,
+  "suiteOptions": {
+    "diagnostic": {
+      "profiles": [
+        "desktop"
+      ]
+    }
+  }
+}

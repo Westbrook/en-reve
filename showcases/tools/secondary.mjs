@@ -64,7 +64,7 @@ for (let i = 0; i < names.length; i++) {
         .fill("Ada Lovelace");
     } else if (i === 3) {
       await c
-        .getByRole("button", { name: "Add a teammate", exact: true })
+        .getByRole("button", { name: /Add a teammate/ })
         .click();
       await p.getByRole("option", { name: /Ada Lovelace/ }).click();
     } else if (i === 5) {
@@ -73,6 +73,17 @@ for (let i = 0; i < names.length; i++) {
     } else if (names[i] === "web-awesome") {
       await c.getByRole("combobox", { name: /Add a teammate/ }).click();
       await p.getByRole("option", { name: "Ada Lovelace", exact: true }).click();
+    } else if (i === 2) {
+      const combo = c.getByRole("combobox", { name: /Add a teammate/ }).first();
+      await combo.click();
+      await combo.fill("Ada");
+      await p
+        .getByRole("option", { name: "Ada Lovelace", exact: true })
+        .filter({ visible: true })
+        .first()
+        .waitFor();
+      await combo.press("ArrowDown");
+      await combo.press("Enter");
     } else {
       const combo = c.getByRole("combobox", { name: /Add a teammate/ }).first();
       await combo.click();
