@@ -13,12 +13,16 @@ export async function claimOutput(config) {
  // Resolve the existing parent before checking boundaries, including symlink aliases.
  const parent=await realpath(dirname(config.output)),output=join(parent,config.output.split('/').at(-1));
  const frozenPath=join(config.root,'artifacts/scoped-followup-registry-diagnostics');
- let frozen;
- try{frozen=await realpath(frozenPath);}catch(error){
-  if(error.code!=='ENOENT')throw error;
-  // A clean current checkout may omit historical outputs. Keep their reserved
-  // boundary protected without creating or importing those measurements.
-  frozen=join(await realpath(dirname(frozenPath)),'scoped-followup-registry-diagnostics');
+ let frozen=frozenPath;
+ const tail=[];
+ while(true){
+  try{frozen=join(await realpath(frozen),...tail);break;}catch(error){
+   if(error.code!=='ENOENT'||dirname(frozen)===frozen)throw error;
+   // A clean current checkout may omit historical outputs (including artifacts/).
+   // Keep their reserved boundary protected without creating or importing those measurements.
+   tail.unshift(frozen.split(sep).at(-1));
+   frozen=dirname(frozen);
+  }
  }
  const rel=relative(frozen,output),parentTraversal=rel==='..'||rel.startsWith('..'+sep);if(rel===''||(!parentTraversal&&!isAbsolute(rel)))throw Error('Historical diagnostics evidence is immutable.');
  await mkdir(output); // Collision, file and symlink cases fail without altering the target.
