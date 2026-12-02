@@ -12,47 +12,52 @@ export interface FieldLabelOptions {
   labelledBy?: string;
 }
 type Listener = () => void;
-const roots = new WeakMap<ReferenceRoot, { listeners: Set<Listener>; observer: MutationObserver }>();
+const roots = new WeakMap<ReferenceRoot, { listeners: Map<Host, Listener>; observer: MutationObserver }>();
 
 /** Shared subscription to relationship changes in a field's own tree. No scans. */
-function observeLabels(root: ReferenceRoot | null, listener: Listener): () => void {
+function observeLabels(root: ReferenceRoot | null, host: Host, listener: Listener): () => void {
   const document = root?.nodeType === 9 ? root as Document : root?.ownerDocument;
   const Observer = document?.defaultView?.MutationObserver;
   if (!root || !Observer) return () => {};
   let entry = roots.get(root);
   if (!entry) {
-    const listeners = new Set<Listener>();
+    const listeners = new Map<Host, Listener>();
     const hasLabel = (nodes: NodeList): boolean => {
       for (const node of nodes) {
         if (node.nodeType !== 1) continue;
         const el = node as Element;
-        if (el.localName === 'label' || el.querySelector('label')) return true;
+        if (el.localName === 'label' || (el.childElementCount > 0 && el.querySelector('label'))) return true;
       }
       return false;
     };
     const observer = new Observer(records => {
-      let relevant = false;
+      let broadcast = false;
+      let targets: Set<Host> | undefined;
       for (const record of records) {
         if (record.type === 'attributes') {
-          if (record.attributeName === 'for' || (record.target as Element).localName === 'label' || root.querySelector('label')) {
-            relevant = true;
-            break;
+          if (record.attributeName === 'for') {
+            if ((record.target as Element).localName === 'label') { broadcast = true; break; }
+          } else if (listeners.has(record.target as Host)) {
+            (targets ??= new Set()).add(record.target as Host);
           }
-        } else if (hasLabel(record.addedNodes) || hasLabel(record.removedNodes)) {
-          relevant = true;
+        } else if ((record.target as Element).localName === 'label' || hasLabel(record.addedNodes) || hasLabel(record.removedNodes)) {
+          broadcast = true;
           break;
         }
       }
-      if (!relevant) return;
-      for (const notify of [...listeners]) if (listeners.has(notify)) notify();
+      if (broadcast) {
+        for (const [key, notify] of [...listeners]) if (listeners.has(key)) notify();
+      } else if (targets) {
+        for (const key of targets) listeners.get(key)?.();
+      }
     });
     observer.observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['id', 'for'] });
     entry = { listeners, observer };
     roots.set(root, entry);
   }
-  entry.listeners.add(listener);
+  entry.listeners.set(host, listener);
   return () => {
-    entry.listeners.delete(listener);
+    entry.listeners.delete(host);
     if (!entry.listeners.size) {
       entry.observer.disconnect();
       if (roots.get(root) === entry) roots.delete(root);
@@ -72,8 +77,8 @@ export class FieldLabels implements ReactiveController {
   hostConnected(): void {
     this.connected = true;
     this.stop?.();
-    this.stop = observeLabels(referenceRoot(this.host), () => this.sync());
-    this.sync();
+    this.stop = observeLabels(referenceRoot(this.host), this.host, () => this.sync());
+    if (this.control()) this.sync();
   }
   hostUpdated(): void { this.sync(); }
   hostDisconnected(): void {
