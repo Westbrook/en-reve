@@ -88,14 +88,20 @@ export class FieldLabels implements ReactiveController {
   private sync(): void {
     if (!this.connected || !this.host.isConnected) return;
     const input = this.control();
+    const rawHostLabels = this.host.labels;
+    const rawNativeLabels = input?.labels;
+    if (!rawHostLabels?.length && !rawNativeLabels?.length && !this.listeners.size && !this.binding) return;
     // Firefox may retain a retargeted label in ElementInternals.labels even
     // after label.control changed. Only current associations may name/activate.
-    const hostLabels = Array.from(this.host.labels ?? []).filter((node): node is HTMLLabelElement =>
-      node.nodeType === 1 && (node as HTMLLabelElement).control === this.host);
-    const nativeLabels = Array.from(input?.labels ?? []);
+    const hostLabels = rawHostLabels?.length
+      ? Array.from(rawHostLabels).filter((node): node is HTMLLabelElement =>
+          node.nodeType === 1 && (node as HTMLLabelElement).control === this.host)
+      : [];
+    const nativeLabels = rawNativeLabels?.length ? Array.from(rawNativeLabels) : [];
     // Native forwarding may transfer a label out of ElementInternals.labels.
     // Keep actual outer-tree native labels as well as FACE-owned associations.
-    const associated = [...new Set([...hostLabels, ...nativeLabels.filter(label => label.getRootNode() !== input?.getRootNode())])];
+    const inputRoot = input?.getRootNode();
+    const associated = [...new Set([...hostLabels, ...nativeLabels.filter(label => label.getRootNode() !== inputRoot)])];
     // A property surface may come from a partial implementation or a polyfill.
     // Trust native routing only when these actual labels reach the native field.
     const native = (this.host.shadowRoot as (ShadowRoot & { referenceTarget?: string | null }) | null)?.referenceTarget === input?.id &&
