@@ -185,6 +185,12 @@ export class EnElement<Events extends { [K in keyof Events]: Event } = {}> exten
 
   override connectedCallback(): void {
     recordConnectionDocument(this);
+    if (!this.staticStyles) {
+      const first = this.shadowRoot?.firstElementChild;
+      if (first?.localName === 'style') {
+        this.staticStyles = new StaticStylesController(this);
+      }
+    }
     super.connectedCallback();
   }
 
@@ -193,7 +199,11 @@ export class EnElement<Events extends { [K in keyof Events]: Event } = {}> exten
     releaseConnectionDocument(this);
   }
 
-  adoptedCallback(oldDocument?: Document, _newDocument?: Document): void {
+  adoptedCallback(oldDocument?: Document, newDocument?: Document): void {
+    if (!this.staticStyles && oldDocument && newDocument && oldDocument !== newDocument) {
+      this.staticStyles = new StaticStylesController(this);
+      this.staticStyles.hostUpdated();
+    }
     // Scoped/null associations stay literal. Proven global roots use the current
     // document for future imports, even if the native root still exposes the old
     // global. Include a root attached before the host's first connection.
@@ -210,7 +220,7 @@ export class EnElement<Events extends { [K in keyof Events]: Event } = {}> exten
     }
   }
 
-  private readonly staticStyles = new StaticStylesController(this);
+  private staticStyles?: StaticStylesController;
   static override properties: PropertyDeclarations = {
     size: {
       reflect: true,
