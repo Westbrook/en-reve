@@ -367,14 +367,16 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
     if (event.key === 'Escape' && !event.defaultPrevented) this.#nativeReason = 'escape';
   };
 
+  #hasOpened = false;
   #dismiss = (): void => { this.hide('close-button'); };
 
   /** Native lifecycle bindings for specialized modal content without a nested dialog. */
   protected get dialogView(): DialogView {
+    if (this.open) this.#hasOpened = true;
     return {
       kind: this.kind === 'alertdialog' ? 'alertdialog' : 'dialog', description: this.description,
       surfaceClass: this.surfaceClass, placement: this.#compactPresentation ? 'bottom' : this.placement, label: this.label,
-      closeLabel: this.closeLabel, dismissible: this.dismissible,
+      closeLabel: this.closeLabel, dismissible: this.dismissible, mounted: this.#hasOpened,
       closedBy: this.supportsNativeClosedBy ? this.effectiveClosedBy : 'closerequest',
       cancel: this.#cancel, close: this.#close, dismiss: this.#dismiss,
       pointerDown: this.#pointerDown, pointerUp: this.#pointerUp, pointerCancel: this.#pointerCancel,

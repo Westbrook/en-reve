@@ -1,4 +1,6 @@
 import { ScopedContext } from '../internal/context-consumer.js';
+import { ScopedSubtreeController } from '../internal/scoped-subtree.js';
+import { colorPlaneLoaders } from '../internal/color-plane-feature.js';
 import { colorMessagesContext, mergeMessageOverrides } from '../messages-context.js';
 import type {ColorChannel, ColorPickerMessages} from './messages.js';
 import { html, type PropertyValues } from 'lit';
@@ -152,6 +154,13 @@ export class EnColorPicker extends EnElement {
     this.label = 'Color'; this.hexLabel = 'Hex color'; this.redLabel = 'Red'; this.greenLabel = 'Green'; this.blueLabel = 'Blue';
     this.invalidMessage = 'Use 3 or 6 hex digits; add alpha with 4 or 8.';
   }
+  private readonly planeSubtree = new ScopedSubtreeController(this, {
+    loaders: colorPlaneLoaders,
+    tags: ['en-color-plane'],
+    target: () => this.renderRoot.querySelector('en-color-plane'),
+    preferScoped: false,
+    fallbackRegistry: () => this.getRenderCreationRegistry(),
+  });
   protected override firstUpdated(changed: PropertyValues): void {
     super.firstUpdated(changed); this.paintReady=true;
   }
@@ -160,6 +169,15 @@ export class EnColorPicker extends EnElement {
     if(changed.has('plane'))this.preview=undefined;
     if (changed.has('format') && !this.invalid) this.draft = this.color;
     if (changed.has('disabled') && this.disabled) { this.draft = this.color; this.invalid = false; this.authorError=false; }
+  }
+  protected override updated(changed: PropertyValues): void {
+    super.updated(changed);
+    if (this.plane) {
+      const registry = this.getRenderCreationRegistry();
+      if (registry && !registry.get('en-color-plane')) {
+        void this.planeSubtree.activate().catch(() => {});
+      }
+    }
   }
   /** Focus the hex field or first channel slider. */
   override focus(options?: FocusOptions): void { this.renderRoot.querySelector<HTMLElement>('#hex, en-color-plane, en-color-slider')?.focus(options); }

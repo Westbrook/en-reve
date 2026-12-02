@@ -14,6 +14,8 @@ export interface DialogView {
   closeLabel: string;
   dismissible: boolean;
   closedBy: string;
+  /** Deferred interior flag: false omits generated close button/icon until first open. */
+  mounted?: boolean;
   cancel: (event: Event) => void;
   close: () => void;
   dismiss: () => void;
@@ -34,7 +36,7 @@ export function dialogTemplate(view: DialogView) {
       @pointercancel=${view.pointerCancel} @keydown=${view.keyDown}>
       <div class="en-overlay-header" part="header">
         <h2 class="en-heading-small" id="en-overlay-heading" part="heading"><slot name="label">${view.label}</slot></h2>
-        ${view.dismissible ? html`
+        ${view.dismissible && view.mounted !== false ? html`
           <en-button class="en-overlay-close" variant="ghost" icon-only size="inherit"
             exportparts="control:close" @click=${view.dismiss}>
             <en-icon slot="prefix" name="close" size="inherit"></en-icon>
