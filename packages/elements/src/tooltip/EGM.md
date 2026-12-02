@@ -1,0 +1,59 @@
+# Tooltip
+
+## Overview
+Implements the `en-tooltip` custom element (`EnTooltip`, extending `FloatingSurface`), its manual-popover template, logical/collision-aware positioning controller with CSS anchor positioning and viewport fallback, triangular hover-corridor geometry, and pointer/focus warmup-group coordination (both ID-scoped and Lit context-scoped). Importing these modules does not register the custom element.
+
+## Interface
+- `[index.ts:EnTooltip]` Re-exports `EnTooltip` class from `./tooltip.js`.
+- `[index.ts:TooltipAxis]` Re-exports `TooltipAxis` type (`'start' | 'center' | 'end'`) from `./tooltip.js`.
+- `[tooltip.ts:EnTooltip]` Custom element class extending `FloatingSurface` (`HTMLElementTagNameMap['en-tooltip']`) with reactive properties `arrow` (reflect, default `false`), `arrowPath` (`arrow-path`, default `'M0 0 L8 8 L16 0'`), `warmupGroup` (`warmup-group`, default `''`), `showDelay` (`show-delay`, default `300`), `hideDelay` (`hide-delay`, default `150`), `transitDuration` (`transit-duration`, default `1000`), `inline` (reflect, default `'center'`), `block` (reflect, default `'end'`); public/override methods `show(reason?)`, `hide(reason?)`, `disconnectedCallback()`; protected lifecycle/positioning/content/transit hooks (`position`, `movesFocus`, `triggerAttributes`, `startListening`, `stopListening`, `syncPopover`, `connectTrigger`, `disconnectTrigger`, `triggerChanged`, `readContent`, `observeDescription`, `clearContent`, `clearDescription`, `clearTimers`, `clearTransit`, `beginTransit`, `render`).
+- `[tooltip.ts:TooltipAxis]` Re-exports `TooltipAxis` type from `./position-controller.js`.
+- `[template.ts:TooltipView]` Interface describing view props and event callbacks (`arrow`, `arrowPath`, `contentSlotChange`, `nativeToggle`, `pointerEnter`, `pointerLeave`, `pointerMove`).
+- `[template.ts:tooltipTemplate]` Renders `<div class="en-tooltip" part="surface" popover="manual">` containing `overlayArrowTemplate` and `<div class="en-overlay-content" part="content"><slot name="content">`.
+- `[position-controller.ts:TooltipAxis]` Union type `'start' | 'center' | 'end'` representing logical placement regions.
+- `[position-controller.ts:TooltipPositionController]` Class managing anchor binding and surface positioning with `constructor(host: HTMLElement)`, `position(surface, trigger, inline, block)`, and `release()`.
+- `[hover-corridor.ts:Point]` Interface `{ x: number; y: number }`.
+- `[hover-corridor.ts:Bounds]` Interface `{ left: number; right: number; top: number; bottom: number }`.
+- `[hover-corridor.ts:withinBounds]` Pure hit-test checking whether a `Point` is inside `Bounds`.
+- `[hover-corridor.ts:distanceToBounds]` Pure Euclidean distance from a `Point` to `Bounds` (`0` when inside).
+- `[hover-corridor.ts:inHoverCorridor]` Pure hit-test checking whether a `Point` lies within the padded destination or the triangle from `origin` to `destination`'s facing edge.
+- `[warmup-group.ts:TooltipWarmupGroup]` Type for warmup group coordinator with getter `warm` and methods `join`, `hasFocusedPeer`, `focus`, `leave`, `activity`, `markWarm`, `cool`.
+- `[warmup-group.ts:createTooltipWarmupGroup]` Factory creating an independent `TooltipWarmupGroup` without DOM or registration work.
+- `[warmup-group.ts:tooltipWarmupGroup]` Returns or lazily allocates a `TooltipWarmupGroup` keyed by live `Element` in a `WeakMap`.
+- `[context.ts:tooltipWarmupContext]` Lit context token (`'@en-reve/tooltip-warmup/v1'`) providing `TooltipWarmupGroup | undefined`.
+- `[context.ts:createTooltipWarmupGroup]` Re-exports `createTooltipWarmupGroup` from `./warmup-group.js`.
+- `[context.ts:TooltipWarmupGroup]` Re-exports `TooltipWarmupGroup` type from `./warmup-group.js`.
+
+## Invariants
+- `[tooltip.ts:EnTooltip.movesFocus]` Always returns `false`; tooltips do not move focus on open.
+- `[tooltip.ts:EnTooltip.triggerAttributes]` Always returns `{}`; ARIA wiring is managed via `aria-describedby` in `readContent` rather than base trigger attributes.
+- `[tooltip.ts:EnTooltip.eligibleTrigger]` A trigger is eligible only when both tooltip and trigger are connected, `referenceRoot(this)?.getElementById(this.for) === trigger`, and the trigger is not `disabled`, `loading`, or matching `:disabled, [aria-disabled="true"]`.
+- `[tooltip.ts:EnTooltip.syncWarmupGroup]` / `[tooltip.ts:EnTooltip.reconcileWarmupGroup]` / `[context.ts:tooltipWarmupContext]` Explicit `warmupGroup` ID takes precedence over `tooltipWarmupContext`; an explicit ID whose resolved element is missing, disconnected, or does not contain `trigger` stays independent (`null` group) rather than falling back to context.
+- `[tooltip.ts:EnTooltip.show]` / `[tooltip.ts:EnTooltip.syncPopover]` / `[tooltip.ts:EnTooltip.scheduleShow]` / `[tooltip.ts:EnTooltip.handoffHover]` Displayed focused help suppresses peer hover openings in the same warmup group (recording `#blockedHover` to resume after blur/Escape), and only pointer-initiated, committed, still-eligible, `:popover-open` openings with matching `openRevision` and `#groupGeneration` can warm peers.
+- `[tooltip.ts:EnTooltip.hide]` / `[tooltip.ts:EnTooltip.suppressFocusedInterval]` / `[tooltip.ts:EnTooltip.focusKeepsOpen]` Accepted `escape` hides cool the warmup group, set `#hoverDismissed` while pointer remains over trigger/surface, and suppress re-opening for the remainder of the trigger's current focused interval until `blur` or teardown without moving native focus.
+- `[tooltip.ts:EnTooltip.#hoverEscape]` Document-level Escape dismissal ignores prevented events, events whose composed path includes `this`, or triggers with an open popover (`hasOpenPopoverForTrigger`), and only dismisses when hovered, in transit, or orphaned (`!this.trigger`).
+- `[tooltip.ts:EnTooltip.#triggerEnter]` / `[tooltip.ts:EnTooltip.#trackTrigger]` / `[tooltip.ts:EnTooltip.#surfaceEnter]` Touch pointers (`pointerType === 'touch'`) are ignored for hover; `pointerenter` alone only records `#lastTriggerPoint`, requiring a subsequent `pointermove` (`#trackTrigger`) to establish hover interest and start `showDelay`.
+- `[tooltip.ts:EnTooltip.beginTransit]` / `[tooltip.ts:EnTooltip.#transitMove]` Safe pointer transit clamps `transitDuration` to `[0, 5000]` ms (default `1000`), rejects touch or movement receding by `> 4` px from `previous`, and ends immediately on `scroll`, timeout, leaving `inHoverCorridor`, or receding `> 4` px from `bestDistance`.
+- `[tooltip.ts:EnTooltip.readContent]` / `[tooltip.ts:EnTooltip.clearContent]` / `[tooltip.ts:EnTooltip.clearDescription]` / `[template.ts:tooltipTemplate]` The tooltip surface is a `popover="manual"` container without `role="tooltip"`; the first slotted `HTMLElement` receives `role="tooltip"` and a unique `en-tooltip-N` `id` (if missing), and `trigger`'s `aria-describedby` is linked only when `content` and `trigger` share the same root node; teardown restores prior `role`, removes only generated `id`, and removes only the `aria-describedby` token added by this tooltip.
+- `[hover-corridor.ts:tolerance]` / `[hover-corridor.ts:inHoverCorridor]` Corridor geometry expands destination bounds and shifts the triangle apex away from destination center by a fixed `4` px pointer precision tolerance.
+- `[position-controller.ts:retainAnchor]` / `[position-controller.ts:releaseAnchor]` Trigger `anchor-name` bindings are reference-counted per `HTMLElement` in `anchors` (`WeakMap`); release restores the original inline value or strips only the owned `--en-tooltip-N` token if author writes intervened.
+- `[position-controller.ts:TooltipPositionController.bind]` Native CSS anchor positioning is enabled only after probing `CSS.supports('left', 'anchor(--en-test left)')` and empirically verifying `surface` aligns within `< 1` px of `trigger`; otherwise injected `<style>`, `data-en-tooltip-position`, and anchor binding are rolled back.
+- `[position-controller.ts:TooltipPositionController.position]` / `[position-controller.ts:resolveAxis]` `inline` defaults to `'center'` and `block` to `'end'`; `center`/`center` resolves to `block = 'end'` (`b = 1`); logical axes map through `direction === 'rtl'` and `writingMode` (`horizontal-tb`, `sideways-lr`, `-rl`); `resolveAxis` flips to the opposite side only when opposite overflow is strictly smaller than preferred overflow, then clamps inside `visualViewport` (or `documentElement.clientWidth/Height`) inset by `gap`.
+- `[position-controller.ts:TooltipPositionController.release]` If `surface` is still `:popover-open` when anchor binding is released, its current bounding-rect `left`/`top` are preserved inline.
+- `[warmup-group.ts:TooltipWarmupGroup.activity]` / `[warmup-group.ts:TooltipWarmupGroup.leave]` / `[warmup-group.ts:TooltipWarmupGroup.cool]` Warmup cools after `500` ms with zero active members, immediately when the last member leaves, or on explicit `cool()`.
+- `[warmup-group.ts:TooltipWarmupGroup.focus]` / `[warmup-group.ts:TooltipWarmupGroup.markWarm]` Peer iteration snapshots `#members` and re-checks source focus (`source?.focused()`) or `stillPresented()` before each peer `handoff` to handle synchronous re-entry/rebind.
+
+## Side Effects
+- `[tooltip.ts:EnTooltip.startListening]` / `[tooltip.ts:EnTooltip.stopListening]` Adds/removes `keydown` listener on `ownerDocument` via `AbortController`.
+- `[tooltip.ts:EnTooltip.connectTrigger]` / `[tooltip.ts:EnTooltip.disconnectTrigger]` / `[tooltip.ts:EnTooltip.suppressFocusedInterval]` Adds/removes `pointerenter`, `pointerleave`, `pointermove`, `focus`, and `blur` listeners on `trigger` (including one-shot `blur` for focus-dismissal suppression).
+- `[tooltip.ts:EnTooltip.beginTransit]` / `[tooltip.ts:EnTooltip.clearTransit]` Adds/removes passive `pointermove` and capture-phase `scroll` listeners on `ownerDocument` during hover transit.
+- `[tooltip.ts:EnTooltip.syncWarmupGroup]` / `[tooltip.ts:EnTooltip.reconcileWarmupGroup]` / `[tooltip.ts:EnTooltip.observeDescription]` Attaches/disconnects `MutationObserver` instances on warmup group candidate (`childList`, `subtree`), `trigger` (`disabled`, `loading`, `aria-disabled`, `aria-describedby`), and slotted content (`id`), subscribes via `observeIdReference`, and connects `TargetContext` for `tooltipWarmupContext`.
+- `[tooltip.ts:EnTooltip.readContent]` / `[tooltip.ts:EnTooltip.clearContent]` / `[tooltip.ts:EnTooltip.clearDescription]` Mutates DOM attributes `role` and `id` on slotted content and `aria-describedby` on `trigger`.
+- `[tooltip.ts:EnTooltip.scheduleShow]` / `[tooltip.ts:EnTooltip.#scheduleHide]` / `[tooltip.ts:EnTooltip.beginTransit]` / `[tooltip.ts:EnTooltip.clearTimers]` / `[tooltip.ts:EnTooltip.clearTransit]` Schedules and clears `setTimeout` timers (`#showTimer`, `#hideTimer`, `#transitTimer`).
+- `[position-controller.ts:retainAnchor]` / `[position-controller.ts:releaseAnchor]` Mutates `trigger.style` `anchor-name` property and module-level `anchors` `WeakMap` / `nextAnchor` counter.
+- `[position-controller.ts:TooltipPositionController.bind]` / `[position-controller.ts:TooltipPositionController.rule]` / `[position-controller.ts:TooltipPositionController.release]` / `[position-controller.ts:TooltipPositionController.position]` Sets/removes `data-en-tooltip-position` on `host`, creates/updates/removes `<style data-en-tooltip-anchor="...">` in `document.head` or `host`'s `ShadowRoot`, mutates inline `left`/`top`/`right`/`bottom` on `surface`, and delegates arrow positioning to `positionOverlayArrow(surface, trigger)`.
+- `[warmup-group.ts:TooltipWarmupGroup.activity]` / `[warmup-group.ts:TooltipWarmupGroup.cool]` / `[warmup-group.ts:TooltipWarmupGroup.focus]` Schedules/clears `500` ms `setTimeout` cooldown timer and enqueues `queueMicrotask` to resume peer hover when focus ends.
+- `[warmup-group.ts:tooltipWarmupGroup]` Mutates module-level `groups` `WeakMap` on first lookup per element.
+
+## Verification
+- Run: `npm run test:fast`
