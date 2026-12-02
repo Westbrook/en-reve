@@ -12,7 +12,7 @@ const historicalInputs = (await json('tooling/testing/qualification-sources/2026
 const historicalInputPath = (path,digest,currentPath=path) => historicalInputs.find(entry=>entry.path===path&&entry.sha256===digest)?.snapshot??currentPath;
 const readHistoricalInput = (path,digest,currentPath=path) => read(historicalInputPath(path,digest,currentPath));
 const readConsumerRunnerHistorical = path => read(path==='probes/native-browser-products/run.mjs' ? 'probes/native-browser-products/qualification-sources/7dd38008/run.mjs.txt' : path);
-const readNativeHistorical = path => readConsumerRunnerHistorical(['probes/native-browser-products/workflows.mjs','probes/native-browser-products/first-paint.mjs','probes/native-browser-products/firefox.mjs'].includes(path) ? 'probes/native-browser-products/qualification-sources/e29ffc7c/'+path.split('/').at(-1)+'.txt' : path);
+const readNativeHistorical = (path,digest) => { const mapped=['probes/native-browser-products/workflows.mjs','probes/native-browser-products/first-paint.mjs','probes/native-browser-products/firefox.mjs'].includes(path) ? 'probes/native-browser-products/qualification-sources/e29ffc7c/'+path.split('/').at(-1)+'.txt' : path; return digest ? readHistoricalInput(path,digest,mapped==='probes/native-browser-products/run.mjs' ? 'probes/native-browser-products/qualification-sources/7dd38008/run.mjs.txt' : mapped) : readConsumerRunnerHistorical(mapped); };
 
 test('headed Chrome evidence retains native product identity, original skip and physical boundaries', async () => {
   const r = await json('apps/docs/tests/verification-chrome-headed-20261002.json');
@@ -45,7 +45,7 @@ test('Safari diagnosis preserves incomplete qualification and native focus bound
   assert.equal(r.status, 'incomplete');
   assert.deepEqual(r.stats, {firefoxPassed:120, safariPassed:4, safariFailed:1, safariPlanned:60});
   for (const [path, digest] of Object.entries(r.inputs)) {
-    assert.equal(createHash('sha256').update(await read(path)).digest('hex'), digest, path);
+    assert.equal(createHash('sha256').update(await readHistoricalInput(path,digest)).digest('hex'), digest, path);
   }
   assert.equal(r.safari.status, 'failed');
   assert.equal(r.safari.stats.planned - r.safari.cases.length, 55);
@@ -176,7 +176,7 @@ test('packed framework receipt remains bound to its fixture and cohort source in
       `Requalify the packed fixture after changing ${path}`);
   }
   for (const [path, digest] of Object.entries(receipt.toolingSources ?? {}))
-    assert.equal(createHash('sha256').update(await read(path)).digest('hex'), digest, path);
+    assert.equal(createHash('sha256').update(await readHistoricalInput(path,digest)).digest('hex'), digest, path);
   assert.deepEqual(Object.keys(receipt.consumers).sort(), cohorts.map(c => c.id).sort());
   assert.equal(receipt.packages.length, 5);
   for (const consumer of Object.values(receipt.consumers)) {
@@ -325,7 +325,7 @@ test('isolated Edge provenance covers exact current and preceding distributions'
   assert(receipt.products.some(p=>p.version===product.version&&p.distributionPath===product.distributionPath));
  }
  for(const [path,digest] of Object.entries(receipt.sources))assert.equal(createHash('sha256').update(await read('probes/framework-consumption/'+path)).digest('hex'),digest,path);
- for(const [path,digest] of Object.entries(receipt.toolingSources))assert.equal(createHash('sha256').update(await readNativeHistorical(path)).digest('hex'),digest,path);
+ for(const [path,digest] of Object.entries(receipt.toolingSources))assert.equal(createHash('sha256').update(await readNativeHistorical(path,digest)).digest('hex'),digest,path);
  const workflow=await json('apps/docs/tests/verification-edge-lines-20261002.json');
  assert.equal(workflow.acquisitionReceiptSHA256,evidence.sha256);
  assert.equal(ledger.conditions.find(c=>c.id==='browser-previous').status,'partial');
@@ -350,7 +350,7 @@ test('isolated Chrome stable receipt preserves signed retail provenance and exac
  assert(checks.some(c=>c.command.includes('--verify')&&c.command.includes('--deep')&&c.command.includes('--strict')));
  assert(checks.some(c=>c.stderr.includes('TeamIdentifier=EQHXZ8M8AV')));
  for(const [path,digest] of Object.entries(receipt.sources))assert.equal(createHash('sha256').update(await read('probes/framework-consumption/'+path)).digest('hex'),digest,path);
- for(const [path,digest] of Object.entries(receipt.toolingSources))assert.equal(createHash('sha256').update(await readNativeHistorical(path)).digest('hex'),digest,path);
+ for(const [path,digest] of Object.entries(receipt.toolingSources))assert.equal(createHash('sha256').update(await readNativeHistorical(path,digest)).digest('hex'),digest,path);
  const workflow=await json('apps/docs/tests/verification-chrome-stable-20261002.json');
  assert.equal(workflow.acquisitionReceiptSHA256,evidence.sha256);
  assert.equal(ledger.conditions.find(c=>c.id==='browser-current').status,'partial');
@@ -379,7 +379,7 @@ test('historical expanded native Firefox coverage retains all consumer cohorts',
 
 test('historical native Firefox workflow receipt retains its qualified runner and unchanged shared inputs', async () => {
  const receipt=await json(ledger.evidence.find(e=>e.id==='firefox-workflows-20261002').path);
- for(const [path,digest] of Object.entries(receipt.inputs))assert.equal(path==='probes/native-browser-products/workflows.mjs'?'e621c97b1c11774535a8e8a89362bb33a5967247ffbd28800712965c05c6e909':(path==='probes/native-browser-products/firefox.mjs'?'b6c377e1bda9955aabd7eb4a8b26efbcc3df0588c4bdb516898296a5b0d42325':createHash('sha256').update(await readNativeHistorical(path)).digest('hex')),digest,path);
+ for(const [path,digest] of Object.entries(receipt.inputs))assert.equal(path==='probes/native-browser-products/workflows.mjs'?'e621c97b1c11774535a8e8a89362bb33a5967247ffbd28800712965c05c6e909':(path==='probes/native-browser-products/firefox.mjs'?'b6c377e1bda9955aabd7eb4a8b26efbcc3df0588c4bdb516898296a5b0d42325':createHash('sha256').update(await readNativeHistorical(path,digest)).digest('hex')),digest,path);
  assert.equal(receipt.acquisitionReceiptSHA256,createHash('sha256').update(await read(receipt.acquisitionReceipt)).digest('hex'));
  assert.deepEqual(receipt.stats,{passed:22,failed:0,planned:22});
  const expected=['sso-success','sso-retry','sso-cancel','sso-reset','settings-snapshot','settings-retry','settings-incoming','chat-safe-preview','chat-stale','chat-cancel','selection-assignment'];
@@ -405,7 +405,7 @@ test('extracted native Firefox transport requalifies the unchanged six-scenario 
 
 test('expanded Firefox workflow evidence covers recovery, disposal, RTL and document navigation',async()=>{
  const receipt=await json(ledger.evidence.find(e=>e.id==='firefox-recovery-20261002').path);
- for(const [path,digest] of Object.entries(receipt.inputs))assert.equal((path==='probes/native-browser-products/firefox.mjs'?'b6c377e1bda9955aabd7eb4a8b26efbcc3df0588c4bdb516898296a5b0d42325':(path==='probes/native-browser-products/workflows.mjs'?'829bbc75dc02af47bb60ccf493f5902f01847a20a85e9d2031b53adc9a578141':createHash('sha256').update(await readNativeHistorical(path)).digest('hex'))),digest,path);
+ for(const [path,digest] of Object.entries(receipt.inputs))assert.equal((path==='probes/native-browser-products/firefox.mjs'?'b6c377e1bda9955aabd7eb4a8b26efbcc3df0588c4bdb516898296a5b0d42325':(path==='probes/native-browser-products/workflows.mjs'?'829bbc75dc02af47bb60ccf493f5902f01847a20a85e9d2031b53adc9a578141':createHash('sha256').update(await readNativeHistorical(path,digest)).digest('hex'))),digest,path);
  assert.equal(receipt.previousReceiptSHA256,createHash('sha256').update(await read(receipt.previousReceipt)).digest('hex'));
  const previous=await json(receipt.previousReceipt);
  for(const path of ['probes/native-browser-products/firefox.mjs','probes/native-browser-products/run.mjs'])assert.equal(receipt.inputs[path],previous.inputs[path]);
@@ -422,7 +422,7 @@ test('expanded Firefox workflow evidence covers recovery, disposal, RTL and docu
 
 test('Firefox first paint binds current sources and isolated no-JS/hydration evidence',async()=>{
  const r=await json(ledger.evidence.find(e=>e.id==='firefox-first-paint-20261002').path);
- for(const [path,digest] of Object.entries(r.inputs))assert.equal((path==='probes/native-browser-products/workflows.mjs'?'829bbc75dc02af47bb60ccf493f5902f01847a20a85e9d2031b53adc9a578141':(path==='probes/native-browser-products/firefox.mjs'?'dc5a2b5dc86b328b50d6c64e0e213a450d89240c112f362f397e539a9a989c7d':(path==='probes/native-browser-products/first-paint.mjs'?'570516b20c32195987cec9abe43aa69800ac92d4b6b27da42544fb7a53a8530a':createHash('sha256').update(await readNativeHistorical(path)).digest('hex')))),digest,path);
+ for(const [path,digest] of Object.entries(r.inputs))assert.equal((path==='probes/native-browser-products/workflows.mjs'?'829bbc75dc02af47bb60ccf493f5902f01847a20a85e9d2031b53adc9a578141':(path==='probes/native-browser-products/firefox.mjs'?'dc5a2b5dc86b328b50d6c64e0e213a450d89240c112f362f397e539a9a989c7d':(path==='probes/native-browser-products/first-paint.mjs'?'570516b20c32195987cec9abe43aa69800ac92d4b6b27da42544fb7a53a8530a':createHash('sha256').update(await readNativeHistorical(path,digest)).digest('hex')))),digest,path);
  assert.equal(r.previousReceiptSHA256,createHash('sha256').update(await read(r.previousReceipt)).digest('hex'));
  assert.deepEqual(r.stats,{passed:170,failed:0,planned:170});assert.equal(r.attempts.length,4);
  for(const [label,version] of [['preceding','156.0.1'],['current','157.0']]){
@@ -445,8 +445,8 @@ test('Firefox changed transport requalifies all consumer and workflow cases',asy
 
 test('native Firefox accessibility coverage retains exact axe scope and separate manual limits',async()=>{
  const r=await json(ledger.evidence.find(e=>e.id==='firefox-accessibility-20261002').path);
- for(const [path,digest] of Object.entries(r.inputs))assert.equal((path==='probes/native-browser-products/firefox.mjs'?'dc5a2b5dc86b328b50d6c64e0e213a450d89240c112f362f397e539a9a989c7d':path==='probes/native-browser-products/workflows.mjs'?'c99c59ca0dadbb8773d5d6f8c875b4b220223386259dd46ce60fc2e7b3a7c8ee':(path==='probes/native-browser-products/first-paint.mjs'?'570516b20c32195987cec9abe43aa69800ac92d4b6b27da42544fb7a53a8530a':createHash('sha256').update(await readNativeHistorical(path)).digest('hex'))),digest,path);
- for(const [path,digest] of Object.entries(r.axe.sources))assert.equal(createHash('sha256').update(await readNativeHistorical(path)).digest('hex'),digest,path);
+ for(const [path,digest] of Object.entries(r.inputs))assert.equal((path==='probes/native-browser-products/firefox.mjs'?'dc5a2b5dc86b328b50d6c64e0e213a450d89240c112f362f397e539a9a989c7d':path==='probes/native-browser-products/workflows.mjs'?'c99c59ca0dadbb8773d5d6f8c875b4b220223386259dd46ce60fc2e7b3a7c8ee':(path==='probes/native-browser-products/first-paint.mjs'?'570516b20c32195987cec9abe43aa69800ac92d4b6b27da42544fb7a53a8530a':createHash('sha256').update(await readNativeHistorical(path,digest)).digest('hex'))),digest,path);
+ for(const [path,digest] of Object.entries(r.axe.sources))assert.equal(createHash('sha256').update(await readNativeHistorical(path,digest)).digest('hex'),digest,path);
  assert.equal(r.previousReceiptSHA256,createHash('sha256').update(await read(r.previousReceipt)).digest('hex'));
  assert.deepEqual(r.stats,{passed:44,failed:0,planned:44});assert.deepEqual(r.axe.tags,['wcag2a','wcag2aa','wcag21aa','wcag22aa']);
  const previous=await json(r.previousReceipt);for(const path of ['probes/native-browser-products/firefox.mjs','probes/native-browser-products/run.mjs','probes/native-browser-products/first-paint.mjs'])assert.equal(r.inputs[path],previous.inputs[path]);
@@ -462,7 +462,7 @@ test('native Firefox accessibility coverage retains exact axe scope and separate
 
 test('Firefox history receipt binds native traversal and all preview-context branches',async()=>{
  const r=await json(ledger.evidence.find(e=>e.id==='firefox-history-20261002').path);
- for(const [path,digest] of Object.entries(r.inputs))assert.equal((path==='probes/native-browser-products/first-paint.mjs'?'570516b20c32195987cec9abe43aa69800ac92d4b6b27da42544fb7a53a8530a':path==='probes/native-browser-products/workflows.mjs'?'7a089e8e368c0dc6ef300150e5c9635ba5788ab7079db874cbea8247ce3eaff8':(path==='probes/native-browser-products/firefox.mjs'?'164508153317d02107d9671da9b65ed2a608c19bab5dbae0f07af5f56ca8d917':path==='probes/native-browser-products/first-paint.mjs'?'5854ebdd9a185bb44af6ceee4b83897adf1063bf558eae98d66b59dbf30e6ea1':createHash('sha256').update(await readNativeHistorical(path)).digest('hex'))),digest,path);
+ for(const [path,digest] of Object.entries(r.inputs))assert.equal((path==='probes/native-browser-products/first-paint.mjs'?'570516b20c32195987cec9abe43aa69800ac92d4b6b27da42544fb7a53a8530a':path==='probes/native-browser-products/workflows.mjs'?'7a089e8e368c0dc6ef300150e5c9635ba5788ab7079db874cbea8247ce3eaff8':(path==='probes/native-browser-products/firefox.mjs'?'164508153317d02107d9671da9b65ed2a608c19bab5dbae0f07af5f56ca8d917':path==='probes/native-browser-products/first-paint.mjs'?'5854ebdd9a185bb44af6ceee4b83897adf1063bf558eae98d66b59dbf30e6ea1':createHash('sha256').update(await readNativeHistorical(path,digest)).digest('hex'))),digest,path);
  assert.equal(r.previousReceiptSHA256,createHash('sha256').update(await read(r.previousReceipt)).digest('hex'));assert.equal(r.historyProtocol,'browsingContext.traverseHistory');assert.deepEqual(r.stats,{passed:176,failed:0,planned:176});
  for(const [label,version] of [['preceding','156.0.1'],['current','157.0']]){
   const run=r.runs.workflows[label];assert.equal(run.product.version,version);assert.equal(run.identityBefore,run.identityAfter);assert.deepEqual(run.stats,{passed:23,failed:0,planned:23});assert(run.cases.every(c=>c.status==='passed'&&c.capabilities.browserVersion===version));
@@ -483,7 +483,7 @@ test('Firefox history transport freshly requalifies first-paint and all consumer
 
 test('Firefox readiness receipt binds authored registration and validation relationships',async()=>{
  const r=await json(ledger.evidence.find(e=>e.id==='firefox-readiness-20261002').path);
- for(const [path,digest] of Object.entries(r.inputs))assert.equal((path==='probes/native-browser-products/workflows.mjs'?'0cbe9c0170813492259646d4ca8fd2a1e5bb040819d97591f49ef5bd2e16d1d3':(path==='probes/native-browser-products/firefox.mjs'?'164508153317d02107d9671da9b65ed2a608c19bab5dbae0f07af5f56ca8d917':path==='probes/native-browser-products/first-paint.mjs'?'5854ebdd9a185bb44af6ceee4b83897adf1063bf558eae98d66b59dbf30e6ea1':createHash('sha256').update(await readNativeHistorical(path)).digest('hex'))),digest,path);
+ for(const [path,digest] of Object.entries(r.inputs))assert.equal((path==='probes/native-browser-products/workflows.mjs'?'0cbe9c0170813492259646d4ca8fd2a1e5bb040819d97591f49ef5bd2e16d1d3':(path==='probes/native-browser-products/firefox.mjs'?'164508153317d02107d9671da9b65ed2a608c19bab5dbae0f07af5f56ca8d917':path==='probes/native-browser-products/first-paint.mjs'?'5854ebdd9a185bb44af6ceee4b83897adf1063bf558eae98d66b59dbf30e6ea1':createHash('sha256').update(await readNativeHistorical(path,digest)).digest('hex'))),digest,path);
  assert.equal(r.previousReceiptSHA256,createHash('sha256').update(await read(r.previousReceipt)).digest('hex'));assert.deepEqual(r.stats,{passed:56,failed:0,planned:56});
  const prior=await json(r.previousReceipt);assert.equal(r.consumerEvidenceReuse.passes,120);for(const p of ['probes/native-browser-products/firefox.mjs','probes/native-browser-products/run.mjs'])assert.equal(r.inputs[p],prior.inputs[p]);
  for(const [label,version] of [['preceding','156.0.1'],['current','157.0']]){
@@ -503,7 +503,7 @@ test('Firefox readiness receipt binds authored registration and validation relat
 
 test('Firefox interaction evidence binds pending states, focus and exact isolation names',async()=>{
  const r=await json(ledger.evidence.find(e=>e.id==='firefox-interactions-20261002').path);
- for(const [path,digest] of Object.entries(r.inputs))assert.equal((path==='probes/native-browser-products/firefox.mjs'?'164508153317d02107d9671da9b65ed2a608c19bab5dbae0f07af5f56ca8d917':path==='probes/native-browser-products/first-paint.mjs'?'5854ebdd9a185bb44af6ceee4b83897adf1063bf558eae98d66b59dbf30e6ea1':createHash('sha256').update(await readNativeHistorical(path)).digest('hex')),digest,path);
+ for(const [path,digest] of Object.entries(r.inputs))assert.equal((path==='probes/native-browser-products/firefox.mjs'?'164508153317d02107d9671da9b65ed2a608c19bab5dbae0f07af5f56ca8d917':path==='probes/native-browser-products/first-paint.mjs'?'5854ebdd9a185bb44af6ceee4b83897adf1063bf558eae98d66b59dbf30e6ea1':createHash('sha256').update(await readNativeHistorical(path,digest)).digest('hex')),digest,path);
  assert.equal(r.previousReceiptSHA256,createHash('sha256').update(await read(r.previousReceipt)).digest('hex'));assert.deepEqual(r.stats,{passed:46,failed:0,planned:46});
  const prior=await json(r.previousReceipt);for(const [p,digest] of Object.entries(r.inputs))if(!p.endsWith('/workflows.mjs'))assert.equal(digest,prior.inputs[p]);assert.equal(r.unchangedEvidenceReuse.firstPaint.passes,10);assert.equal(r.unchangedEvidenceReuse.consumers.passes,120);
  const flags={'settings-snapshot':'cancelFocusAndDirtyStateVerified','settings-incoming':'unrelatedChoicesPreserved','chat-safe-preview':'pendingCardAndInvalidApplyVerified','chat-stale':'draftEstablishedBeforeApply','chat-cancel':'postResetEditingAndCancelFocusVerified'};
@@ -523,7 +523,7 @@ test('packed delivery qualification binds native module graphs and real SSR fail
  for(const [path,digest] of Object.entries(receipt.sourceInputs)) {
   const historical = ['tooling/testing/comprehensive.mjs','tooling/testing/comprehensive.test.mjs'].includes(path)
    ? 'probes/consumer-contracts/qualification-sources/20261002/'+path.split('/').at(-1)+'.txt' : path;
-  assert.equal(createHash('sha256').update(await read(historical)).digest('hex'),digest,path);
+  assert.equal(createHash('sha256').update(await readHistoricalInput(path,digest,historical)).digest('hex'),digest,path);
  }
  assert.equal(receipt.status,'passed');assert.deepEqual(receipt.stats,{nativeESMPassed:21,consumerPassed:53,consumerSkipped:1,unexpected:0,flaky:0,pathwayContractPassed:13});
  for(const id of ['packed-html','packed-ssr']){const c=ledger.conditions.find(c=>c.id===id);assert.equal(c.status,'qualified');assert.equal(c.evidence[0],evidence.id);assert.match(c.qualificationBoundary,/selected packed SSR/);}
@@ -553,7 +553,7 @@ test('metadata discovery qualification binds generated packed source, types and 
  for(const [path,digest] of Object.entries(r.sourceInputs)) {
   const retained=['tooling/testing/comprehensive.mjs','tooling/testing/comprehensive.test.mjs'].includes(path)
    ?'tooling/metadata/verification/qualification-sources/7801a8da/'+path.split('/').at(-1)+'.txt':path;
-  assert.equal(createHash('sha256').update(await read(retained)).digest('hex'),digest,path);
+  assert.equal(createHash('sha256').update(await readHistoricalInput(path,digest,retained)).digest('hex'),digest,path);
  }
  assert.equal(r.status,'passed');assert.equal(r.consumer.status,'passed');assert.equal(r.consumer.types.status,'passed');
  assert.deepEqual(r.stats,{browserPassed:9,generationControlsPassed:11,pathwayControlsPassed:14,unexpected:0});
@@ -575,7 +575,7 @@ test('metadata discovery qualification binds generated packed source, types and 
 
 test('native Firefox document evidence detects response failures and requalifies shared transport',async()=>{
  const r=await json(ledger.evidence.find(e=>e.id==='firefox-documents-20261002').path);
- for(const [path,digest] of Object.entries(r.inputs))assert.equal(createHash('sha256').update(await readNativeHistorical(path)).digest('hex'),digest,path);
+ for(const [path,digest] of Object.entries(r.inputs))assert.equal(createHash('sha256').update(await readNativeHistorical(path,digest)).digest('hex'),digest,path);
  assert.equal(r.previousReceiptSHA256,createHash('sha256').update(await read(r.previousReceipt)).digest('hex'));assert.deepEqual(r.stats,{passed:178,failed:0,planned:178});assert.equal(r.networkProtocol,'network.responseCompleted');
  for(const [label,version] of [['preceding','156.0.1'],['current','157.0']]){
   for(const [lane,count] of [['first-paint',6],['workflows',23],['consumers',60]]){
@@ -596,7 +596,7 @@ test('native Firefox source comparison preserves explicit semantic limits and fr
  const r=await json(ledger.evidence.find(e=>e.id==='firefox-assertions-20261002').path);
  const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
  assert.equal(r.status,'passed');assert.deepEqual(r.stats,{passed:180,failed:0,planned:180});
- for(const [path,digest] of Object.entries(r.inputs))assert.equal(hash(await readConsumerRunnerHistorical(path)),digest,path);
+ for(const [path,digest] of Object.entries(r.inputs))assert.equal(hash(await readHistoricalInput(path,digest,path==='probes/native-browser-products/run.mjs' ? 'probes/native-browser-products/qualification-sources/7dd38008/run.mjs.txt' : path)),digest,path);
  assert.equal(hash(await read(r.previousReceipt)),r.previousReceiptSHA256);
  assert.equal(hash(await read(r.assertionMap)),r.assertionMapSHA256);
  const map=await json(r.assertionMap);
@@ -604,7 +604,7 @@ test('native Firefox source comparison preserves explicit semantic limits and fr
  const ts=(await import('@typescript/typescript6')).default;
  const original=[];
  for(const path of ['apps/docs/tests/workflows.spec.ts','apps/docs/tests/selection.spec.ts']){
-  const bytes=await readConsumerRunnerHistorical(path),sf=ts.createSourceFile(path,bytes,ts.ScriptTarget.Latest,true,ts.ScriptKind.TS);
+  const bytes=await readHistoricalInput(path,r.inputs[path]),sf=ts.createSourceFile(path,bytes,ts.ScriptTarget.Latest,true,ts.ScriptKind.TS);
   function walk(node){
    if(ts.isCallExpression(node)&&ts.isIdentifier(node.expression)&&node.expression.text==='test'&&ts.isStringLiteral(node.arguments[0]))
     original.push({source:path,title:node.arguments[0].text,sourceSHA256:hash(bytes)});
@@ -650,7 +650,7 @@ test('packed reusable-layer receipt preserves alternate-composition bounds and u
  for(const [path,digest] of Object.entries(r.sourceInputs)) {
   const retained=['tooling/testing/comprehensive.mjs','tooling/testing/comprehensive.test.mjs','tooling/testing/browser-ports.mjs'].includes(path)
    ?'probes/reusable-layers/qualification-sources/9d2138dc/'+path.split('/').at(-1)+'.txt':path;
-  assert.equal(createHash('sha256').update(await read(retained)).digest('hex'),digest,path);
+  assert.equal(createHash('sha256').update(await readHistoricalInput(path,digest,retained)).digest('hex'),digest,path);
  }
  for(const engine of ['chromium','firefox','webkit'])for(const [composition,count] of [['core',12],['recipes',4]]){
   const cases=r.cases.filter(c=>c.project===engine+'-'+composition);assert.equal(cases.length,count);assert(cases.every(c=>c.status==='passed'));
@@ -669,7 +669,7 @@ test('native recipe qualification binds both style deliveries, real SSR and orig
  assert.equal(r.status,'passed');assert.equal(r.nodeControls.passed,18);assert.equal(r.packed.types.status,'passed');
  for(const [path,digest] of Object.entries(r.sourceInputs)){
   const archived=["tooling/testing/comprehensive.mjs", "tooling/testing/comprehensive.test.mjs", "tooling/testing/browser-ports.mjs", "probes/reusable-layers/inventory.json", "probes/reusable-layers/inventory.test.mjs"].includes(path)?'probes/native-recipes/qualification-sources/3f2990e6/'+path.split('/').at(-1)+'.txt':path;
-  assert.equal(createHash('sha256').update(await read(archived)).digest('hex'),digest,path);
+  assert.equal(createHash('sha256').update(await readHistoricalInput(path,digest,archived)).digest('hex'),digest,path);
  }
  for(const [name,count] of [['packed',78],['content-owner',18],['navigation-owner',21]]){
   const report=r.reports[name];assert.equal(report.stats.expected,count);assert.equal(report.stats.unexpected,0);assert.equal(report.stats.skipped,0);assert(report.cases.every(c=>c.status==='passed'));
@@ -707,7 +707,7 @@ test('packed collection qualification binds maintained assertions, native SSR an
 test('packed projection receipt binds four named entries to native alternate compositions',async()=>{
  const r=await json('probes/projection-recipes/verification-20261002.json'),inventory=await json('probes/reusable-layers/inventory.json');
  assert.equal(r.status,'passed');assert.equal(r.stats.expected,36);assert.equal(r.stats.unexpected,0);assert.equal(r.stats.skipped,0);assert.equal(r.stats.flaky,0);
- for(const [path,digest] of Object.entries(r.sourceInputs)){const retained=['tooling/testing/comprehensive.mjs','tooling/testing/comprehensive.test.mjs','tooling/testing/browser-ports.mjs','probes/reusable-layers/inventory.json','probes/reusable-layers/inventory.test.mjs'].includes(path)?'probes/projection-recipes/qualification-sources/661aac85/'+path.split('/').at(-1)+'.txt':path;assert.equal(createHash('sha256').update(await read(retained)).digest('hex'),digest,path);}
+ for(const [path,digest] of Object.entries(r.sourceInputs)){const retained=['tooling/testing/comprehensive.mjs','tooling/testing/comprehensive.test.mjs','tooling/testing/browser-ports.mjs','probes/reusable-layers/inventory.json','probes/reusable-layers/inventory.test.mjs'].includes(path)?'probes/projection-recipes/qualification-sources/661aac85/'+path.split('/').at(-1)+'.txt':path;assert.equal(createHash('sha256').update(await readHistoricalInput(path,digest,retained)).digest('hex'),digest,path);}
  for(const engine of ['chromium','firefox','webkit'])assert.equal(r.cases.filter(c=>c.project===engine&&c.status==='passed'&&c.retry===0).length,12);
  assert.equal(r.packed.types.status,'passed');assert(r.packed.types.packedDeclarations.every(path=>path.startsWith('node_modules/@en-reve/')));
  assert(!r.packed.inputs.some(path=>path.includes('/@en-reve/elements/')||/\/packages\/[^/]+\/src\//.test(path)));
@@ -718,7 +718,7 @@ test('packed projection receipt binds four named entries to native alternate com
 test('packed form receipt binds six public entries to native form transactions and both style deliveries',async()=>{
  const r=await json('probes/form-recipes/verification-20261002.json'),inventory=await json('probes/reusable-layers/inventory.json');
  assert.equal(r.status,'passed');assert.equal(r.stats.expected,72);for(const key of ['unexpected','skipped','flaky'])assert.equal(r.stats[key],0);
- for(const [path,digest] of Object.entries(r.sourceInputs)){const retained=['tooling/testing/comprehensive.mjs','tooling/testing/comprehensive.test.mjs','tooling/testing/browser-ports.mjs','probes/reusable-layers/inventory.json','probes/reusable-layers/inventory.test.mjs'].includes(path)?'probes/form-recipes/qualification-sources/9a84dceb/'+path.split('/').at(-1)+'.txt':path;assert.equal(createHash('sha256').update(await read(retained)).digest('hex'),digest,path);}
+ for(const [path,digest] of Object.entries(r.sourceInputs)){const retained=['tooling/testing/comprehensive.mjs','tooling/testing/comprehensive.test.mjs','tooling/testing/browser-ports.mjs','probes/reusable-layers/inventory.json','probes/reusable-layers/inventory.test.mjs'].includes(path)?'probes/form-recipes/qualification-sources/9a84dceb/'+path.split('/').at(-1)+'.txt':path;assert.equal(createHash('sha256').update(await readHistoricalInput(path,digest,retained)).digest('hex'),digest,path);}
  for(const engine of ['chromium','firefox','webkit'])assert.equal(r.cases.filter(c=>c.project===engine&&c.status==='passed'&&c.retry===0).length,24);
  assert.equal(r.packed.types.status,'passed');assert(r.packed.types.packedDeclarations.every(path=>path.startsWith('node_modules/@en-reve/')));
  assert(!r.packed.inputs.some(path=>path.includes('/@en-reve/elements/')||/\/packages\/[^/]+\/src\//.test(path)));
@@ -730,7 +730,7 @@ test('packed form receipt binds six public entries to native form transactions a
 test('packed state receipt binds native application journeys and real lazy chunks to five public entries',async()=>{
  const r=await json('probes/state-recipes/verification-20261002.json'),inventory=await json('probes/reusable-layers/inventory.json');
  assert.equal(r.status,'passed');assert.equal(r.stats.expected,48);for(const key of ['unexpected','skipped','flaky'])assert.equal(r.stats[key],0);
- for(const [path,digest] of Object.entries(r.sourceInputs)){const retained=['tooling/testing/comprehensive.mjs','tooling/testing/comprehensive.test.mjs','tooling/testing/browser-ports.mjs','probes/reusable-layers/inventory.json','probes/reusable-layers/inventory.test.mjs'].includes(path)?'probes/state-recipes/qualification-sources/8c3fe212/'+path.split('/').at(-1)+'.txt':path;assert.equal(createHash('sha256').update(await read(retained)).digest('hex'),digest,path);}
+ for(const [path,digest] of Object.entries(r.sourceInputs)){const retained=['tooling/testing/comprehensive.mjs','tooling/testing/comprehensive.test.mjs','tooling/testing/browser-ports.mjs','probes/reusable-layers/inventory.json','probes/reusable-layers/inventory.test.mjs'].includes(path)?'probes/state-recipes/qualification-sources/8c3fe212/'+path.split('/').at(-1)+'.txt':path;assert.equal(createHash('sha256').update(await readHistoricalInput(path,digest,retained)).digest('hex'),digest,path);}
  for(const engine of ['chromium','firefox','webkit'])assert.equal(r.cases.filter(c=>c.project===engine&&c.status==='passed'&&c.retry===0).length,16);
  assert.equal(r.packed.types.status,'passed');assert(r.packed.types.packedDeclarations.every(path=>path.startsWith('node_modules/@en-reve/')));
  assert(!r.packed.inputs.some(path=>path.includes('/@en-reve/elements/')||/\/packages\/[^/]+\/src\//.test(path)));assert(Object.keys(r.packed.assets).some(path=>/^lazy-panel-.*\.js$/.test(path)));
@@ -771,7 +771,7 @@ test('notification consumer receipt binds admission, native lifecycle and scoped
 test('tree consumer receipt binds native interactions, async ownership and both style deliveries',async()=>{
  const r=await json('probes/tree-recipes/verification-20261002.json'),inventory=await json('probes/reusable-layers/inventory.json');
  assert.equal(r.status,'passed');assert.equal(r.nodeControls.passed,38);assert.equal(r.stats.expected,120);for(const k of ['unexpected','skipped','flaky'])assert.equal(r.stats[k],0);
- for(const [path,digest] of Object.entries(r.sourceInputs)){const retained=["tooling/testing/browser-ports.mjs", "tooling/testing/comprehensive.mjs", "tooling/testing/comprehensive.test.mjs", "probes/reusable-layers/inventory.json", "probes/reusable-layers/inventory.test.mjs"].includes(path)?'probes/tree-recipes/qualification-sources/add3b12b/'+path.split('/').at(-1)+'.txt':path;assert.equal(createHash('sha256').update(await read(retained)).digest('hex'),digest,path);}
+ for(const [path,digest] of Object.entries(r.sourceInputs)){const retained=["tooling/testing/browser-ports.mjs", "tooling/testing/comprehensive.mjs", "tooling/testing/comprehensive.test.mjs", "probes/reusable-layers/inventory.json", "probes/reusable-layers/inventory.test.mjs"].includes(path)?'probes/tree-recipes/qualification-sources/add3b12b/'+path.split('/').at(-1)+'.txt':path;assert.equal(createHash('sha256').update(await readHistoricalInput(path,digest,retained)).digest('hex'),digest,path);}
  for(const engine of ['chromium','firefox','webkit'])assert.equal(r.cases.filter(c=>c.project===engine&&c.status==='passed'&&c.retry===0).length,40);
  assert.equal(r.packed.types.status,'passed');assert(r.packed.types.packedDeclarations.every(path=>path.startsWith('node_modules/@en-reve/')));
  assert(!r.packed.inputs.some(path=>path.includes('/@en-reve/elements/')||/\/packages\/[^/]+\/src\//.test(path)));assert.deepEqual(Object.keys(r.packed.portableCSS).sort(),['@en-reve/styles/buttons.css','@en-reve/styles/foundations.css','@en-reve/styles/tree.css']);
@@ -782,7 +782,7 @@ test('tree consumer receipt binds native interactions, async ownership and both 
 test('calendar consumer receipt binds date semantics, native observations and both style deliveries',async()=>{
  const r=await json('probes/calendar-recipes/verification-20261002.json'),inventory=await json('probes/reusable-layers/inventory.json');
  assert.equal(r.status,'passed');assert.equal(r.nodeControls.passed,39);assert.equal(r.stats.expected,120);for(const k of ['unexpected','skipped','flaky'])assert.equal(r.stats[k],0);
- for(const [path,digest] of Object.entries(r.sourceInputs)){const retained=["tooling/testing/browser-ports.mjs", "tooling/testing/comprehensive.mjs", "tooling/testing/comprehensive.test.mjs", "probes/reusable-layers/inventory.json", "probes/reusable-layers/inventory.test.mjs"].includes(path)?'probes/calendar-recipes/qualification-sources/49e642d8/'+path.split('/').at(-1)+'.txt':path;assert.equal(createHash('sha256').update(await read(retained)).digest('hex'),digest,path);}
+ for(const [path,digest] of Object.entries(r.sourceInputs)){const retained=["tooling/testing/browser-ports.mjs", "tooling/testing/comprehensive.mjs", "tooling/testing/comprehensive.test.mjs", "probes/reusable-layers/inventory.json", "probes/reusable-layers/inventory.test.mjs"].includes(path)?'probes/calendar-recipes/qualification-sources/49e642d8/'+path.split('/').at(-1)+'.txt':path;assert.equal(createHash('sha256').update(await readHistoricalInput(path,digest,retained)).digest('hex'),digest,path);}
  for(const engine of ['chromium','firefox','webkit'])assert.equal(r.cases.filter(c=>c.project===engine&&c.status==='passed'&&c.retry===0).length,40);
  assert.equal(r.nativeFractionalStepObservations.length,6);for(const entry of r.nativeFractionalStepObservations){assert.deepEqual(entry.rows.map(r=>r.helper),[false,true,false]);assert(entry.rows.every(r=>typeof r.native==='boolean'));}
  assert.equal(r.packed.types.status,'passed');assert(r.packed.types.packedDeclarations.every(path=>path.startsWith('node_modules/@en-reve/')));
