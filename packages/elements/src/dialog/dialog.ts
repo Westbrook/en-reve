@@ -218,7 +218,9 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
     // updated() observes the initial query after those template parts exist.
     if (this.hasUpdated) this.observePresentation();
     // Reconnection does not replay a user request, but must restore accepted state.
-    this.updateComplete.then(() => { if (this.isConnected) this.syncDialog(); });
+    if (this.open || this.#nativeOpen) {
+      this.updateComplete.then(() => { if (this.isConnected) this.syncDialog(); });
+    }
   }
 
   override disconnectedCallback(): void {
@@ -233,18 +235,20 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
   }
 
   protected override updated(_changes: PropertyValues): void {
-    this.observePresentation();
-    this.syncDialog();
+    if (this.presentation === 'responsive' || this.#responsiveMedia || this.#compactPresentation) {
+      this.observePresentation();
+    }
+    if (this.open || this.#nativeOpen) this.syncDialog();
   }
 
   protected observePresentation(): void {
-    const view = this.ownerDocument?.defaultView;
-    if (!this.isConnected || !view?.matchMedia) return;
     if (this.presentation !== 'responsive') {
-      this.stopObservingPresentation();
-      this.setCompactPresentation(false);
+      if (this.#responsiveMedia) this.stopObservingPresentation();
+      if (this.#compactPresentation) this.setCompactPresentation(false);
       return;
     }
+    const view = this.ownerDocument?.defaultView;
+    if (!this.isConnected || !view?.matchMedia) return;
     const query = this.responsiveQuery.trim() || overlayResponsiveQuery;
     if (this.#responsiveMedia && this.#responsiveQuery === query) return;
     this.stopObservingPresentation();
@@ -270,8 +274,9 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
   #presentationChanged = (event: MediaQueryListEvent): void => { this.setCompactPresentation(event.matches); };
 
   protected syncDialog(): void {
+    if ((!this.open && !this.#nativeOpen) || !this.isConnected || this.#changeDepth) return;
     const dialog = this.dialog;
-    if (!dialog || !this.isConnected || this.#changeDepth) return;
+    if (!dialog) return;
     // The native close event is queued. Reconcile before a pending Lit update
     // could reopen a surface whose native close already completed.
     if (this.#nativeOpen && !dialog.open) {
@@ -287,7 +292,13 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
         ? requested.element : this.#nativeOpener;
       setNativeSurfaceOpen(dialog, true);
       dialog.showModal();
-      const target = this.initialFocus ? [...this.querySelectorAll<HTMLElement>('[id]')].find(el => el.id === this.initialFocus) : null;
+      let target: HTMLElement | null = null;
+      if (this.initialFocus) {
+        const escape = this.ownerDocument.defaultView?.CSS?.escape;
+        target = escape
+          ? this.querySelector<HTMLElement>(`[id="${escape(this.initialFocus)}"]`)
+          : [...this.querySelectorAll<HTMLElement>('[id]')].find(el => el.id === this.initialFocus) ?? null;
+      }
       if (target && !target.matches('[disabled], [hidden], [inert]') && !target.closest('[hidden], [inert]')) target.focus({ preventScroll: true });
       this.#nativeOpen = true;
     } else if (!this.open && dialog.open) {
@@ -356,6 +367,8 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
     if (event.key === 'Escape' && !event.defaultPrevented) this.#nativeReason = 'escape';
   };
 
+  #dismiss = (): void => { this.hide('close-button'); };
+
   /** Native lifecycle bindings for specialized modal content without a nested dialog. */
   protected get dialogView(): DialogView {
     return {
@@ -363,7 +376,7 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
       surfaceClass: this.surfaceClass, placement: this.#compactPresentation ? 'bottom' : this.placement, label: this.label,
       closeLabel: this.closeLabel, dismissible: this.dismissible,
       closedBy: this.supportsNativeClosedBy ? this.effectiveClosedBy : 'closerequest',
-      cancel: this.#cancel, close: this.#close, dismiss: () => this.hide('close-button'),
+      cancel: this.#cancel, close: this.#close, dismiss: this.#dismiss,
       pointerDown: this.#pointerDown, pointerUp: this.#pointerUp, pointerCancel: this.#pointerCancel,
       keyDown: this.#keyDown,
     };
