@@ -1,9 +1,31 @@
-import React, { useId, useState } from "react";
-import * as R from "@radix-ui/themes";
+import React, { useId } from "react";
+import {
+  Avatar as RadixAvatar,
+  Badge as RadixBadge,
+  Button as RadixButton,
+  Card as RadixCard,
+  Checkbox,
+  Dialog as RadixDialog,
+  DropdownMenu,
+  Flex,
+  Link as RadixLink,
+  Popover as RadixPopover,
+  Progress as RadixProgress,
+  RadioGroup,
+  SegmentedControl,
+  Select as RadixSelect,
+  Slider as RadixSlider,
+  Switch as RadixSwitch,
+  Tabs as RadixTabs,
+  Text,
+  TextArea,
+  TextField,
+  Theme,
+} from "@radix-ui/themes";
 import "@radix-ui/themes/styles.css";
 export const libraryName = "Radix Themes";
 export const Provider = ({ children }) => (
-  <R.Theme appearance="light">
+  <Theme appearance="light">
     <div
       style={{
         "--art-accent": "var(--accent-9)",
@@ -12,25 +34,25 @@ export const Provider = ({ children }) => (
     >
       {children}
     </div>
-  </R.Theme>
+  </Theme>
 );
-export const Card = ({ children }) => <R.Card size="3">{children}</R.Card>;
+export const Card = ({ children }) => <RadixCard size="3">{children}</RadixCard>;
 export const Button = ({ secondary, ...p }) => (
-  <R.Button variant={secondary ? "soft" : "solid"} {...p} />
+  <RadixButton variant={secondary ? "soft" : "solid"} {...p} />
 );
 export function Input({ label, multiline, onChange, ...p }) {
   const id = useId();
   return (
     <label className="field" htmlFor={id}>
-      <R.Text size="2">{label}</R.Text>
+      <Text size="2">{label}</Text>
       {multiline ? (
-        <R.TextArea
+        <TextArea
           id={id}
           {...p}
           onChange={(e) => onChange?.(e.target.value)}
         />
       ) : (
-        <R.TextField.Root
+        <TextField.Root
           id={id}
           {...p}
           onChange={(e) => onChange?.(e.target.value)}
@@ -40,24 +62,24 @@ export function Input({ label, multiline, onChange, ...p }) {
   );
 }
 export const Check = ({ label, onChange, ...p }) => (
-  <R.Text as="label" size="2">
-    <R.Flex gap="2" align="center">
-      <R.Checkbox {...p} onCheckedChange={onChange} />
+  <Text as="label" size="2">
+    <Flex gap="2" align="center">
+      <Checkbox {...p} onCheckedChange={onChange} />
       {label}
-    </R.Flex>
-  </R.Text>
+    </Flex>
+  </Text>
 );
 export const Switch = ({ label, onChange, ...p }) => (
-  <R.Text as="label" size="2">
-    <R.Flex gap="2" align="center">
-      <R.Switch {...p} onCheckedChange={onChange} />
+  <Text as="label" size="2">
+    <Flex gap="2" align="center">
+      <RadixSwitch {...p} onCheckedChange={onChange} />
       {label}
-    </R.Flex>
-  </R.Text>
+    </Flex>
+  </Text>
 );
-export const Badge = R.Badge;
+export const Badge = RadixBadge;
 export const Avatar = ({ name }) => (
-  <R.Avatar
+  <RadixAvatar
     fallback={name
       .split(" ")
       .map((x) => x[0])
@@ -68,43 +90,43 @@ export const Avatar = ({ name }) => (
 export function Select({ label, options, onChange, ...p }) {
   return (
     <div className="field">
-      <R.Text size="2">{label}</R.Text>
-      <R.Select.Root {...p} onValueChange={onChange}>
-        <R.Select.Trigger aria-label={label} />
-        <R.Select.Content>
+      <Text size="2">{label}</Text>
+      <RadixSelect.Root {...p} onValueChange={onChange}>
+        <RadixSelect.Trigger aria-label={label} />
+        <RadixSelect.Content>
           {options.map((x) => (
-            <R.Select.Item key={x} value={x}>
+            <RadixSelect.Item key={x} value={x}>
               {x}
-            </R.Select.Item>
+            </RadixSelect.Item>
           ))}
-        </R.Select.Content>
-      </R.Select.Root>
+        </RadixSelect.Content>
+      </RadixSelect.Root>
     </div>
   );
 }
 export const Tabs = ({ label, items }) => (
-  <R.Tabs.Root defaultValue={items[0].id}>
-    <R.Tabs.List aria-label={label}>
+  <RadixTabs.Root defaultValue={items[0].id}>
+    <RadixTabs.List aria-label={label}>
       {items.map((x) => (
-        <R.Tabs.Trigger key={x.id} value={x.id}>
+        <RadixTabs.Trigger key={x.id} value={x.id}>
           {x.label}
-        </R.Tabs.Trigger>
+        </RadixTabs.Trigger>
       ))}
-    </R.Tabs.List>
+    </RadixTabs.List>
     {items.map((x) => (
-      <R.Tabs.Content key={x.id} value={x.id} style={{ paddingTop: 16 }}>
+      <RadixTabs.Content key={x.id} value={x.id} style={{ paddingTop: 16 }}>
         {x.content}
-      </R.Tabs.Content>
+      </RadixTabs.Content>
     ))}
-  </R.Tabs.Root>
+  </RadixTabs.Root>
 );
 export const Progress = ({ value, max, label }) => (
-  <R.Progress value={(value / max) * 100} aria-label={label} />
+  <RadixProgress value={(value / max) * 100} aria-label={label} />
 );
 export const Slider = ({ value, onChange, label }) => (
   <div className="field">
-    <R.Text size="2">{label}</R.Text>
-    <R.Slider
+    <Text size="2">{label}</Text>
+    <RadixSlider
       value={[value]}
       onValueChange={(v) => onChange(v[0])}
       ref={(node) =>
@@ -114,67 +136,69 @@ export const Slider = ({ value, onChange, label }) => (
   </div>
 );
 export const Segments = ({ value, onChange, options, label }) => (
-  <R.SegmentedControl.Root
+  <SegmentedControl.Root
     value={value}
     onValueChange={onChange}
     aria-label={label}
   >
     {options.map((x) => (
-      <R.SegmentedControl.Item key={x} value={x}>
+      <SegmentedControl.Item key={x} value={x}>
         {x}
-      </R.SegmentedControl.Item>
+      </SegmentedControl.Item>
     ))}
-  </R.SegmentedControl.Root>
+  </SegmentedControl.Root>
 );
 export const Radio = ({ label, options, ...p }) => (
-  <R.RadioGroup.Root {...p} aria-label={label}>
+  <RadioGroup.Root {...p} aria-label={label}>
     {options.map((x) => (
-      <R.RadioGroup.Item key={x} value={x}>
+      <RadioGroup.Item key={x} value={x}>
         {x}
-      </R.RadioGroup.Item>
+      </RadioGroup.Item>
     ))}
-  </R.RadioGroup.Root>
+  </RadioGroup.Root>
 );
 export const Dialog = ({ open, onOpenChange, title, children }) => (
-  <R.Dialog.Root open={open} onOpenChange={onOpenChange}>
-    <R.Dialog.Content maxWidth="520px">
-      <R.Dialog.Title>{title}</R.Dialog.Title>
-      <div className="stack">
-        {children}
-        <R.Dialog.Close>
-          <R.Button variant="soft">Close</R.Button>
-        </R.Dialog.Close>
-      </div>
-    </R.Dialog.Content>
-  </R.Dialog.Root>
+  <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
+    {open && (
+      <RadixDialog.Content maxWidth="520px">
+        <RadixDialog.Title>{title}</RadixDialog.Title>
+        <div className="stack">
+          {children}
+          <RadixDialog.Close>
+            <RadixButton variant="soft">Close</RadixButton>
+          </RadixDialog.Close>
+        </div>
+      </RadixDialog.Content>
+    )}
+  </RadixDialog.Root>
 );
 export const Drawer = Dialog;
 export const Menu = ({ label, items }) => (
-  <R.DropdownMenu.Root>
-    <R.DropdownMenu.Trigger>
-      <R.Button variant="soft">
+  <DropdownMenu.Root>
+    <DropdownMenu.Trigger>
+      <RadixButton variant="soft">
         {label}
-        <R.DropdownMenu.TriggerIcon />
-      </R.Button>
-    </R.DropdownMenu.Trigger>
-    <R.DropdownMenu.Content>
+        <DropdownMenu.TriggerIcon />
+      </RadixButton>
+    </DropdownMenu.Trigger>
+    <DropdownMenu.Content>
       {items.map((x) => (
-        <R.DropdownMenu.Item key={x.label} onSelect={x.action}>
+        <DropdownMenu.Item key={x.label} onSelect={x.action}>
           {x.label}
-        </R.DropdownMenu.Item>
+        </DropdownMenu.Item>
       ))}
-    </R.DropdownMenu.Content>
-  </R.DropdownMenu.Root>
+    </DropdownMenu.Content>
+  </DropdownMenu.Root>
 );
 export const Popover = ({ label, children }) => (
-  <R.Popover.Root>
-    <R.Popover.Trigger>
-      <R.Button variant="soft">{label}</R.Button>
-    </R.Popover.Trigger>
-    <R.Popover.Content maxWidth="320px">
+  <RadixPopover.Root>
+    <RadixPopover.Trigger>
+      <RadixButton variant="soft">{label}</RadixButton>
+    </RadixPopover.Trigger>
+    <RadixPopover.Content maxWidth="320px">
       <div className="stack">{children}</div>
-    </R.Popover.Content>
-  </R.Popover.Root>
+    </RadixPopover.Content>
+  </RadixPopover.Root>
 );
 export const Disclosure = ({ label, children }) => (
   <details>
@@ -219,18 +243,18 @@ export function Combo({ label, options, ...p }) {
 }
 export const Breadcrumbs = ({ items }) => (
   <nav aria-label="Current study path">
-    <R.Flex gap="2" wrap="wrap">
+    <Flex gap="2" wrap="wrap">
       {items.map(([label, href]) =>
         href ? (
-          <R.Link key={label} href={href}>
+          <RadixLink key={label} href={href}>
             {label} /
-          </R.Link>
+          </RadixLink>
         ) : (
-          <R.Text key={label}>{label}</R.Text>
+          <Text key={label}>{label}</Text>
         ),
       )}
-    </R.Flex>
+    </Flex>
   </nav>
 );
 
-export const Link = R.Link;
+export const Link = RadixLink;

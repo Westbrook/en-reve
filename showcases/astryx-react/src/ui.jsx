@@ -1,12 +1,35 @@
 import React, { useState, useId } from "react";
-import * as A from "@astryxdesign/core";
+import { Theme } from "@astryxdesign/core/theme";
+import { Avatar as AstryxAvatar } from "@astryxdesign/core/Avatar";
+import { Badge as AstryxBadge } from "@astryxdesign/core/Badge";
+import { BottomSheet } from "@astryxdesign/core/BottomSheet";
+import { Breadcrumbs as AstryxBreadcrumbs, BreadcrumbItem } from "@astryxdesign/core/Breadcrumbs";
+import { Button as AstryxButton } from "@astryxdesign/core/Button";
+import { Card as AstryxCard } from "@astryxdesign/core/Card";
+import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
+import { Collapsible } from "@astryxdesign/core/Collapsible";
+import { DateInput } from "@astryxdesign/core/DateInput";
+import { Dialog as AstryxDialog } from "@astryxdesign/core/Dialog";
+import { DropdownMenu } from "@astryxdesign/core/DropdownMenu";
+import { Link as AstryxLink } from "@astryxdesign/core/Link";
+import { NumberInput } from "@astryxdesign/core/NumberInput";
+import { Popover as AstryxPopover } from "@astryxdesign/core/Popover";
+import { ProgressBar } from "@astryxdesign/core/ProgressBar";
+import { RadioList, RadioListItem } from "@astryxdesign/core/RadioList";
+import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
+import { Selector } from "@astryxdesign/core/Selector";
+import { Slider as AstryxSlider } from "@astryxdesign/core/Slider";
+import { Switch as AstryxSwitch } from "@astryxdesign/core/Switch";
+import { TabList, Tab } from "@astryxdesign/core/TabList";
+import { TextArea } from "@astryxdesign/core/TextArea";
+import { TextInput } from "@astryxdesign/core/TextInput";
 import { neutralTheme } from "@astryxdesign/theme-neutral/built";
 import "@astryxdesign/core/reset.css";
 import "@astryxdesign/core/astryx.css";
 import "@astryxdesign/theme-neutral/theme.css";
 export const libraryName = "Astryx";
 export const Provider = ({ children }) => (
-  <A.Theme theme={neutralTheme} mode="light">
+  <Theme theme={neutralTheme} mode="light">
     <div
       style={{
         "--art-accent": "var(--color-accent)",
@@ -15,11 +38,11 @@ export const Provider = ({ children }) => (
     >
       {children}
     </div>
-  </A.Theme>
+  </Theme>
 );
-export const Card = ({ children }) => <A.Card padding={5}>{children}</A.Card>;
+export const Card = ({ children }) => <AstryxCard padding={5}>{children}</AstryxCard>;
 export const Button = ({ children, secondary, disabled, ...p }) => (
-  <A.Button
+  <AstryxButton
     label={
       typeof children === "string" ? children : p["aria-label"] || "Action"
     }
@@ -28,7 +51,7 @@ export const Button = ({ children, secondary, disabled, ...p }) => (
     {...p}
   >
     {children}
-  </A.Button>
+  </AstryxButton>
 );
 function useValue(value, initial, onChange) {
   const [local, setLocal] = useState(initial);
@@ -49,23 +72,23 @@ export function Input({
   ...p
 }) {
   const [v, set] = useValue(value, defaultValue, onChange);
-  const Component = multiline ? A.TextArea : A.TextInput;
+  const Component = multiline ? TextArea : TextInput;
   return <Component {...p} value={v} onChange={set} isRequired={required} />;
 }
 export function Check({ checked, defaultChecked = false, onChange, ...p }) {
   const [v, set] = useValue(checked, defaultChecked, onChange);
-  return <A.CheckboxInput {...p} value={v} onChange={set} />;
+  return <CheckboxInput {...p} value={v} onChange={set} />;
 }
 export function Switch({ checked, defaultChecked = false, onChange, ...p }) {
   const [v, set] = useValue(checked, defaultChecked, onChange);
-  return <A.Switch {...p} value={v} onChange={set} />;
+  return <AstryxSwitch {...p} value={v} onChange={set} />;
 }
-export const Badge = ({ children }) => <A.Badge label={children} />;
-export const Avatar = A.Avatar;
+export const Badge = ({ children }) => <AstryxBadge label={children} />;
+export const Avatar = AstryxAvatar;
 export function Select({ value, defaultValue, options, onChange, ...p }) {
   const [v, set] = useValue(value, defaultValue || options[0], onChange);
   return (
-    <A.Selector
+    <Selector
       {...p}
       value={v}
       onChange={set}
@@ -78,29 +101,29 @@ export function Tabs({ label, items }) {
   const [value, setValue] = useState(items[0].id);
   return (
     <>
-      <A.TabList
+      <TabList
         aria-label={label}
         role="tablist"
         value={value}
         onChange={setValue}
       >
         {items.map((x) => (
-          <A.Tab key={x.id} value={x.id} label={x.label} />
+          <Tab key={x.id} value={x.id} label={x.label} />
         ))}
-      </A.TabList>
+      </TabList>
       <div role="tabpanel">{items.find((x) => x.id === value).content}</div>
     </>
   );
 }
 export const Disclosure = ({ label, children }) => (
-  <A.Collapsible trigger={label} defaultIsOpen={false}>
+  <Collapsible trigger={label} defaultIsOpen={false}>
     {children}
-  </A.Collapsible>
+  </Collapsible>
 );
-export const Progress = A.ProgressBar;
-export const Slider = A.Slider;
-export const Number = A.NumberInput;
-export const Date = A.DateInput;
+export const Progress = ProgressBar;
+export const Slider = AstryxSlider;
+export const Number = NumberInput;
+export const Date = DateInput;
 export const Color = ({ label, value, onChange }) => (
   <label className="field">
     {label}
@@ -120,26 +143,27 @@ export const Rating = ({ value, onChange, label }) => (
   />
 );
 export const Segments = ({ options, ...p }) => (
-  <A.SegmentedControl {...p}>
+  <SegmentedControl {...p}>
     {options.map((x) => (
-      <A.SegmentedControlItem key={x} value={x} label={x} />
+      <SegmentedControlItem key={x} value={x} label={x} />
     ))}
-  </A.SegmentedControl>
+  </SegmentedControl>
 );
 export function Radio({ defaultValue, label, options }) {
   const [value, setValue] = useState(defaultValue);
   return (
-    <A.RadioList label={label} value={value} onChange={setValue}>
+    <RadioList label={label} value={value} onChange={setValue}>
       {options.map((x) => (
-        <A.RadioListItem key={x} value={x} label={x} />
+        <RadioListItem key={x} value={x} label={x} />
       ))}
-    </A.RadioList>
+    </RadioList>
   );
 }
 export const Dialog = ({ open, title, children, ...p }) => {
   const id = useId();
+  if (!open) return null;
   return (
-    <A.Dialog isOpen={open} {...p} aria-labelledby={id}>
+    <AstryxDialog isOpen={open} {...p} aria-labelledby={id}>
       <div className="stack">
         <h2 id={id}>{title}</h2>
         {children}
@@ -147,28 +171,31 @@ export const Dialog = ({ open, title, children, ...p }) => {
           Close
         </Button>
       </div>
-    </A.Dialog>
+    </AstryxDialog>
   );
 };
-export const Drawer = ({ open, title, children, ...p }) => (
-  <A.BottomSheet isOpen={open} label={title} {...p}>
-    <div className="stack" style={{ padding: 24 }}>
-      <h2>{title}</h2>
-      {children}
-      <Button secondary onClick={() => p.onOpenChange(false)}>
-        Close
-      </Button>
-    </div>
-  </A.BottomSheet>
-);
+export const Drawer = ({ open, title, children, ...p }) => {
+  if (!open) return null;
+  return (
+    <BottomSheet isOpen={open} label={title} {...p}>
+      <div className="stack" style={{ padding: 24 }}>
+        <h2>{title}</h2>
+        {children}
+        <Button secondary onClick={() => p.onOpenChange(false)}>
+          Close
+        </Button>
+      </div>
+    </BottomSheet>
+  );
+};
 export const Menu = ({ label, items }) => (
-  <A.DropdownMenu
+  <DropdownMenu
     button={{ label }}
     items={items.map((x) => ({ label: x.label, onClick: x.action }))}
   />
 );
 export const Popover = ({ label, children }) => (
-  <A.Popover
+  <AstryxPopover
     label={label}
     content={
       <div className="stack" style={{ padding: 16, maxWidth: 320 }}>
@@ -176,17 +203,17 @@ export const Popover = ({ label, children }) => (
       </div>
     }
   >
-    <A.Button label={label} />
-  </A.Popover>
+    <AstryxButton label={label} />
+  </AstryxPopover>
 );
 export const Breadcrumbs = ({ items }) => (
-  <A.Breadcrumbs label="Current study path">
+  <AstryxBreadcrumbs label="Current study path">
     {items.map(([label, href]) => (
-      <A.BreadcrumbItem key={label} href={href || undefined} isCurrent={!href}>
+      <BreadcrumbItem key={label} href={href || undefined} isCurrent={!href}>
         {label}
-      </A.BreadcrumbItem>
+      </BreadcrumbItem>
     ))}
-  </A.Breadcrumbs>
+  </AstryxBreadcrumbs>
 );
 
-export const Link = A.Link;
+export const Link = AstryxLink;
