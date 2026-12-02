@@ -21,6 +21,7 @@ async function fixture(input:Record<string,string>,run:(f:any)=>unknown,extraOpt
   const roots=Object.keys(input).filter(name=>/\.[cm]?tsx?$/.test(name)).map(name=>join(root,name));
   const capture=createCapturedConstructorCompilerProgram(roots,{...options,...extraOptions}),program=capture.program;
   const main=program.getSourceFiles().find((source:any)=>source.fileName===join(root,Object.keys(input).find(name=>name.startsWith('main.'))!));
+  assert.ok(main);
   const leaf=main.statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name?.text==='Leaf');
   let tag:any;const factorySource=program.getSourceFiles().find((source:any)=>source.fileName.startsWith(join(root,'factory.')));
   const visit=(node:any)=>{if(ts.isClassExpression(node))tag=ts.getJSDocTags(node).find((value:any)=>value.tagName.text==='fires');ts.forEachChild(node,visit);};visit(factorySource);
@@ -40,7 +41,7 @@ test('constructor capture records exact cross-module import before closure and a
  assert.deepEqual([...after].sort(),[...before].sort());
  assert.equal(imported.receipt.sourceOrderChanged,index===0);t.diagnostic('Checked source traversal reorder: '+JSON.stringify({before,after}));
  assert.equal(imported.assertUnchanged(),true);
- const callable=f.factorySource.statements.find((node:any)=>ts.isFunctionDeclaration(node)&&node.name.text==='M');
+ const callable=f.factorySource.statements.find((node:any)=>ts.isFunctionDeclaration(node)&&node.name?.text==='M');
  const scopedImported=f.capture.replayScopedTypeProbe(callable,'Envelope<typeof import("./base.js").Base>');
  assert.equal(scopedImported.assertUnchanged(),true);
  const scoped=f.capture.replayScopedTypeProbe(callable,'Envelope<T>');
@@ -70,7 +71,7 @@ test('constructor capture refuses a higher-priority same-stem target instead of 
 });
 
 test('constructor capture retains failed lookup answers used by an accepted TSX edge',async()=>{
- const input={...files,'base.tsx':files['base.ts'],'main.ts':`import {M} from './factory.js';import {Base} from './base.tsx';export class Leaf extends M(Base){}`};delete input['base.ts'];
+ const input:Record<string,string>={...files,'base.tsx':files['base.ts'],'main.ts':`import {M} from './factory.js';import {Base} from './base.tsx';export class Leaf extends M(Base){}`};delete input['base.ts'];
  await fixture(input,async f=>{
   const plain=createCapturedCompilerProgram(f.roots,{...options,jsx:ts.JsxEmit.Preserve,allowImportingTsExtensions:true});
   const prior=new Set(plain.receipt.queries.map((row:any)=>row.key));

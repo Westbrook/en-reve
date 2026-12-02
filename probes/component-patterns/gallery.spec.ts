@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 
 const themes = ['default', 'spectrum-inspired', 'fluent-inspired', 'astryx-inspired', 'shadcn-inspired', 'radix-inspired', 'holotable-inspired', 'vellum', 'signal', 'kinetic'];
 for (const theme of themes) for (const mode of ['light', 'dark']) {

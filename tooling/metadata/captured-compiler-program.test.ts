@@ -57,11 +57,12 @@ test('package export metadata changes invalidate captured resolution inputs',asy
 
 test('baseline replay has no live TypeScript filesystem or environment fallback',async()=>fixture({'main.ts':'export const value=1;'},f=>{
   const capture=f.create(),methods=['readFile','fileExists','directoryExists','getDirectories','readDirectory','realpath','getEnvironmentVariable','getCurrentDirectory','getExecutingFilePath'];
-  const originals=new Map(methods.map(name=>[name,ts.sys[name]]));
+  const sys=ts.sys as unknown as Record<string,unknown>;
+  const originals=new Map(methods.map(name=>[name,sys[name]]));
   try {
-    for(const name of methods)ts.sys[name]=()=>{throw new Error('Unexpected live TypeScript host call: '+name);};
+    for(const name of methods)sys[name]=()=>{throw new Error('Unexpected live TypeScript host call: '+name);};
     assert.equal(capture.replayBaseline().program.getSourceFile(f.roots[0]).text,'export const value=1;');
-  } finally {for(const [name,implementation] of originals)ts.sys[name]=implementation;}
+  } finally {for(const [name,implementation] of originals)sys[name]=implementation;}
 }));
 
 test('unchecked incremental emitting and nonserializable options reject before Program admission',async()=>fixture({'main.ts':'export const value=1;'},f=>{

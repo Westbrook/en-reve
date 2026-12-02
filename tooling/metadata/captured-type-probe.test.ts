@@ -66,9 +66,10 @@ test('module probe refuses a new dependency outside its recorded host closure',a
 
 test('module probe performs frozen replay with no live TypeScript host fallback',async()=>fixture({'main.ts':publicDetail},f=>{
   const methods=['readFile','fileExists','directoryExists','getDirectories','readDirectory','realpath','getEnvironmentVariable','getCurrentDirectory','getExecutingFilePath'];
-  const originals=new Map(methods.map(name=>[name,ts.sys[name]]));
-  try{for(const name of methods)ts.sys[name]=()=>{throw new Error('Unexpected live host call: '+name);};assert.equal(f.probe('PublicDetail').typeSemanticsChecked,true);}
-  finally{for(const [name,value] of originals)ts.sys[name]=value;}
+  const sys=ts.sys as unknown as Record<string,unknown>;
+  const originals=new Map(methods.map(name=>[name,sys[name]]));
+  try{for(const name of methods)sys[name]=()=>{throw new Error('Unexpected live host call: '+name);};assert.equal(f.probe('PublicDetail').typeSemanticsChecked,true);}
+  finally{for(const [name,value] of originals)sys[name]=value;}
 }));
 
 test('module probe refuses syntax injection and generated proof-name references',async()=>fixture({'main.ts':publicDetail},f=>{

@@ -36,7 +36,7 @@ for (const entry of cases) {
     await page.goto(fixture); await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
     await page.evaluate(async ({ tag, adorned }) => {
       const form = document.createElement('form'); form.id = 'invalid-parts-form';
-      const host = document.createElement(tag) as HTMLElement & {
+      const host = document.createElement(tag) as unknown as HTMLElement & {
         label: string; required: boolean; value: string; placeholder: string;
         items: Array<{ value: string; label: string }>; adorned: boolean; updateComplete: Promise<unknown>;
       };

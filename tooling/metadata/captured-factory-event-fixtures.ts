@@ -18,6 +18,7 @@ async function fixture(code:string,run:(f:any)=>unknown) {
  try {
   const path=join(root,'main.ts'),helperPath=join(root,'helpers.ts');await writeFile(path,code);await writeFile(helperPath,helpers);
   const capture=createCapturedCompilerProgram([path,helperPath],options),program=capture.program,source=program.getSourceFile(path),helperSource=program.getSourceFile(helperPath);
+  if(!source)throw new Error('Missing fixture source');
   const callable=source.statements.find((node:any)=>ts.isFunctionDeclaration(node)&&node.name?.text==='M'),leaf=source.statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name?.text==='Leaf');let owner:any;
   const find=(node:any)=>{if((ts.isClassExpression(node)||ts.isClassDeclaration(node))&&ts.getJSDocTags(node).length)owner=node;ts.forEachChild(node,find);};find(callable);
   const tag=ts.getJSDocTags(owner).find((tag:any)=>tag.tagName.text==='fires'),check=()=>checkCapturedFactoryEventDispatch(program,callable,owner,tag,helperSource);

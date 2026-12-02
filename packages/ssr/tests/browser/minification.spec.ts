@@ -1,14 +1,14 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
-function collectErrors(page) {
+function collectErrors(page: Page) {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   return errors;
 }
 
-async function computedBox(page) {
+async function computedBox(page: Page) {
   return page.locator('.measured').evaluate(element => {
     const style = getComputedStyle(element);
     return { width: style.width, padding: style.paddingInlineStart, border: style.borderInlineStartWidth, color: style.color };
@@ -66,7 +66,7 @@ test('production minification preserves SSR drafts, hydration identity, binding 
 
     await page.getByRole('checkbox', { name: 'Large CSS unit' }).uncheck();
     expect(await computedBox(page)).toEqual({ width: '112px', padding: '10px', border: '3px', color: 'rgb(17, 34, 51)' });
-    await page.locator('html').evaluate(element => { element.dir = 'rtl'; });
+    await page.locator('html').evaluate((element: HTMLElement) => { element.dir = 'rtl'; });
     await expect(page.locator('en-minifier-probe span')).toHaveCSS('padding-right', '7px');
     await expect(page.locator('en-minifier-probe > b')).toHaveCSS('color', 'rgb(9, 87, 65)');
     await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
@@ -112,9 +112,9 @@ test('production minification retains inline gaps, inherited pre-wrap, textarea 
     referenceCode.className = element.className;
     referenceCode.textContent = authoredSource;
     referencePre.append(referenceCode);
-    element.parentElement.after(referencePre);
-    const selection = window.getSelection();
-    const select = node => {
+    element.parentElement!.after(referencePre);
+    const selection = window.getSelection()!;
+    const select = (node: Node) => {
       const range = document.createRange();
       range.selectNodeContents(node);
       selection.removeAllRanges(); selection.addRange(range);

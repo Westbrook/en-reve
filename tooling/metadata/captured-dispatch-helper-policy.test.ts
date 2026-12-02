@@ -24,7 +24,7 @@ async function fixture(run:(f:any)=>unknown,change:(files:any)=>void=()=>{}) {
  }finally{await rm(root,{recursive:true,force:true});}
 }
 function bindings(capture:any,path:string) {
- const program=capture.program,source=program.getSourceFile(path),callable=source.statements.find((node:any)=>ts.isFunctionDeclaration(node)&&node.name.text==='M');
+ const program=capture.program,source=program.getSourceFile(path),callable=source.statements.find((node:any)=>ts.isFunctionDeclaration(node)&&node.name?.text==='M');
  let owner:any;const visit=(node:any)=>{if(ts.isClassExpression(node)&&ts.getJSDocTags(node).length)owner=node;ts.forEachChild(node,visit);};visit(callable);
  const tag=ts.getJSDocTags(owner).find((node:any)=>node.tagName.text==='fires'),helper=program.getSourceFiles().find((node:any)=>node.fileName.endsWith('/dist/interactions/events.d.ts'));
  return{program,source,callable,owner,tag,helper,check:()=>checkCapturedAuthorizedFactoryEventDispatch(program,callable,owner,tag,helper)};

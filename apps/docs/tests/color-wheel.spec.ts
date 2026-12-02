@@ -81,7 +81,7 @@ test('invalid authored values and achromatic hue memory preserve accepted data',
 test('narrow RTL and forced colors retain focus and exact hue editing; P3 fallback retains data',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.addInitScript(()=>{const original=CSS.supports.bind(CSS);CSS.supports=((...args:string[])=>args.some(arg=>arg.includes('display-p3'))?false:(original as any)(...args)) as typeof CSS.supports;});
-  const wheel=await fixture(page);await wheel.evaluate(el=>el.dir='rtl');await clickHue(page,wheel,90);
+  const wheel=await fixture(page);await wheel.evaluate((el:HTMLElement)=>el.dir='rtl');await clickHue(page,wheel,90);
   const hue=Number(await wheel.getByRole('slider').getAttribute('aria-valuenow'));expect(Math.abs(hue-90)).toBeLessThan(1);expect(await wheel.locator('[part=ring]').getAttribute('style')).not.toContain('display-p3');
   expect(await wheel.evaluate((el:any)=>el.colorValue.space)).toBe('display-p3');
   await page.emulateMedia({forcedColors:'active'});await wheel.getByRole('slider').focus();await wheel.getByRole('slider').press('ArrowUp');await expect(wheel.getByRole('slider')).toHaveAttribute('aria-valuenow',String(hue+1));

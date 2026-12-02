@@ -20,7 +20,7 @@ async function fixture(files:Record<string,string>,run:(f:any)=>unknown) {
   const roots=Object.keys(files).filter(name=>!name.startsWith('node_modules/')).map(name=>join(root,name));
   const capture=createCapturedEventCompilerProgram(roots,options),program=capture.program;
   assert.deepEqual(program.getSemanticDiagnostics().map((d:any)=>({code:d.code,text:ts.flattenDiagnosticMessageText(d.messageText,' ')})),[]);
-  const source=program.getSourceFile(join(root,'main.ts')),callable=source.statements.find((node:any)=>ts.isFunctionDeclaration(node)&&node.name.text==='M');let owner:any;
+  const source=program.getSourceFile(join(root,'main.ts'));assert.ok(source);const callable=source.statements.find((node:any)=>ts.isFunctionDeclaration(node)&&node.name?.text==='M');let owner:any;
   if(callable){const visit=(node:any)=>{if(ts.isClassExpression(node)&&ts.getJSDocTags(node).length)owner=node;ts.forEachChild(node,visit);};visit(callable);}
   else owner=source.statements.find(ts.isClassDeclaration);
   const tag=ts.getJSDocTags(owner).find((node:any)=>node.tagName.text==='fires');
@@ -60,7 +60,7 @@ test('captured event import refuses a private unexported target',async()=>fixtur
  assert.throws(f.check,{name:'Error',message});
 }));
 test('constructor-only capture retains the old import-type refusal boundary',async()=>fixture(localFiles,f=>{
- const capture=createCapturedConstructorCompilerProgram(f.roots,options),source=capture.program.getSourceFile(join(f.root,'main.ts')),callable=source.statements.find(ts.isFunctionDeclaration);let owner:any;
+ const capture=createCapturedConstructorCompilerProgram(f.roots,options),source=capture.program.getSourceFile(join(f.root,'main.ts'));assert.ok(source);const callable=source.statements.find(ts.isFunctionDeclaration);let owner:any;
  const visit=(node:any)=>{if(ts.isClassExpression(node)&&ts.getJSDocTags(node).length)owner=node;ts.forEachChild(node,visit);};visit(callable);
  assert.equal(capture.annotationImportSymbol,undefined);assert.throws(()=>checkCapturedFactoryAnnotationScope(capture.program,callable,owner,ts.getJSDocTags(owner)[0]),/separate lexical/);
 }));

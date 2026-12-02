@@ -210,7 +210,7 @@ test('popup state and host-tree descriptions reach the native button', async ({ 
 
 test('alert dismissal exposes a cancelable tentative value and keeps author writes silent', async ({ page }) => {
   await page.evaluate(() => {
-    const alert = document.createElement('en-alert') as HTMLElement & { open: boolean; attempts: unknown[] };
+    const alert = document.createElement('en-alert') as unknown as HTMLElement & { open: boolean; attempts: unknown[] };
     alert.textContent = 'Your changes are saved.';
     alert.setAttribute('dismissible', '');
     alert.setAttribute('dismiss-label', 'Dismiss save notice');
@@ -242,7 +242,7 @@ test('alert dismissal exposes a cancelable tentative value and keeps author writ
 
 test('a synchronous application write supersedes alert default dismissal without a second event', async ({ page }) => {
   await page.evaluate(() => {
-    const alert = document.createElement('en-alert') as HTMLElement & { open: boolean; attempts: number };
+    const alert = document.createElement('en-alert') as unknown as HTMLElement & { open: boolean; attempts: number };
     alert.textContent = 'A collaborator is still editing.';
     alert.setAttribute('dismissible', '');
     alert.attempts = 0;

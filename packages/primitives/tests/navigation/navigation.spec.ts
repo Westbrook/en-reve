@@ -270,7 +270,8 @@ test('a full child theme resets navigation overrides while preserving measured g
   await expect(link).toHaveCSS('color', 'rgb(190, 20, 30)');
   await expect(nav).toHaveCSS('gap', '31px');
   const expected = await page.evaluate(async () => {
-    const { resolveTheme, emitThemeCSS } = await import('/packages/tokens/dist/index.js');
+    const tokensUrl: string = '/packages/tokens/dist/index.js';
+    const { resolveTheme, emitThemeCSS } = await import(tokensUrl);
     const theme = resolveTheme({ name: 'navigation-test', mode: 'dark', density: 'compact' });
     const style = document.createElement('style');
     style.textContent = emitThemeCSS(theme, { selector: '#primary' });

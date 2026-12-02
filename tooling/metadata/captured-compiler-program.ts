@@ -186,12 +186,12 @@ function syntaxLinks(node:any) {
     for(const comment of array)if(!children.includes(comment))children.push(comment);
   }
   for(const doc of ts.getJSDocCommentsAndTags(node))if(!children.includes(doc))children.push(doc);
-  const references=ts.isSourceFile(node)?['referencedFiles','typeReferenceDirectives','libReferenceDirectives','amdDependencies'].map(key=>{
+  const references=ts.isSourceFile(node)?(['referencedFiles','typeReferenceDirectives','libReferenceDirectives','amdDependencies'] as const).map(key=>{
     const array=node[key];return {key,array,items:array&&[...array],values:encoded(array)};
   }):[];
   return {children,arrays,references};
 }
-function syntaxInventory(sources:any[]) {
+function syntaxInventory(sources:readonly any[]) {
   const syntaxFlags=syntaxFlagMask();
   const seen=new Set<any>(),rows:any[]=[],stack=[...sources].reverse();
   while(stack.length) {
@@ -233,7 +233,7 @@ function createSyntaxLinkMatcher() {
     for(const doc of ts.getJSDocCommentsAndTags(node))if(!hasChild(doc)){child(doc);if(!unchanged)return false;}
     if(childIndex!==prior.children.length||arrayIndex!==prior.arrays.length)return false;
     if(ts.isSourceFile(node)) {
-      const keys=['referencedFiles','typeReferenceDirectives','libReferenceDirectives','amdDependencies'];
+      const keys=['referencedFiles','typeReferenceDirectives','libReferenceDirectives','amdDependencies'] as const;
       if(prior.references.length!==keys.length)return false;
       for(let i=0;i<keys.length;i++) {
         const key=keys[i],value=node[key],expected=prior.references[i];
@@ -250,8 +250,8 @@ function createSyntaxLinkMatcher() {
     return true;
   };
 }
-function assertSyntax(sources:any[],expected:ReturnType<typeof syntaxInventory>) {
-  const sameArray=(a:any[],b:any[])=>a.length===b.length&&a.every((value,i)=>value===b[i]);
+function assertSyntax(sources:readonly any[],expected:ReturnType<typeof syntaxInventory>) {
+  const sameArray=(a:readonly any[],b:readonly any[])=>a.length===b.length&&a.every((value,i)=>value===b[i]);
   const changed=()=>{throw new Error('Original compiler parsed structure changed');};
   if(!sameArray(sources,expected.sources))changed();
   const syntaxFlags=syntaxFlagMask();
@@ -417,7 +417,7 @@ function createCapture(rootNames:string[],compilerOptions:any,constructorImports
       throw new Error('Function probe requires one required explicitly typed parameter');
     if(!Array.isArray(typeArguments)||Object.getPrototypeOf(typeArguments)!==Array.prototype)
       throw new Error('Function probe arguments require a plain dense data array');
-    const descriptors=Object.getOwnPropertyDescriptors(typeArguments),keys=Reflect.ownKeys(descriptors);
+    const descriptors:Record<string,PropertyDescriptor>=Object.getOwnPropertyDescriptors(typeArguments),keys=Reflect.ownKeys(descriptors);
     const length=descriptors.length?.value;
     if(length!==parameters.length||keys.length!==length+1||keys.some(key=>typeof key!=='string')||
       Array.from({length},(_,index)=>String(index)).some(key=>!descriptors[key])||
@@ -428,7 +428,7 @@ function createCapture(rootNames:string[],compilerOptions:any,constructorImports
       throw new Error('Function probe requires every explicit checked type argument');
     for(const item of argumentsCopy) {
       const parsed=ts.createSourceFile('__argument.ts',`type __Argument = ${item};`,source.languageVersion,true);
-      if(parsed.parseDiagnostics.length||parsed.statements.length!==1||!ts.isTypeAliasDeclaration(parsed.statements[0]))
+      if((parsed as {parseDiagnostics?:unknown[]}).parseDiagnostics?.length||parsed.statements.length!==1||!ts.isTypeAliasDeclaration(parsed.statements[0]))
         throw new Error('Function probe argument must contain exactly one type expression');
     }
     return replayAppendedProbe(source,text,{callable,parameterText:parameter.getText(source),
@@ -447,24 +447,24 @@ function createCapture(rootNames:string[],compilerOptions:any,constructorImports
     const name='__cem_probe_'+digest(closureDigest+'\0'+source.fileName+'\0'+text+(signature?'\0'+encoded(signatureText):''));
     if([name,name+'_fn'].some(value=>checker.resolveName(value,source,ts.SymbolFlags.All,false)||source.text.includes(value)) || text.includes('__cem_probe_') || (signature&&encoded(signatureText).includes('__cem_probe_')))throw new Error('Type probe name collides with authored input');
     const syntax=ts.createSourceFile('__probe.ts',`type ${name} = ${text};`,source.languageVersion,true);
-    if(syntax.parseDiagnostics.length || syntax.statements.length!==1 || !ts.isTypeAliasDeclaration(syntax.statements[0]))throw new Error('Type probe must contain exactly one type expression');
+    if((syntax as {parseDiagnostics?:unknown[]}).parseDiagnostics?.length || syntax.statements.length!==1 || !ts.isTypeAliasDeclaration(syntax.statements[0]))throw new Error('Type probe must contain exactly one type expression');
     // A type declaration cannot continue a preceding expression. A prefixed
     // semicolon would instead consume an original ASI boundary and move it.
     const baseline=replayBaseline(),suffix=signature
       ? `\ndeclare function ${name}_fn${signature.typeParametersText}(${signature.parameterText}): ${text};\ntype ${name} = typeof ${name}_fn${signature.typeArguments.length?'<'+signature.typeArguments.join(', ')+'>':''};\n`
       : `\ntype ${name} = ${text};\n`;
     const appendedSyntax=ts.createSourceFile('__appended.ts',suffix,source.languageVersion,true);
-    if(appendedSyntax.parseDiagnostics.length||appendedSyntax.statements.length!==(signature?2:1))throw new Error('Function probe changed synthetic statement membership');
+    if((appendedSyntax as {parseDiagnostics?:unknown[]}).parseDiagnostics?.length||appendedSyntax.statements.length!==(signature?2:1))throw new Error('Function probe changed synthetic statement membership');
     const program=ts.createProgram({rootNames:[...roots],options:copy(options),host:host(true,{fileName:source.fileName,suffix})});
     const checkedDiagnostics=diagnostics(program),overlaySource=program.getSourceFile(source.fileName),overlayChecker=program.getTypeChecker();
     if(!overlaySource || overlaySource.text!==source.text+suffix || overlaySource.statements.length!==source.statements.length+(signature?2:1) ||
       source.statements.some((prior:any,i:number)=>{const next=overlaySource.statements[i];return next.kind!==prior.kind || next.getStart(overlaySource)!==prior.getStart(source) || next.end!==prior.end || next.getText(overlaySource)!==prior.getText(source);}))throw new Error('Type probe changed its insertion boundary');
     const alias=overlaySource.statements.at(-1);
-    if(!ts.isTypeAliasDeclaration(alias) || alias.name.text!==name || alias.modifiers?.length || alias.typeParameters?.length || alias.getStart(overlaySource)<source.text.length)throw new Error('Type probe has unexpected synthetic membership');
+    if(!alias || !ts.isTypeAliasDeclaration(alias) || alias.name.text!==name || alias.modifiers?.length || alias.typeParameters?.length || alias.getStart(overlaySource)<source.text.length)throw new Error('Type probe has unexpected synthetic membership');
     let functionProbe:any;
     if(signature) {
       const declaration=overlaySource.statements.at(-2);
-      if(!ts.isFunctionDeclaration(declaration)||declaration.name?.text!==name+'_fn'||declaration.body||
+      if(!declaration || !ts.isFunctionDeclaration(declaration)||declaration.name?.text!==name+'_fn'||declaration.body||
         declaration.modifiers?.length!==1||declaration.modifiers[0].kind!==ts.SyntaxKind.DeclareKeyword||
         declaration.parameters.length!==1||declaration.parameters[0].getText(overlaySource)!==signature.parameterText||
         (declaration.typeParameters??[]).map((item:any)=>item.getText(overlaySource)).join(', ')!==(signature.callable.typeParameters??[]).map((item:any)=>item.getText(source)).join(', ')||
@@ -546,7 +546,7 @@ function createCapture(rootNames:string[],compilerOptions:any,constructorImports
     function mapOriginalSymbols(symbols:any) {
       if(guardReady)assertUnchanged();
       if(!Array.isArray(symbols)||Object.getPrototypeOf(symbols)!==Array.prototype)throw new Error('Probe symbol batch requires a plain dense data array');
-      const descriptors=Object.getOwnPropertyDescriptors(symbols),length=descriptors.length?.value,keys=Reflect.ownKeys(descriptors);
+      const descriptors:Record<string,PropertyDescriptor>=Object.getOwnPropertyDescriptors(symbols),length=descriptors.length?.value,keys=Reflect.ownKeys(descriptors);
       if(!Number.isSafeInteger(length)||length<0||length>4096||keys.length!==length+1||keys.some(key=>typeof key!=='string')||
         keys.some(key=>!Object.hasOwn(descriptors[key as string],'value')||(key!=='length'&&!descriptors[key as string].enumerable))||
         Array.from({length},(_,index)=>String(index)).some(key=>!descriptors[key]))throw new Error('Probe symbol batch requires a plain dense data array');
@@ -562,7 +562,8 @@ function createCapture(rootNames:string[],compilerOptions:any,constructorImports
     const exportRows:any[]=[];
     for(const file of program.getSourceFiles()) {
       if(!ts.isExternalModule(file))continue;
-      const module=overlayChecker.getSymbolAtLocation(file),prior=checker.getSymbolAtLocation(original.getSourceFile(file.fileName));
+      const originalFile=original.getSourceFile(file.fileName);
+      const module=overlayChecker.getSymbolAtLocation(file),prior=originalFile&&checker.getSymbolAtLocation(originalFile);
       if(!module || !prior)throw new Error('Type probe module has no exact export owner');
       const currentExports=overlayChecker.getExportsOfModule(module),originalExports=checker.getExportsOfModule(prior);
       if(currentExports.length!==originalExports.length)throw new Error('Type probe changed module exports');
@@ -609,8 +610,8 @@ function createCapture(rootNames:string[],compilerOptions:any,constructorImports
     if(source.checkJsDirective?.enabled===false||source.commentDirectives?.length)throw new Error('Scoped probe refuses original suppression directives');
     let name='__CemScoped_'+digest(source.text+text).slice(0,20),counter=0;
     while(source.text.includes(name)){name='__CemScoped_'+digest(source.text+text+String(++counter)).slice(0,20);}
-    const insertion=`\ntype ${name} = ${text};\n`,syntax=ts.createSourceFile('__scope.ts',insertion,source.languageVersion,true);
-    if(syntax.parseDiagnostics.length||syntax.statements.length!==1||!ts.isTypeAliasDeclaration(syntax.statements[0])||
+    const insertion=`\ntype ${name} = ${text};\n`,syntax=ts.createSourceFile('__scope.ts',insertion,source.languageVersion,true) as ts.SourceFile & {parseDiagnostics?:unknown[];commentDirectives?:unknown[];checkJsDirective?:{enabled?:boolean}};
+    if(syntax.parseDiagnostics?.length||syntax.statements.length!==1||!ts.isTypeAliasDeclaration(syntax.statements[0])||
       syntax.statements[0].name.text!==name||syntax.statements[0].typeParameters?.length||syntax.statements[0].modifiers?.length||
       syntax.commentDirectives?.length||syntax.checkJsDirective?.enabled===false)throw new Error('Scoped probe must contain exactly one unsuppressed type expression');
     const offset=callable.body.getStart(source)+1,expectedText=source.text.slice(0,offset)+insertion+source.text.slice(offset);
@@ -681,7 +682,7 @@ function createCapture(rootNames:string[],compilerOptions:any,constructorImports
     function mapOriginalSymbols(symbols:any) {
       if(guardReady)assertUnchanged();
       if(!Array.isArray(symbols)||Object.getPrototypeOf(symbols)!==Array.prototype)throw new Error('Probe symbol batch requires a plain dense data array');
-      const descriptors=Object.getOwnPropertyDescriptors(symbols),length=descriptors.length?.value,keys=Reflect.ownKeys(descriptors);
+      const descriptors:Record<string,PropertyDescriptor>=Object.getOwnPropertyDescriptors(symbols),length=descriptors.length?.value,keys=Reflect.ownKeys(descriptors);
       if(!Number.isSafeInteger(length)||length<0||length>4096||keys.length!==length+1||keys.some(key=>typeof key!=='string')||
         keys.some(key=>!Object.hasOwn(descriptors[key as string],'value')||(key!=='length'&&!descriptors[key as string].enumerable))||
         Array.from({length},(_,index)=>String(index)).some(key=>!descriptors[key]))throw new Error('Probe symbol batch requires a plain dense data array');
@@ -700,7 +701,8 @@ function createCapture(rootNames:string[],compilerOptions:any,constructorImports
       return forward.get(node);
     }
     for(const file of program.getSourceFiles())if(ts.isExternalModule(file)) {
-      const module=overlayChecker.getSymbolAtLocation(file),prior=checker.getSymbolAtLocation(original.getSourceFile(file.fileName));
+      const originalFile=original.getSourceFile(file.fileName);
+      const module=overlayChecker.getSymbolAtLocation(file),prior=originalFile&&checker.getSymbolAtLocation(originalFile);
       if(!module||!prior)throw new Error('Scoped probe module has no exact original owner');
       const exports=overlayChecker.getExportsOfModule(module),expected=checker.getExportsOfModule(prior);
       if(exports.length!==expected.length||exports.some((symbol:any)=>!expected.some((prior:any)=>prior===mapOriginalSymbol(symbol)&&prior.name===symbol.name)))
@@ -721,9 +723,10 @@ function createCapture(rootNames:string[],compilerOptions:any,constructorImports
       typeSemanticsChecked:true,annotationSemanticsQualified:false});
   }
   const checker=original.getTypeChecker();
+  const annotationSymbol=imported?.annotationSymbol,annotationReference=imported?.annotationReference,printedReference=imported?.printedReference;
   const capability=Object.freeze({program:original,assertOriginal,revalidate,replayBaseline,replayTypeProbe,replayFunctionReturnProbe,replayScopedTypeProbe,canonicalFileName,receipt:closure,closureDigest,
     ...(imported?{constructorImport:(symbol:any,scope:any)=>{assertOriginal();return imported.reference(symbol,scope);},constructorImportSymbol:(specifier:string,name:string,scope:any)=>{assertOriginal();return imported.symbol(specifier,name,scope);}}:{}),
-    ...(imported?.annotationSymbol?{annotationImportSymbol:(specifier:string,name:string,scope:any)=>{assertOriginal();return imported.annotationSymbol(specifier,name,scope);},annotationImportReference:(symbol:any,scope:any)=>{assertOriginal();return imported.annotationReference(symbol,scope);},eventPrintedImportReference:(specifier:string,name:string,scope:any)=>{assertOriginal();return imported.printedReference(specifier,name,scope);}}:{}),
+    ...(annotationSymbol&&annotationReference&&printedReference?{annotationImportSymbol:(specifier:string,name:string,scope:any)=>{assertOriginal();return annotationSymbol(specifier,name,scope);},annotationImportReference:(symbol:any,scope:any)=>{assertOriginal();return annotationReference(symbol,scope);},eventPrintedImportReference:(specifier:string,name:string,scope:any)=>{assertOriginal();return printedReference(specifier,name,scope);}}:{}),
     ...(dispatchPolicy?{dispatchHelperPolicy:(source:any)=>{assertOriginal();return frozen(copy(dispatchPolicy.policy(source)));}}:{}),
     scope:'captured explicit host inputs, baseline replay and module type probes; no public annotation admission',annotationSemanticsQualified:false});
   capabilities.set(original,capability);

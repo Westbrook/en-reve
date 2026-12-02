@@ -290,7 +290,7 @@ test('live demo keeps selection and nested hierarchy across inspired themes and 
 	await expect(host).toHaveJSProperty('value', 'asset-01-001');
 	if (info.project.name === 'chromium') await demo.screenshot({ path: info.outputPath('data-tree-desktop.png') });
 	await page.setViewportSize({ width: 390, height: 844 });
-	await page.locator('html').evaluate(element => element.dir = 'rtl');
+	await page.locator('html').evaluate((element: HTMLElement) => element.dir = 'rtl');
 	for (const theme of ['spectrum-inspired', 'fluent-inspired', 'astryx-inspired', 'shadcn-inspired', 'holotable-inspired']) {
 		await page.getByRole('combobox', { name: 'Inspired theme', exact: true }).selectOption(theme);
 		await expect(page.getByRole('status', { name: 'Theme result' })).toContainText('applied');

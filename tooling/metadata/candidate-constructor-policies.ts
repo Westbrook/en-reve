@@ -13,7 +13,7 @@ export function constructorOriginPolicies(node: any, litOwned: boolean) {
     if ((ts.isStringLiteral(name) ? spelling.slice(1, -1) : spelling) !== name.text) return undefined;
     return name.text;
   };
-  const dynamic = () => {throw new Error('Dynamic reactive policies require an occurrence adapter');};
+  function dynamic(): never {throw new Error('Dynamic reactive policies require an occurrence adapter');}
   const ownMembers = [...node.members];
   for (const member of node.members) if (ts.isConstructorDeclaration(member) && member.body) {
     ownMembers.push(...member.parameters.filter((p: any) => ts.isParameterPropertyDeclaration(p, member)));

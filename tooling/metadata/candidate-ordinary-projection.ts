@@ -118,7 +118,7 @@ export function assertOrdinaryProjection(packet: any, program: any, sources: rea
     || !same(owner.sources, sources) || !same(owner.roots, roots)) throw new Error('Ordinary projection belongs to different extraction inputs');
   owner.assertSyntax();
   const current = constructorCohort(program, owner.sources, owner.sourcePath);
-  if (['roots', 'ordinary', 'support', 'factories'].some(key => !same(current[key], owner.cohort[key]))) throw new Error('Ordinary projection declaration cohort changed');
+  if ((['roots', 'ordinary', 'support', 'factories'] as const).some(key => !same(current[key], owner.cohort[key]))) throw new Error('Ordinary projection declaration cohort changed');
   for (const source of owner.sources) {
     if (program.getSourceFile(source.fileName) !== source || source.text !== owner.sourceSnapshots.get(source)) {
       throw new Error('Ordinary projection source identity changed');

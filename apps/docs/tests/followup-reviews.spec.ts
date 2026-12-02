@@ -94,7 +94,7 @@ test('select-chevron: shared icon sizing preserves native selection and appearan
 		expect(await iconStyle()).toMatchObject({ color: 'rgb(99, 44, 144)', background: 'rgb(99, 44, 144)' });
 		await page.emulateMedia({ forcedColors: 'active' });
 		// Remove the consumer override before checking library system-color paint.
-		await customStyle.evaluate(node => node.remove());
+		await customStyle.evaluate(node => (node as Element).remove());
 		const systemColors = await page.evaluate(() => {
 			const probe = document.createElement('span'); document.body.append(probe);
 			probe.style.color = 'ButtonText'; const enabled = getComputedStyle(probe).color;

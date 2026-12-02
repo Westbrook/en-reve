@@ -347,7 +347,7 @@ test.describe('vertical orientation', () => {
   for (const direction of ['ltr', 'rtl'] as const) {
     test(`native vertical keyboard, naming and exact entry work in ${direction}`, async ({ page, browserName }) => {
       await mount(page, 'orientation="vertical" editable description="Choose the layer opacity."');
-      await page.locator('#slider').evaluate((element, direction) => {
+      await page.locator('#slider').evaluate((element: HTMLElement, direction) => {
         element.dir = direction;
         element.innerHTML = '<span slot="label">Layer opacity</span>';
       }, direction);
@@ -375,7 +375,7 @@ test.describe('vertical orientation', () => {
 
     test(`vertical pointer proposals, cancellation, disability and reset work in ${direction}`, async ({ page }) => {
       await mount(page, 'orientation="vertical" editable show-value');
-      await page.locator('#slider').evaluate((element, direction) => { element.dir = direction; }, direction);
+      await page.locator('#slider').evaluate((element: HTMLElement, direction) => { element.dir = direction; }, direction);
       const slider = page.getByRole('slider'), editor = page.getByRole('spinbutton');
       const box = (await slider.boundingBox())!;
       expect(box.height).toBeGreaterThan(box.width * 2);
@@ -491,7 +491,7 @@ test.describe('vertical touch interaction', () => {
   for (const direction of ['ltr', 'rtl'] as const) {
     test(`touch maps top to higher values and exact entry remains usable in ${direction}`, async ({ page }) => {
       await mount(page, 'orientation="vertical" editable');
-      await page.locator('#slider').evaluate((element, direction) => { element.dir = direction; }, direction);
+      await page.locator('#slider').evaluate((element: HTMLElement, direction) => { element.dir = direction; }, direction);
       const slider = page.getByRole('slider'), editor = page.getByRole('spinbutton');
       const box = (await slider.boundingBox())!;
       await slider.tap({ position: { x: box.width / 2, y: box.height * 0.15 } });

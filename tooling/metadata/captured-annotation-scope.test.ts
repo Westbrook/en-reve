@@ -13,6 +13,7 @@ async function fixture(files:Record<string,string>,run:(f:any)=>unknown) {
   try {
     for(const [name,text] of Object.entries(files)){const path=join(root,name);await mkdir(dirname(path),{recursive:true});await writeFile(path,text);}
     const file=join(root,'main.ts'),capture=createCapturedCompilerProgram([file],options),program=capture.program,source=program.getSourceFile(file);
+    assert.ok(source);
     const owner=source.statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name?.text==='Leaf');
     const tags=owner?ts.getJSDocTags(owner):[];
     await run({root,file,capture,program,source,owner,tags,check:(tag=tags[0])=>checkCapturedAnnotationScope(program,owner,tag)});

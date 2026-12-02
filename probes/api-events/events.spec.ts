@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import type {} from '@en-reve/elements';
 
 test.beforeEach(async ({page}) => {
  await page.goto('/probes/api-events/fixture.html');
@@ -136,8 +137,8 @@ for(const tag of ['en-navigation-group','en-navigation'] as const)test(`${tag} s
  await page.evaluate(async tag=>{
   const host=document.createElement(tag);host.id='disclosure';if(tag==='en-navigation')(host as any).collapseAt='10000px';host.innerHTML='<a href="#target">Link</a>';document.body.append(host);await host.updateComplete;await host.updateComplete;
   (window as any).events=[];
-  host.addEventListener('en-change',e=>{(window as any).events.push(['proposal',host.open,e.detail.reason]);e.preventDefault();},{once:true});
-  host.addEventListener('en-toggle',e=>(window as any).events.push(['terminal',e.detail.open,e.cancelable]));
+  host.addEventListener('en-change',(e:Event)=>{(window as any).events.push(['proposal',host.open,(e as CustomEvent).detail.reason]);e.preventDefault();},{once:true});
+  host.addEventListener('en-toggle',(e:Event)=>(window as any).events.push(['terminal',(e as CustomEvent).detail.open,e.cancelable]));
  },tag);
  await page.locator('#disclosure').locator('summary').click();
  await expect(page.locator('#disclosure')).toHaveJSProperty('open',false);

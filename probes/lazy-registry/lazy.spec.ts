@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import {AxeBuilder} from '@axe-core/playwright';
 async function boot(page:any,url='/lazy.html') {
  const errors:string[]=[];page.on('pageerror',(e:Error)=>errors.push(e.message));
  await page.goto(url);await page.waitForFunction(()=>!!(window as any).fixture);

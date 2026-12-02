@@ -44,7 +44,7 @@ test('reparented consumer clears its old provider and stale callbacks', async ({
   const result=await page.evaluate(async()=>{
     const a=(window as any).api;const key=a.createContext('test-lifecycle');let saved:any;let releases=0;
     class Consumer extends a.LitElement {context=new a.ScopedContext(this,key);}
-    customElements.define('test-consumer',Consumer);
+    customElements.define('test-consumer',Consumer as unknown as CustomElementConstructor);
     const first=document.createElement('test-scope');const second=document.createElement('test-scope');document.querySelector('main')!.append(first,second);
     first.addEventListener('context-request',(event:any)=>{if(event.context!==key)return;event.stopImmediatePropagation();saved=event.callback;event.callback('first',()=>releases++);});
     const consumer:any=document.createElement('test-consumer');first.append(consumer);await consumer.updateComplete;
@@ -165,7 +165,7 @@ test('provider immediately stops a fulfilled request and interoperates with Lit 
     new a.ProtocolProvider(scope,{context:key,initialValue:'provided'});
     scope.addEventListener('context-request',()=>extraCalls++);
     class Consumer extends a.LitElement {consumer=new a.ContextConsumer(this,{context:key,subscribe:true});}
-    customElements.define('test-lit-consumer',Consumer);const child:any=document.createElement('test-lit-consumer');scope.append(child);document.querySelector('main')!.append(scope);await child.updateComplete;
+    customElements.define('test-lit-consumer',Consumer as unknown as CustomElementConstructor);const child:any=document.createElement('test-lit-consumer');scope.append(child);document.querySelector('main')!.append(scope);await child.updateComplete;
     return {value:child.consumer.value,extraCalls};
   })).toEqual({value:'provided',extraCalls:0});
 });

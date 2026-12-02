@@ -58,7 +58,7 @@ export function constructorContractComposition(program: any, sources: any[], ext
     const reactive = policy.reactive.get(row.name);
     if (!assignment && !reactive) return undefined;
     if (assignment && row.default !== assignment.right.getText()) throw new Error('Constructor default does not match its direct assignment');
-    const symbols = assignment ? checker.getSymbolAtLocation(assignment.left.name)?.declarations : undefined;
+    const symbols = assignment && ts.isPropertyAccessExpression(assignment.left) ? checker.getSymbolAtLocation(assignment.left.name)?.declarations : undefined;
     if (assignment && !symbols?.length) throw new Error('Constructor default has no bound property');
     return Object.freeze({origin, assignment, reactive, declarations: symbols && Object.freeze([...symbols])});
   }
@@ -151,7 +151,7 @@ export function constructorContractComposition(program: any, sources: any[], ext
             contributions = [...previous.contributions, inheritedLink];
           }
           if (facet === 'members' && row.kind === 'field' && previous?.metadata.kind === 'field' && row.default === undefined) {
-            const declared = origin.node.members.find((node: any) => ts.isPropertyDeclaration(node) && node.name?.text === row.name &&
+            const declared = origin.node.members.find((node: any) => ts.isPropertyDeclaration(node) && 'text' in node.name && node.name.text === row.name &&
               Boolean(ts.getCombinedModifierFlags(node) & ts.ModifierFlags.Static) === Boolean(row.static) &&
               node.modifiers?.some((modifier: any) => modifier.kind === ts.SyntaxKind.DeclareKeyword) && !node.initializer);
             if (declared && previous.metadata.default !== undefined) {
@@ -221,7 +221,7 @@ export function constructorContractComposition(program: any, sources: any[], ext
     }
     const facets: any = {};
     for (const facet of constructorFacets) facets[facet] = Object.freeze([...state.get(facet)!.values()].map(record => {
-      let semanticMember;
+      let semanticMember: any;
       if (facet === 'members' && record.metadata.name.startsWith('#')) {
         if (record.metadata.privacy !== 'private') throw new Error('Private identifier lost its privacy contract');
         // Private identifiers have compiler-internal symbol keys and cannot be

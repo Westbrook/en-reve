@@ -219,7 +219,7 @@ function checkFactoryDispatch(program:any,callable:any,owner:any,tag:any,helperS
         if(platform||named) {
           if(!platformDispatchSymbol(symbol)||!ts.isPropertyAccessExpression(node)||!ts.isCallExpression(node.parent)||node.parent.expression!==node)
             throw new Error('Direct dispatch aliases, overrides or escapes require a flow adapter');
-          let receiver=node.expression;while(ts.isParenthesizedExpression(receiver))receiver=receiver.expression;
+          let receiver:ts.Expression=node.expression;while(ts.isParenthesizedExpression(receiver))receiver=receiver.expression;
           if(receiver.kind!==ts.SyntaxKind.ThisKeyword)throw new Error('Direct dispatch requires exact owned this');
         }
         if(!helper&&helperNames.includes(symbol?.name))throw new Error('Dispatch helper call has no exact authorized source binding');
@@ -278,7 +278,7 @@ function checkFactoryDispatch(program:any,callable:any,owner:any,tag:any,helperS
         let receiver=target;while(receiver&&ts.isParenthesizedExpression(receiver))receiver=receiver.expression;
         if(!receiver||receiver.kind!==ts.SyntaxKind.ThisKeyword)throw new Error('Factory dispatch requires direct owned this');
         for(let parent=node.parent;parent&&parent!==overlayOwner;parent=parent.parent)
-          if(parent.parent===overlayOwner&&ts.getCombinedModifierFlags(parent)&ts.ModifierFlags.Static)throw new Error('Factory dispatch requires an instance receiver');
+          if(parent.parent===overlayOwner&&ts.getCombinedModifierFlags(parent as ts.Declaration)&ts.ModifierFlags.Static)throw new Error('Factory dispatch requires an instance receiver');
         const optionFields=options?plainFields(options,'Dispatch options'):new Map<string,any>();
         let emitted=family==='dispatchChange'?'en-change':family==='dispatchAction'?'en-action':'en-input';
         if(family==='dispatchNotification') {

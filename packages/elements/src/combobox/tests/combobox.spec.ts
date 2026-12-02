@@ -361,7 +361,7 @@ test('pointer activation inside an application-owned closed shadow root is not m
 		const mount = document.createElement('div'); mount.id = 'closed-mount';
 		document.querySelector('main')!.prepend(mount);
 		const root = mount.attachShadow({ mode: 'closed' });
-		const field = document.createElement('en-combobox') as HTMLElement & { value: string; items: unknown[]; updateComplete: Promise<boolean> };
+		const field = document.createElement('en-combobox') as HTMLElement & { value: string; items: readonly unknown[]; updateComplete: Promise<boolean> };
 		field.setAttribute('label', 'Closed-root asset'); field.value = 'forest';
 		field.items = (window as any).comboboxFixture.options;
 		root.append(field); await field.updateComplete;

@@ -26,7 +26,7 @@ test('captured serialization binds an imported module event to the exact mixed c
 test('captured serialization keeps module source visibility checks even when a factory shadows the event',async()=>{
  const source=code.replace('export class Base {id=1;}','type Hidden=string;\n/** @fires {CustomEvent<Hidden>} changed */\nexport class Base {id=1;}');
  await fixture({'main.ts':source},f=>{
-  const owner=f.sources[0].statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name.text==='Base');assert.equal(ts.getJSDocTags(owner).filter((tag:any)=>tag.tagName.text==='fires').length,1);
+  const owner=f.sources[0].statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name?.text==='Base');assert.equal(ts.getJSDocTags(owner).filter((tag:any)=>tag.tagName.text==='fires').length,1);
   assert.throws(f.serialize,/unexported type/);
  });
 });

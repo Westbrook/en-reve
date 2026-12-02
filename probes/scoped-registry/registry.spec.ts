@@ -124,7 +124,7 @@ test('ignored import options use the qualified detached-document bridge', async 
     let registry: CustomElementRegistry;
     try {registry=new CustomElementRegistry();} catch {return 'unsupported';}
     const original=Document.prototype.importNode;
-    Document.prototype.importNode=function(node: any, options: any) {return original.call(this,node,typeof options === 'object' ? true : options);};
+    Document.prototype.importNode=(function(this: Document, node: any, options: any) {return original.call(this,node,typeof options === 'object' ? true : options);}) as typeof original;
     try {
       const scope=createElementScope({document,registry});
       class Child extends HTMLElement {}

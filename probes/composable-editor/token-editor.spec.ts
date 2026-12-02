@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import {AxeBuilder} from '@axe-core/playwright';
 async function fill(page:any,text:string){const field=page.getByRole('textbox',{name:'Draft'});await field.click();await field.press('ControlOrMeta+a');await field.press('Backspace');if(text)await field.pressSequentially(text);}
 test.beforeEach(async({page})=>{await page.goto('/probes/composable-editor/token-editor.html');await page.waitForFunction(()=>(window as any).ready);});
 test('typed reference opens suggestions; inserts atom; undo and redo cover typing and insertion',async({page})=>{

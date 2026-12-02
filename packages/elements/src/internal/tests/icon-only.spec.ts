@@ -78,7 +78,7 @@ for (const coarse of [false, true]) test.describe(coarse ? 'coarse icon action' 
         if (size === 'medium') expect(measured.height).toBe(medium);
         if (size === 'large') large = measured.height;
         if (size === 'inherit') expect(measured.height).toBe(large);
-        measurements.push({ density, size, ...measured });
+        measurements.push({ density, ...measured });
       }
     }
     await expect(page.locator('#text-reference [part="control"]')).toHaveCSS('padding-left', '48px');

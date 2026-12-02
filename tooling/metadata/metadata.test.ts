@@ -132,7 +132,7 @@ test('inferred import types retain source-relative meaning across relocated sour
         const visit = (node: any) => {
           if (ts.isImportTypeNode(node)) {
             const symbol = checker.getTypeFromTypeNode(node).getSymbol();assert(symbol);
-            const declarations = symbol.declarations;assert.equal(declarations.length, 1);
+            const declarations = symbol.declarations;assert.ok(declarations);assert.equal(declarations.length, 1);
             const owner = declarations[0].getSourceFile();assert.equal(program.getSourceFile(owner.fileName), owner);
             resolved.push(owner.fileName);
           }
@@ -247,6 +247,7 @@ test('painted controls inherit medium-default size metadata while selection desc
     assert.equal(element.matchesBaseDefault, true, element.tagName);
   }
   const alias = result.receipt.literalTypeAliases.find((alias: any) => alias.name === 'ElementSize' && alias.module === size.source);
+  assert.ok(alias);
   assert.deepEqual(alias.values, ['inherit', 'small', 'medium', 'large']);
   assert.equal(alias.exported, true);
   const labels = result.receipt.coverage.sharedContracts.namedLabelSlotTags;

@@ -1,28 +1,34 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+
+type ProbeWindow = Window & {
+  probe: any;
+  savedInput: HTMLInputElement | null;
+  hydrateProbe: () => Promise<void>;
+};
 
 test.beforeEach(async ({ browser }, info) => {
   info.annotations.push({ type: 'browser-version', description: browser.version() });
 });
-async function ready(page) { await page.goto('/'); await expect(page.locator('body')).toHaveAttribute('data-ready', 'true'); }
+async function ready(page: Page) { await page.goto('/'); await expect(page.locator('body')).toHaveAttribute('data-ready', 'true'); }
 
 test('signal snapshot is synchronous; disconnected reaction is disposed and reconnect subscribes once', async ({ page }) => {
   await ready(page);
   const output = page.getByLabel('Lifecycle count');
   await expect(output).toHaveText('3');
-  expect(await page.evaluate(() => window.probe.syncSnapshot)).toEqual({ count: 7, doubled: 14 });
+  expect(await page.evaluate(() => (window as unknown as ProbeWindow).probe.syncSnapshot)).toEqual({ count: 7, doubled: 14 });
   await page.evaluate(async () => {
-    const { lifecycle } = window.probe;
+    const { lifecycle } = (window as unknown as ProbeWindow).probe;
     lifecycle.model.count.set(4);
     lifecycle.remove(); // Also cancels an already queued reaction callback.
     await Promise.resolve(); await Promise.resolve();
     lifecycle.model.count.set(9);
   });
-  expect(await page.evaluate(() => window.probe.lifecycle.callbacks)).toBe(0);
-  await page.evaluate(() => window.probe.lifecycleSection.append(window.probe.lifecycle));
+  expect(await page.evaluate(() => (window as unknown as ProbeWindow).probe.lifecycle.callbacks)).toBe(0);
+  await page.evaluate(() => (window as unknown as ProbeWindow).probe.lifecycleSection.append((window as unknown as ProbeWindow).probe.lifecycle));
   await expect(output).toHaveText('9');
-  await page.evaluate(() => window.probe.lifecycle.model.count.set(10));
+  await page.evaluate(() => (window as unknown as ProbeWindow).probe.lifecycle.model.count.set(10));
   await expect(output).toHaveText('10');
-  expect(await page.evaluate(() => window.probe.lifecycle.callbacks)).toBe(1);
+  expect(await page.evaluate(() => (window as unknown as ProbeWindow).probe.lifecycle.callbacks)).toBe(1);
 });
 
 test('slotted native form control retains name, description, validation, submission and reset', async ({ page }) => {
@@ -63,7 +69,7 @@ test('FACE form association does not transfer an external label to inner native 
 
 test('native scoped registries keep identical tags and nested Lit render trees independent', async ({ page }, info) => {
   await ready(page);
-  const capability = await page.evaluate(() => window.probe.scoped);
+  const capability = await page.evaluate(() => (window as unknown as ProbeWindow).probe.scoped);
   info.annotations.push({ type: 'scoped-capability', description: JSON.stringify(capability) });
   test.skip(!capability.available, `Native scoped path unavailable at ${capability.stage}: ${capability.error}`);
   expect(capability.supported, capability.error).toBe(true);
@@ -124,14 +130,15 @@ test('ordinary SSR renders request-local snapshots and hydrates existing nodes, 
   await draft.press('ArrowLeft');
   const selectionBefore = await draft.evaluate((node: HTMLInputElement) => [node.selectionStart, node.selectionEnd]);
   await page.evaluate(async () => {
-    window.savedInput = document.querySelector('en-probe-ssr').shadowRoot.querySelector('input');
-    await window.hydrateProbe();
+    const win = window as unknown as ProbeWindow;
+    win.savedInput = document.querySelector('en-probe-ssr')!.shadowRoot!.querySelector('input');
+    await win.hydrateProbe();
   });
   await expect(page.locator('body')).toHaveAttribute('data-hydrated', 'true');
   await expect(draft).toHaveValue('edited before hydration');
   await expect(draft).toBeFocused();
   expect(await draft.evaluate((node: HTMLInputElement) => [node.selectionStart, node.selectionEnd])).toEqual(selectionBefore);
-  expect(await page.evaluate(() => window.savedInput === document.querySelector('en-probe-ssr').shadowRoot.querySelector('input'))).toBe(true);
+  expect(await page.evaluate(() => (window as unknown as ProbeWindow).savedInput === document.querySelector('en-probe-ssr')!.shadowRoot!.querySelector('input'))).toBe(true);
   await page.getByRole('button', { name: 'Increment' }).click();
   await expect(output).toHaveText('8');
   await expect(other.getByLabel('Count')).toHaveText('23');

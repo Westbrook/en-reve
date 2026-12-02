@@ -161,8 +161,12 @@ function checkScope(program:any,owner:any,tag:any,mode:'module'|'nested'|'occurr
     if(ts.isImportTypeNode(node)&&(node.attributes||!ts.isLiteralTypeNode(node.argument)||!ts.isStringLiteral(node.argument.literal)||!node.qualifier||!ts.isIdentifier(node.qualifier)))throw new Error('Event import syntax requires a qualified literal source adapter');
     ts.forEachChild(node,supportedSyntax);
   }
+  const importParts=(node:any)=>{
+    if(!ts.isLiteralTypeNode(node.argument)||!ts.isStringLiteral(node.argument.literal)||!node.qualifier||!ts.isIdentifier(node.qualifier))throw new Error('Event import syntax requires a qualified literal source adapter');
+    return {specifier:node.argument.literal.text,name:node.qualifier.text,qualifier:node.qualifier};
+  };
   const binding=tagBinding(),syntax=ts.createSourceFile('__annotation_scope.ts',`type __Scope = ${binding.text};`,source.languageVersion,true);
-  if(syntax.parseDiagnostics.length || syntax.statements.length!==1 || !ts.isTypeAliasDeclaration(syntax.statements[0]))
+  if((syntax as {parseDiagnostics?: unknown[]}).parseDiagnostics?.length || syntax.statements.length!==1 || !ts.isTypeAliasDeclaration(syntax.statements[0]))
     throw new Error('Annotation must contain exactly one type expression');
   supportedSyntax(syntax.statements[0].type);
   const probe=occurrence?capture.replayFunctionReturnProbe(occurrence.factory.callable,binding.text,occurrence.argumentTexts)
@@ -202,8 +206,9 @@ function checkScope(program:any,owner:any,tag:any,mode:'module'|'nested'|'occurr
       }
       if(ts.isImportTypeNode(authored)) {
         supportedSyntax(authored);supportedSyntax(copied);
-        const symbol=capture.annotationImportSymbol?.(authored.argument.literal.text,authored.qualifier.text,source),overlay=overlayChecker.getSymbolAtLocation(copied.qualifier);
-        if(!symbol||unalias(checker,checker.getSymbolAtLocation(authored.qualifier))!==symbol||!overlay)throw new Error('Copied signature import has no original captured symbol');
+        const parts=importParts(authored);
+        const symbol=capture.annotationImportSymbol?.(parts.specifier,parts.name,source),overlay=overlayChecker.getSymbolAtLocation(copied.qualifier);
+        if(!symbol||unalias(checker,checker.getSymbolAtLocation(parts.qualifier))!==symbol||!overlay)throw new Error('Copied signature import has no original captured symbol');
         symbolCorrespondence.push({overlay:unalias(overlayChecker,overlay),original:symbol});
       }
       const left:any[]=[],right:any[]=[];ts.forEachChild(authored,(node:any)=>{left.push(node);});ts.forEachChild(copied,(node:any)=>{right.push(node);});
@@ -243,7 +248,7 @@ function checkScope(program:any,owner:any,tag:any,mode:'module'|'nested'|'occurr
     } else throw new Error('Unsupported annotation name syntax');
     const overlay=overlayChecker.getSymbolAtLocation(name),originalTarget=unalias(checker,original),overlayTarget=unalias(overlayChecker,overlay);
     if(copiedBinders.has(original)) {
-      if(overlay!==copiedBinders.get(original)||originalTarget!==original||overlayTarget!==overlay||!(original.flags&meaning))
+      if(!ts.isIdentifier(name)||overlay!==copiedBinders.get(original)||originalTarget!==original||overlayTarget!==overlay||!(original.flags&meaning))
         throw new Error('Annotation has different authored and copied factory binders');
       referenceChecks.push(()=>{
         if(checker.resolveName(name.text,owner,meaning|ts.SymbolFlags.Alias,false)!==original||overlayChecker.getSymbolAtLocation(name)!==overlay)
@@ -274,12 +279,12 @@ function checkScope(program:any,owner:any,tag:any,mode:'module'|'nested'|'occurr
   }
   function visit(node:any) {
     if(ts.isImportTypeNode(node)) {
-      const specifier=node.argument.literal.text,name=node.qualifier.text,meaning=node.isTypeOf?ts.SymbolFlags.Value:ts.SymbolFlags.Type;
-      const original=capture.annotationImportSymbol?.(specifier,name,source),overlay=unalias(overlayChecker,overlayChecker.getSymbolAtLocation(node.qualifier));
+      const {specifier,name,qualifier}=importParts(node),meaning=node.isTypeOf?ts.SymbolFlags.Value:ts.SymbolFlags.Type;
+      const original=capture.annotationImportSymbol?.(specifier,name,source),overlay=unalias(overlayChecker,overlayChecker.getSymbolAtLocation(qualifier));
       if(!original?.declarations?.length||!(original.flags&meaning)||!overlay)throw new Error('Event annotation import has no exact original captured symbol');
       symbolCorrespondence.push({overlay,original});
       references.push({name:node.getText(),meaning,declarations:original.declarations.map(descriptor),binding:'captured-import'});
-      referenceChecks.push(()=>{if(capture.annotationImportSymbol(specifier,name,source)!==original||unalias(overlayChecker,overlayChecker.getSymbolAtLocation(node.qualifier))!==overlay)throw new Error('Event annotation import symbol correspondence changed');});
+      referenceChecks.push(()=>{if(capture.annotationImportSymbol(specifier,name,source)!==original||unalias(overlayChecker,overlayChecker.getSymbolAtLocation(qualifier))!==overlay)throw new Error('Event annotation import symbol correspondence changed');});
     }
     if(ts.isTypeReferenceNode(node))reference(node.typeName,ts.SymbolFlags.Type);
     if(ts.isTypeQueryNode(node))reference(node.exprName,ts.SymbolFlags.Value);

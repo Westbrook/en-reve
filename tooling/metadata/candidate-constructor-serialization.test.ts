@@ -402,6 +402,7 @@ test('rewritten imports reject a same-stem source that would replace the origina
  assert.equal(imported.declarations[0].getSourceFile(),f.sources.find((item:any)=>item.fileName.endsWith('/foo/index.tsx')),'Fixture must bind the exact selected TSX source before serialization');
  const output=f.sources.find((item:any)=>item.fileName.endsWith('/main.ts'));
  const decoy=ts.resolveModuleName('./foo/index.js',output.fileName,f.program.getCompilerOptions(),ts.sys,undefined,undefined,output.impliedNodeFormat).resolvedModule;
+ assert.ok(decoy);
  assert.equal(f.program.getSourceFile(decoy.resolvedFileName),f.sources.find((item:any)=>item.fileName.endsWith('/foo/index.ts')),'Precondition: emitted JS path resolves the distinct same-stem TS decoy');
  assert.notEqual(imported.declarations[0].getSourceFile(),f.program.getSourceFile(decoy.resolvedFileName));
  const extracted=f.build();assert.equal(f.row(extracted,'Base','base.ts').attributes[0].type,'Payload');

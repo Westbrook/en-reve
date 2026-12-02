@@ -1,5 +1,5 @@
 import {test,expect,type Page} from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 const url='/api-examples/presence-activity.html';
 const demo=(page:Page)=>page.locator('[data-presence-activity-demo]');
 const group=(page:Page)=>demo(page).locator('en-presence-group');

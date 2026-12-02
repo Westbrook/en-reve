@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 const path='/api-examples/composable-chat.html';
 // The OS chooser is outside Playwright's DOM. Stub only its opening boundary;
 // exercise real editor events, session state, native input changes and token DOM.
@@ -143,7 +143,7 @@ test('native color picker input is anchored at the activated chip or typed trigg
   await page.locator('en-token-editor').evaluate((el:any)=>el.value='');
   const field=await type(page,'A color #');
   const anchorRect=await page.evaluate(()=>(window as any).pickerAnchors.at(-1));
-  const triggerRect=await field.evaluate(el=>{
+  const triggerRect=await field.evaluate((el:HTMLElement)=>{
    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node:Node|null;
    while(node=walker.nextNode()){const offset=node.textContent!.indexOf('#');if(offset<0)continue;const range=document.createRange();range.setStart(node,offset);range.setEnd(node,offset+1);return range.getBoundingClientRect().toJSON();}
   });

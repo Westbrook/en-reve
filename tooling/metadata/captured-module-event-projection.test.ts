@@ -14,8 +14,9 @@ async function fixture(files:Record<string,string>,run:(f:any)=>unknown,selected
  try {
   for(const [name,text]of Object.entries(files)){const path=join(root,name);await mkdir(dirname(path),{recursive:true});await writeFile(path,text);}
   const capture=createCapturedEventCompilerProgram(selected.map(name=>join(root,name)),options),program=capture.program,source=program.getSourceFile(join(root,'main.ts'));
+  assert.ok(source);
   assert.deepEqual(program.getSemanticDiagnostics().map((d:any)=>({code:d.code,text:ts.flattenDiagnosticMessageText(d.messageText,' ')})),[]);
-  const owner=source.statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name.text==='Base'),tag=ts.getJSDocTags(owner).find((node:any)=>node.tagName.text==='fires');
+  const owner=source.statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name?.text==='Base');assert.ok(owner);const tag=ts.getJSDocTags(owner).find((node:any)=>node.tagName.text==='fires');
   await run({root,capture,program,source,owner,tag,project:()=>projectCapturedModuleEventType(program,owner,tag),visible:()=>checkCapturedModuleEventVisibility(program,owner,tag)});
  }finally{await rm(root,{recursive:true,force:true});}
 }

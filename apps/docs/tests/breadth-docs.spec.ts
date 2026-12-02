@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 
 async function openExample(page: Page, id: string) {
 	await page.goto(`/api-examples/${id}.html?progress-report`);

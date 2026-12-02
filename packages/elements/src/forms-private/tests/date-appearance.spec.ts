@@ -63,7 +63,7 @@ test('date shares the text-field envelope and typography across representative s
     expect(Math.abs(empty!.height - measured.date.height)).toBeLessThanOrEqual(1);
     await date.fill('2026-09-18');
     receipt.push({ profile, measured });
-    await style.evaluate(element => element.remove());
+    await style.evaluate(element => (element as Element).remove());
   }
   await testInfo.attach('date-text-envelope.json', { body: JSON.stringify(receipt, null, 2), contentType: 'application/json' });
 });

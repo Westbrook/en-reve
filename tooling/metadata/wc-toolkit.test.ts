@@ -34,7 +34,7 @@ test('anonymous default functions fail explicitly before upstream declarations o
     'export default function* () { yield 1; }',
   ]) {
     const source=ts.createSourceFile(join(root,'anonymous.ts'),code,ts.ScriptTarget.Latest,true);
-    assert.equal(source.parseDiagnostics.length,0);
+    assert.equal((source as {parseDiagnostics?:unknown[]}).parseDiagnostics?.length??0,0);
     const manifest:any={schemaVersion:'2.1.0',modules:[{kind:'javascript-module',path:'anonymous.ts',
       declarations:[{kind:'function',name:'default',parameters:[]}],
       exports:[{kind:'js',name:'default',declaration:{name:'default',module:'anonymous.ts'}}]}]};
@@ -398,6 +398,7 @@ test('package export supplementation preserves workspace public paths and termin
       {name:'barChart',package:'@en-reve/primitives',module:'templates/chart.js'},
     ]);
   }
+  assert.ok(receipt.topology);
   assert.equal(receipt.topology.externalExports.length,4);
   assert.ok(receipt.topology.externalExports.every((entry:any)=>entry.origin.package==='@en-reve/primitives' && entry.origin.module==='dist/templates/chart.d.ts'));
   assert.deepEqual(receipt.topology.typeOnlyExports.map((entry:any)=>entry.name),['Datum','Datum']);
@@ -412,6 +413,7 @@ test('package class aliases retain type-only identity and the public package sur
   assert.deepEqual(manifest.modules[0].exports.map((entry:any)=>entry.declaration),[
     {name:'LitElement',package:'lit'}, {name:'LitElement',package:'lit'},
   ]);
+  assert.ok(receipt.topology);
   assert.deepEqual(receipt.topology.typeOnlyExports.map((entry:any)=>entry.name),['TypeOnly']);
   assert.ok(receipt.topology.externalExports.every((entry:any)=>entry.origin.package==='lit-element'));
 }));
@@ -462,6 +464,7 @@ test('named runtime exports take precedence over overlapping type-only stars in 
     await writeFile(join(root,'barrel.ts'),(reverse?rows.reverse():rows).join('\n'));
     const {manifest,receipt}=await generateCandidateCem({sourceRoot:root,sources:['class.ts','barrel.ts'],lit:false});
     assert.deepEqual(manifest.modules.find((m:any)=>m.path==='barrel.ts').exports.map((e:any)=>e.name),['Example','Options']);
+    assert.ok(receipt.topology);
     assert.deepEqual(receipt.topology.typeOnlyExports.filter((e:any)=>e.module==='barrel.ts').map((e:any)=>e.name),['Options']);
   }
 }));
@@ -712,7 +715,7 @@ test('actual token-editor relay retains the model document and reason payload du
   const file=fileURLToPath(new URL('../../packages/elements/src/token-editor/element.ts',import.meta.url));
   const program=ts.createProgram([file],{strict:true,skipLibCheck:true,noEmit:true,target:ts.ScriptTarget.ESNext,module:ts.ModuleKind.ESNext,moduleResolution:ts.ModuleResolutionKind.Bundler});
   const source=program.getSourceFile(file)!,checker=program.getTypeChecker();assert(source);
-  const node=source.statements.find((entry:any)=>ts.isClassDeclaration(entry)&&entry.name?.text==='EnTokenEditor')!;assert(node);
+  const node=source.statements.find((entry): entry is ts.ClassDeclaration=>ts.isClassDeclaration(entry)&&entry.name?.text==='EnTokenEditor');assert(node);
   const events=detectClassEvents(node,{filePath:file,sourceText:source.text,sourceFile:source,checker,typeParsing:'public'});
   assert(events);const event=events.find((entry:any)=>entry.name==='en-change');assert(event?.detail);
   assert.match(event.detail,/DocumentValue/);assert.doesNotMatch(event.detail,/\bany\b/);
@@ -721,7 +724,7 @@ test('actual token-editor relay retains the model document and reason payload du
     if(ts.isNewExpression(current)&&ts.isIdentifier(current.expression)&&current.expression.text==='CustomEvent'&&
       current.arguments?.[0]&&ts.isStringLiteral(current.arguments[0])&&current.arguments[0].text==='en-change'){
       const options=current.arguments[1];assert(ts.isObjectLiteralExpression(options));
-      const detail=options.properties.find((item:any)=>ts.isPropertyAssignment(item)&&item.name.getText(source)==='detail');assert(detail);details.push(detail.initializer);
+      const detail=options.properties.find((item): item is ts.PropertyAssignment=>ts.isPropertyAssignment(item)&&item.name.getText(source)==='detail');assert(detail);details.push(detail.initializer);
     }
     ts.forEachChild(current,visit);
   }
@@ -1030,7 +1033,7 @@ test('text resolution and equivalence preserve nested unions, arrows, conditiona
   for(const text of controls){
     const resolved=resolveParsedTypeFromText(text,source,checker)!;
     assert(areTypeTextsEquivalent(resolved,text),`${text} became ${resolved}`);
-    assert.equal(ts.createSourceFile('probe.ts',`type Probe=${resolved};`,ts.ScriptTarget.Latest,true).parseDiagnostics.length,0);
+    assert.equal((ts.createSourceFile('probe.ts',`type Probe=${resolved};`,ts.ScriptTarget.Latest,true) as {parseDiagnostics?:unknown[]}).parseDiagnostics?.length??0,0);
   }
   assert.equal(areTypeTextsEquivalent('(A | B) & C','A | (B & C)'),false);
   assert.equal(areTypeTextsEquivalent('`a${string}  x`','`a${string} x`'),false);
@@ -1110,11 +1113,11 @@ test('type normalization preserves literal contents and newline-sensitive gramma
   for(const text of texts){
     const normalized=normalizeTypeText(text);
     assert(areTypeTextsEquivalent(normalized,text),text+' became '+normalized);
-    assert.equal(ts.createSourceFile('type.ts','type T='+normalized+';',ts.ScriptTarget.Latest,true).parseDiagnostics.length,0);
+    assert.equal((ts.createSourceFile('type.ts','type T='+normalized+';',ts.ScriptTarget.Latest,true) as {parseDiagnostics?:unknown[]}).parseDiagnostics?.length??0,0);
   }
   const source=ts.createSourceFile('empty.ts','',ts.ScriptTarget.Latest,true);
   for(const text of ['true','false','true | undefined','false | undefined','true | null','false | null']){
-    assert(areTypeTextsEquivalent(resolveParsedTypeFromText(text,source,{}),text),text);
+    assert(areTypeTextsEquivalent(resolveParsedTypeFromText(text,source,{} as ts.TypeChecker),text),text);
   }
 });
 

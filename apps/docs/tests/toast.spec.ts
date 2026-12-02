@@ -1,5 +1,5 @@
 import {test,expect,type Page} from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 const url='/api-examples/toast.html';
 const demo=(page:Page)=>page.locator('[data-toast-demo]');
 const region=(page:Page)=>demo(page).locator('en-toast-region[label="Demo notifications"]');
@@ -7,7 +7,7 @@ async function load(page:Page){await page.goto(url);await expect(page.locator('e
 async function loadTimed(page:Page){await page.clock.install({time:new Date('2026-09-15T08:00:00Z')});await load(page);await page.clock.pauseAt(new Date('2026-09-15T10:00:00Z'));}
 test('inline CSS recipe works in initial HTML and adapts to container width and direction',async({page,browser})=>{
  const checkLayout=async(p:Page,width:string,dir:string,inline:boolean)=>{
-  const example=p.locator('#toast-inline-demo');await example.evaluate((el,{width,dir})=>{el.style.inlineSize=width;el.dir=dir;},{width,dir});
+  const example=p.locator('#toast-inline-demo');await example.evaluate((el:HTMLElement,{width,dir})=>{el.style.inlineSize=width;el.dir=dir;},{width,dir});
   const toast=example.locator('en-toast');const content=toast.locator('[part="content"]');const action=toast.getByRole('button',{name:'Undo',exact:true});const close=toast.getByRole('button',{name:'Dismiss notification'});
   await expect(toast.getByRole('article')).toHaveCSS('display',inline?'flex':'grid');
   const [messageBox,actionBox,closeBox]=await Promise.all([content.boundingBox(),action.boundingBox(),close.boundingBox()]);

@@ -1,5 +1,5 @@
 import { test, expect, type Locator, type Page, type TestInfo } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 
 const runtimeErrors = new WeakMap<Page, string[]>();
 const sso = (page: Page) => page.locator('#sso');
@@ -44,7 +44,7 @@ async function waitForWorkflow(page: Page, id: WorkflowId) {
   await expect.poll(() => page.locator('en-workflows-app').evaluate(root => {
     const dormantPalette = root.querySelector('#settings en-command-palette#settings-command-palette');
     return [...root.querySelectorAll('*')].filter(element => element.localName.includes('-')).every(element => {
-      const registry = 'customElementRegistry' in element ? (element as any).customElementRegistry : element.ownerDocument.defaultView!.customElements;
+      const registry = (element as Element & { customElementRegistry?: CustomElementRegistry }).customElementRegistry ?? element.ownerDocument.defaultView!.customElements;
       const definition = registry?.get(element.localName);
       // Settings deliberately upgrades this exact host only on command use.
       // Every other authored component must retain the eager readiness contract.

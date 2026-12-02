@@ -55,7 +55,7 @@ function projectEventType(program:any,callable:any,owner:any,tag:any,root:any,st
   function parse(text:string) {
     if(typeof text!=='string'||!text.trim()||text.length>65536)throw new Error('Projected event syntax must be bounded');
     const file=ts.createSourceFile('__event_projection.ts',`type __Event=${text};`,source.languageVersion,true);
-    if(file.parseDiagnostics.length||file.statements.length!==1||!ts.isTypeAliasDeclaration(file.statements[0]))throw new Error('Projected event syntax must contain one type');
+    if((file as {parseDiagnostics?:unknown[]}).parseDiagnostics?.length||file.statements.length!==1||!ts.isTypeAliasDeclaration(file.statements[0]))throw new Error('Projected event syntax must contain one type');
     return file.statements[0].type;
   }
   function entity(name:any,scope:any,meaning:number):any {
@@ -68,14 +68,14 @@ function projectEventType(program:any,callable:any,owner:any,tag:any,root:any,st
     for(let parent=name.parent;parent;parent=parent.parent) {
       if(!ts.isConditionalTypeNode(parent))continue;
       // An infer declaration binds only the conditional's true branch.
-      let branch=name;while(branch.parent&&branch.parent!==parent)branch=branch.parent;
+      let branch:ts.Node=name;while(branch.parent&&branch.parent!==parent)branch=branch.parent;
       if(branch!==parent.trueType)continue;
       let found=false;const visit=(node:any)=>{if(ts.isInferTypeNode(node)&&node.typeParameter.name.text===name.text)found=true;ts.forEachChild(node,visit);};visit(parent.extendsType);
       if(found)return true;
     }
     return false;
   }
-  function reference(symbol:any,name:any,meaning:number,args:any[]|undefined,isQuery:boolean,context:any) {
+  function reference(symbol:any,name:any,meaning:number,args:readonly any[]|undefined,isQuery:boolean,context:any) {
     if(!symbol?.declarations?.length||!(symbol.flags&meaning))throw new Error('Projected event has no exact original free symbol');
     const renderedArgs=args?.map(argument=>ts.visitNode(argument,context.visit));
     const same=entity(name,output,meaning)===symbol;
@@ -88,7 +88,7 @@ function projectEventType(program:any,callable:any,owner:any,tag:any,root:any,st
     const imported=capture.constructorImport?.(symbol,outputSource)??capture.annotationImportReference?.(symbol,outputSource);
     if(!imported)throw new Error('Event relocation requires an exact captured public import edge');
     const node=parse(imported);
-    if(!ts.isImportTypeNode(node)||node.isTypeOf||node.attributes||!node.qualifier)throw new Error('Captured event import has unexpected syntax');
+    if(!ts.isImportTypeNode(node)||node.isTypeOf||node.attributes||!ts.isLiteralTypeNode(node.argument)||!ts.isStringLiteral(node.argument.literal)||!node.qualifier||!ts.isIdentifier(node.qualifier))throw new Error('Captured event import has unexpected syntax');
     references.push({kind:'captured-import',name:imported,meaning,declarations});
     checks.push(()=>{if((capture.constructorImport?.(symbol,outputSource)??capture.annotationImportReference?.(symbol,outputSource))!==imported)throw new Error('Projected event import identity changed');});
     return ts.factory.createImportTypeNode(ts.factory.createLiteralTypeNode(ts.factory.createStringLiteral(node.argument.literal.text)),undefined,ts.factory.createIdentifier(node.qualifier.text),renderedArgs,isQuery);
@@ -120,8 +120,8 @@ function projectEventType(program:any,callable:any,owner:any,tag:any,root:any,st
           }
           if(substitute&&symbol===valueSymbol) {
             if(!isQuery||!ts.isIdentifier(name)||current.typeArguments?.length||!valueParameter.type)throw new Error('Factory value binder needs a dedicated projection adapter');
-            const copied=semantic.occurrenceBindings?.copiedValueParameter;
-            if(!copied?.type||semantic.occurrenceBindings.originalValueParameter!==valueParameter||valueParameter.questionToken||valueParameter.dotDotDotToken||valueParameter.initializer||!ts.isIdentifier(valueParameter.name))
+            const bindings=semantic.occurrenceBindings,copied=bindings?.copiedValueParameter;
+            if(!copied?.type||bindings?.originalValueParameter!==valueParameter||valueParameter.questionToken||valueParameter.dotDotDotToken||valueParameter.initializer||!ts.isIdentifier(valueParameter.name))
               throw new Error('Factory value query requires one exact required typed parameter');
             const queryNodes:any[]=[];
             const find=(node:any)=>{if(ts.isTypeQueryNode(node)&&ts.isIdentifier(node.exprName)&&node.exprName.text===name.text)queryNodes.push(node);ts.forEachChild(node,find);};find(semantic.typeNode);
@@ -186,27 +186,28 @@ function projectEventType(program:any,callable:any,owner:any,tag:any,root:any,st
       throw new Error('Projected public event requires platform CustomEvent detail');
     const detailType=rootChecker.getTypeOfSymbolAtLocation(property,rootProbe.typeNode);
     if(detailType.flags&(ts.TypeFlags.Any|ts.TypeFlags.Unknown|ts.TypeFlags.Never))throw new Error('Projected event requires checked non-any detail');
-    detail=rootChecker.typeToString(detailType,rootProbe.typeNode,ts.TypeFormatFlags.NoTruncation|ts.TypeFormatFlags.UseFullyQualifiedType);
+    let printedDetail=rootChecker.typeToString(detailType,rootProbe.typeNode,ts.TypeFormatFlags.NoTruncation|ts.TypeFormatFlags.UseFullyQualifiedType);
     // Absolute compiler imports need a separately checked relocation adapter.
     // Relative output imports are already source-owned captured edges.
-    if(/import\(["']\//.test(detail)) {
+    if(/import\(["']\//.test(printedDetail)) {
       if(!capture.eventPrintedImportReference)throw new Error('Event detail printer requires a captured relative representation adapter');
-      const syntax=parse(detail),file=syntax.getSourceFile(),offset=syntax.getStart(file),edits:any[]=[];
-      if(syntax.getText(file)!==detail)throw new Error('Event detail printer syntax cannot be rebound exactly');
+      const syntax=parse(printedDetail),file=syntax.getSourceFile(),offset=syntax.getStart(file),edits:any[]=[];
+      if(syntax.getText(file)!==printedDetail)throw new Error('Event detail printer syntax cannot be rebound exactly');
       const visit=(node:any)=>{
         if(ts.isImportTypeNode(node)&&ts.isLiteralTypeNode(node.argument)&&ts.isStringLiteral(node.argument.literal)&&node.argument.literal.text.startsWith('/')) {
           if(node.attributes||!node.qualifier||!ts.isIdentifier(node.qualifier))throw new Error('Printed event detail import requires an exact named export');
           const specifier=node.argument.literal.text,name=node.qualifier.text,reference=capture.eventPrintedImportReference(specifier,name,outputSource),candidate=parse(reference);
-          if(!ts.isImportTypeNode(candidate)||candidate.isTypeOf||candidate.attributes||!candidate.qualifier||!ts.isIdentifier(candidate.qualifier))throw new Error('Captured detail import has unexpected syntax');
+          if(!ts.isImportTypeNode(candidate)||candidate.isTypeOf||candidate.attributes||!ts.isLiteralTypeNode(candidate.argument)||!ts.isStringLiteral(candidate.argument.literal)||!candidate.qualifier||!ts.isIdentifier(candidate.qualifier))throw new Error('Captured detail import has unexpected syntax');
           edits.push({start:node.argument.literal.getStart(file)-offset,end:node.argument.literal.end-offset,text:JSON.stringify(candidate.argument.literal.text)},
             {start:node.qualifier.getStart(file)-offset,end:node.qualifier.end-offset,text:candidate.qualifier.text});
           checks.push(()=>{if(capture.eventPrintedImportReference(specifier,name,outputSource)!==reference)throw new Error('Event detail public import changed');});
         }
         ts.forEachChild(node,visit);
       };visit(syntax);
-      for(const edit of edits.sort((a,b)=>b.start-a.start))detail=detail.slice(0,edit.start)+edit.text+detail.slice(edit.end);
-      parse(detail);
+      for(const edit of edits.sort((a,b)=>b.start-a.start))printedDetail=printedDetail.slice(0,edit.start)+edit.text+printedDetail.slice(edit.end);
+      parse(printedDetail);
     }
+    detail=printedDetail;
   }
   function assertOriginal(expectedProgram=program,expectedCallable=callable,expectedOwner=owner,expectedTag=tag,expectedRoot=root,expectedStep=stepIndex) {
     if(expectedProgram!==program||expectedCallable!==callable||expectedOwner!==owner||expectedTag!==tag||expectedRoot!==root||expectedStep!==stepIndex)throw new Error('Event type projection requires its exact original binding');

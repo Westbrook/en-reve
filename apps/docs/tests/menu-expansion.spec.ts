@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 
 const fixture = (page: Page) => page.locator('#menu-expansion-fixture');
 const item = (page: Page, id: string) => fixture(page).locator(`#${id}`);
@@ -194,7 +194,7 @@ test('moving a command during its event or before observers run cannot close its
 		root.addEventListener('en-action', event => (window as any).sameTurnMovedActions.push((event as CustomEvent).detail.action));
 		// Move an already-rendered item and activate before MutationObserver runs.
 		document.getElementById('export-menu')!.append(host);
-		button.click();
+		(button as HTMLElement).click();
 	});
 	expect(await page.evaluate(() => (window as any).sameTurnMovedActions)).toEqual([]);
 	await expect(rootMenu(page)).toHaveJSProperty('open', true);

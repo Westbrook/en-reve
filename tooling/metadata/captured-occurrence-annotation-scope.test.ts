@@ -17,7 +17,7 @@ async function fixture(code:string,run:(value:any)=>unknown,extra:Record<string,
     const files={'main.ts':code,...extra};
     for(const [name,text] of Object.entries(files)){const path=join(root,name);await mkdir(dirname(path),{recursive:true});await writeFile(path,text);}
     const capture=createCapturedCompilerProgram(Object.keys(files).map(name=>join(root,name)),options),program=capture.program;
-    const source=program.getSourceFile(join(root,'main.ts')),leaf=source.statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name?.text==='Leaf');
+    const source=program.getSourceFile(join(root,'main.ts'));assert.ok(source);const leaf=source.statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name?.text==='Leaf');
     let owner:any;for(const file of program.getSourceFiles())if(!file.isDeclarationFile){const visit=(node:any)=>{if((ts.isClassExpression(node)||ts.isClassDeclaration(node))&&ts.getJSDocTags(node).some((tag:any)=>tag.tagName.text==='fires'))owner=node;ts.forEachChild(node,visit);};visit(file);}
     const tag=ts.getJSDocTags(owner).find((tag:any)=>tag.tagName.text==='fires');
     await run({root,capture,program,source,leaf,owner,tag,check:(step=1)=>checkCapturedOccurrenceAnnotationScope(program,leaf,step,tag)});
@@ -111,7 +111,7 @@ test('occurrence annotation retains distinct steps for directly nested applicati
 test('occurrence annotation retains captured source selection when the public root-name accessor changes',async()=>fixture(
   'import {M} from "./factory.js"; export class Base {value="base";} export class Leaf extends M(Base){}',f=>{
     const capture=createCapturedCompilerProgram([join(f.root,'main.ts')],options),program=capture.program;
-    const source=program.getSourceFile(join(f.root,'main.ts')),leaf=source.statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name?.text==='Leaf');
+    const source=program.getSourceFile(join(f.root,'main.ts'));assert.ok(source);const leaf=source.statements.find((node:any)=>ts.isClassDeclaration(node)&&node.name?.text==='Leaf');
     const factorySource=program.getSourceFile(join(f.root,'factory.ts'));let owner:any;
     const visit=(node:any)=>{if(ts.isClassExpression(node))owner=node;ts.forEachChild(node,visit);};visit(factorySource);
     const tag=ts.getJSDocTags(owner)[0],check=()=>checkCapturedOccurrenceAnnotationScope(program,leaf,1,tag);

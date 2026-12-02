@@ -212,7 +212,8 @@ for (const mode of ['show', 'property', 'canceled', 'close-populated']) test(`ea
   await page.goto('/media-viewer-delivery-fixture');
   await expectInitialBodies(page); await captureNodes(page);
   const result = await page.evaluate(async mode => {
-    const module = await import('/packages/ssr/tests/fixtures/media-viewer-delivery-hydrate.mjs');
+    const hydrateUrl: string = '/packages/ssr/tests/fixtures/media-viewer-delivery-hydrate.mjs';
+    const module = await import(hydrateUrl);
     return module.startEarly(mode);
   }, mode);
   const acceptsOpen = mode === 'show' || mode === 'property';

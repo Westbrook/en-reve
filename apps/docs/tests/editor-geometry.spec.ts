@@ -76,7 +76,7 @@ for(const tag of ['en-rich-text-editor','en-token-editor'])for(const trigger of 
  await expect.poll(async()=>{const g=await geometry();return Math.abs(g.popup.left-Math.max(8,Math.min(g.caret.right,1272-g.popup.width)));}).toBeLessThan(2);
  // Returning to the trigger restores its alignment; both-offscreen caret geometry must not move selection.
  await input.evaluate(el=>el.scrollTop=0);await expectTriggerAlignment();
- await host.evaluate(el=>{el.dir='rtl';el.parentElement!.style.width='260px';});await expectTriggerAlignment();
+ await host.evaluate((el:HTMLElement)=>{el.dir='rtl';el.parentElement!.style.width='260px';});await expectTriggerAlignment();
  await input.press('Escape');await expect(popup).not.toBeVisible();
  expect(await host.evaluate((el:any)=>el.value)).toBe('Draft notes for planning '+trigger+'abcdefgh'+'x'.repeat(275));
  // A fresh query commits only its trigger/query, preserving the preceding draft.

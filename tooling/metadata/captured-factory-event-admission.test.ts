@@ -21,8 +21,9 @@ async function fixture(sourceText:string,run:(f:any)=>unknown) {
    await writeFile(join(packageRoot,name==='package.json'?name:'dist/interactions/'+name),text);
   }
   const path=join(root,'main.ts');await writeFile(path,sourceText);const capture=createCapturedEventCompilerProgram([path],options),program=capture.program,source=program.getSourceFile(path);
+  assert.ok(source);
   assert.deepEqual(program.getSemanticDiagnostics().map((d:any)=>({code:d.code,text:ts.flattenDiagnosticMessageText(d.messageText,' ')})),[]);
-  const callable=source.statements.find((node:any)=>ts.isFunctionDeclaration(node)&&node.name.text==='M');let owner:any;
+  const callable=source.statements.find((node:any)=>ts.isFunctionDeclaration(node)&&node.name?.text==='M');let owner:any;
   const visit=(node:any)=>{if(ts.isClassExpression(node)&&node.heritageClauses?.length)owner=node;ts.forEachChild(node,visit);};visit(callable);
   const check=()=>checkCapturedFactoryEventAdmission(program,callable,owner);await run({capture,program,source,callable,owner,check});
  }finally{await rm(root,{recursive:true,force:true});}
