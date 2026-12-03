@@ -1,5 +1,5 @@
 import type { PropertyValues } from 'lit';
-import { selectionStyles } from '@en-reve/styles/selection.js';
+import { ratingSelectionStyles } from '@en-reve/styles/selection.js';
 import { NumericChoiceBase } from '../slider/numeric-base.js';
 import { ratingTemplate } from './template.js';
 
@@ -34,7 +34,7 @@ import { ratingTemplate } from './template.js';
  * @fires {import('@en-reve/primitives/interactions/events.js').ChangeEvent<number>} en-change - Tentative, cancelable change; the property and form data expose the proposed state during dispatch.
  */
 export class EnRating extends NumericChoiceBase {
-  static override styles = [...NumericChoiceBase.styles, selectionStyles];
+  static override styles = [...NumericChoiceBase.styles, ratingSelectionStyles];
   static override properties = { ...NumericChoiceBase.properties, max: { type: Number }, optionLabel: { attribute: false } };
   /** Maximum discrete score, constrained to 1–10. */
   declare max: number;

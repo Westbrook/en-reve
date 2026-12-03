@@ -3,7 +3,7 @@ import { css } from 'lit';
 import { EnElement } from '../internal/en-element.js';
 import type { PropertyValues } from 'lit';
 import { foundationStyles } from '@en-reve/styles/foundations.js';
-import { selectionStyles } from '@en-reve/styles/selection.js';
+import { tabSelectionStyles } from '@en-reve/styles/selection.js';
 
 /**
  * A tab label owned by en-tabs. Its public host carries semantics so panel ID references
@@ -29,7 +29,7 @@ export class EnTab extends EnElement {
     value: { type: String, reflect: true },
     disabled: { type: Boolean, reflect: true },
   };
-  static override styles = [foundationStyles, selectionStyles, css`
+  static override styles = [foundationStyles, tabSelectionStyles, css`
     :host { display: inline-flex; cursor: pointer; }
     :host([disabled]) { cursor: default; }
   `];

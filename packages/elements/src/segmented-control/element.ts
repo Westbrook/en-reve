@@ -9,7 +9,7 @@ import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import { FormController } from '@en-reve/primitives/interactions/form-controller.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
 import { formStyles } from '@en-reve/styles/controls.js';
-import { selectionStyles } from '@en-reve/styles/selection.js';
+import { segmentedControlStyles } from '@en-reve/styles/selection.js';
 import { radioNavigationIndex } from '../radio-group/navigation.js';
 import { segmentedTemplate } from './template.js';
 import { nearestRectangleIndex } from './pointer.js';
@@ -62,7 +62,7 @@ export class EnSegmentedControl extends EnElement {
     disabled: { type: Boolean, reflect: true }, required: { type: Boolean, reflect: true }, name: { reflect: true }, label: {}, description: {},
     validationText: { attribute: 'validation-text' },
   };
-  static override styles = [foundationStyles, blockHostStyles, formStyles, selectionStyles];
+  static override styles = [foundationStyles, blockHostStyles, formStyles, segmentedControlStyles];
   static formAssociated = true;
   protected readonly valueDefaults = new DefaultState<string>(this, 'value',
     attribute => attribute ?? '', value => String(value), value => { this.value = value; });
