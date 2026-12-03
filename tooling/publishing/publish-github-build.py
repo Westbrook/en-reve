@@ -153,9 +153,10 @@ def publish(args):
         git(repository, 'fetch', '--no-tags', args.remote, f'refs/heads/main:{ref}/main')
         if git(repository, 'rev-parse', ref + '/main').decode().strip() != main:
             raise ValueError('Remote main changed during preparation; retry after syncing source.')
-        export = json.loads(git(repository, 'show', main + ':.source-export/manifest.json'))
-        if export['sourceCommit'] != source_commit:
-            raise ValueError('Push this source commit through the source-only export first.')
+        if main != source_commit:
+            export = json.loads(git(repository, 'show', main + ':.source-export/manifest.json'))
+            if export['sourceCommit'] != source_commit:
+                raise ValueError('Push this source commit through the source-only export first.')
         if parent:
             git(repository, 'fetch', '--no-tags', args.remote, f'refs/heads/gh-pages:{ref}/build')
             if git(repository, 'rev-parse', ref + '/build').decode().strip() != parent:

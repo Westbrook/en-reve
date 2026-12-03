@@ -9,7 +9,7 @@ export interface CalendarFields {
   readonly day: number;
 }
 
-type CalendarAdapter = {
+export type CalendarAdapter = {
   id: string;
   minimum: string;
   maximum: string;

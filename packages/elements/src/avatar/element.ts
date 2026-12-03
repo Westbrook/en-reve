@@ -4,6 +4,8 @@ import { foundationStyles, inlineHostStyles } from '@en-reve/styles/foundations.
 import { mediaStyles } from '@en-reve/styles/feedback.js';
 import { avatarTemplate } from './template.js';
 
+let graphemeSegmenter: Intl.Segmenter | undefined;
+
 /**
  * An identity image with an initials fallback. Omit name for a decorative avatar.
  * @tagname en-avatar
@@ -13,8 +15,6 @@ import { avatarTemplate } from './template.js';
  * @csspart image - The loaded image.
  * @csspart fallback - The initials shown when no image is available.
  */
-let graphemeSegmenter: Intl.Segmenter | undefined;
-
 export class EnAvatar extends EnElement {
   static override properties = {
     name: { type: String },

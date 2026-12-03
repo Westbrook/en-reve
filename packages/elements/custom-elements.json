@@ -327,14 +327,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -1054,14 +1052,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -1484,14 +1480,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             }
           ],
@@ -2455,14 +2449,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -3143,14 +3135,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -3673,14 +3663,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -4180,14 +4168,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             }
           ],
@@ -4543,14 +4529,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -4956,14 +4940,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             }
           ],
@@ -5428,14 +5410,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -6474,7 +6454,7 @@
               "privacy": "private",
               "readonly": true,
               "type": {
-                "text": "{ error: string; adapter?: undefined; } | { adapter: { id: string; minimum: string; maximum: string; supported: (date: import(\"@en-reve/primitives/interactions/calendar.js\").CalendarDate) => boolean; toFields: (date: import(\"@en-reve/primitives/interactions/calendar.js\").CalendarDate) => import(\"../internal/calendar-adapter.js\").CalendarFields; fromFields: (fields: import(\"../internal/calendar-adapter.js\").CalendarFields) => import(\"@en-reve/primitives/interactions/calendar.js\").CalendarDate; dayIdentity: (date: import(\"@en-reve/primitives/interactions/calendar.js\").CalendarDate) => number; daysInMonth: (fields: import(\"../internal/calendar-adapter.js\").CalendarFields) => number; addDays: (date: import(\"@en-reve/primitives/interactions/calendar.js\").CalendarDate, delta: number) => import(\"@en-reve/primitives/interactions/calendar.js\").CalendarDate; addMonths: (date: import(\"@en-reve/primitives/interactions/calendar.js\").CalendarDate, delta: number) => import(\"@en-reve/primitives/interactions/calendar.js\").CalendarDate; grid: (date: import(\"@en-reve/primitives/interactions/calendar.js\").CalendarDate, options: import(\"@en-reve/primitives/interactions/calendar.js\").CalendarGridOptions) => import(\"@en-reve/primitives/interactions/calendar.js\").CalendarDay[]; format: (date: import(\"@en-reve/primitives/interactions/calendar.js\").CalendarDate, options: Intl.DateTimeFormatOptions) => string; }; error?: undefined; }"
+                "text": "{ error: string; adapter?: undefined; } | { adapter: import(\"../internal/calendar-adapter.js\").CalendarAdapter; error?: undefined; }"
               }
             },
             {
@@ -6959,14 +6939,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -8034,14 +8012,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -8536,14 +8512,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -9791,14 +9765,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -10676,14 +10648,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -11193,14 +11163,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -11680,14 +11648,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             }
           ],
@@ -12738,14 +12704,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -13686,14 +13650,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -14630,14 +14592,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -16317,14 +16277,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -18241,6 +18199,16 @@
             },
             {
               "kind": "field",
+              "name": "planeSubtree",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ScopedSubtreeController(this, {\n    loaders: colorPlaneLoaders,\n    tags: ['en-color-plane'],\n    target: () => this.renderRoot.querySelector('en-color-plane'),\n    preferScoped: false,\n    fallbackRegistry: () => this.getRenderCreationRegistry(),\n  })",
+              "type": {
+                "text": "ScopedSubtreeController"
+              }
+            },
+            {
+              "kind": "field",
               "name": "preview",
               "privacy": "private",
               "type": {
@@ -18332,14 +18300,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -19486,14 +19452,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -20891,14 +20855,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -22941,14 +22903,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -24342,14 +24302,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -27011,6 +26969,19 @@
             },
             {
               "kind": "field",
+              "name": "#dismiss",
+              "privacy": "private",
+              "default": "(): void => { this.hide('close-button'); }",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#globalRenderRoot",
               "privacy": "private",
               "inheritedFrom": {
@@ -27019,6 +26990,19 @@
               },
               "type": {
                 "text": "{root: Node; registry: CustomElementRegistry} | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hasOpened",
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "boolean"
               }
             },
             {
@@ -27868,14 +27852,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -31392,14 +31374,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -33158,14 +33138,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -34577,14 +34555,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -36932,14 +36908,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -41887,6 +41861,15 @@
             },
             {
               "kind": "field",
+              "name": "#dismiss",
+              "privacy": "private",
+              "default": "(): void => { this.hide('close-button'); }",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#globalRenderRoot",
               "privacy": "private",
               "inheritedFrom": {
@@ -41895,6 +41878,15 @@
               },
               "type": {
                 "text": "{root: Node; registry: CustomElementRegistry} | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hasOpened",
+              "privacy": "private",
+              "default": "false",
+              "type": {
+                "text": "boolean"
               }
             },
             {
@@ -42451,14 +42443,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -43676,6 +43666,19 @@
             },
             {
               "kind": "field",
+              "name": "#dismiss",
+              "privacy": "private",
+              "default": "(): void => { this.hide('close-button'); }",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#globalRenderRoot",
               "privacy": "private",
               "inheritedFrom": {
@@ -43684,6 +43687,19 @@
               },
               "type": {
                 "text": "{root: Node; registry: CustomElementRegistry} | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hasOpened",
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "boolean"
               }
             },
             {
@@ -44407,14 +44423,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -45877,14 +45891,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -46335,14 +46347,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -46581,47 +46591,6 @@
             }
           },
           "description": "Own an eagerly registered ordinary subtree or shadow tree. Importing this module defines no elements."
-        },
-        {
-          "kind": "function",
-          "name": "elementScopeCapabilities",
-          "parameters": [
-            {
-              "name": "document",
-              "type": {
-                "text": "Document"
-              }
-            }
-          ],
-          "return": {
-            "type": {
-              "text": "ElementScopeCapabilities"
-            }
-          },
-          "description": "Probe behavior, including ignored dictionary members, without registering global test tags."
-        },
-        {
-          "kind": "function",
-          "name": "registryCreationScope",
-          "parameters": [
-            {
-              "name": "document",
-              "type": {
-                "text": "Document"
-              }
-            },
-            {
-              "name": "registry",
-              "type": {
-                "text": "CustomElementRegistry | null"
-              }
-            }
-          ],
-          "return": {
-            "type": {
-              "text": "Document"
-            }
-          }
         }
       ],
       "exports": [
@@ -46638,7 +46607,15 @@
           "name": "elementScopeCapabilities",
           "declaration": {
             "name": "elementScopeCapabilities",
-            "module": "src/element-scope.ts"
+            "module": "src/internal/registry-scope.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ElementScopeCapabilities",
+          "declaration": {
+            "name": "ElementScopeCapabilities",
+            "module": "src/internal/registry-scope.ts"
           }
         },
         {
@@ -46646,7 +46623,7 @@
           "name": "registryCreationScope",
           "declaration": {
             "name": "registryCreationScope",
-            "module": "src/element-scope.ts"
+            "module": "src/internal/registry-scope.ts"
           }
         }
       ],
@@ -47653,14 +47630,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -49245,14 +49220,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -50428,14 +50401,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -51827,14 +51798,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -52792,7 +52761,7 @@
                 "text": "IconName"
               },
               "parsedType": {
-                "text": "\"link\" | \"search\" | \"info\" | \"warning\" | \"calendar\" | \"bold\" | \"italic\" | \"underline\" | \"align-start\" | \"align-center\" | \"align-end\" | \"heading\" | \"paragraph\" | \"bullet-list\" | \"ordered-list\" | \"unlink\" | \"undo\" | \"redo\" | \"file\" | \"check\" | \"plus\" | \"close\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"arrow-right\" | \"sparkles\""
+                "text": "\"link\" | \"search\" | \"info\" | \"warning\" | \"bold\" | \"italic\" | \"underline\" | \"align-start\" | \"align-center\" | \"align-end\" | \"heading\" | \"paragraph\" | \"bullet-list\" | \"ordered-list\" | \"unlink\" | \"undo\" | \"redo\" | \"file\" | \"calendar\" | \"check\" | \"plus\" | \"close\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"arrow-right\" | \"sparkles\""
               }
             },
             {
@@ -52818,14 +52787,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             }
           ],
@@ -52846,7 +52813,7 @@
                 "text": "IconName"
               },
               "parsedType": {
-                "text": "\"link\" | \"search\" | \"info\" | \"warning\" | \"calendar\" | \"bold\" | \"italic\" | \"underline\" | \"align-start\" | \"align-center\" | \"align-end\" | \"heading\" | \"paragraph\" | \"bullet-list\" | \"ordered-list\" | \"unlink\" | \"undo\" | \"redo\" | \"file\" | \"check\" | \"plus\" | \"close\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"arrow-right\" | \"sparkles\""
+                "text": "\"link\" | \"search\" | \"info\" | \"warning\" | \"bold\" | \"italic\" | \"underline\" | \"align-start\" | \"align-center\" | \"align-end\" | \"heading\" | \"paragraph\" | \"bullet-list\" | \"ordered-list\" | \"unlink\" | \"undo\" | \"redo\" | \"file\" | \"calendar\" | \"check\" | \"plus\" | \"close\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"arrow-right\" | \"sparkles\""
               },
               "default": "'info'",
               "fieldName": "name"
@@ -53445,7 +53412,7 @@
           "name": "elementScopeCapabilities",
           "declaration": {
             "name": "elementScopeCapabilities",
-            "module": "src/element-scope.ts"
+            "module": "src/internal/registry-scope.ts"
           }
         },
         {
@@ -53453,7 +53420,7 @@
           "name": "ElementScopeCapabilities",
           "declaration": {
             "name": "ElementScopeCapabilities",
-            "module": "src/element-scope.ts"
+            "module": "src/internal/registry-scope.ts"
           }
         },
         {
@@ -54658,7 +54625,7 @@
           ],
           "return": {
             "type": {
-              "text": "{ id: string; minimum: string; maximum: string; supported: (date: CalendarDate) => boolean; toFields: (date: CalendarDate) => CalendarFields; fromFields: (fields: CalendarFields) => CalendarDate; dayIdentity: (date: CalendarDate) => number; daysInMonth: (fields: CalendarFields) => number; addDays: (date: CalendarDate, delta: number) => CalendarDate; addMonths: (date: CalendarDate, delta: number) => CalendarDate; grid: (date: CalendarDate, options: CalendarGridOptions) => import(\"@en-reve/primitives/interactions/calendar.js\").CalendarDay[]; format: (date: CalendarDate, options: Intl.DateTimeFormatOptions) => string; }"
+              "text": "CalendarAdapter"
             }
           }
         },
@@ -54688,7 +54655,7 @@
           ],
           "return": {
             "type": {
-              "text": "{ error: string; adapter?: undefined; } | { adapter: { id: string; minimum: string; maximum: string; supported: (date: CalendarDate) => boolean; toFields: (date: CalendarDate) => CalendarFields; fromFields: (fields: CalendarFields) => CalendarDate; dayIdentity: (date: CalendarDate) => number; daysInMonth: (fields: CalendarFields) => number; addDays: (date: CalendarDate, delta: number) => CalendarDate; addMonths: (date: CalendarDate, delta: number) => CalendarDate; grid: (date: CalendarDate, options: CalendarGridOptions) => import(\"@en-reve/primitives/interactions/calendar.js\").CalendarDay[]; format: (date: CalendarDate, options: Intl.DateTimeFormatOptions) => string; }; error?: undefined; }"
+              "text": "{ error: string; adapter?: undefined; } | { adapter: CalendarAdapter; error?: undefined; }"
             }
           },
           "description": "User-visible fallback, without silently substituting another calendar."
@@ -54962,6 +54929,85 @@
           }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/internal/color-plane-feature.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "availableColorPlane",
+          "parameters": [
+            {
+              "name": "definition",
+              "type": {
+                "text": "ElementDefinition"
+              }
+            }
+          ],
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "description": "Share an eager consumer's definition without retaining a registry or element."
+        },
+        {
+          "kind": "variable",
+          "name": "colorPlaneLoaders",
+          "type": {
+            "text": "Readonly<{ 'en-color-plane': () => Promise<ElementDefinition> | Promise<{ readonly tagName: \"en-color-plane\"; readonly elementClass: typeof import(\"../color-plane.js\").EnColorPlane; readonly dependencies: readonly [{ readonly tagName: \"en-color-slider\"; readonly elementClass: typeof import(\"../color-slider.js\").EnColorSlider; readonly dependencies: readonly [{ readonly tagName: \"en-text-field\"; readonly elementClass: typeof import(\"../text-field.js\").EnTextField; }]; }]; }>; }>"
+          },
+          "default": "Object.freeze({\n  'en-color-plane': () => available\n    ? Promise.resolve(available)\n    : import('../definitions/color-plane.js').then(module => module.colorPlaneDefinition),\n})",
+          "description": "Shared immutable loader for the optional 2D color plane sub-tree; retains no host or registry."
+        },
+        {
+          "kind": "function",
+          "name": "loadColorPlane",
+          "parameters": [
+            {
+              "name": "options",
+              "type": {
+                "text": "DefinitionLoadOptions"
+              },
+              "default": "{}"
+            }
+          ],
+          "return": {
+            "type": {
+              "text": "Promise<readonly ElementDefinition[]>"
+            }
+          },
+          "description": "Lazily load the optional color plane definition graph once across all instances."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "availableColorPlane",
+          "declaration": {
+            "name": "availableColorPlane",
+            "module": "src/internal/color-plane-feature.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "colorPlaneLoaders",
+          "declaration": {
+            "name": "colorPlaneLoaders",
+            "module": "src/internal/color-plane-feature.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "loadColorPlane",
+          "declaration": {
+            "name": "loadColorPlane",
+            "module": "src/internal/color-plane-feature.ts"
+          }
+        }
+      ],
+      "source": "src/internal/color-plane-feature.ts"
     },
     {
       "kind": "javascript-module",
@@ -56421,10 +56467,8 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             }
           ],
@@ -56769,7 +56813,7 @@
                 "text": "ReferenceRoot"
               },
               "parsedType": {
-                "text": "Document | ShadowRoot"
+                "text": "ShadowRoot | Document"
               }
             },
             {
@@ -57688,14 +57732,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -58485,6 +58527,341 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/internal/registry-scope.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "elementScopeCapabilities",
+          "parameters": [
+            {
+              "name": "document",
+              "type": {
+                "text": "Document"
+              }
+            }
+          ],
+          "return": {
+            "type": {
+              "text": "ElementScopeCapabilities"
+            }
+          },
+          "description": "Probe behavior, including ignored dictionary members, without registering global test tags."
+        },
+        {
+          "kind": "function",
+          "name": "registryCreationScope",
+          "parameters": [
+            {
+              "name": "document",
+              "type": {
+                "text": "Document"
+              }
+            },
+            {
+              "name": "registry",
+              "type": {
+                "text": "CustomElementRegistry | null"
+              }
+            }
+          ],
+          "return": {
+            "type": {
+              "text": "Document"
+            }
+          }
+        },
+        {
+          "kind": "function",
+          "name": "scopeContext",
+          "parameters": [
+            {
+              "name": "document",
+              "type": {
+                "text": "Document"
+              }
+            }
+          ],
+          "return": {
+            "type": {
+              "text": "Window & typeof globalThis"
+            }
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "elementScopeCapabilities",
+          "declaration": {
+            "name": "elementScopeCapabilities",
+            "module": "src/internal/registry-scope.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registryCreationScope",
+          "declaration": {
+            "name": "registryCreationScope",
+            "module": "src/internal/registry-scope.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "scopeContext",
+          "declaration": {
+            "name": "scopeContext",
+            "module": "src/internal/registry-scope.ts"
+          }
+        }
+      ],
+      "source": "src/internal/registry-scope.ts"
+    },
+    {
+      "kind": "javascript-module",
+      "source": "src/internal/scoped-subtree.ts",
+      "path": "src/internal/scoped-subtree.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "customElement": false,
+          "name": "ScopedSubtreeController",
+          "description": "Reusable controller that leverages native Scoped Custom Element Registries to\nlazily load and lazily upgrade custom elements inside a host element's sub-tree.\n\n- Before activation: zero lazy modules are imported and dormant/scoped descendants\n  remain un-upgraded (no constructors, Lit renders, or stylesheet adoption).\n- On activation: loads definitions once (shared across instances), registers them\n  into a dedicated scoped CustomElementRegistry when supported (or the host's\n  owning registry as fallback), and initializes/upgrades the target sub-tree in place.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "#error",
+              "privacy": "private",
+              "type": {
+                "text": "unknown"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#host",
+              "privacy": "private",
+              "readonly": true,
+              "default": "host",
+              "type": {
+                "text": "HTMLElement & ReactiveControllerHost"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#options",
+              "privacy": "private",
+              "readonly": true,
+              "default": "options",
+              "type": {
+                "text": "ScopedSubtreeOptions"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#pending",
+              "privacy": "private",
+              "type": {
+                "text": "{ abort: AbortController; promise: Promise<void> } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#preparation",
+              "privacy": "private",
+              "readonly": true,
+              "default": "createDefinitionPreparation(options.loaders)",
+              "type": {
+                "text": "import(\"@en-reve/primitives/interactions/registration.js\").DefinitionPreparation"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#registrationError",
+              "privacy": "private",
+              "type": {
+                "text": "unknown"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#scope",
+              "privacy": "private",
+              "type": {
+                "text": "ElementScope | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#state",
+              "privacy": "private",
+              "default": "'dormant'",
+              "type": {
+                "text": "ScopedSubtreeState"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#tags",
+              "privacy": "private",
+              "readonly": true,
+              "default": "Object.freeze([...options.tags])",
+              "type": {
+                "text": "readonly string[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#upgraded",
+              "privacy": "private",
+              "default": "false",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "activate",
+              "description": "Lazily load definitions, register into the scoped registry, and upgrade the target sub-tree.",
+              "privacy": "public",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "ScopedSubtreeActivateOptions"
+                  },
+                  "default": "{}"
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "attachScopedRoot",
+              "description": "Create a lightweight shadow host owned by this subtree's scoped registry (when\nnative scoped registries are supported), keeping descendants un-upgraded until activate().",
+              "privacy": "public",
+              "parameters": [
+                {
+                  "name": "container",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "ShadowRoot"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "cancel",
+              "privacy": "public",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "ensureScope",
+              "description": "Ensure a dedicated scoped ElementScope exists for this host's document when\nnative scoped registries are supported; returns undefined in SSR or global-only browsers.",
+              "privacy": "public",
+              "return": {
+                "type": {
+                  "text": "ElementScope | undefined"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "readonly": true,
+              "type": {
+                "text": "unknown"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hostDisconnected",
+              "privacy": "public",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "prepare",
+              "description": "Pre-fetch and evaluate lazy modules without registering or upgrading any elements.",
+              "privacy": "public",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "DefinitionLoadOptions"
+                  },
+                  "default": "{}"
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "Promise<readonly ElementDefinition[]>"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "ready",
+              "privacy": "public",
+              "readonly": true,
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "scope",
+              "privacy": "public",
+              "readonly": true,
+              "type": {
+                "text": "ElementScope | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "state",
+              "privacy": "public",
+              "readonly": true,
+              "type": {
+                "text": "ScopedSubtreeState"
+              },
+              "parsedType": {
+                "text": "\"canceled\" | \"error\" | \"dormant\" | \"loading\" | \"ready\""
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "ScopedSubtreeController",
+          "declaration": {
+            "name": "ScopedSubtreeController",
+            "module": "src/internal/scoped-subtree.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "source": "src/internal/selection-item.ts",
       "path": "src/internal/selection-item.ts",
       "declarations": [
@@ -59216,14 +59593,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -59540,6 +59915,19 @@
             },
             {
               "kind": "field",
+              "name": "#dismiss",
+              "privacy": "private",
+              "default": "(): void => { this.hide('close-button'); }",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#globalRenderRoot",
               "privacy": "private",
               "inheritedFrom": {
@@ -59548,6 +59936,19 @@
               },
               "type": {
                 "text": "{root: Node; registry: CustomElementRegistry} | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hasOpened",
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "boolean"
               }
             },
             {
@@ -59849,6 +60250,16 @@
               },
               "type": {
                 "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "carouselSubtree",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ScopedSubtreeController(this, {\n        loaders: mediaCarouselLoaders,\n        tags: ['en-carousel'],\n        target: () => this.renderRoot.querySelector('en-carousel'),\n        preferScoped: false,\n        fallbackRegistry: () => this.getRenderCreationRegistry(),\n    })",
+              "type": {
+                "text": "ScopedSubtreeController"
               }
             },
             {
@@ -60396,14 +60807,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -61630,14 +62039,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -63582,14 +63989,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -65006,14 +65411,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -66008,14 +66411,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -66629,14 +67030,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -67302,14 +67701,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -68832,14 +69229,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -70809,14 +71204,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -72535,14 +72928,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -74001,14 +74392,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -75082,14 +75471,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -76015,14 +76402,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -76429,14 +76814,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -76994,14 +77377,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -77867,14 +78248,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -78525,14 +78904,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -78970,14 +79347,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -79699,14 +80074,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -80820,14 +81193,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -81978,14 +82349,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -83388,14 +83757,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -85901,14 +86268,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -87684,14 +88049,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -89121,14 +89484,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -91136,14 +91497,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -93416,14 +93775,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -93934,6 +94291,19 @@
             },
             {
               "kind": "field",
+              "name": "#dismiss",
+              "privacy": "private",
+              "default": "(): void => { this.hide('close-button'); }",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#globalRenderRoot",
               "privacy": "private",
               "inheritedFrom": {
@@ -93942,6 +94312,19 @@
               },
               "type": {
                 "text": "{root: Node; registry: CustomElementRegistry} | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hasOpened",
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "boolean"
               }
             },
             {
@@ -94822,14 +95205,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -95944,14 +96325,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             }
           ],
@@ -96942,14 +97321,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -98637,14 +99014,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -99073,14 +99448,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             }
           ],
@@ -99760,14 +100133,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -100563,14 +100934,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -100985,14 +101354,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -101419,14 +101786,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -102393,14 +102758,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -103201,14 +103564,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -103526,14 +103887,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -104130,14 +104489,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -104749,12 +105106,29 @@
                   "type": {
                     "text": "EnTab"
                   }
+                },
+                {
+                  "name": "forceLayout",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "default": "false"
                 }
               ],
               "return": {
                 "type": {
                   "text": "boolean"
                 }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "enableLayoutChecks",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(): void => {\n    if (this.layoutReady) return;\n    this.layoutReady = true;\n    if (this.layoutFrame !== undefined) {\n      this.ownerDocument.defaultView?.cancelAnimationFrame(this.layoutFrame);\n      this.layoutFrame = undefined;\n    }\n    this.syncChildren();\n  }",
+              "type": {
+                "text": "() => void"
               }
             },
             {
@@ -104816,6 +105190,23 @@
               "attribute": "label",
               "type": {
                 "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "layoutFrame",
+              "privacy": "private",
+              "type": {
+                "text": "number | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "layoutReady",
+              "privacy": "private",
+              "default": "false",
+              "type": {
+                "text": "boolean"
               }
             },
             {
@@ -104936,14 +105327,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -105345,14 +105734,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -106388,14 +106775,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -108285,14 +108670,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -110151,14 +110534,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -111364,14 +111745,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -112160,14 +112539,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -113259,14 +113636,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -115009,14 +115384,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -116665,14 +117038,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -117867,6 +118238,16 @@
               }
             },
             {
+              "kind": "field",
+              "name": "enableLayoutChecks",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(): void => {\n    if (this.layoutReady) return;\n    this.layoutReady = true;\n    if (this.layoutFrame !== undefined) {\n      this.ownerDocument.defaultView?.cancelAnimationFrame(this.layoutFrame);\n      this.layoutFrame = undefined;\n    }\n    this.refresh();\n  }",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
               "kind": "method",
               "name": "getRenderRegistry",
               "description": "Override only to request an explicit render registry. Register its dependencies first.",
@@ -117925,6 +118306,23 @@
             },
             {
               "kind": "field",
+              "name": "layoutFrame",
+              "privacy": "private",
+              "type": {
+                "text": "number | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "layoutReady",
+              "privacy": "private",
+              "default": "false",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
               "name": "nativeNavigation",
               "privacy": "private",
               "default": "false",
@@ -117976,7 +118374,7 @@
               "name": "roving",
               "privacy": "private",
               "readonly": true,
-              "default": "new RovingFocusController(this, {\n      items: () => this.items(),\n      get orientation() { return host.orientation === 'vertical' ? 'vertical' : 'horizontal'; },\n      isDisabled: item => item.matches(':disabled, [disabled], [loading], [aria-disabled=\"true\"], [hidden], [inert]')\n        || !item.getClientRects().length || item.ownerDocument.defaultView?.getComputedStyle(item).visibility === 'hidden',\n      claimTabStop: claimFocusParticipant,\n      keydownCapture: true,\n      recoverFocus: true,\n    })",
+              "default": "new RovingFocusController(this, {\n      items: () => this.items(),\n      get orientation() { return host.orientation === 'vertical' ? 'vertical' : 'horizontal'; },\n      isDisabled: item => {\n        if (item.matches(':disabled, [disabled], [loading], [aria-disabled=\"true\"], [hidden], [inert]')) return true;\n        if (item.style.display === 'none' || item.style.visibility === 'hidden') return true;\n        if (!host.layoutReady) return false;\n        return !item.getClientRects().length || item.ownerDocument.defaultView?.getComputedStyle(item).visibility === 'hidden';\n      },\n      claimTabStop: claimFocusParticipant,\n      keydownCapture: true,\n      recoverFocus: true,\n    })",
               "type": {
                 "text": "RovingFocusController"
               }
@@ -118004,14 +118402,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -120173,14 +120569,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -121206,14 +121600,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -121644,14 +122036,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -123296,14 +123686,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             },
             {
@@ -125258,14 +125646,12 @@
               "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
-              "readonly": true,
-              "default": "new StaticStylesController(this)",
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
               },
               "type": {
-                "text": "StaticStylesController"
+                "text": "StaticStylesController | undefined"
               }
             }
           ],
