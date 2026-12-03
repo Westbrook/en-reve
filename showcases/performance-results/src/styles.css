@@ -79,24 +79,66 @@ aside h2 {
 }
 nav {
   display: grid;
-  gap: 0.25rem;
+  gap: 0.2rem;
+}
+.nav-drawer > summary {
+  display: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--en-color-line);
+  border-radius: var(--en-radius-control);
+  background: var(--en-color-surface-subtle);
+  color: var(--en-color-text);
+}
+.nav-group-label {
+  font-size: 0.68rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--en-color-text-muted);
+  margin: 1.25rem 0 0.4rem;
+}
+.nav-drawer > .nav-group-label:first-of-type {
+  margin-top: 0;
 }
 nav a {
   display: flex;
-  gap: 0.75rem;
-  padding: 0.5rem 0;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.38rem 0.45rem;
+  margin-inline: -0.45rem;
+  border-radius: var(--en-radius-control);
   font-size: 0.8rem;
   color: var(--en-color-text-muted);
   text-decoration: none;
 }
 nav a:hover {
   color: var(--en-color-action-text);
+  background: var(--en-color-surface-subtle);
 }
-nav a span {
+nav a[aria-current="page"] {
+  color: var(--en-color-text);
+  font-weight: 600;
+  background: var(--en-color-surface-subtle);
+}
+nav a > span:first-child {
   font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
   opacity: 0.7;
-  padding-top: 0.15rem;
+  flex: none;
+}
+nav a .nav-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+nav a .nav-count {
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--en-color-text-muted);
+  opacity: 0.8;
+  flex: none;
 }
 .source-note {
   font-size: 0.75rem;
@@ -340,6 +382,81 @@ article h3 {
 }
 .measurement-table {
   margin-block: 1.5rem 2.5rem;
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 22rem;
+}
+.chapter-directory {
+  margin-top: 3rem;
+}
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.chapter-card {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--en-color-line);
+  border-radius: var(--en-radius-container);
+  background: var(--en-color-surface);
+  color: var(--en-color-text);
+  text-decoration: none;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.chapter-card:hover {
+  border-color: var(--en-color-action);
+  background: var(--en-color-surface-subtle);
+}
+.chapter-card__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--en-color-text-muted);
+}
+.chapter-card strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--en-color-text);
+}
+.chapter-card > span:last-child {
+  color: var(--en-color-text-muted);
+}
+.chapter-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--en-color-line);
+}
+.pager-link {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--en-color-line);
+  border-radius: var(--en-radius-container);
+  text-decoration: none;
+  color: var(--en-color-text);
+}
+.pager-link:hover {
+  border-color: var(--en-color-action);
+  background: var(--en-color-surface-subtle);
+}
+.pager-link span {
+  font-size: 0.72rem;
+  color: var(--en-color-text-muted);
+}
+.pager-link strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.pager-next {
+  text-align: right;
 }
 .table-actions {
   flex-wrap: wrap;
@@ -352,15 +469,37 @@ article h3 {
     max-height: none;
     overflow: visible;
   }
+  .nav-drawer > summary {
+    display: block;
+  }
+  .nav-drawer[open] > summary {
+    margin-bottom: 0.75rem;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: 0.2rem 0.8rem;
+  }
+}
+@media (max-width: 540px) {
+  .chapter-pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pager-next {
+    text-align: left;
+  }
 }
 @media print {
-  .table-interactive {
+  .table-interactive,
+  .chapter-pager,
+  .chapter-directory {
     display: none !important;
   }
   .table-fallback[hidden] {
     display: block !important;
   }
   .measurement-table {
+    content-visibility: visible;
     break-inside: auto;
   }
 }

@@ -41,7 +41,10 @@ test('performance results include current source, linked evidence, sorting and d
  expect(provenance.sourceHash).toBe(createHash('sha256').update(source).digest('hex'));
  expect(provenance.basePath).toBe(prefix+'performance/');
  expect(await page.evaluate(async url=>await(await fetch(url)).text(),prefix+'performance/results.md')).toBe(source);
- await expect(page.locator('article h2')).toHaveText([...source.matchAll(/^## (.+)$/gm)].map(m=>m[1]));
+ expect(provenance.chapters.length).toBeGreaterThan(1);
+ const chapterSections=provenance.chapters.flatMap((c:{sections:string[]})=>c.sections);
+ expect(chapterSections.length).toBe([...source.matchAll(/^## (.+)$/gm)].length);
+ await expect(page.locator('nav[aria-label="Report chapters"] a')).toHaveCount(provenance.chapters.length);
  const localLinks=await page.locator('article a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')!).filter(h=>h.startsWith('/')));
  expect(localLinks.some(h=>h.startsWith(prefix+'performance/documents/'))).toBeTruthy();
  expect(localLinks.every(h=>h.startsWith(prefix+'performance/'))).toBeTruthy();
@@ -74,6 +77,12 @@ test('performance results include current source, linked evidence, sorting and d
  const csvDownload=page.waitForEvent('download');
  await page.locator('#reference-comparison .export-table').getByRole('button').click();
  expect((await csvDownload).suggestedFilename()).toMatch(/\.csv$/);
+ // Navigate to a secondary chapter and verify base, query preservation, and bounded table hydration.
+ await page.locator('nav[aria-label="Report chapters"] a').nth(1).click();
+ await expect(page).toHaveURL(origin+prefix+'performance/metrics.html?progress-report');
+ await expect(page.locator('base')).toHaveAttribute('href',origin+prefix);
+ await expect(page.getByRole('link',{name:'Progress Report',exact:true})).toBeVisible();
+ expect(await page.locator('en-data-table').count()).toBeLessThanOrEqual(8);
  await page.setViewportSize({width:390,height:844});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
@@ -89,6 +98,10 @@ test.describe('performance results without JavaScript',()=>{
   const href=await section.getAttribute('href');
   expect(href).toMatch(/^\/en-reve\/performance\/index\.html#/);
   await section.click();await expect(page).toHaveURL(origin+href!);
+  const chapter=page.locator('nav[aria-label="Report chapters"] a').nth(1);
+  await chapter.click();
+  await expect(page).toHaveURL(origin+prefix+'performance/metrics.html');
+  await expect(page.locator('.table-fallback').first()).toBeVisible();
  });
 });
 test.afterEach(async({},info)=>{expect((info as any).deploymentFailures).toEqual([]);});

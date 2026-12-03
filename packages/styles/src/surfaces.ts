@@ -6,8 +6,7 @@ import { focusStyles } from './internal/focus.js';
 
 export { surfaceStyles } from './generated/surface.js';
 
-/** Intrinsic layout recipes. Only .en-query-region opts into size containment. */
-export const layoutStyles = sizedStyles(css`
+const stackRules = css`
   .en-stack { display: flex; flex-direction: column; gap: ${o('--en-stack-gap', t('--en-space-rows'))}; min-inline-size: 0; }
   .en-stack[data-direction='horizontal'] { flex-direction: row; align-items: center; }
   .en-stack[data-align='start'] { align-items: flex-start; }
@@ -23,10 +22,19 @@ export const layoutStyles = sizedStyles(css`
   .en-stack[data-gap='small'] { gap: ${o('--en-stack-gap', t('--en-space-2'))}; }
   .en-stack[data-gap='medium'] { gap: ${o('--en-stack-gap', t('--en-space-4'))}; }
   .en-stack[data-gap='large'] { gap: ${o('--en-stack-gap', t('--en-space-6'))}; }
+  .en-stack > slot { display: contents; }
+  .en-stack > * { min-inline-size: 0; }
+`;
+
+export const stackStyles = /*#__PURE__*/ (() => sizedStyles(stackRules))();
+
+/** Intrinsic layout recipes. Only .en-query-region opts into size containment. */
+export const layoutStyles = /*#__PURE__*/ (() => sizedStyles(css`
+  ${stackRules}
   .en-cluster { display: flex; align-items: center; flex-wrap: wrap; gap: ${o('--en-cluster-gap', t('--en-space-actions'))}; min-inline-size: 0; }
   .en-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, ${o('--en-grid-item-min', t('--en-layout-form-max'))}), 1fr)); gap: ${o('--en-grid-gap', t('--en-space-4'))}; min-inline-size: 0; }
-  .en-stack > slot, .en-cluster > slot, .en-grid > slot { display: contents; }
-  .en-stack > *, .en-cluster > *, .en-grid > * { min-inline-size: 0; }
+  .en-cluster > slot, .en-grid > slot { display: contents; }
+  .en-cluster > *, .en-grid > * { min-inline-size: 0; }
   .en-scroll-region { min-inline-size: 0; min-block-size: 0; overflow: auto; scrollbar-gutter: stable; }
   .en-query-region { container-type: inline-size; container-name: en-layout; }
   .en-split-view {
@@ -49,4 +57,4 @@ export const layoutStyles = sizedStyles(css`
   .en-split-separator[data-orientation='horizontal'] .en-split-grip, :host([role='separator'][aria-orientation='horizontal']) .en-split-grip { inline-size: 100%; block-size: ${t('--en-border-width')}; }
   ${focusStyles}
   @media (forced-colors: active) { .en-split-grip { background: ButtonText; } }
-`);
+`))();

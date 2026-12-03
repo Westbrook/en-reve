@@ -6,7 +6,40 @@ import { activityStyles } from './activity.js';
 import { focusStyles } from './internal/focus.js';
 export { activityStyles } from './activity.js';
 
-export const feedbackStyles = sizedStyles(css`
+const badgeRules = css`
+  .en-badge { display: inline-flex; align-items: center; gap: ${t('--en-space-icon-label')}; max-inline-size: 100%; padding-block: ${t('--en-space-badge-block')}; padding-inline: ${t('--en-space-badge-inline')}; border: ${t('--en-border-width')} solid ${t('--en-color-line')}; border-radius: ${o('--en-badge-radius', t('--en-radius-control'))}; background: ${o('--en-badge-background', t('--en-color-surface-subtle'))}; color: ${o('--en-badge-color', t('--en-color-text'))}; font-size: ${t('--en-font-metadata-size')}; line-height: ${t('--en-font-metadata-line-height')}; overflow-wrap: break-word; }
+  .en-badge__prefix { display: contents; }
+  .en-badge__label { min-inline-size: 0; }
+  .en-badge[data-variant='accent'] { background: ${o('--en-badge-background', t('--en-color-accent-subtle'))}; color: ${o('--en-badge-color', t('--en-color-action-text'))}; }
+  .en-badge:is([data-variant='success'], [data-variant='warning'], [data-variant='danger']) { background: ${o('--en-badge-background', t('--en-color-surface'))}; }
+  .en-badge[data-variant='success'] { color: ${o('--en-badge-color', t('--en-color-success-text'))}; }
+  .en-badge[data-variant='warning'] { color: ${o('--en-badge-color', t('--en-color-warning-text'))}; }
+  .en-badge[data-variant='danger'] { color: ${o('--en-badge-color', t('--en-color-danger-text'))}; }
+  @media (forced-colors: active) {
+    .en-badge, .en-badge[data-variant] { color: CanvasText; background: Canvas; border-color: CanvasText; }
+  }
+`;
+
+const progressRules = css`
+  .en-progress, .en-progress-track { display: block; inline-size: 100%; block-size: ${o('--en-progress-size', t('--en-size-progress'))}; overflow: hidden; border: 0; border-radius: ${t('--en-radius-pill')}; background: ${o('--en-progress-track-color', css`var(--_en-source-progress-track-color, ${t('--en-color-surface-subtle')})`)}; }
+  .en-progress { appearance: none; accent-color: ${o('--en-progress-color', t('--en-color-action'))}; }
+  .en-progress-fill { display: block; inline-size: clamp(0%, var(--en-progress-value, 0%), 100%); block-size: 100%; border-radius: inherit; background: ${o('--en-progress-color', t('--en-color-action'))}; }
+  .en-progress::-webkit-progress-bar { background: ${o('--en-progress-track-color', css`var(--_en-source-progress-track-color, ${t('--en-color-surface-subtle')})`)}; border-radius: inherit; }
+  .en-progress::-webkit-progress-value { background: ${o('--en-progress-color', t('--en-color-action'))}; border-radius: inherit; }
+  .en-progress::-moz-progress-bar { background: ${o('--en-progress-color', t('--en-color-action'))}; border-radius: inherit; }
+  @media (forced-colors: active) {
+    .en-progress, .en-progress-track { background: Canvas; border: ${t('--en-border-width')} solid CanvasText; }
+    .en-progress-fill { background: Highlight; }
+    .en-progress::-webkit-progress-bar { background: Canvas; }
+    .en-progress::-webkit-progress-value { background: Highlight; }
+    .en-progress::-moz-progress-bar { background: Highlight; }
+  }
+`;
+
+export const badgeStyles = /*#__PURE__*/ (() => sizedStyles(badgeRules))();
+export const progressStyles = /*#__PURE__*/ (() => sizedStyles(progressRules))();
+
+export const feedbackStyles = /*#__PURE__*/ (() => sizedStyles(css`
   .en-alert { display: flex; align-items: flex-start; gap: ${t('--en-space-3')}; min-inline-size: 0; padding: ${t('--en-space-4')}; border: ${t('--en-border-width')} solid ${o('--en-alert-border-color', t('--en-color-accent-border'))}; border-radius: ${t('--en-radius-container')}; background: ${o('--en-alert-background', t('--en-color-surface'))}; color: ${o('--en-alert-color', t('--en-color-text'))}; }
   .en-alert__icon { flex: none; color: ${t('--en-color-action')}; }
   .en-alert__content { min-inline-size: 0; flex: 1 1 auto; overflow-wrap: break-word; }
@@ -17,43 +50,37 @@ export const feedbackStyles = sizedStyles(css`
   .en-alert[data-variant='success'] .en-alert__icon { color: ${t('--en-color-success-text')}; }
   .en-alert[data-variant='warning'] .en-alert__icon { color: ${t('--en-color-warning-text')}; }
   .en-alert[data-variant='danger'] .en-alert__icon { color: ${t('--en-color-danger-text')}; }
-  .en-badge { display: inline-flex; align-items: center; gap: ${t('--en-space-icon-label')}; max-inline-size: 100%; padding-block: ${t('--en-space-badge-block')}; padding-inline: ${t('--en-space-badge-inline')}; border: ${t('--en-border-width')} solid ${t('--en-color-line')}; border-radius: ${o('--en-badge-radius', t('--en-radius-control'))}; background: ${o('--en-badge-background', t('--en-color-surface-subtle'))}; color: ${o('--en-badge-color', t('--en-color-text'))}; font-size: ${t('--en-font-metadata-size')}; line-height: ${t('--en-font-metadata-line-height')}; overflow-wrap: break-word; }
-  .en-badge__prefix { display: contents; }
-  .en-badge__label { min-inline-size: 0; }
-  .en-badge[data-variant='accent'] { background: ${o('--en-badge-background', t('--en-color-accent-subtle'))}; color: ${o('--en-badge-color', t('--en-color-action-text'))}; }
-  .en-badge:is([data-variant='success'], [data-variant='warning'], [data-variant='danger']) { background: ${o('--en-badge-background', t('--en-color-surface'))}; }
-  .en-badge[data-variant='success'] { color: ${o('--en-badge-color', t('--en-color-success-text'))}; }
-  .en-badge[data-variant='warning'] { color: ${o('--en-badge-color', t('--en-color-warning-text'))}; }
-  .en-badge[data-variant='danger'] { color: ${o('--en-badge-color', t('--en-color-danger-text'))}; }
-  .en-progress, .en-progress-track { display: block; inline-size: 100%; block-size: ${o('--en-progress-size', t('--en-size-progress'))}; overflow: hidden; border: 0; border-radius: ${t('--en-radius-pill')}; background: ${o('--en-progress-track-color', css`var(--_en-source-progress-track-color, ${t('--en-color-surface-subtle')})`)}; }
-  .en-progress { appearance: none; accent-color: ${o('--en-progress-color', t('--en-color-action'))}; }
-  .en-progress-fill { display: block; inline-size: clamp(0%, var(--en-progress-value, 0%), 100%); block-size: 100%; border-radius: inherit; background: ${o('--en-progress-color', t('--en-color-action'))}; }
-  .en-progress::-webkit-progress-bar { background: ${o('--en-progress-track-color', css`var(--_en-source-progress-track-color, ${t('--en-color-surface-subtle')})`)}; border-radius: inherit; }
-  .en-progress::-webkit-progress-value { background: ${o('--en-progress-color', t('--en-color-action'))}; border-radius: inherit; }
-  .en-progress::-moz-progress-bar { background: ${o('--en-progress-color', t('--en-color-action'))}; border-radius: inherit; }
+  ${badgeRules}
+  ${progressRules}
   ${activityStyles}
   @media (forced-colors: active) {
-    .en-alert, .en-alert[data-variant], .en-badge, .en-badge[data-variant] { color: CanvasText; background: Canvas; border-color: CanvasText; }
+    .en-alert, .en-alert[data-variant] { color: CanvasText; background: Canvas; border-color: CanvasText; }
     .en-alert__icon, .en-alert[data-variant] .en-alert__icon { color: CanvasText; }
-    .en-progress, .en-progress-track { background: Canvas; border: ${t('--en-border-width')} solid CanvasText; }
-    .en-progress-fill { background: Highlight; }
-    .en-progress::-webkit-progress-bar { background: Canvas; }
-    .en-progress::-webkit-progress-value { background: Highlight; }
-    .en-progress::-moz-progress-bar { background: Highlight; }
   }
-`);
+`))();
 
-export const mediaStyles = sizedStyles(css`
+const iconRules = css`
   .en-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; inline-size: ${o('--en-icon-size', t('--en-size-icon'))}; block-size: ${o('--en-icon-size', t('--en-size-icon'))}; vertical-align: middle; color: inherit; }
   svg.en-icon[data-logical]:dir(rtl) { scale:-1 1; }
   .en-icon > :where(svg, img), .en-icon ::slotted(svg), .en-icon ::slotted(img) { display: block; inline-size: 100%; block-size: 100%; }
   svg.en-icon, .en-icon > svg, .en-icon ::slotted(svg) { display: block; stroke-width: ${t('--en-size-icon-stroke')}; }
+`;
+
+const avatarRules = css`
   .en-avatar { display: inline-grid; place-items: center; vertical-align: middle; flex: none; inline-size: ${o('--en-avatar-size', t('--en-size-avatar'))}; block-size: ${o('--en-avatar-size', t('--en-size-avatar'))}; overflow: hidden; border-radius: ${o('--en-avatar-radius', t('--en-radius-pill'))}; background: ${t('--en-color-surface-subtle')}; color: ${t('--en-color-text')}; }
   .en-avatar__image { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
   .en-avatar__fallback { font-weight: ${t('--en-font-label-strong-weight')}; }
-  .en-media { display: block; max-inline-size: 100%; block-size: auto; border-radius: ${o('--en-media-radius', t('--en-radius-container'))}; aspect-ratio: ${o('--en-media-aspect-ratio', css`auto`)}; }
   @media (forced-colors: active) { .en-avatar { color: CanvasText; background: Canvas; border: ${t('--en-border-width')} solid CanvasText; } }
-`);
+`;
+
+export const iconStyles = /*#__PURE__*/ (() => sizedStyles(iconRules))();
+export const avatarStyles = /*#__PURE__*/ (() => sizedStyles(avatarRules))();
+
+export const mediaStyles = /*#__PURE__*/ (() => sizedStyles(css`
+  ${iconRules}
+  ${avatarRules}
+  .en-media { display: block; max-inline-size: 100%; block-size: auto; border-radius: ${o('--en-media-radius', t('--en-radius-container'))}; aspect-ratio: ${o('--en-media-aspect-ratio', css`auto`)}; }
+`))();
 
 
 /** Native opt-in swatch recipe without custom-element host sizing. */

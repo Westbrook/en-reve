@@ -266,6 +266,10 @@ export class FloatingSurface extends EnElement<OverlayEventMap> {
   }
 
   protected syncPopover(): void {
+    if (!this.open && !this.#nativeShown) {
+      this.#openedFromTrigger = false;
+      return;
+    }
     const surface = this.surface;
     if (!surface || !this.isConnected || this.#changeDepth) return;
     const shown = surface.matches(':popover-open');

@@ -1,6 +1,6 @@
 import { EnElement } from '../internal/en-element.js';
 import { foundationStyles, iconHostStyles } from '@en-reve/styles/foundations.js';
-import { mediaStyles } from '@en-reve/styles/feedback.js';
+import { iconStyles } from '@en-reve/styles/feedback.js';
 import { iconTemplate } from './template.js';
 import type { IconName } from './template.js';
 
@@ -16,7 +16,7 @@ export class EnIcon extends EnElement {
     name: { type: String },
     label: { type: String },
   };
-  static override styles = [foundationStyles, iconHostStyles, mediaStyles];
+  static override styles = [foundationStyles, iconHostStyles, iconStyles];
 
   /** Identifier of a built-in, trusted SVG template. */
   declare name: IconName;

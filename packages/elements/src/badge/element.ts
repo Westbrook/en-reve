@@ -1,6 +1,6 @@
 import { EnElement } from '../internal/en-element.js';
 import { foundationStyles, inlineHostStyles } from '@en-reve/styles/foundations.js';
-import { feedbackStyles } from '@en-reve/styles/feedback.js';
+import { badgeStyles } from '@en-reve/styles/feedback.js';
 import { badgeTemplate } from './template.js';
 
 /**
@@ -17,7 +17,7 @@ import { badgeTemplate } from './template.js';
  */
 export class EnBadge extends EnElement {
   static override properties = { variant: { reflect: true } };
-  static override styles = [foundationStyles, inlineHostStyles, feedbackStyles];
+  static override styles = [foundationStyles, inlineHostStyles, badgeStyles];
 
   /** Semantic color treatment; does not change its accessibility role. */
   declare variant: 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
