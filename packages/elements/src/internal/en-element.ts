@@ -187,7 +187,7 @@ export class EnElement<Events extends { [K in keyof Events]: Event } = {}> exten
     recordConnectionDocument(this);
     if (!this.staticStyles) {
       const first = this.shadowRoot?.firstElementChild;
-      if (first?.localName === 'style') {
+      if (first?.localName === 'style' || (first?.localName === 'link' && first.getAttribute('rel') === 'stylesheet')) {
         this.staticStyles = new StaticStylesController(this);
       }
     }

@@ -26839,6 +26839,20 @@
           },
           "members": [
             {
+              "kind": "method",
+              "name": "#activateCloseControls",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "#attachedRoot",
               "privacy": "private",
@@ -26906,13 +26920,12 @@
               "kind": "field",
               "name": "#closeControlSubtree",
               "privacy": "private",
-              "default": "new ScopedSubtreeController(this, {\n    loaders: dialogCloseControlLoaders,\n    tags: ['en-button', 'en-icon'],\n    target: () => this.renderRoot.querySelector('dialog'),\n    preferScoped: false,\n    fallbackRegistry: () => this.getRenderCreationRegistry(),\n  })",
               "inheritedFrom": {
                 "name": "EnDialog",
                 "module": "src/dialog/dialog.ts"
               },
               "type": {
-                "text": "ScopedSubtreeController"
+                "text": "ScopedSubtreeController | undefined"
               }
             },
             {
@@ -27079,6 +27092,19 @@
               },
               "type": {
                 "text": "(event: KeyboardEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#loadingCloseControls",
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "boolean"
               }
             },
             {
@@ -41788,6 +41814,16 @@
           },
           "members": [
             {
+              "kind": "method",
+              "name": "#activateCloseControls",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
               "kind": "field",
               "name": "#attachedRoot",
               "privacy": "private",
@@ -41839,9 +41875,8 @@
               "kind": "field",
               "name": "#closeControlSubtree",
               "privacy": "private",
-              "default": "new ScopedSubtreeController(this, {\n    loaders: dialogCloseControlLoaders,\n    tags: ['en-button', 'en-icon'],\n    target: () => this.renderRoot.querySelector('dialog'),\n    preferScoped: false,\n    fallbackRegistry: () => this.getRenderCreationRegistry(),\n  })",
               "type": {
-                "text": "ScopedSubtreeController"
+                "text": "ScopedSubtreeController | undefined"
               }
             },
             {
@@ -41966,6 +42001,15 @@
               "default": "(event: KeyboardEvent): void => {\n    if (event.key === 'Escape' && !event.defaultPrevented) this.#nativeReason = 'escape';\n  }",
               "type": {
                 "text": "(event: KeyboardEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#loadingCloseControls",
+              "privacy": "private",
+              "default": "false",
+              "type": {
+                "text": "boolean"
               }
             },
             {
@@ -43578,6 +43622,20 @@
           },
           "members": [
             {
+              "kind": "method",
+              "name": "#activateCloseControls",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "#attachedRoot",
               "privacy": "private",
@@ -43645,13 +43703,12 @@
               "kind": "field",
               "name": "#closeControlSubtree",
               "privacy": "private",
-              "default": "new ScopedSubtreeController(this, {\n    loaders: dialogCloseControlLoaders,\n    tags: ['en-button', 'en-icon'],\n    target: () => this.renderRoot.querySelector('dialog'),\n    preferScoped: false,\n    fallbackRegistry: () => this.getRenderCreationRegistry(),\n  })",
               "inheritedFrom": {
                 "name": "EnDialog",
                 "module": "src/dialog/dialog.ts"
               },
               "type": {
-                "text": "ScopedSubtreeController"
+                "text": "ScopedSubtreeController | undefined"
               }
             },
             {
@@ -43800,6 +43857,19 @@
               },
               "type": {
                 "text": "(event: KeyboardEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#loadingCloseControls",
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "boolean"
               }
             },
             {
@@ -59840,6 +59910,20 @@
           },
           "members": [
             {
+              "kind": "method",
+              "name": "#activateCloseControls",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "#attachedRoot",
               "privacy": "private",
@@ -59907,13 +59991,12 @@
               "kind": "field",
               "name": "#closeControlSubtree",
               "privacy": "private",
-              "default": "new ScopedSubtreeController(this, {\n    loaders: dialogCloseControlLoaders,\n    tags: ['en-button', 'en-icon'],\n    target: () => this.renderRoot.querySelector('dialog'),\n    preferScoped: false,\n    fallbackRegistry: () => this.getRenderCreationRegistry(),\n  })",
               "inheritedFrom": {
                 "name": "EnDialog",
                 "module": "src/dialog/dialog.ts"
               },
               "type": {
-                "text": "ScopedSubtreeController"
+                "text": "ScopedSubtreeController | undefined"
               }
             },
             {
@@ -60062,6 +60145,19 @@
               },
               "type": {
                 "text": "(event: KeyboardEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#loadingCloseControls",
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "boolean"
               }
             },
             {
@@ -94229,6 +94325,20 @@
           },
           "members": [
             {
+              "kind": "method",
+              "name": "#activateCloseControls",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "#attachedRoot",
               "privacy": "private",
@@ -94296,13 +94406,12 @@
               "kind": "field",
               "name": "#closeControlSubtree",
               "privacy": "private",
-              "default": "new ScopedSubtreeController(this, {\n    loaders: dialogCloseControlLoaders,\n    tags: ['en-button', 'en-icon'],\n    target: () => this.renderRoot.querySelector('dialog'),\n    preferScoped: false,\n    fallbackRegistry: () => this.getRenderCreationRegistry(),\n  })",
               "inheritedFrom": {
                 "name": "EnDialog",
                 "module": "src/dialog/dialog.ts"
               },
               "type": {
-                "text": "ScopedSubtreeController"
+                "text": "ScopedSubtreeController | undefined"
               }
             },
             {
@@ -94451,6 +94560,19 @@
               },
               "type": {
                 "text": "(event: KeyboardEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#loadingCloseControls",
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "boolean"
               }
             },
             {

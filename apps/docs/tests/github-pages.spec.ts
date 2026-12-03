@@ -24,8 +24,10 @@ test.beforeEach(async({context,page},info)=>{
    const page=await stat(file+'.html').catch(()=>undefined);
    file=page?.isFile()?file+'.html':resolve(file,'index.html');
   }
-  try {await route.fulfill({status:200,contentType:types[extname(file)]??'application/octet-stream',body:await readFile(file)});}
-  catch {failures.push('Missing asset: '+url.href);await route.fulfill({status:404,body:'Not found'});}
+  let body:Buffer;
+  try {body=await readFile(file);}
+  catch {failures.push('Missing asset: '+url.href);await route.fulfill({status:404,body:'Not found'}).catch(()=>{});return;}
+  await route.fulfill({status:200,contentType:types[extname(file)]??'application/octet-stream',body}).catch(()=>{});
  });
  (info as any).deploymentFailures=failures;
 });
