@@ -133,10 +133,10 @@ const ratingRules = css`
 `;
 
 /** Focused choice-group container layout without tab, accordion, rating, or segmented rules. */
-export const choiceGroupStyles = sizedStyles(choiceGroupRules);
+export const choiceGroupStyles = /*#__PURE__*/ (() => sizedStyles(choiceGroupRules))();
 
 /** Focused tab item styles without accordion, rating, segmented, or option rules. */
-export const tabSelectionStyles = sizedStyles(css`
+export const tabSelectionStyles = /*#__PURE__*/ (() => sizedStyles(css`
   ${tabRules}
   ${focusStylesFor(css`:where(.en-tab)`)}
   @media (any-pointer: coarse) {
@@ -148,10 +148,10 @@ export const tabSelectionStyles = sizedStyles(css`
     .en-tab[aria-selected='true'], :host([role='tab'][aria-selected='true']) .en-tab { background: Highlight; color: HighlightText; border-color: Highlight; }
     .en-tab[aria-disabled='true'], :host([role='tab'][aria-disabled='true']) .en-tab { color: GrayText; }
   }
-`);
+`))();
 
 /** Focused accordion item styles without tab, rating, segmented, or option rules. */
-export const accordionItemStyles = sizedStyles(css`
+export const accordionItemStyles = /*#__PURE__*/ (() => sizedStyles(css`
   ${accordionItemRules}
   ${focusStylesFor(css`.en-accordion-trigger`, { family: 'button' })}
   @media (any-pointer: coarse) {
@@ -161,10 +161,10 @@ export const accordionItemStyles = sizedStyles(css`
   @media (forced-colors: active) {
     .en-accordion-trigger { background: Canvas; color: CanvasText; }
   }
-`);
+`))();
 
 /** Focused segmented control styles without tab, accordion, rating, or option rules. */
-export const segmentedControlStyles = sizedStyles(css`
+export const segmentedControlStyles = /*#__PURE__*/ (() => sizedStyles(css`
   ${segmentedRules}
   ${focusVisibleStylesFor(css`.en-segmented-item:has(:focus-visible)`)}
   @media (any-pointer: coarse) {
@@ -182,10 +182,10 @@ export const segmentedControlStyles = sizedStyles(css`
     .en-segmented-item[data-disabled] { background: Canvas; color: GrayText; border-color: GrayText; }
     .en-segmented-item:has(:focus-visible) { outline-color: Highlight; }
   }
-`);
+`))();
 
 /** Focused rating styles without tab, accordion, segmented, or option rules. */
-export const ratingSelectionStyles = sizedStyles(css`
+export const ratingSelectionStyles = /*#__PURE__*/ (() => sizedStyles(css`
   ${ratingRules}
   ${focusStylesFor(css`:where(.en-rating-item)`)}
   ${focusVisibleStylesFor(css`.en-rating-item:has(:focus-visible), .en-rating-clear:has(:focus-visible)`)}
@@ -201,10 +201,10 @@ export const ratingSelectionStyles = sizedStyles(css`
     .en-rating-item:has(:disabled) .en-rating-star, .en-rating-clear:has(:disabled) { color: GrayText; }
     .en-rating-item:has(:focus-visible), .en-rating-clear:has(:focus-visible) { outline-color: Highlight; }
   }
-`);
+`))();
 
 /** Visual states for semantic selection/disclosure patterns; no keyboard or selection behavior. */
-export const selectionStyles = sizedStyles(css`
+export const selectionStyles = /*#__PURE__*/ (() => sizedStyles(css`
   .en-option {
     ${interactiveBaseProps}
     display: flex;
@@ -276,4 +276,4 @@ export const selectionStyles = sizedStyles(css`
     .en-rating-item:has(:disabled) .en-rating-star, .en-rating-clear:has(:disabled) { color: GrayText; }
     .en-rating-item:has(:focus-visible), .en-rating-clear:has(:focus-visible), .en-segmented-item:has(:focus-visible) { outline-color: Highlight; }
   }
-`);
+`))();

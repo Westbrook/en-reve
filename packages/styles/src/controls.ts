@@ -232,7 +232,7 @@ const rangeLayoutRules = css`
 `;
 
 /** Focused native field control styles without button, link, choice, radio, or range rules. */
-export const fieldControlStyles = sizedStyles(css`
+export const fieldControlStyles = /*#__PURE__*/ (() => sizedStyles(css`
   ${controlBlockSizeStyles(css`.en-input, .en-textarea, .en-select, .en-number-input, .en-number-step, .en-color-control`)}
   ${controlSurfaceStyles(css`.en-control, .en-input, .en-textarea, .en-select`)}
   ${controlEnvelopeStyles(css`.en-input, .en-textarea, .en-select`)}
@@ -258,20 +258,20 @@ export const fieldControlStyles = sizedStyles(css`
     ${controlForcedDisabledStyles(css`:is(.en-control, .en-input, .en-textarea, .en-select):is(:disabled, [aria-disabled='true'])`)}
   }
   ${insetButtonStyles}
-`);
+`))();
 
 /** Focused checkbox and switch styles without button, link, field, radio, or range rules. */
-export const choiceControlStyles = sizedStyles(css`
+export const choiceControlStyles = /*#__PURE__*/ (() => sizedStyles(css`
   ${choiceRules}
   ${pressStyles(css`.en-checkbox`, css`.en-checkbox:not(:disabled):not([data-press='none']):is(:active, .en-choice:active > .en-checkbox)`, pressRecipes['checkbox'])}
   ${pressStyles(css`.en-switch`, css`.en-switch:not(:disabled):not([data-press='none']):is(:active, .en-choice:active > .en-switch)`, pressRecipes['switch'])}
   ${focusStylesFor(css`:where(.en-checkbox, .en-switch)`)}
   @media (prefers-reduced-motion: reduce) { ${controlReducedMotionStyles(css`.en-switch::before`)} }
   @media (forced-colors: active) { ${choiceForcedColorRules} }
-`);
+`))();
 
 /** Focused range slider styles without button, link, choice, or radio rules. */
-export const rangeControlStyles = sizedStyles(css`
+export const rangeControlStyles = /*#__PURE__*/ (() => sizedStyles(css`
   ${rangeLayoutRules}
   ${focusStylesFor(css`:where(.en-range)`)}
   ${rangeStyles}
@@ -280,12 +280,12 @@ export const rangeControlStyles = sizedStyles(css`
     .en-range-row[data-orientation='vertical'] > .en-range { min-inline-size: ${controlTargetSize(true)}; }
   }
   @media (forced-colors: active) { .en-range { accent-color: auto; } }
-`);
+`))();
 
 /** Native controls and action surfaces. Behavior, names, and form association belong to the host. */
 // Number-step selectors must outrank the shared inset icon-button fallback so
 // the compound frame includes its border within the shared block-size minimum.
-export const controlStyles = sizedStyles(css`
+export const controlStyles = /*#__PURE__*/ (() => sizedStyles(css`
   /* Compute on each consumer so local token/part overrides retain their scope. */
   ${controlBlockSizeStyles(css`.en-button:not(.en-icon-button), .en-button[data-icon-only], .en-input, .en-textarea, .en-select, .en-number-input, .en-number-step, .en-color-control`)}
   ${controlSurfaceStyles(css`.en-control, .en-button, .en-input, .en-textarea, .en-select`)}
@@ -326,7 +326,7 @@ export const controlStyles = sizedStyles(css`
     .en-range { accent-color: auto; }
   }
   ${insetButtonStyles}
-`);
+`))();
 
 const optionListRadius = o('--en-option-list-radius', o('--en-overlay-radius', t('--en-radius-container')));
 const optionListPadding = css`max(${o('--en-option-list-padding', o('--en-overlay-padding', t('--en-space-1')))}, ${focusExtent({family:'option',inset:true})})`;
