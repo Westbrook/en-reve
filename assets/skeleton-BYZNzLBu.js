@@ -1,0 +1,1 @@
+import{t as e}from"./skeleton-BI5yO4K3.js";e();

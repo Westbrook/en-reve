@@ -1,0 +1,1 @@
+import{t as e}from"./swatch-CYH-VA5f.js";e();

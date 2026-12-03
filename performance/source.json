@@ -1,8 +1,8 @@
 {
   "source": "plans/native-showcase-performance-results.md",
-  "sourceHash": "b5f9761dea90f9d2b8b04093cc9c616f4b48312ba22c7fee1826588194dbbe3c",
+  "sourceHash": "66815ad599d51a7c42e907d8cc304b3c132c2407a9e2b84ecfaaaaed8caca725",
   "basePath": "/en-reve/performance/",
-  "buildHash": "9b6a7fb40c7bf6c00d89b8353b6fbe277bf2d64a9c55f5a0ec9f00acc47bd6ac",
+  "buildHash": "3108ed97c552194b40a7ac6e4fcd1e3dd51da70edf2288810087689b28f0885b",
   "resourceCount": 76,
   "resources": [
     {
@@ -386,14 +386,123 @@
       "sha256": "515aa6e71556f520fd1a923fa9067177c353f6f875377beb1be61292681c7837"
     }
   ],
+  "chapters": [
+    {
+      "id": "index",
+      "file": "index.html",
+      "title": "Overview & reference",
+      "tableCount": 6,
+      "sections": [
+        "linux-x86-64-refresh-and-en-reve-optimization-cohort-2026-12-02-2026-12-03",
+        "second-pass-measurements",
+        "first-reference-comparison"
+      ]
+    },
+    {
+      "id": "metrics",
+      "file": "metrics.html",
+      "title": "Core metrics & delivery",
+      "tableCount": 34,
+      "sections": [
+        "loading-and-visual-stability",
+        "startup-usability",
+        "production-files-and-chunking",
+        "whole-page-delivery",
+        "main-thread-work-and-load-blocking",
+        "interaction-responsiveness",
+        "memory-and-lifecycle",
+        "supporting-diagnostics"
+      ]
+    },
+    {
+      "id": "analysis",
+      "file": "analysis.html",
+      "title": "Analysis & first-pass archive",
+      "tableCount": 13,
+      "sections": [
+        "comparing-gaps-and-choosing-remediation",
+        "test-conditions-and-remaining-scope",
+        "reproduce-and-inspect",
+        "rendering-and-interaction-evidence",
+        "first-pass-delivery-experiments",
+        "first-pass-memory-lifecycle-and-audit-limits",
+        "first-pass-engineering-hypotheses",
+        "first-pass-verification-ledger",
+        "recurrence-and-completion-boundaries"
+      ]
+    },
+    {
+      "id": "dom-review",
+      "file": "dom-review.html",
+      "title": "Connected DOM review",
+      "tableCount": 20,
+      "sections": [
+        "connected-dom-review"
+      ]
+    },
+    {
+      "id": "web-awesome",
+      "file": "web-awesome.html",
+      "title": "Web Awesome comparison",
+      "tableCount": 74,
+      "sections": [
+        "web-awesome-comparison"
+      ]
+    },
+    {
+      "id": "spectrum-gen2",
+      "file": "spectrum-gen2.html",
+      "title": "Spectrum Gen2 comparison",
+      "tableCount": 55,
+      "sections": [
+        "spectrum-gen2-comparison"
+      ]
+    },
+    {
+      "id": "en-reve-main",
+      "file": "en-reve-main.html",
+      "title": "En Reve main comparison",
+      "tableCount": 56,
+      "sections": [
+        "en-reve-main-comparison"
+      ]
+    },
+    {
+      "id": "latest-main",
+      "file": "latest-main.html",
+      "title": "Latest main refresh",
+      "tableCount": 33,
+      "sections": [
+        "latest-main-refresh"
+      ]
+    },
+    {
+      "id": "calendar-variants",
+      "file": "calendar-variants.html",
+      "title": "Calendar delivery variants",
+      "tableCount": 25,
+      "sections": [
+        "calendar-delivery-variants"
+      ]
+    },
+    {
+      "id": "latest-calendar",
+      "file": "latest-calendar.html",
+      "title": "Latest calendar variants",
+      "tableCount": 67,
+      "sections": [
+        "latest-calendar-variants"
+      ]
+    }
+  ],
   "viewerInputs": {
-    "showcases/performance-results/src/main.js": "f4edf2ace431545c254a4a9f94f30dc85b8d4757d1c42783acf1af1046a6c7aa",
+    "showcases/performance-results/src/main.js": "5c86a2fff301f3a73e0a4f2101d02a3641f8be9d09f32447df7133a5e8087fe1",
     "showcases/performance-results/src/table-data.js": "d3825b3f491dbcfd9f57f1be574eddceca3dc5cb10cafccf1a25315926c50c41",
-    "showcases/performance-results/src/styles.css": "6d9bada6e9a66a2e9bc74d30384f9c82262532cd3ec7d5a841f1a2fffe2991a3",
+    "showcases/performance-results/src/styles.css": "9e30c99822e4c1baea1a71735f5e41f28b12c8e900eb607bfc98cd95013ea71b",
     "showcases/performance-results/src/sticky-columns.css": "b53836cca4994736a3f0603c0048ae40e4d6ce1acb57ec9a1f26d2a8f8aa7168",
-    "showcases/performance-results/scripts/render.mjs": "dd5eb4136897699a33c3e938558ede515ed50ac536702b0889440e1ffef34bb9",
+    "showcases/performance-results/scripts/render.mjs": "d6038c5bd5e4903218f1cbf96b869406eb23a44bd87e7a722108850aa8c7e5d0",
     "showcases/performance-results/scripts/deployment.mjs": "fb16637d1842585b375856acb44edaa1721d3d2026f98de247d6ef60ec8fac8d",
-    "showcases/performance-results/vite.config.js": "6c570926bdd1c4422ab3b71cb8c2c08cbc37cbf4954da9ff992fcfab0bd6004b",
+    "showcases/performance-results/vite.config.js": "28c8850359b191f3cb04d709cdf2be92367c980ef0c137709d0e38131fc75ac3",
     "showcases/performance-results/package.json": "8f2b16ec6eda3e5f4bfaa4e2ff8c546d22c9f5461594c12ebf0e39a8fb679c23",
     "showcases/performance-results/package-lock.json": "ef5bece1c4d22a576d0f82fe83746ea9681a3203a5f31569ecf80a45174a9111",
     "showcases/en-reve/vendor/en-reve-tokens-0.1.0.tgz": "f302722e4cfe30a8015bf072efa910de6769daf27c40b151770a3814bb0e77b3",

@@ -1,0 +1,1 @@
+import{n as e,t}from"./carousel-h-pVaotF.js";e();export{t as carouselDefinition};

@@ -1,0 +1,1 @@
+import{n as e,t}from"./calendar-DvI8qJdl.js";e();export{t as calendarDefinition};
