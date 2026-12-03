@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,extname,basename} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -25,28 +26,63 @@ const readiness={hydrated:true,fonts:'document.fonts.ready',images:'decode',sett
 const captureOptions={animations:'disabled',caret:'hide',scale:'css',type:'png',timeout:20000};
 const producerFiles=['capture.mjs','plan.mjs','environment.mjs','cache-batch.mjs','readiness.mjs','target-capture.mjs','state-checks.mjs','action-contract.mjs','state-actions.mjs'];
 
+async function settleRoute(action) {
+ try {await action();} catch (error) {
+  const message=error instanceof Error?error.message:String(error);
+  if(/Invalid InterceptionId|Target page, context or browser has been closed|Route is already handled/i.test(message))return;
+  throw error;
+ }
+}
+
+const buildAssetCache=new Map();
+
 export async function createBuildContext(browser,snapshot,viewport,appearance) {
  const {origin,basePath}=snapshot.deployment;
  const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1,locale:'en-US',timezoneId:'UTC',colorScheme:appearance,reducedMotion:'reduce',forcedColors:'none',serviceWorkers:'block'});
  const failures=[];const assets=new Map(snapshot.assets.map(a=>[a.path,a]));
- await context.route('**/*',async route=>{
-  const url=new URL(route.request().url());
-  if(url.origin!==origin){failures.push('External request blocked: '+url.href);await route.abort();return;}
-  // WebKit routes reader-created object URLs; these are local browser resources.
-  if(url.protocol==='blob:'){await route.continue();return;}
-  if(url.pathname===basePath+'__visual-review'){await route.fulfill({contentType:'text/html',body:scaffold});return;}
-  let pathname;
-  try {pathname=decodeURIComponent(url.pathname);} catch {failures.push('Malformed build URL: '+url.href);await route.abort();return;}
-  if(!pathname.startsWith(basePath)){failures.push('Request escaped project path: '+url.href);await route.abort();return;}
-  let path=pathname.slice(basePath.length)||'index.html';
-  if(!assets.has(path)&&assets.has(path+'.html'))path+='.html';
+ const cacheKey=`${snapshot.buildRoot}|${snapshot.build.fingerprint}`;
+ let verified=buildAssetCache.get(cacheKey);
+ if(!verified){verified=new Map();buildAssetCache.set(cacheKey,verified);}
+ const inFlight=new Set();
+ const loadVerifiedAsset=path=>{
+  if(verified.has(path))return verified.get(path);
   const asset=assets.get(path);
-  if(!asset){failures.push('Unknown build asset: '+url.pathname);await route.abort();return;}
-  const bytes=await readFile(resolve(snapshot.buildRoot,path));
-  if(digestBytes(bytes)!==asset.sha256){failures.push('Build changed: '+path);await route.abort();return;}
-  await route.fulfill({contentType:mime[extname(path)]??'application/octet-stream',body:bytes});
+  const bytes=readFileSync(resolve(snapshot.buildRoot,path));
+  const ok=digestBytes(bytes)===asset.sha256?bytes:null;
+  if(ok)verified.set(path,ok);
+  return ok;
+ };
+ await context.route('**/*',route=>{
+  const task=(async()=>{
+   const url=new URL(route.request().url());
+   if(url.origin!==origin){failures.push('External request blocked: '+url.href);await settleRoute(()=>route.abort());return;}
+   // WebKit routes reader-created object URLs; these are local browser resources.
+   if(url.protocol==='blob:'){await settleRoute(()=>route.continue());return;}
+   if(url.pathname===basePath+'__visual-review'){await settleRoute(()=>route.fulfill({contentType:'text/html',body:scaffold}));return;}
+   let pathname;
+   try {pathname=decodeURIComponent(url.pathname);} catch {failures.push('Malformed build URL: '+url.href);await settleRoute(()=>route.abort());return;}
+   if(!pathname.startsWith(basePath)){failures.push('Request escaped project path: '+url.href);await settleRoute(()=>route.abort());return;}
+   let path=pathname.slice(basePath.length)||'index.html';
+   if(!assets.has(path)&&assets.has(path+'.html'))path+='.html';
+   const asset=assets.get(path);
+   if(!asset){failures.push('Unknown build asset: '+url.pathname);await settleRoute(()=>route.abort());return;}
+   const bytes=loadVerifiedAsset(path);
+   if(!bytes){failures.push('Build changed: '+path);await settleRoute(()=>route.abort());return;}
+   const headers=path.startsWith('assets/dsd/')?{'cache-control':'public, max-age=31536000, immutable'}:undefined;
+   await settleRoute(()=>route.fulfill({contentType:mime[extname(path)]??'application/octet-stream',headers,body:bytes}));
+  })();
+  inFlight.add(task);
+  task.finally(()=>inFlight.delete(task));
+  return task;
  });
  context.on('page',page=>page.on('pageerror',error=>failures.push(error.message)));
+ const rawClose=context.close.bind(context);
+ context.close=async(...args)=>{
+  await Promise.allSettled(context.pages().map(p=>p.goto('about:blank',{waitUntil:'commit',timeout:2000}).catch(()=>{})));
+  await Promise.allSettled([...inFlight]);
+  await context.unrouteAll({behavior:'ignoreErrors'}).catch(()=>{});
+  return rawClose(...args);
+ };
  return {context,failures};
 }
 async function validateInBuild(browser,snapshot,candidate) {
@@ -58,7 +94,7 @@ async function validateInBuild(browser,snapshot,candidate) {
   await page.getByLabel('Reopen candidate',{exact:true}).setInputFiles({name:'candidate.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(candidate.envelope))});
   await expect(page.getByText('Candidate reopened. Undo returns to your previous draft.',{exact:true})).toBeVisible();
   if(failures.length)throw new Error(failures.join('\n'));
- } finally {await context.close();}
+ } finally {await context.close().catch(()=>{});}
 }
 async function screenshot(browser,snapshot,candidate,row) {
  const {origin,basePath}=snapshot.deployment;
@@ -92,7 +128,7 @@ async function screenshot(browser,snapshot,candidate,row) {
    : await captureTarget(page,frame,target,captureOptions);
   if(failures.length)throw new Error(failures.join('\n'));
   return {bytes,reply,box,coverage,stateChecks,readiness:{beforeActions,afterActions}};
- } finally {await context.close();}
+ } finally {await context.close().catch(()=>{});}
 }
 
 /** Reusable producer. CLI owns leases; Playwright tests call it under their lease. */
