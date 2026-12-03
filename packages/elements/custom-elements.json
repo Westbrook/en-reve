@@ -9811,6 +9811,16 @@
               }
             },
             {
+              "kind": "field",
+              "name": "tooltipSubtree",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ScopedSubtreeController(this, {\n        loaders: carouselTooltipLoaders,\n        tags: ['en-tooltip'],\n        target: () => this.renderRoot.querySelector('.picker'),\n        preferScoped: false,\n        fallbackRegistry: () => this.getRenderCreationRegistry(),\n    })",
+              "type": {
+                "text": "ScopedSubtreeController"
+              }
+            },
+            {
               "kind": "method",
               "name": "updateSlides",
               "privacy": "private",
@@ -26894,6 +26904,19 @@
             },
             {
               "kind": "field",
+              "name": "#closeControlSubtree",
+              "privacy": "private",
+              "default": "new ScopedSubtreeController(this, {\n    loaders: dialogCloseControlLoaders,\n    tags: ['en-button', 'en-icon'],\n    target: () => this.renderRoot.querySelector('dialog'),\n    preferScoped: false,\n    fallbackRegistry: () => this.getRenderCreationRegistry(),\n  })",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "ScopedSubtreeController"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#closedBy",
               "privacy": "private",
               "default": "'closerequest'",
@@ -32747,6 +32770,16 @@
               }
             },
             {
+              "kind": "field",
+              "name": "checkboxSubtree",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ScopedSubtreeController(this, {\n    loaders: dataTableCheckboxLoaders,\n    tags: ['en-checkbox'],\n    target: () => this.renderRoot.querySelector('tbody'),\n    preferScoped: false,\n    fallbackRegistry: () => this.getRenderCreationRegistry(),\n  })",
+              "type": {
+                "text": "ScopedSubtreeController"
+              }
+            },
+            {
               "kind": "method",
               "name": "choose",
               "privacy": "private",
@@ -32929,6 +32962,16 @@
               "attribute": "page-size",
               "type": {
                 "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "paginationSubtree",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ScopedSubtreeController(this, {\n    loaders: dataTablePaginationLoaders,\n    tags: ['en-pagination'],\n    target: () => this.renderRoot.querySelector('en-pagination'),\n    preferScoped: false,\n    fallbackRegistry: () => this.getRenderCreationRegistry(),\n  })",
+              "type": {
+                "text": "ScopedSubtreeController"
               }
             },
             {
@@ -41794,6 +41837,15 @@
             },
             {
               "kind": "field",
+              "name": "#closeControlSubtree",
+              "privacy": "private",
+              "default": "new ScopedSubtreeController(this, {\n    loaders: dialogCloseControlLoaders,\n    tags: ['en-button', 'en-icon'],\n    target: () => this.renderRoot.querySelector('dialog'),\n    preferScoped: false,\n    fallbackRegistry: () => this.getRenderCreationRegistry(),\n  })",
+              "type": {
+                "text": "ScopedSubtreeController"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#closedBy",
               "privacy": "private",
               "default": "'closerequest'",
@@ -43587,6 +43639,19 @@
               },
               "type": {
                 "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#closeControlSubtree",
+              "privacy": "private",
+              "default": "new ScopedSubtreeController(this, {\n    loaders: dialogCloseControlLoaders,\n    tags: ['en-button', 'en-icon'],\n    target: () => this.renderRoot.querySelector('dialog'),\n    preferScoped: false,\n    fallbackRegistry: () => this.getRenderCreationRegistry(),\n  })",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "ScopedSubtreeController"
               }
             },
             {
@@ -59836,6 +59901,19 @@
               },
               "type": {
                 "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#closeControlSubtree",
+              "privacy": "private",
+              "default": "new ScopedSubtreeController(this, {\n    loaders: dialogCloseControlLoaders,\n    tags: ['en-button', 'en-icon'],\n    target: () => this.renderRoot.querySelector('dialog'),\n    preferScoped: false,\n    fallbackRegistry: () => this.getRenderCreationRegistry(),\n  })",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "ScopedSubtreeController"
               }
             },
             {
@@ -94212,6 +94290,19 @@
               },
               "type": {
                 "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#closeControlSubtree",
+              "privacy": "private",
+              "default": "new ScopedSubtreeController(this, {\n    loaders: dialogCloseControlLoaders,\n    tags: ['en-button', 'en-icon'],\n    target: () => this.renderRoot.querySelector('dialog'),\n    preferScoped: false,\n    fallbackRegistry: () => this.getRenderCreationRegistry(),\n  })",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "ScopedSubtreeController"
               }
             },
             {

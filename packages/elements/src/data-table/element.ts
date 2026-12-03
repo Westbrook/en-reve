@@ -1,6 +1,7 @@
-import { html, css, type PropertyValues } from 'lit';
+import { html, css, nothing, type PropertyValues } from 'lit';
 import { isCollectionKey } from '@en-reve/primitives/state/collection.js';
 import { EnElement } from '../internal/en-element.js';
+import { ScopedSubtreeController } from '../internal/scoped-subtree.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
 import { tableStyles } from '@en-reve/styles/table.js';
 import { TableModel, type TableSort, type TableMode } from '@en-reve/primitives/state/table.js';
@@ -11,6 +12,13 @@ import type { ScrollToKeyOptions } from '@en-reve/primitives/interactions/virtua
 import type { EnTable } from '../table.js';
 export type { TableColumn, TableSort, TableMode };
 interface TableState { selectedKeys: readonly string[]; sort: TableSort | undefined; page: number }
+
+const dataTablePaginationLoaders = Object.freeze({
+  'en-pagination': () => import('../definitions/pagination.js').then(module => module.paginationDefinition),
+});
+const dataTableCheckboxLoaders = Object.freeze({
+  'en-checkbox': () => import('../definitions/checkbox.js').then(module => module.checkboxDefinition),
+});
 
 export type DataTablePageChangeEvent = PageChangeEvent;
 export type DataTableSortEvent = ChangeEvent<TableSort | undefined, 'sort'>;
@@ -106,6 +114,20 @@ export class EnDataTable<T = {id: string}> extends EnElement<DataTableEventMap> 
   private readonly model = new TableModel<T>({items:[],columns:[{key:'_empty',label:''}],getKey:item=>{const key=this.getKey(item);if(!isCollectionKey(key))throw new TypeError('Data-table records require unique, nonblank string keys.');return key;},mode:'paginated',pageSize:20,estimateSize:56,initialCount:12,overscan:3});
   private readonly controller = new TableController(this,this.model,{table:()=>this.surface,
     onFocusedItemRemoved:(_key,viewport)=>viewport.focus({preventScroll:true})});
+  private readonly paginationSubtree = new ScopedSubtreeController(this, {
+    loaders: dataTablePaginationLoaders,
+    tags: ['en-pagination'],
+    target: () => this.renderRoot.querySelector('en-pagination'),
+    preferScoped: false,
+    fallbackRegistry: () => this.getRenderCreationRegistry(),
+  });
+  private readonly checkboxSubtree = new ScopedSubtreeController(this, {
+    loaders: dataTableCheckboxLoaders,
+    tags: ['en-checkbox'],
+    target: () => this.renderRoot.querySelector('tbody'),
+    preferScoped: false,
+    fallbackRegistry: () => this.getRenderCreationRegistry(),
+  });
   constructor(){super();this.items=[];this.columns=[];this.getKey=item=>(item as {id:string}).id;this.rowLabel=item=>this.getKey(item);this.pageSize=20;this.mode='paginated';this.selection='none';this.label='Data table';this.caption='';this.emptyLabel='No records.';this.selectionLabel='Select {row}';this.selectionColumnLabel='Selection';this.stickySelection='start';this.pageLabel='Table pages';this.sticky='header';this.disabled=false;}
   private write<K extends keyof TableState>(key:K,value:TableState[K]){
     this.authorRevision++;const previous=this.presented[key];this.state={...this.presented,[key]:value};this.presented=this.state;this.requestUpdate(key,previous);
@@ -161,8 +183,20 @@ export class EnDataTable<T = {id: string}> extends EnElement<DataTableEventMap> 
     this.presented={...this.presented,page:this.model.page+1,sort:this.model.sort};this.state=this.presented;
     if(changed.has('columns')||changed.has('selection'))this.controller.invalidateMeasurements();
   }
+  protected override updated(changed:PropertyValues){
+    super.updated(changed);
+    const registry = this.getRenderCreationRegistry();
+    if (!registry) return;
+    if (this.mode === 'paginated' && this.model.pageCount >= 2 && !registry.get('en-pagination')) {
+      void this.paginationSubtree.activate().catch(() => {});
+    }
+    if (this.selection === 'multiple' && !registry.get('en-checkbox')) {
+      void this.checkboxSubtree.activate().catch(() => {});
+    }
+  }
   protected override render(){
     const columns=this.columns.length?this.renderedColumns:[{key:'_empty',label:this.label,renderCell:()=>''}];
+    const showPagination = this.mode === 'paginated' && this.model.pageCount >= 2;
     return html`<slot name="before"></slot>
       <en-table part="surface" exportparts="viewport,base:table-surface" label=${this.label} sticky=${this.sticky} ?data-en-sticky-selection=${this.selection==='multiple'&&this.stickySelection==='start'}>
         <table part="table" aria-rowcount=${!this.model.items.length||!this.columns.length?2:this.model.rowCount()}>
@@ -172,8 +206,8 @@ export class EnDataTable<T = {id: string}> extends EnElement<DataTableEventMap> 
           <tbody part="body">${!this.model.items.length||!this.columns.length?html`<tr><td part="empty" colspan=${Math.max(1,columns.length)}>${this.emptyLabel}</td></tr>`:tableRows(this.model,columns,{rowSelected:item=>this.presented.selectedKeys.includes(this.getKey(item))})}</tbody>
         </table>
       </en-table>
-      <en-pagination part="pagination" exportparts="control:pagination-control,previous:pagination-previous,page:pagination-page,next:pagination-next" ?hidden=${this.mode!=='paginated'||this.model.pageCount<2} label=${this.pageLabel} .page=${this.presented.page} .pageCount=${this.model.pageCount} .disabled=${this.disabled}
-        @en-change=${(event:CustomEvent<{proposed:number}>)=>{event.stopPropagation();event.preventDefault();this.propose('page',event.detail.proposed,'en-page-change','pagination');}}></en-pagination>
+      ${showPagination ? html`<en-pagination part="pagination" exportparts="control:pagination-control,previous:pagination-previous,page:pagination-page,next:pagination-next" label=${this.pageLabel} .page=${this.presented.page} .pageCount=${this.model.pageCount} .disabled=${this.disabled}
+        @en-change=${(event:CustomEvent<{proposed:number}>)=>{event.stopPropagation();event.preventDefault();this.propose('page',event.detail.proposed,'en-page-change','pagination');}}></en-pagination>` : nothing}
       <slot name="after"></slot>`;
   }
 }

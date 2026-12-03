@@ -323,3 +323,91 @@ test('ScopedSubtreeController lazily loads and upgrades en-carousel inside EnMed
  });
 });
 
+test('ScopedSubtreeController lazily loads and upgrades en-pagination and en-checkbox inside en-data-table without polluting window.customElements',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ const result=await page.evaluate(async()=>{
+  const {createElementScope,definitions}=(window as any).ownershipTest;
+  const scope=createElementScope({document});
+  scope.register([{...definitions['en-data-table'], dependencies: (definitions['en-data-table'].dependencies ?? []).filter((dep: any) => dep.tagName !== 'en-pagination' && dep.tagName !== 'en-checkbox')}]);
+  const table=scope.createElement('en-data-table');
+  table.mode='all';
+  table.selection='none';
+  table.pageSize=2;
+  table.columns=[{key:'name',label:'Name',renderCell:(item:any)=>item.name}];
+  table.items=[{id:'1',name:'Alpha'},{id:'2',name:'Beta'},{id:'3',name:'Gamma'}];
+  document.body.append(table);
+  await table.updateComplete;
+  const beforePagination=Boolean(table.shadowRoot.querySelector('en-pagination'));
+  const beforeCheckbox=Boolean(table.shadowRoot.querySelector('en-checkbox'));
+  const beforeScopeHasPagination=Boolean(scope.get('en-pagination'));
+  const beforeScopeHasCheckbox=Boolean(scope.get('en-checkbox'));
+  table.mode='paginated';
+  table.selection='multiple';
+  await table.updateComplete;
+  await Promise.all([scope.whenDefined('en-pagination'), scope.whenDefined('en-checkbox')]);
+  await table.updateComplete;
+  const pagination=table.shadowRoot.querySelector('en-pagination');
+  const checkbox=table.shadowRoot.querySelector('en-checkbox');
+  return {
+   beforePagination,
+   beforeCheckbox,
+   beforeScopeHasPagination,
+   beforeScopeHasCheckbox,
+   afterPaginationDefined:Boolean(pagination?.matches(':defined')),
+   afterCheckboxDefined:Boolean(checkbox?.matches(':defined')),
+   sameRegistry:scope.mode==='global' ? true : pagination?.customElementRegistry===table.customElementRegistry && checkbox?.customElementRegistry===table.customElementRegistry,
+   globalStillClean:scope.mode==='global' ? true : !customElements.get('en-pagination') && !customElements.get('en-checkbox'),
+  };
+ });
+ expect(errors).toEqual([]);
+ expect(result).toEqual({
+  beforePagination:false,
+  beforeCheckbox:false,
+  beforeScopeHasPagination:false,
+  beforeScopeHasCheckbox:false,
+  afterPaginationDefined:true,
+  afterCheckboxDefined:true,
+  sameRegistry:true,
+  globalStillClean:true,
+ });
+});
+
+test('ScopedSubtreeController lazily loads and upgrades en-button and en-icon close controls inside en-dialog on first open without polluting window.customElements',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ const result=await page.evaluate(async()=>{
+  const {createElementScope,definitions}=(window as any).ownershipTest;
+  const scope=createElementScope({document});
+  scope.register([{...definitions['en-dialog'], dependencies: []}]);
+  const dialog=scope.createElement('en-dialog');
+  dialog.label='Lazy close controls';
+  document.body.append(dialog);
+  await dialog.updateComplete;
+  const beforeButton=Boolean(dialog.shadowRoot.querySelector('en-button'));
+  const beforeScopeHasButton=Boolean(scope.get('en-button'));
+  dialog.open=true;
+  await dialog.updateComplete;
+  await Promise.all([scope.whenDefined('en-button'), scope.whenDefined('en-icon')]);
+  await dialog.updateComplete;
+  const button=dialog.shadowRoot.querySelector('en-button');
+  const icon=dialog.shadowRoot.querySelector('en-icon');
+  return {
+   beforeButton,
+   beforeScopeHasButton,
+   afterButtonDefined:Boolean(button?.matches(':defined')),
+   afterIconDefined:Boolean(icon?.matches(':defined')),
+   sameRegistry:scope.mode==='global' ? true : button?.customElementRegistry===dialog.customElementRegistry && icon?.customElementRegistry===dialog.customElementRegistry,
+   globalStillClean:scope.mode==='global' ? true : !customElements.get('en-button') && !customElements.get('en-icon'),
+  };
+ });
+ expect(errors).toEqual([]);
+ expect(result).toEqual({
+  beforeButton:false,
+  beforeScopeHasButton:false,
+  afterButtonDefined:true,
+  afterIconDefined:true,
+  sameRegistry:true,
+  globalStillClean:true,
+ });
+});
+
+

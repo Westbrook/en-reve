@@ -10,8 +10,14 @@ import { dialogTemplate, type DialogView } from './template.js';
 
 import { ModalTriggerController } from './trigger-controller.js';
 import { composedContains, focusedElement, restoreFocus } from './focus.js';
+import { ScopedSubtreeController } from '../internal/scoped-subtree.js';
 import type { DialogClosedBy, OverlayReason } from './types.js';
 export type { DialogClosedBy, OverlayReason } from './types.js';
+
+const dialogCloseControlLoaders = Object.freeze({
+  'en-button': () => import('../definitions/button.js').then(module => module.buttonDefinition),
+  'en-icon': () => import('../definitions/icon.js').then(module => module.iconDefinition),
+});
 
 /**
  * A modal dialog using native focus containment and background inertness.
@@ -101,6 +107,13 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
   #responsiveMedia: MediaQueryList | null = null;
   #responsiveQuery = '';
   #compactPresentation = false;
+  #closeControlSubtree = new ScopedSubtreeController(this, {
+    loaders: dialogCloseControlLoaders,
+    tags: ['en-button', 'en-icon'],
+    target: () => this.renderRoot.querySelector('dialog'),
+    preferScoped: false,
+    fallbackRegistry: () => this.getRenderCreationRegistry(),
+  });
 
   /** Open state, including a tentative value during en-change. Author writes are silent. */
   get open(): boolean { return this.#open; }
@@ -237,7 +250,15 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
     if (this.presentation === 'responsive' || this.#responsiveMedia || this.#compactPresentation) {
       this.observePresentation();
     }
-    if (this.open || this.#nativeOpen) this.syncDialog();
+    if (this.open || this.#nativeOpen) {
+      this.syncDialog();
+      if (this.dismissible) {
+        const registry = this.getRenderCreationRegistry();
+        if (registry && (!registry.get('en-button') || !registry.get('en-icon'))) {
+          void this.#closeControlSubtree.activate().catch(() => {});
+        }
+      }
+    }
   }
 
   protected observePresentation(): void {

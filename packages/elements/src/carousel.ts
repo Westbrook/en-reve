@@ -11,6 +11,10 @@ import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.j
 import { buttonStyles } from '@en-reve/styles/buttons.js';
 import { carouselStyles } from '@en-reve/styles/carousel.js';
 import { dispatchChange, type ChangeOutcome } from '@en-reve/primitives/interactions/events.js';
+import { ScopedSubtreeController } from './internal/scoped-subtree.js';
+const carouselTooltipLoaders = Object.freeze({
+    'en-tooltip': () => import('./definitions/tooltip.js').then(module => module.tooltipDefinition),
+});
 export interface CarouselItem {
     /** Stable, unique identity, independent of position. */ key: string;
     label: string;
@@ -197,6 +201,13 @@ export class EnCarousel extends EnElement {
         this.current = value;
         this.requestUpdate('index', old);
     }
+    private readonly tooltipSubtree = new ScopedSubtreeController(this, {
+        loaders: carouselTooltipLoaders,
+        tags: ['en-tooltip'],
+        target: () => this.renderRoot.querySelector('.picker'),
+        preferScoped: false,
+        fallbackRegistry: () => this.getRenderCreationRegistry(),
+    });
     constructor() {
         super();
         this.label = 'Slides';
@@ -352,6 +363,12 @@ export class EnCarousel extends EnElement {
         }
         this.updateSlides();
         this.scheduleRotation();
+        if (this.collection && this.showPicker) {
+            const registry = this.getRenderCreationRegistry();
+            if (registry && !registry.get('en-tooltip')) {
+                void this.tooltipSubtree.activate().catch(() => {});
+            }
+        }
     }
     private onMotion = () => {
         this.reduced = Boolean(this.motion?.matches);
