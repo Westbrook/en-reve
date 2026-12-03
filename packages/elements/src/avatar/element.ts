@@ -13,6 +13,8 @@ import { avatarTemplate } from './template.js';
  * @csspart image - The loaded image.
  * @csspart fallback - The initials shown when no image is available.
  */
+let graphemeSegmenter: Intl.Segmenter | undefined;
+
 export class EnAvatar extends EnElement {
   static override properties = {
     name: { type: String },
@@ -50,8 +52,12 @@ export class EnAvatar extends EnElement {
     if (this.initials) return this.initials;
     const words = (this.name || '').trim().split(/\s+/u).filter(Boolean);
     if (words.length === 0) return '';
-    const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
-    const first = (word: string) => segmenter.segment(word)[Symbol.iterator]().next().value?.segment ?? '';
+    const first = (word: string) => {
+      const code = word.charCodeAt(0);
+      if (code < 0x80 && (word.length === 1 || word.charCodeAt(1) < 0x80)) return word[0]!;
+      graphemeSegmenter ??= new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+      return graphemeSegmenter.segment(word)[Symbol.iterator]().next().value?.segment ?? '';
+    };
     return `${first(words[0]!)}${words.length > 1 ? first(words[words.length - 1]!) : ''}`;
   }
 

@@ -281,3 +281,45 @@ test('global adoption rejects a missing destination toast without inserting an i
   before:0,after:0,toasts:0,
  });
 });
+
+test('ScopedSubtreeController lazily loads and upgrades en-carousel inside EnMediaViewer without polluting global customElements', async ({page}) => {
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ const result=await page.evaluate(async()=>{
+  const {createElementScope,definitions}=(window as any).ownershipTest;
+  const scope=createElementScope({document});
+  scope.register([{...definitions['en-media-viewer'], dependencies: (definitions['en-media-viewer'].dependencies ?? []).filter((dep: any) => dep.tagName !== 'en-carousel')}]);
+  const viewer=scope.createElement('en-media-viewer');
+  viewer.items=[{key:'one',src:'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',alt:'Pixel'}];
+  document.body.append(viewer);
+  await viewer.updateComplete;
+  const beforeCarousel=viewer.shadowRoot.querySelector('en-carousel');
+  const beforeScopeHasCarousel=Boolean(scope.get('en-carousel'));
+  const beforeGlobalHasCarousel=Boolean(customElements.get('en-carousel'));
+  viewer.open=true;
+  await viewer.updateComplete;
+  await scope.whenDefined('en-carousel');
+  await viewer.updateComplete;
+  const afterCarousel=viewer.shadowRoot.querySelector('en-carousel');
+  if (afterCarousel && 'updateComplete' in afterCarousel) await afterCarousel.updateComplete;
+  return {
+   beforeMounted:Boolean(beforeCarousel),
+   beforeScopeHasCarousel,
+   beforeGlobalHasCarousel:scope.mode==='global' ? false : beforeGlobalHasCarousel,
+   afterDefined:Boolean(afterCarousel?.matches(':defined')),
+   sameRegistry:scope.mode==='global' ? true : afterCarousel?.customElementRegistry===viewer.customElementRegistry,
+   afterScopeHasCarousel:Boolean(scope.get('en-carousel')),
+   globalStillClean:scope.mode==='global' ? true : !customElements.get('en-carousel'),
+  };
+ });
+ expect(errors).toEqual([]);
+ expect(result).toEqual({
+  beforeMounted:false,
+  beforeScopeHasCarousel:false,
+  beforeGlobalHasCarousel:false,
+  afterDefined:true,
+  sameRegistry:true,
+  afterScopeHasCarousel:true,
+  globalStillClean:true,
+ });
+});
+

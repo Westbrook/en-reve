@@ -1,7 +1,7 @@
 import { EnElement } from '../internal/en-element.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
 import { feedbackStyles, mediaStyles } from '@en-reve/styles/feedback.js';
-import { controlStyles } from '@en-reve/styles/controls.js';
+import { buttonStyles } from '@en-reve/styles/buttons.js';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import { OPTIONAL_SLOT_PRESENCE_ATTRIBUTE, recoverOptionalSlotPresence } from '@en-reve/primitives/interactions/optional-slot-presence.js';
 import { alertTemplate } from './template.js';
@@ -32,7 +32,7 @@ export class EnAlert extends EnElement {
     open: { type: Boolean, reflect: true, noAccessor: true },
     hasIcon: { state: true },
   };
-  static override styles = [foundationStyles, blockHostStyles, controlStyles, feedbackStyles, mediaStyles];
+  static override styles = [foundationStyles, blockHostStyles, buttonStyles, feedbackStyles, mediaStyles];
 
   /** Announcement policy: static callouts use none; status is the compatible default. */
   declare announcement: 'none' | 'polite' | 'assertive';

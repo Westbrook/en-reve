@@ -2,12 +2,11 @@ import { ChildUpgrades } from '../internal/child-upgrades.js';
 import { interactionAvailable } from '../internal/interaction-availability.js';
 import { tabsTemplate } from './template.js';
 import { EnElement } from '../internal/en-element.js';
-import type { PropertyValues } from 'lit';
+import { css, type PropertyValues } from 'lit';
 import { createValueModel } from '@en-reve/primitives/state/value.js';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import { SignalController } from '@en-reve/primitives/interactions/signal-controller.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { selectionStyles } from '@en-reve/styles/selection.js';
 import type { EnTab } from '../tab/tab.js';
 import type { EnTabPanel } from '../tab-panel/tab-panel.js';
 
@@ -30,7 +29,14 @@ export class EnTabs extends EnElement {
     orientation: { type: String, reflect: true },
     activation: { type: String, reflect: true },
   };
-  static override styles = [foundationStyles, blockHostStyles, selectionStyles];
+  static override styles = [foundationStyles, blockHostStyles, css`
+    .en-tabs { min-inline-size: 0; isolation: isolate; }
+    .en-tab-list { position: relative; display: flex; flex-wrap: wrap; gap: var(--en-space-1, 0.25rem); min-inline-size: 0; border-block-end: var(--en-border-width, 1px) solid var(--en-color-line, rgb(214 220 228 / 1)); }
+    .en-tab-list > slot { display: contents; }
+    .en-tab-list:focus-within { z-index: 1; }
+    .en-tab-list > slot::slotted(:focus-within), .en-tab-list > .en-tab:focus-within { z-index: 1; }
+    .en-tab-list[aria-orientation='vertical'], .en-tab-list[data-orientation='vertical'] { flex-direction: column; border-block-end: 0; border-inline-end: var(--en-border-width, 1px) solid var(--en-color-line, rgb(214 220 228 / 1)); }
+  `];
   declare label: string;
   declare orientation: 'horizontal' | 'vertical';
   declare activation: 'automatic' | 'manual';
@@ -63,20 +69,50 @@ export class EnTabs extends EnElement {
     this.requestUpdate('value', previous);
   }
 
+  private layoutReady = false;
+  private layoutFrame?: number;
+
   override connectedCallback(): void {
     super.connectedCallback();
     this.addEventListener('keydown', this.onKeyDown);
     this.addEventListener('click', this.onClick);
-    const MutationObserverClass = this.ownerDocument.defaultView?.MutationObserver;
+    this.addEventListener('focusin', this.enableLayoutChecks, true);
+    const view = this.ownerDocument.defaultView;
+    const MutationObserverClass = view?.MutationObserver;
     if (MutationObserverClass) {
       this.observer = new MutationObserverClass(() => this.readChildren());
       this.observer.observe(this, { childList: true, subtree: true, attributes: true, attributeFilter: ['value', 'disabled', 'id', 'hidden', 'inert', 'style', 'class', 'slot'] });
     }
+    if (view?.requestAnimationFrame) {
+      this.layoutFrame = view.requestAnimationFrame(() => {
+        this.layoutFrame = undefined;
+        this.layoutReady = true;
+        this.syncChildren();
+      });
+    } else {
+      this.layoutReady = true;
+    }
   }
+
+  private readonly enableLayoutChecks = (): void => {
+    if (this.layoutReady) return;
+    this.layoutReady = true;
+    if (this.layoutFrame !== undefined) {
+      this.ownerDocument.defaultView?.cancelAnimationFrame(this.layoutFrame);
+      this.layoutFrame = undefined;
+    }
+    this.syncChildren();
+  };
 
   override disconnectedCallback(): void {
     this.removeEventListener('keydown', this.onKeyDown);
     this.removeEventListener('click', this.onClick);
+    this.removeEventListener('focusin', this.enableLayoutChecks, true);
+    if (this.layoutFrame !== undefined) {
+      this.ownerDocument.defaultView?.cancelAnimationFrame(this.layoutFrame);
+      this.layoutFrame = undefined;
+    }
+    this.layoutReady = false;
     this.observer?.disconnect();
     this.observer = undefined;
     super.disconnectedCallback();
@@ -105,6 +141,7 @@ export class EnTabs extends EnElement {
 
   private syncChildren(): void {
     const enabled = this.tabs.filter((tab) => this.available(tab));
+    const enabledSet = new Set(enabled);
     const selected = this.tabs.find((tab) => tab.value === this.presentedValue);
     if (!enabled.some((tab) => tab.value === this.focusKey)) this.focusKey = enabled.find((tab) => tab === selected)?.value ?? enabled[0]?.value ?? '';
     for (const tab of this.tabs) {
@@ -114,7 +151,7 @@ export class EnTabs extends EnElement {
       tab.setAttribute('aria-disabled', String(tab.disabled));
       if (panel) tab.setAttribute('aria-controls', panel.id);
       else tab.removeAttribute('aria-controls');
-      tab.tabIndex = this.available(tab) && tab.value === this.focusKey ? 0 : -1;
+      tab.tabIndex = enabledSet.has(tab) && tab.value === this.focusKey ? 0 : -1;
     }
     for (const panel of this.panels) {
       const tab = this.tabs.find((candidate) => candidate.value === panel.value);
@@ -128,7 +165,18 @@ export class EnTabs extends EnElement {
     }
   }
 
-  private available(tab: EnTab): boolean { return !tab.disabled && interactionAvailable(tab); }
+  private available(tab: EnTab, forceLayout = false): boolean {
+    if (tab.disabled || !tab.isConnected) return false;
+    if (!forceLayout && !this.layoutReady) {
+      if (tab.style.display === 'none' || tab.style.visibility === 'hidden') return false;
+      for (let current: Element | null = tab; current;) {
+        if (current.hasAttribute('hidden') || current.hasAttribute('inert')) return false;
+        current = current.assignedSlot || current.parentElement || (current.getRootNode() as ShadowRoot).host || null;
+      }
+      return true;
+    }
+    return interactionAvailable(tab);
+  }
   private owns(tab: EnTab): boolean {
     return !!this.renderRoot.querySelector<HTMLSlotElement>('slot[name="tab"]')?.assignedElements({ flatten: true }).includes(tab);
   }

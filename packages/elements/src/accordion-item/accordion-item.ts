@@ -5,7 +5,7 @@ import { createDisclosureModel } from '@en-reve/primitives/state/disclosure.js';
 import { dispatchChange, type ChangeOutcome } from '@en-reve/primitives/interactions/events.js';
 import { SignalController } from '@en-reve/primitives/interactions/signal-controller.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { selectionStyles } from '@en-reve/styles/selection.js';
+import { accordionItemStyles } from '@en-reve/styles/selection.js';
 
 /** @internal The group coordinates value without exposing private markup. */
 export interface AccordionOwner {
@@ -51,7 +51,7 @@ export class EnAccordionItem extends EnElement {
     disabled: { type: Boolean, reflect: true },
     headingLevel: { type: Number, attribute: 'heading-level' },
   };
-  static override styles = [foundationStyles, blockHostStyles, selectionStyles];
+  static override styles = [foundationStyles, blockHostStyles, accordionItemStyles];
   declare value: string;
   declare label: string;
   declare disabled: boolean;

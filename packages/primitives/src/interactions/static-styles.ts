@@ -7,6 +7,7 @@ export const STATIC_STYLES_VERSION = 'v1';
 
 type Host = HTMLElement & ReactiveControllerHost & {readonly renderRoot?: HTMLElement | DocumentFragment};
 const staticResults = new WeakMap<Function, readonly CSSResult[] | null>();
+const staticSheets = new WeakMap<Function, readonly CSSStyleSheet[]>();
 const fallbackText = new WeakMap<readonly CSSResult[], string>();
 
 function resultsFor(host: Host): readonly CSSResult[] | null {
@@ -20,6 +21,16 @@ function resultsFor(host: Host): readonly CSSResult[] | null {
   const result = compatible ? styles as readonly CSSResult[] : null;
   staticResults.set(ctor, result);
   return result;
+}
+
+function sheetsFor(host: Host, styles: readonly CSSResult[]): readonly CSSStyleSheet[] {
+  const ctor = host.constructor;
+  let sheets = staticSheets.get(ctor);
+  if (!sheets) {
+    sheets = styles.map(style => style.styleSheet).filter((sheet): sheet is CSSStyleSheet => !!sheet);
+    staticSheets.set(ctor, sheets);
+  }
+  return sheets;
 }
 
 /** Restore native Lit static-sheet sharing only after the existing root hydrates. */
@@ -59,12 +70,15 @@ export class StaticStylesController implements ReactiveController {
     // Fresh client roots lose adopted sheets on a cross-document move too.
     // Remember the source styles without allocating another sheet or DOM node.
     const root = this.#host.renderRoot as ShadowRoot | undefined;
-    if (!this.#candidate && root && 'adoptedStyleSheets' in root && root.adoptedStyleSheets.length) {
-      const styles = resultsFor(this.#host);
-      if (styles) {
-        this.#root = root; this.#document = this.#host.ownerDocument; this.#styles = styles;
-        this.#ownedSheets = styles.map(style => style.styleSheet).filter((sheet): sheet is CSSStyleSheet => !!sheet);
+    if (!this.#candidate) {
+      if (root && 'adoptedStyleSheets' in root && root.adoptedStyleSheets.length) {
+        const styles = resultsFor(this.#host);
+        if (styles) {
+          this.#root = root; this.#document = this.#host.ownerDocument; this.#styles = styles;
+          this.#ownedSheets = sheetsFor(this.#host, styles);
+        }
       }
+      return;
     }
     // Controller callbacks precede firstUpdated/updated. Let those callbacks
     // finish before deciding whether another sheet requires the SSR ordering.

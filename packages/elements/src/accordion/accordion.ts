@@ -1,12 +1,11 @@
 import { ChildUpgrades } from '../internal/child-upgrades.js';
 import { accordionTemplate } from './template.js';
 import { EnElement } from '../internal/en-element.js';
-import type { PropertyValues } from 'lit';
+import { css, type PropertyValues } from 'lit';
 import { createSelectionModel } from '@en-reve/primitives/state/selection.js';
 import { dispatchChange, type ChangeOutcome } from '@en-reve/primitives/interactions/events.js';
 import { SignalController } from '@en-reve/primitives/interactions/signal-controller.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { selectionStyles } from '@en-reve/styles/selection.js';
 import type { EnAccordionItem, AccordionOwner } from '../accordion-item/accordion-item.js';
 
 /**
@@ -22,7 +21,11 @@ export class EnAccordion extends EnElement implements AccordionOwner {
     value: { attribute: false, noAccessor: true },
     multiple: { type: Boolean, reflect: true },
   };
-  static override styles = [foundationStyles, blockHostStyles, selectionStyles];
+  static override styles = [foundationStyles, blockHostStyles, css`
+    .en-accordion { display: flex; flex-direction: column; min-inline-size: 0; isolation: isolate; }
+    .en-accordion > slot { display: contents; }
+    .en-accordion > slot::slotted(:focus-within) { z-index: 1; }
+  `];
   declare multiple: boolean;
   private readonly model = createSelectionModel<string>([], { multiple: true });
   // An equal public assignment can still supersede an in-flight proposal.

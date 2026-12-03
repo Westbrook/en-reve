@@ -7,8 +7,8 @@ import { SignalController } from '@en-reve/primitives/interactions/signal-contro
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import { FormController } from '@en-reve/primitives/interactions/form-controller.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { controlStyles, formStyles } from '@en-reve/styles/controls.js';
-import { selectionStyles } from '@en-reve/styles/selection.js';
+import { formStyles } from '@en-reve/styles/controls.js';
+import { choiceGroupStyles } from '@en-reve/styles/selection.js';
 import type { EnRadio, RadioOwner } from '../radio/index.js';
 import { radioGroupTemplate } from './template.js';
 import { radioNavigationIndex } from './navigation.js';
@@ -35,7 +35,7 @@ export class EnRadioGroup extends EnElement implements RadioOwner {
     defaultValue: { attribute: 'value', noAccessor: true }, disabled: { type: Boolean, reflect: true },
     required: { type: Boolean, reflect: true }, name: { reflect: true }, label: {}, description: {}, orientation: {}, validationText: { attribute: 'validation-text' },
   };
-  static override styles = [foundationStyles, blockHostStyles, controlStyles, formStyles, selectionStyles];
+  static override styles = [foundationStyles, blockHostStyles, formStyles, choiceGroupStyles];
   static formAssociated = true;
   protected readonly valueDefaults = new DefaultState<string>(this, 'value',
     attribute => attribute ?? '', value => String(value), value => { this.value = value; });

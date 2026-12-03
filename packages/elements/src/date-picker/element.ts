@@ -257,6 +257,11 @@ export class EnDatePicker extends EnDateInput {
   private async showEagerPicker(): Promise<void> {
     await this.updateComplete;
     if (this.isDisabled || this.readOnly) return;
+    if (!this.calendarMounted) {
+      this.calendarMounted = true;
+      this.requestUpdate();
+      await this.updateComplete;
+    }
     const dialog=this.dialog, calendar=this.calendarElement;
     if (!dialog || !calendar) return;
     this.syncCalendar(calendar);
@@ -326,6 +331,18 @@ export class EnDatePicker extends EnDateInput {
       event.preventDefault(); void this.openFromTrigger(); return;
     }
     if (!event.detail.proposed) {this.calendarElement?.cancelRange();return;}
+    if (!this.calendarMounted) {
+      this.calendarMounted = true;
+      this.requestUpdate();
+      queueMicrotask(async () => {
+        await this.updateComplete;
+        const calendar = this.calendarElement;
+        if (calendar) { this.syncCalendar(calendar); await calendar.updateComplete; }
+        await this.dialog?.updateComplete;
+        if (this.dialog?.open) calendar?.focus();
+      });
+      return;
+    }
     const calendar=this.calendarElement;
     if (calendar) { this.syncCalendar(calendar); }
     this.requestUpdate();
@@ -369,12 +386,16 @@ export class EnDatePicker extends EnDateInput {
     </div>${this.calendar !== 'gregory' ? html`<p part="edit-hint" id="calendar-edit-hint">${this.editLabel}</p>` : nothing}`;
   }
   protected override render() {
-    const configuration=calendarConfiguration(this.calendar,this.locale,this.selection === 'range' ? this.rangeValue.start : this.value);
-    const date=parseDate(this.value);
-    const summary=this.selection === 'range' ? this.rangeSummary : date && configuration.adapter ? configuration.adapter.format(date,{year:'numeric',month:'long',day:'numeric',era:'short'}) : '';
-    return html`${super.render()}${this.calendar !== 'gregory' ? html`<p part="calendar-summary">${this.calendarLabel || (this.calendar === 'buddhist' ? 'Buddhist calendar · BE' : this.calendar)}: ${configuration.error ? this.unsupportedLabel || configuration.error : summary || 'No date selected'}</p>` : nothing}<en-dialog for="picker-trigger" label=${this.pickerLabel} close-label=${this.closeLabel} presentation="responsive" exportparts="surface,close" @en-change=${this.dialogChanged}>
+    let calendarSummary: unknown = nothing;
+    if (this.calendar !== 'gregory') {
+      const configuration=calendarConfiguration(this.calendar,this.locale,this.selection === 'range' ? this.rangeValue.start : this.value);
+      const date=parseDate(this.value);
+      const summary=this.selection === 'range' ? this.rangeSummary : date && configuration.adapter ? configuration.adapter.format(date,{year:'numeric',month:'long',day:'numeric',era:'short'}) : '';
+      calendarSummary = html`<p part="calendar-summary">${this.calendarLabel || (this.calendar === 'buddhist' ? 'Buddhist calendar · BE' : this.calendar)}: ${configuration.error ? this.unsupportedLabel || configuration.error : summary || 'No date selected'}</p>`;
+    }
+    return html`${super.render()}${calendarSummary}<en-dialog for="picker-trigger" label=${this.pickerLabel} close-label=${this.closeLabel} presentation="responsive" exportparts="surface,close" @en-change=${this.dialogChanged}>
       ${this.selection === 'range' ? html`<div class="range-fields" part="range-fields"><label>${this.startLabel}<span class="en-field-focus-frame"><input class="en-input" type="date" aria-describedby=${this.rangeError ? 'range-edit-hint range-error' : 'range-edit-hint'} aria-invalid=${this.rangeError ? 'true' : nothing} aria-label=${this.startLabel} .value=${this.pickerDraft.start} min=${this.min || nothing} max=${this.max || nothing} step=${this.step} ?disabled=${this.isDisabled || this.readOnly} @change=${(event:Event)=>this.editRange(event,'start')}></span></label><label>${this.endLabel}<span class="en-field-focus-frame"><input class="en-input" type="date" aria-describedby=${this.rangeError ? 'range-edit-hint range-error' : 'range-edit-hint'} aria-invalid=${this.rangeError ? 'true' : nothing} aria-label=${this.endLabel} .value=${this.pickerDraft.end} min=${this.min || nothing} max=${this.max || nothing} step=${this.step} ?disabled=${this.isDisabled || this.readOnly} @change=${(event:Event)=>this.editRange(event,'end')}></span></label></div><p part="edit-hint" id="range-edit-hint">${this.editLabel}</p>` : nothing}
-      ${this.calendarLoading === 'eager' || this.calendarMounted ? html`<en-calendar .selection=${this.selection} .rangeValue=${guard([this.rangeValue],()=>this.rangeValue)} .unavailableDate=${this.unavailableDate} .deferRangeCommit=${this.selection === 'range'} size="inherit" part="calendar" exportparts="day:calendar-day,selected:calendar-selected,range-start:calendar-range-start,range-end:calendar-range-end,in-range:calendar-in-range,preview:calendar-preview,range-band:calendar-range-band,range-band-start:calendar-range-band-start,range-band-end:calendar-range-band-end,range-band-preview:calendar-range-band-preview" .calendar=${this.calendar} .calendarLabel=${this.calendarLabel} .unsupportedLabel=${this.unsupportedLabel} .value=${this.value} .step=${this.step} .stepBase=${this.min || this.defaultValue || '1970-01-01'} .min=${this.min} .max=${this.max} .today=${this.today} .locale=${this.locale} .firstDayOfWeek=${this.firstDayOfWeek} .label=${this.pickerLabel} .previousLabel=${this.previousLabel} .nextLabel=${this.nextLabel} @en-change=${(event: Event) => event.stopPropagation()} @en-action=${(event:CustomEvent<{action:string;data:string}>)=>{if(this.selection === 'range'){event.stopPropagation();this.pickerDraft=this.calendarElement?.draftRange ?? this.rangeValue;if(this.pickerDraft.start !== this.rangeValue.start || this.pickerDraft.end !== this.rangeValue.end)this.rangeDirty=true;this.requestUpdate();}else this.confirm(event);}}></en-calendar>` : nothing}
+      ${this.calendarMounted ? html`<en-calendar .selection=${this.selection} .rangeValue=${guard([this.rangeValue],()=>this.rangeValue)} .unavailableDate=${this.unavailableDate} .deferRangeCommit=${this.selection === 'range'} size="inherit" part="calendar" exportparts="day:calendar-day,selected:calendar-selected,range-start:calendar-range-start,range-end:calendar-range-end,in-range:calendar-in-range,preview:calendar-preview,range-band:calendar-range-band,range-band-start:calendar-range-band-start,range-band-end:calendar-range-band-end,range-band-preview:calendar-range-band-preview" .calendar=${this.calendar} .calendarLabel=${this.calendarLabel} .unsupportedLabel=${this.unsupportedLabel} .value=${this.value} .step=${this.step} .stepBase=${this.min || this.defaultValue || '1970-01-01'} .min=${this.min} .max=${this.max} .today=${this.today} .locale=${this.locale} .firstDayOfWeek=${this.firstDayOfWeek} .label=${this.pickerLabel} .previousLabel=${this.previousLabel} .nextLabel=${this.nextLabel} @en-change=${(event: Event) => event.stopPropagation()} @en-action=${(event:CustomEvent<{action:string;data:string}>)=>{if(this.selection === 'range'){event.stopPropagation();this.pickerDraft=this.calendarElement?.draftRange ?? this.rangeValue;if(this.pickerDraft.start !== this.rangeValue.start || this.pickerDraft.end !== this.rangeValue.end)this.rangeDirty=true;this.requestUpdate();}else this.confirm(event);}}></en-calendar>` : nothing}
       ${this.selection === 'range' ? html`<div role="status" part="range-error" id="range-error">${this.rangeError}</div><div class="range-actions" part="range-actions"><en-button variant="secondary" ?disabled=${this.isDisabled || this.readOnly} @click=${this.clearRange}>${this.clearLabel}</en-button><en-button variant="secondary" @click=${()=>this.hidePicker()}>${this.cancelLabel}</en-button><en-button ?disabled=${!this.pickerDraft.start || !this.pickerDraft.end || this.isDisabled || this.readOnly} @click=${this.applyRange}>${this.applyLabel}</en-button></div>` : nothing}
     </en-dialog>${this.calendarLoading === 'deferred' ? html`<p class="en-picker-status" role="status" aria-live="polite" part="calendar-status">${this.pickerStatus === 'loading' ? this.loadingLabel : this.pickerStatus === 'error' ? this.calendarErrorMessage : nothing}</p>` : nothing}`;
   }

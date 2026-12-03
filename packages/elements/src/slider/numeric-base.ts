@@ -8,8 +8,7 @@ import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import { FormController } from '@en-reve/primitives/interactions/form-controller.js';
 import type { FormValidation } from '@en-reve/primitives/interactions/form-controller.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { controlStyles, formStyles } from '@en-reve/styles/controls.js';
-import { selectionStyles } from '@en-reve/styles/selection.js';
+import { fieldControlStyles, rangeControlStyles, formStyles } from '@en-reve/styles/controls.js';
 
 /** Form and state plumbing shared by scalar selection controls. */
 export abstract class NumericChoiceBase extends EnElement {
@@ -19,7 +18,7 @@ export abstract class NumericChoiceBase extends EnElement {
     defaultValue: { attribute: 'value', noAccessor: true },
     disabled: { type: Boolean, reflect: true }, name: { reflect: true }, label: {}, description: {},
   };
-  static override styles = [foundationStyles, blockHostStyles, controlStyles, formStyles, selectionStyles];
+  static override styles = [foundationStyles, blockHostStyles, fieldControlStyles, rangeControlStyles, formStyles];
   static formAssociated = true;
   protected readonly valueDefaults = new DefaultState<number>(this, 'value',
     attribute => Number(attribute ?? 0), value => String(value), value => { this.value = value; });

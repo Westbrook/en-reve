@@ -1,7 +1,7 @@
 import { html } from 'lit';
 import { EnElement } from './internal/en-element.js';
 import { foundationStyles } from '@en-reve/styles/foundations.js';
-import { controlStyles } from '@en-reve/styles/controls.js';
+import { buttonStyles } from '@en-reve/styles/buttons.js';
 import { patternStyles } from '@en-reve/styles/patterns.js';
 import { dispatchAction } from '@en-reve/primitives/interactions/events.js';
 /** A removable label; the collection owner handles removal and subsequent focus.
@@ -11,7 +11,7 @@ import { dispatchAction } from '@en-reve/primitives/interactions/events.js';
  */
 export class EnTag extends EnElement<{'en-action':CustomEvent<import('@en-reve/primitives/interactions/events.js').ActionDetail<'remove',{value:string}>>}> {
     static override properties = { value: {}, label: {}, removeLabel: { attribute: 'remove-label' }, removable: { type: Boolean }, disabled: { type: Boolean } };
-    static override styles = [foundationStyles, controlStyles, patternStyles];
+    static override styles = [foundationStyles, buttonStyles, patternStyles];
     declare value: string;
     declare label: string;
     declare removeLabel: string;

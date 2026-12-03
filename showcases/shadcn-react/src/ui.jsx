@@ -192,26 +192,30 @@ export const Radio = ({ label, options, ...p }) => (
     ))}
   </Ra.RadioGroup>
 );
-export const Dialog = ({ title, children, ...p }) => (
-  <D.Dialog {...p}>
-    <D.DialogContent>
-      <D.DialogHeader>
-        <D.DialogTitle>{title}</D.DialogTitle>
-        <D.DialogDescription>Local studio study.</D.DialogDescription>
-      </D.DialogHeader>
-      <div className="stack">{children}</div>
-    </D.DialogContent>
+export const Dialog = ({ open, title, children, ...p }) => (
+  <D.Dialog open={open} {...p}>
+    {open && (
+      <D.DialogContent>
+        <D.DialogHeader>
+          <D.DialogTitle>{title}</D.DialogTitle>
+          <D.DialogDescription>Local studio study.</D.DialogDescription>
+        </D.DialogHeader>
+        <div className="stack">{children}</div>
+      </D.DialogContent>
+    )}
   </D.Dialog>
 );
-export const Drawer = ({ title, children, ...p }) => (
-  <Sh.Sheet {...p}>
-    <Sh.SheetContent>
-      <Sh.SheetHeader>
-        <Sh.SheetTitle>{title}</Sh.SheetTitle>
-        <Sh.SheetDescription>Local export settings.</Sh.SheetDescription>
-      </Sh.SheetHeader>
-      <div className="stack p-4">{children}</div>
-    </Sh.SheetContent>
+export const Drawer = ({ open, title, children, ...p }) => (
+  <Sh.Sheet open={open} {...p}>
+    {open && (
+      <Sh.SheetContent>
+        <Sh.SheetHeader>
+          <Sh.SheetTitle>{title}</Sh.SheetTitle>
+          <Sh.SheetDescription>Local export settings.</Sh.SheetDescription>
+        </Sh.SheetHeader>
+        <div className="stack p-4">{children}</div>
+      </Sh.SheetContent>
+    )}
   </Sh.Sheet>
 );
 export const Menu = ({ label, items }) => (

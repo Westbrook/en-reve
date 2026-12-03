@@ -1,3 +1,4 @@
+import { buttonStyles } from '@en-reve/styles/buttons.js';
 import { html, nothing } from 'lit';
 import { EditableFieldElement } from '../forms-private/editable-field.js';
 
@@ -65,6 +66,7 @@ export class EnNumberField extends EditableFieldElement {
     decrementLabel: { type: String, attribute: 'decrement-label' },
     incrementLabel: { type: String, attribute: 'increment-label' },
   };
+  static override styles = [buttonStyles, ...EditableFieldElement.styles];
   declare min: number | undefined;
   declare max: number | undefined;
   declare step: number;
