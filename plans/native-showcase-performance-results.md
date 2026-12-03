@@ -5747,11 +5747,12 @@ All 8 external comparison showcases were first updated to their latest upstream 
 
 ### Refreshed and optimized 3rd-party showcases vs. En Reve (desktop cold and warm)
 
-Values are medians of successful samples (`n=3` for the refreshed 3rd-party panel + frozen En Reve `6d09b31c` reference; `n=10` for combined En Reve Tier 4 `2131923` with 1 transient warm `locator.waitFor` timeout retained explicitly).
+Values are medians of successful samples (`n=3` for the refreshed 3rd-party panel + frozen En Reve `6d09b31c` reference; `n=10` for combined En Reve Tier 5 `04189b0` with `0` failures and Tier 4 `2131923` with 1 transient warm `locator.waitFor` timeout retained explicitly).
 
 | Implementation | Run ID | Date (UTC) | Profile / cache | Successful n | Failed n | FCP ms | LCP ms | CLS | Card frame opportunity ms |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Fluent Web Components (3.2.5) | refresh-3p-opt-20261202-load-v2 | 2026-12-02 | desktop/cold | 3 | 0 | 348.0 | 348.0 | 0.0001 | 272.8 |
+| En Reve (Tier 5 combined, 04189b0) | tier5-20261202-load | 2026-12-03 | desktop/cold | 10 | 0 | 360.0 | 360.0 | 0.0000 | 303.6 |
 | En Reve (Tier 4 combined, 2131923) | tier4-20261202-load | 2026-12-03 | desktop/cold | 10 | 0 | 370.0 | 370.0 | 0.0000 | 308.1 |
 | Web Awesome (3.15.0) | refresh-3p-opt-20261202-load-v2 | 2026-12-02 | desktop/cold | 3 | 0 | 408.0 | 408.0 | 0.0000 | 339.7 |
 | En Reve (frozen 6d09b31c reference) | refresh-3p-opt-20261202-load-v2 | 2026-12-02 | desktop/cold | 3 | 0 | 416.0 | 416.0 | 0.0000 | 358.4 |
@@ -5761,6 +5762,7 @@ Values are medians of successful samples (`n=3` for the refreshed 3rd-party pane
 | Spectrum React S2 (1.9.0, opt) | refresh-3p-opt-20261202-load-v2 | 2026-12-02 | desktop/cold | 3 | 0 | 736.0 | 736.0 | 0.0000 | 675.0 |
 | Astryx React (0.7.17, opt) | refresh-3p-opt-20261202-load-v2 | 2026-12-02 | desktop/cold | 3 | 0 | 740.0 | 740.0 | 0.0000 | 693.3 |
 | Fluent Web Components (3.2.5) | refresh-3p-opt-20261202-load-v2 | 2026-12-02 | desktop/warm | 3 | 0 | 168.0 | 168.0 | 0.0001 | 143.0 |
+| En Reve (Tier 5 combined, 04189b0) | tier5-20261202-load | 2026-12-03 | desktop/warm | 10 | 0 | 214.0 | 214.0 | 0.0000 | 188.3 |
 | Fluent React (9.75.3, opt) | refresh-3p-opt-20261202-load-v2 | 2026-12-02 | desktop/warm | 3 | 0 | 216.0 | 216.0 | 0.0000 | 169.9 |
 | shadcn React (Base UI 1.9.0, opt) | refresh-3p-opt-20261202-load-v2 | 2026-12-02 | desktop/warm | 3 | 0 | 224.0 | 224.0 | 0.0000 | 161.8 |
 | En Reve (Tier 4 combined, 2131923) | tier4-20261202-load | 2026-12-03 | desktop/warm | 9 | 1 | 228.0 | 228.0 | 0.0000 | 187.1 |
@@ -5770,17 +5772,22 @@ Values are medians of successful samples (`n=3` for the refreshed 3rd-party pane
 | Radix React (3.3.0, opt) | refresh-3p-opt-20261202-load-v2 | 2026-12-02 | desktop/warm | 3 | 0 | 368.0 | 368.0 | 0.0000 | 159.4 |
 | Spectrum React S2 (1.9.0, opt) | refresh-3p-opt-20261202-load-v2 | 2026-12-02 | desktop/warm | 3 | 0 | 436.0 | 436.0 | 0.0000 | 373.8 |
 
-### En Reve Tier 3 to Tier 4 isolated candidates and combined verification
+### En Reve Tier 3 to Tier 5 isolated candidates and combined verification
 
-Each Tier-4 optimization was branched from Tier 3 (`6e838d0`), qualified, and measured independently (`n=10` desktop cold/warm) before combining all four winners onto `perf-comparison-refresh-20261202` (`2131923`) with 3-engine qualification (Chromium 153, Firefox 155, WebKit 26.6; 22/22 checks each).
+Each Tier-4 optimization was branched from Tier 3 (`6e838d0`) and each Tier-5 optimization was branched from Tier 4 (`43842b6`), qualified, and measured independently (`n=10` desktop cold/warm) before combining winners onto `perf-comparison-refresh-20261202` (`04189b0`) with 3-engine qualification (Chromium 153, Firefox 155, WebKit 26.6; 22/22 checks each).
 
 | Implementation | Run ID | Date (UTC) | Cold LCP ms | Warm LCP ms | Cold cards ms | Warm cards ms | Scripted INP ms |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | En Reve Tier 3 baseline (`6e838d0`) | tier3-20261202-load | 2026-12-02 | 398.0 | 240.0 | 342.5 | 209.1 | — |
-| Candidate A: lazy `StaticStylesController` | t4a-20261202-load | 2026-12-02 | 388.0 | 226.0 | 328.8 | 197.2 | — |
-| Candidate B: deferred `<en-calendar>` in closed `EnDatePicker` | t4b-20261202-load-v4 | 2026-12-02 | 366.0 | 228.0 | 308.6 | 197.7 | — |
-| Candidate C: targeted `FieldLabels` observer & pre-render sync | t4c-20261202-load | 2026-12-02 | 388.0 | 232.0 | 329.6 | 204.8 | — |
-| Candidate D: trim unused `selectionStyles`/`controlStyles` | t4d-20261202-load | 2026-12-02 | 384.0 | 222.0 | 331.5 | 201.0 | — |
+| Tier 4A: lazy `StaticStylesController` | t4a-20261202-load | 2026-12-02 | 388.0 | 226.0 | 328.8 | 197.2 | — |
+| Tier 4B: deferred `<en-calendar>` in closed `EnDatePicker` | t4b-20261202-load-v4 | 2026-12-02 | 366.0 | 228.0 | 308.6 | 197.7 | — |
+| Tier 4C: targeted `FieldLabels` observer & pre-render sync | t4c-20261202-load | 2026-12-02 | 388.0 | 232.0 | 329.6 | 204.8 | — |
+| Tier 4D: trim unused `selectionStyles`/`controlStyles` | t4d-20261202-load | 2026-12-02 | 384.0 | 222.0 | 331.5 | 201.0 | — |
 | En Reve Tier 4 combined (`2131923`) | tier4-20261202-load | 2026-12-03 | 370.0 | 228.0 | 308.1 | 187.1 | — |
 | En Reve Tier 4 combined interactions (`2131923`, `n=5`) | tier4-20261202-int | 2026-12-03 | 368.0 | — | 311.5 | — | 88.0 |
+| Tier 5A: split `controlStyles` into field/choice/range slices | t5a-20261202-load | 2026-12-03 | 366.0 | 224.0 | 306.2 | 194.4 | — |
+| Tier 5B: split `selectionStyles` into per-family slices | t5b-20261202-load | 2026-12-03 | 360.0 | 220.0 | 306.2 | 188.9 | — |
+| En Reve Tier 5 combined (`04189b0`, incl. pure tree-shaking) | tier5-20261202-load | 2026-12-03 | 360.0 | 214.0 | 303.6 | 188.3 | — |
+| En Reve Tier 5 combined interactions (`04189b0`, `n=5`) | tier5-20261202-int | 2026-12-03 | 368.0 | — | 312.6 | — | 80.0 |
+
 
