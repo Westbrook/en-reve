@@ -39,3 +39,24 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 844, height: 390 }
     await expect(page.locator('.conversation-header')).toBeVisible();
   });
 }
+
+test('service worker caches core assets and serves visited pages while offline', async ({ context, page, browserName }) => {
+  test.skip(browserName === 'webkit', 'Playwright context.setOffline with Service Workers is not consistently supported on Linux WebKit.');
+  await page.goto('/showcase.html');
+  await expect(page.locator('en-showcase-app')).not.toHaveAttribute('data-ssr');
+  await page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.ready;
+    if (!registration.active) throw new Error('Expected active docs service worker.');
+  });
+  await page.reload();
+  await expect(page.locator('en-showcase-app')).not.toHaveAttribute('data-ssr');
+  await context.setOffline(true);
+  try {
+    await page.reload();
+    await expect(page.locator('.showcase-card > en-card')).toHaveCount(16);
+    const manifestStatus = await page.evaluate(async () => (await fetch('/manifest.json')).status);
+    expect(manifestStatus).toBe(200);
+  } finally {
+    await context.setOffline(false);
+  }
+});
