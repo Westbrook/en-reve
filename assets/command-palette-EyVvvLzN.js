@@ -1,0 +1,1 @@
+import{n as e,t}from"./command-palette-D_CF2xw6.js";e();export{t as commandPaletteDefinition};

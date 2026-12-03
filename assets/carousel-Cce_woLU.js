@@ -1,1 +1,0 @@
-import{n as e,t}from"./carousel-B1dmVxKa.js";e();export{t as carouselDefinition};

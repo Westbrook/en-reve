@@ -1,2 +1,0 @@
-import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{n as t,t as n}from"./button--RghObG2.js";import{n as r,t as i}from"./icon-D5DXymrm.js";import{n as a,t as o}from"./dialog-Cz7nQXs1.js";var s;function c(){return(c=e((()=>{a(),t(),r(),s={tagName:`en-dialog`,elementClass:o,dependencies:[n,i]}})))()}export{c as n,s as t};
-//# sourceMappingURL=dialog-B_GRkjA1.js.map

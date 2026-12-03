@@ -1,2 +1,0 @@
-import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{a as t,o as n}from"./registration-DO-xSYBj.js";import{n as r,t as i}from"./breadcrumbs-E8kDISXU.js";function a(){return(a=e((()=>{t(),r(),n(customElements,i)})))()}a();
-//# sourceMappingURL=breadcrumbs-7xJOhL2s.js.map
