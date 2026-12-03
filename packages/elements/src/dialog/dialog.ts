@@ -5,7 +5,7 @@ import type { PropertyValues } from 'lit';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import type { ChangeOutcome } from '@en-reve/primitives/interactions/events.js';
 import { foundationStyles, typographyStyles } from '@en-reve/styles/foundations.js';
-import { overlayResponsiveQuery, overlayStyles } from '@en-reve/styles/overlays.js';
+import { overlayResponsiveQuery, dialogOverlayStyles } from '@en-reve/styles/overlays.js';
 import { dialogTemplate, type DialogView } from './template.js';
 
 import { ModalTriggerController } from './trigger-controller.js';
@@ -80,7 +80,7 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
     responsiveQuery: { type: String, attribute: 'responsive-query' },
   };
 
-  static override styles = [foundationStyles, typographyStyles, overlayStyles];
+  static override styles = [foundationStyles, typographyStyles, dialogOverlayStyles];
 
   #open = false;
   #revision = 0;

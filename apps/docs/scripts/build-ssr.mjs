@@ -26,6 +26,17 @@ const serverOutput = resolve(workspaceRoot, 'node_modules/.cache/en-reve-docs-ss
 async function finalizeDocument(source, options) {
   const inlined = await inlineDocumentStyles(source, options);
   const minified = await minifyDocument(inlined, options);
+  if (options?.inlineDSDStyles) {
+    return {
+      html: minified.html,
+      report: {
+        ...minified.report,
+        dsdExternalizedStyles: 0,
+        dsdUniqueStyleFiles: 0,
+        dsdSavedBytes: 0,
+      },
+    };
+  }
   const externalized = await externalizeDSDStyles(minified.html);
   return {
     html: externalized.html,
@@ -98,7 +109,7 @@ await writeFile(resolve(outputRoot, 'evidence/theme-review-ssr.json'), JSON.stri
 
 const showcase = await renderShowcase();
 const showcasePath = resolve(outputRoot, 'showcase.html');
-const { html: showcaseDocument, report: showcaseMinification } = await finalizeDocument(injectShowcase(await readFile(showcasePath, 'utf8'), showcase), { filename: 'showcase.html' });
+const { html: showcaseDocument, report: showcaseMinification } = await finalizeDocument(injectShowcase(await readFile(showcasePath, 'utf8'), showcase), { filename: 'showcase.html', inlineDSDStyles: true });
 await writeFile(showcasePath, showcaseDocument);
 await writeFile(resolve(outputRoot, 'evidence/showcase-ssr.json'), JSON.stringify({mode:'build-time',bytes:Buffer.byteLength(showcaseDocument),minification:showcaseMinification,customElementTags:showcase.tags},null,2)+'\n');
 
@@ -118,7 +129,7 @@ const apiExampleReceipts = {};
 for (const page of apiExamplePages) {
   const example = await renderAPIExample(page.id);
   const path = resolve(outputRoot, page.file);
-  const { html, report } = await finalizeDocument(injectAPIExample(await readFile(path, 'utf8'), example), { filename: page.file });
+  const { html, report } = await finalizeDocument(injectAPIExample(await readFile(path, 'utf8'), example), { filename: page.file, inlineDSDStyles: true });
   await writeFile(path, html);
   const receipt = `api-example-${page.id}-ssr.json`;
   apiExampleReceipts[page.file] = receipt;

@@ -8,7 +8,7 @@ import { focusStylesFor, focusVisibleStylesFor, focusScrollStylesFor } from './i
 import { breadcrumbLayoutStyles } from './internal/breadcrumbs.js';
 
 /** Native, opt-in navigation recipes. Labels, destinations and current state belong to HTML. */
-export const navigationStyles = sizedStyles(css`
+export const navigationStyles = /*#__PURE__*/ (() => sizedStyles(css`
   .en-section-nav, .en-breadcrumbs, .en-navigation-link, .en-breadcrumbs__label, .en-skip-link {
     box-sizing: border-box;
     min-inline-size: 0;
@@ -122,7 +122,7 @@ export const navigationStyles = sizedStyles(css`
     .en-breadcrumbs, .en-breadcrumbs__label, .en-breadcrumbs__separator { color: CanvasText; }
     .en-skip-link { background: Canvas; color: LinkText; border-color: CanvasText; }
   }
-`);
+`))();
 
 /** Host layout and authored links for en-navigation; excluded from native navigation.css. */
 export const navigationHostStyles = css`
@@ -301,3 +301,56 @@ export const breadcrumbHostStyles = css`
     ::slotted(span), ::slotted(a:not([href])) { color: CanvasText; }
   }
 `;
+
+/** Scoped breadcrumb shadow-root styles; excludes section-nav and skip-link recipes. */
+export const breadcrumbStyles = /*#__PURE__*/ sizedStyles(css`
+  .en-breadcrumbs, .en-breadcrumbs__label {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    font: ${t('--en-font-ui-weight')} ${t('--en-font-ui-size')} / ${t('--en-font-ui-line-height')} ${t('--en-font-ui-family')}; font-style: ${t('--en-font-ui-style')}; letter-spacing: ${t('--en-font-ui-tracking')};
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  ${breadcrumbLayoutStyles}
+  .en-breadcrumbs { color: ${o('--en-navigation-color', t('--en-color-text-muted'))}; }
+  .en-breadcrumbs__list { gap: ${o('--en-navigation-gap', t('--en-space-2'))}; }
+  .en-breadcrumbs__item { max-inline-size: 100%; gap: ${o('--en-navigation-gap', t('--en-space-2'))}; }
+  .en-breadcrumbs__label { color: ${o('--en-navigation-hover-color', o('--en-navigation-active-color', t('--en-color-text')))}; }
+  .en-breadcrumbs__separator { flex: none; color: ${t('--en-color-text-muted')}; }
+  .en-breadcrumbs__label[aria-current]:not([aria-current='false']) { font-weight: ${t('--en-font-label-strong-weight')}; }
+  @media (forced-colors: active) {
+    .en-breadcrumbs, .en-breadcrumbs__label, .en-breadcrumbs__separator { color: CanvasText; }
+  }
+`);
+
+/** Scoped section-navigation shadow-root styles; excludes breadcrumb and skip-link recipes. */
+export const sectionNavigationStyles = /*#__PURE__*/ sizedStyles(css`
+  .en-section-nav {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    font: ${t('--en-font-ui-weight')} ${t('--en-font-ui-size')} / ${t('--en-font-ui-line-height')} ${t('--en-font-ui-family')}; font-style: ${t('--en-font-ui-style')}; letter-spacing: ${t('--en-font-ui-tracking')};
+    text-align: start;
+    overflow-wrap: anywhere;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: ${o('--en-navigation-gap', t('--en-space-1'))};
+    margin-block: ${t('--en-space-6')};
+    padding-block: ${t('--en-space-2')};
+    background: ${o('--en-navigation-background', t('--en-color-canvas'))};
+    border-block-end: ${t('--en-border-width')} solid ${o('--en-navigation-border-color', t('--en-color-line'))};
+  }
+  .en-section-nav--sticky {
+    position: var(--en-navigation-position, static);
+    inset-block-start: var(--en-navigation-offset, 0px);
+    z-index: var(--en-navigation-z-index, 20);
+  }
+  .en-navigation-target {
+    scroll-margin-block-start: calc(var(--en-navigation-height, 0px) + var(--en-navigation-offset, 0px) + ${t('--en-space-6')});
+  }
+  @media (forced-colors: active) {
+    .en-section-nav { background: Canvas; border-color: CanvasText; }
+  }
+`);
