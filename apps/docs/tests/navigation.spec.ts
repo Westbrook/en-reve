@@ -76,7 +76,7 @@ test('slotted navigation keeps native links, focus and consumer listeners throug
 		const host = page.locator('en-navigation.section-nav');
 		const link = host.getByRole('link', { name: 'Fields', exact: true });
 		await expect(host.getByRole('navigation', { name: 'Sticker sheet sections', exact: true })).toBeVisible();
-		await expect(host.locator(':scope > a')).toHaveCount(10);
+		await expect(host.locator(':scope > a')).toHaveCount(11);
 		await expect(link).toBeVisible();
 		const original = await host.evaluateHandle(element => {
 			const anchor = element.querySelector<HTMLAnchorElement>('a[href="#fields"]')!;
