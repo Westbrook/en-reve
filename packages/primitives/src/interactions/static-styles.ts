@@ -37,7 +37,7 @@ function sheetsFor(host: Host, styles: readonly CSSResult[]): readonly CSSStyleS
 export class StaticStylesController implements ReactiveController {
   readonly #host: Host;
   #attempted = false;
-  #candidate?: HTMLStyleElement;
+  #candidate?: HTMLStyleElement | HTMLLinkElement;
   #root?: ShadowRoot;
   #document?: Document;
   #styles?: readonly CSSResult[];
@@ -57,10 +57,12 @@ export class StaticStylesController implements ReactiveController {
     if (this.#attempted) return;
     const root = this.#host.shadowRoot;
     const first = root?.firstElementChild;
-    if (root && first?.localName === 'style'
+    const isStaticNode = first?.localName === 'style'
+      || (first?.localName === 'link' && first.getAttribute('rel') === 'stylesheet');
+    if (root && isStaticNode
       && first.getAttribute(STATIC_STYLES_ATTRIBUTE) === STATIC_STYLES_VERSION) {
       this.#root = root;
-      this.#candidate = first as HTMLStyleElement;
+      this.#candidate = first as HTMLStyleElement | HTMLLinkElement;
     }
   }
 
@@ -95,8 +97,15 @@ export class StaticStylesController implements ReactiveController {
       || !('adoptedStyleSheets' in root)) return;
     // Adopted sheets follow all DOM sheets. Keep the existing ordering when a
     // template/consumer supplied another sheet, or changed this style's mode.
+    const isLink = style.localName === 'link';
+    if (isLink && !style.sheet) {
+      this.#candidate = style;
+      style.addEventListener('load', () => this.#adopt(), { once: true });
+      style.addEventListener('error', () => { if (this.#candidate === style) this.#candidate = undefined; }, { once: true });
+      return;
+    }
     if ([...root.querySelectorAll('style, link[rel~="stylesheet" i]')].some(node => node !== style)
-      || style.getAttributeNames().some(name => name !== STATIC_STYLES_ATTRIBUTE && name !== 'nonce')
+      || style.getAttributeNames().some(name => name !== STATIC_STYLES_ATTRIBUTE && name !== 'nonce' && (!isLink || (name !== 'rel' && name !== 'href')))
       || !style.sheet || style.sheet.disabled) return;
     const styles = resultsFor(this.#host);
     if (!styles) return;

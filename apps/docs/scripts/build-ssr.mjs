@@ -7,6 +7,7 @@ import { build } from 'vite';
 import { deploymentBase, deploymentPaths, deploymentDocument, deploymentURL } from './deployment-paths.mjs';
 import { injectStickerSheet, injectWorkflows, injectThemeReview, injectShowcase, injectConversation, injectAPIReference, injectAPIExample, injectReviewBuild } from './document.mjs';
 import { createDocumentStylesInliner } from './document-styles.mjs';
+import { createDSDStylesExternalizer } from './dsd-styles.mjs';
 import { createDocumentMinifier } from '../../../tooling/minify/document.mjs';
 import { minifyLitTemplates } from '../../../tooling/minify/literals.mjs';
 import { prepareDocs } from './prepare-docs.mjs';
@@ -19,11 +20,22 @@ const base = deploymentBase(process.env.EN_DOCS_BASE_PATH);
 const outputRoot = resolve(docsRoot, process.env.EN_DOCS_OUTPUT ?? '../../dist');
 const minifyDocument = createDocumentMinifier();
 const inlineDocumentStyles = createDocumentStylesInliner({ outputRoot, base });
+const externalizeDSDStyles = createDSDStylesExternalizer({ outputRoot, base });
 const serverOutput = resolve(workspaceRoot, 'node_modules/.cache/en-reve-docs-ssr');
 
 async function finalizeDocument(source, options) {
   const inlined = await inlineDocumentStyles(source, options);
-  return minifyDocument(inlined, options);
+  const minified = await minifyDocument(inlined, options);
+  const externalized = await externalizeDSDStyles(minified.html);
+  return {
+    html: externalized.html,
+    report: {
+      ...minified.report,
+      dsdExternalizedStyles: externalized.externalizedCount,
+      dsdUniqueStyleFiles: externalized.uniqueFiles,
+      dsdSavedBytes: externalized.savedBytes,
+    },
+  };
 }
 
 const { apiExamplePages, settingsScenarioPages } = await prepareDocs();
