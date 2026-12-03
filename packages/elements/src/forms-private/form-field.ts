@@ -9,7 +9,7 @@ import { SignalController } from '@en-reve/primitives/interactions/signal-contro
 import { FormController } from '@en-reve/primitives/interactions/form-controller.js';
 import type { FormValidation } from '@en-reve/primitives/interactions/form-controller.js';
 import { foundationStyles } from '@en-reve/styles/foundations.js';
-import { formStyles, controlStyles } from '@en-reve/styles/controls.js';
+import { formStyles, fieldControlStyles } from '@en-reve/styles/controls.js';
 import { EnElement } from '../internal/en-element.js';
 
 export type NativeField = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
@@ -35,7 +35,7 @@ export abstract class FormFieldElement extends EnElement {
     super.attributeChangedCallback(name, old, value);
   }
 
-  static styles = [foundationStyles, formStyles, controlStyles, css`:host { display: block; }`];
+  static styles = [foundationStyles, formStyles, fieldControlStyles, css`:host { display: block; }`];
   static properties = {
     label: { type: String },
     description: { type: String },

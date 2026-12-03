@@ -2,7 +2,7 @@ import type { PropertyValues } from 'lit';
 import { dispatchAction } from '@en-reve/primitives/interactions/events.js';
 import { SignalController } from '@en-reve/primitives/interactions/signal-controller.js';
 import { commandPaletteStyles } from '@en-reve/styles/commands.js';
-import { controlStyles } from '@en-reve/styles/controls.js';
+import { fieldControlStyles } from '@en-reve/styles/controls.js';
 import { EnDialog } from '../dialog/dialog.js';
 import { dialogTemplate } from '../dialog/template.js';
 import { createCommandPaletteModel, type CommandPaletteCommand } from './model.js';
@@ -88,7 +88,7 @@ export class EnCommandPalette extends EnDialog {
 		placeholder: { type: String , useDefault: true},
 		emptyText: { type: String, attribute: 'empty-text' },
 	};
-	static override styles = [...EnDialog.styles, controlStyles, commandPaletteStyles];
+	static override styles = [...EnDialog.styles, fieldControlStyles, commandPaletteStyles];
 
 	#model = createCommandPaletteModel();
 	#signals = new SignalController(this, () => this.#model.view.get());

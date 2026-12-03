@@ -9,7 +9,7 @@ import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import { FormController } from '@en-reve/primitives/interactions/form-controller.js';
 import type { FormValidation } from '@en-reve/primitives/interactions/form-controller.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { controlStyles, formStyles } from '@en-reve/styles/controls.js';
+import { choiceControlStyles, formStyles } from '@en-reve/styles/controls.js';
 import { choiceTemplate } from './template.js';
 
 /** Shared native toggle adapter. Element classes own their public names and metadata. */
@@ -21,7 +21,7 @@ export abstract class ChoiceBase extends EnElement {
     disabled: { type: Boolean, reflect: true },
     required: { type: Boolean, reflect: true }, name: { reflect: true }, value: {}, label: {}, description: {},
   };
-  static override styles = [foundationStyles, blockHostStyles, controlStyles, formStyles];
+  static override styles = [foundationStyles, blockHostStyles, choiceControlStyles, formStyles];
   static formAssociated = true;
   /** @internal Reference routing and SSR share the owned native choice target. */
   static override shadowRootOptions = { ...EnElement.shadowRootOptions, referenceTarget: 'control' };

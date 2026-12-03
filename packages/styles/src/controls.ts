@@ -30,14 +30,7 @@ const inputBlockPadding = css`max(
 )`;
 
 
-/** Native controls and action surfaces. Behavior, names, and form association belong to the host. */
-// Number-step selectors must outrank the shared inset icon-button fallback so
-// the compound frame includes its border within the shared block-size minimum.
-export const controlStyles = sizedStyles(css`
-  /* Compute on each consumer so local token/part overrides retain their scope. */
-  ${controlBlockSizeStyles(css`.en-button:not(.en-icon-button), .en-button[data-icon-only], .en-input, .en-textarea, .en-select, .en-number-input, .en-number-step, .en-color-control`)}
-  ${controlSurfaceStyles(css`.en-control, .en-button, .en-input, .en-textarea, .en-select`)}
-  ${controlEnvelopeStyles(css`.en-button:not(.en-icon-button), .en-input, .en-textarea, .en-select`)}
+const fieldRules = css`
   /* Field tokens customize inputs without changing action and choice surfaces.
      Family refinements take precedence over shared control defaults. */
   .en-input, .en-textarea, .en-select {
@@ -45,10 +38,6 @@ export const controlStyles = sizedStyles(css`
     background: ${o('--en-input-background', o('--en-control-background', t('--en-color-surface')))};
     color: ${o('--en-input-color', o('--en-control-color', t('--en-color-text')))};
   }
-  ${buttonAppearanceStyles}
-  ${linkAppearanceStyles}
-  ${controlDisabledStyles(css`:is(.en-button, .en-input, .en-textarea, .en-select, .en-control):is(:disabled, [aria-disabled='true'])`)}
-  ${linkDisabledStyles}
   .en-input, .en-textarea, .en-select {
     inline-size: 100%;
     font: ${t('--en-font-input-weight')} ${t('--en-font-input-size')} / ${t('--en-font-input-line-height')} ${t('--en-font-input-family')}; font-style: ${t('--en-font-input-style')}; letter-spacing: ${t('--en-font-input-tracking')};
@@ -127,7 +116,9 @@ export const controlStyles = sizedStyles(css`
   .en-color-control::-webkit-color-swatch-wrapper { padding: 0; }
   .en-color-control::-webkit-color-swatch { border: ${t('--en-border-width')} solid ${t('--en-color-boundary')}; border-radius: max(0px, ${t('--en-radius-control')} - ${t('--en-space-control-block')}); }
   .en-color-control::-moz-color-swatch { border: ${t('--en-border-width')} solid ${t('--en-color-boundary')}; border-radius: max(0px, ${t('--en-radius-control')} - ${t('--en-space-control-block')}); }
-  ${radioRules}
+`;
+
+const choiceRules = css`
   .en-checkbox, .en-switch {
     flex: none;
     inline-size: ${o('--en-choice-size', t('--en-size-icon'))};
@@ -191,6 +182,26 @@ export const controlStyles = sizedStyles(css`
   .en-switch:disabled { cursor: default; border-color: ${t('--en-color-boundary')}; background: ${t('--en-color-surface-subtle')}; }
   :is(.en-checkbox, .en-switch):not(:disabled):active { border-color: ${t('--en-color-action-pressed')}; }
   .en-switch:disabled::before { background: ${t('--en-color-text-muted')}; }
+`;
+
+const choiceForcedColorRules = css`
+  .en-checkbox, .en-switch { accent-color: auto; }
+  .en-checkbox { background: Canvas; border-color: CanvasText; }
+  .en-checkbox:checked, .en-checkbox:indeterminate { background: Canvas; border-color: CanvasText; }
+  .en-checkbox::before { border-color: CanvasText; }
+  .en-checkbox:disabled { background: Canvas; border-color: GrayText; }
+  .en-checkbox:disabled::before { border-color: GrayText; }
+  .en-checkbox:focus-visible, .en-switch:focus-visible { outline-color: CanvasText; }
+  .en-switch { background: Canvas; border-color: ButtonText; }
+  .en-switch::before { background: ButtonText; }
+  .en-switch:checked { background: Highlight; border-color: Highlight; }
+  .en-switch:checked::before { background: HighlightText; }
+  .en-switch:disabled { background: Canvas; border-color: GrayText; }
+  :is(.en-checkbox, .en-switch):not(:disabled):active { border-color: Highlight; box-shadow: none; }
+  .en-switch:disabled::before { background: GrayText; }
+`;
+
+const rangeLayoutRules = css`
   .en-range { inline-size: 100%; min-inline-size: ${t('--en-size-target-min')}; min-block-size: ${controlTargetSize()}; margin: 0; accent-color: ${t('--en-color-action')}; }
   .en-range-row { display: flex; align-items: center; gap: ${t('--en-space-3')}; min-inline-size: 0; }
   .en-range-row > .en-range { flex: 1 1 auto; inline-size: 0; }
@@ -218,6 +229,75 @@ export const controlStyles = sizedStyles(css`
   }
   .en-range-error[data-pending] { visibility: hidden; }
   .en-range-row > output { flex: none; font-variant-numeric: tabular-nums; color: ${t('--en-color-text')}; }
+`;
+
+/** Focused native field control styles without button, link, choice, radio, or range rules. */
+export const fieldControlStyles = sizedStyles(css`
+  ${controlBlockSizeStyles(css`.en-input, .en-textarea, .en-select, .en-number-input, .en-number-step, .en-color-control`)}
+  ${controlSurfaceStyles(css`.en-control, .en-input, .en-textarea, .en-select`)}
+  ${controlEnvelopeStyles(css`.en-input, .en-textarea, .en-select`)}
+  ${fieldRules}
+  ${controlDisabledStyles(css`:is(.en-input, .en-textarea, .en-select, .en-control):is(:disabled, [aria-disabled='true'])`)}
+  ${pressStyles(css`.en-select`, css`.en-select:not(:disabled):not([data-press='none']):active`, pressRecipes['select'])}
+  ${pressStyles(css`.en-number-step`, css`.en-number-step:not(:disabled):not([aria-disabled='true']):not([data-press='none']):active`, pressRecipes['number-step'])}
+  ${focusStylesFor(css`:where(.en-input, .en-textarea, .en-select, .en-color-control)`,{family:'input'})}
+  ${focusStylesFor(css`:where(.en-control:not(.en-color-control))`)}
+  ${fieldFocusStyles}
+  ${focusStylesFor(css`.en-number-group > .en-number-input`,{family:'input',inset:true,halo:false})}
+  ${focusStylesFor(css`.en-number-group > .en-number-step`,{family:'button',inset:true,halo:false})}
+  @media (any-pointer: coarse) {
+    ${controlBlockSizeStyles(css`.en-input, .en-textarea, .en-select, .en-number-input, .en-number-step, .en-color-control`, true)}
+    ${controlTouchBlockStyles(css`.en-control, .en-input, .en-textarea, .en-select`)}
+    ${controlEnvelopeStyles(css`.en-input, .en-textarea, .en-select`)}
+    .en-color-control { block-size: var(--_en-text-control-block-size); }
+    ${controlTouchInlineStyles(css`.en-number-step`)}
+    .en-number-group > :is(.en-number-input, .en-number-step, button.en-button.en-number-step) { min-block-size: max(calc(var(--_en-text-control-block-size) - 2 * ${fieldBorderWidth}), ${pointerTargetSize(true)}); }
+  }
+  @media (forced-colors: active) {
+    ${controlForcedColorStyles(css`.en-control, .en-input, .en-textarea, .en-select, .en-number-group`)}
+    ${controlForcedDisabledStyles(css`:is(.en-control, .en-input, .en-textarea, .en-select):is(:disabled, [aria-disabled='true'])`)}
+  }
+  ${insetButtonStyles}
+`);
+
+/** Focused checkbox and switch styles without button, link, field, radio, or range rules. */
+export const choiceControlStyles = sizedStyles(css`
+  ${choiceRules}
+  ${pressStyles(css`.en-checkbox`, css`.en-checkbox:not(:disabled):not([data-press='none']):is(:active, .en-choice:active > .en-checkbox)`, pressRecipes['checkbox'])}
+  ${pressStyles(css`.en-switch`, css`.en-switch:not(:disabled):not([data-press='none']):is(:active, .en-choice:active > .en-switch)`, pressRecipes['switch'])}
+  ${focusStylesFor(css`:where(.en-checkbox, .en-switch)`)}
+  @media (prefers-reduced-motion: reduce) { ${controlReducedMotionStyles(css`.en-switch::before`)} }
+  @media (forced-colors: active) { ${choiceForcedColorRules} }
+`);
+
+/** Focused range slider styles without button, link, choice, or radio rules. */
+export const rangeControlStyles = sizedStyles(css`
+  ${rangeLayoutRules}
+  ${focusStylesFor(css`:where(.en-range)`)}
+  ${rangeStyles}
+  @media (any-pointer: coarse) {
+    ${controlTouchBlockStyles(css`.en-range`)}
+    .en-range-row[data-orientation='vertical'] > .en-range { min-inline-size: ${controlTargetSize(true)}; }
+  }
+  @media (forced-colors: active) { .en-range { accent-color: auto; } }
+`);
+
+/** Native controls and action surfaces. Behavior, names, and form association belong to the host. */
+// Number-step selectors must outrank the shared inset icon-button fallback so
+// the compound frame includes its border within the shared block-size minimum.
+export const controlStyles = sizedStyles(css`
+  /* Compute on each consumer so local token/part overrides retain their scope. */
+  ${controlBlockSizeStyles(css`.en-button:not(.en-icon-button), .en-button[data-icon-only], .en-input, .en-textarea, .en-select, .en-number-input, .en-number-step, .en-color-control`)}
+  ${controlSurfaceStyles(css`.en-control, .en-button, .en-input, .en-textarea, .en-select`)}
+  ${controlEnvelopeStyles(css`.en-button:not(.en-icon-button), .en-input, .en-textarea, .en-select`)}
+  ${buttonAppearanceStyles}
+  ${linkAppearanceStyles}
+  ${controlDisabledStyles(css`:is(.en-button, .en-input, .en-textarea, .en-select, .en-control):is(:disabled, [aria-disabled='true'])`)}
+  ${linkDisabledStyles}
+  ${fieldRules}
+  ${radioRules}
+  ${choiceRules}
+  ${rangeLayoutRules}
   ${pressStyles(css`.en-checkbox`, css`.en-checkbox:not(:disabled):not([data-press='none']):is(:active, .en-choice:active > .en-checkbox)`, pressRecipes['checkbox'])}
   ${pressStyles(css`.en-switch`, css`.en-switch:not(:disabled):not([data-press='none']):is(:active, .en-choice:active > .en-switch)`, pressRecipes['switch'])}
   ${pressStyles(css`.en-select`, css`.en-select:not(:disabled):not([data-press='none']):active`, pressRecipes['select'])}
@@ -242,20 +322,8 @@ export const controlStyles = sizedStyles(css`
     ${linkForcedColorStyles}
     ${controlForcedDisabledStyles(css`:is(.en-button, .en-control, .en-input, .en-textarea, .en-select):is(:disabled, [aria-disabled='true']), .en-link[aria-disabled='true']`)}
     ${buttonForcedHoverStyles}
-    .en-checkbox, .en-switch, .en-range { accent-color: auto; }
-    .en-checkbox { background: Canvas; border-color: CanvasText; }
-    .en-checkbox:checked, .en-checkbox:indeterminate { background: Canvas; border-color: CanvasText; }
-    .en-checkbox::before { border-color: CanvasText; }
-    .en-checkbox:disabled { background: Canvas; border-color: GrayText; }
-    .en-checkbox:disabled::before { border-color: GrayText; }
-    .en-checkbox:focus-visible, .en-switch:focus-visible { outline-color: CanvasText; }
-    .en-switch { background: Canvas; border-color: ButtonText; }
-    .en-switch::before { background: ButtonText; }
-    .en-switch:checked { background: Highlight; border-color: Highlight; }
-    .en-switch:checked::before { background: HighlightText; }
-  .en-switch:disabled { background: Canvas; border-color: GrayText; }
-    :is(.en-checkbox, .en-switch):not(:disabled):active { border-color: Highlight; box-shadow: none; }
-  .en-switch:disabled::before { background: GrayText; }
+    ${choiceForcedColorRules}
+    .en-range { accent-color: auto; }
   }
   ${insetButtonStyles}
 `);
