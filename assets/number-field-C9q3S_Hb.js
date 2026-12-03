@@ -1,2 +1,0 @@
-import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{a as t,o as n}from"./registration-DO-xSYBj.js";import{n as r,t as i}from"./number-field-B5Zydxca.js";function a(){return(a=e((()=>{t(),i(),n(customElements,r)})))()}export{a as t};
-//# sourceMappingURL=number-field-C9q3S_Hb.js.map

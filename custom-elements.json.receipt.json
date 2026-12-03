@@ -233,7 +233,7 @@
     "src/card/index.ts": "sha256:d9b65845e13ee3b957a79a624d04a00437b4ae0ffa021ba1d965b70cb76cc295",
     "src/card/template.ts": "sha256:6d8034e7e20a4db93abb95bae406510acc1689d5d3369bcff040642e271c9e19",
     "src/carousel-slide.ts": "sha256:9981dd325c87a31f602c5ec259f211fc0e3f4453f24d55eb54314921437277ec",
-    "src/carousel.ts": "sha256:8c0056934d24c4102ac7d207c300c4cf8c3b226b2ca1f8d9952f82b064b7dc7b",
+    "src/carousel.ts": "sha256:b392b7ead0e45e572007de9911f4c9ee7b68cbf6e9fa9df2514cc95b8af80e18",
     "src/catalog.ts": "sha256:9851b8c526b35a4647337495fb980c7e1ac53e7f156d5f8f06b46154b8293cb9",
     "src/chart.ts": "sha256:24e19393ea1c85a71da4ee3632504445348f8afe14a2c5c0cf6494cd54b88078",
     "src/chat-composer.ts": "sha256:507b2aa474c8aff68a53cc8623a9693d4230802972bbd0a8fe6fe6179755a0b5",
@@ -277,7 +277,7 @@
     "src/context-menu.ts": "sha256:b19d6c4739b53b4c9abc08bb4fdcf6421cc86eafd65ab78d66d232ff217b92c9",
     "src/context.ts": "sha256:29fbfc890cea12284aa07516e4911c2a29a90ef3e04be6ed8f35af470891cdc2",
     "src/data-table.ts": "sha256:65f5be5c2a1961b9f26d68605c54e5322d67ff97c24877e989d84fc330ba9e2f",
-    "src/data-table/element.ts": "sha256:73976fcb13ded6d2db4cd7e3e62433b798c25633b6454f6874ec543464fdf821",
+    "src/data-table/element.ts": "sha256:acfe445040a07784040caba4651499e132f7080f88c2561f21a259fb999662c8",
     "src/data-table/index.ts": "sha256:efed594ab1e74600ece2209a6fe05bd03b87deded86bca954e2319bb2c30bdc1",
     "src/date-input.ts": "sha256:5c28a9667dbd6cb01d89cc3110d6ec2b9311033cc15b0c345f294ce567b6d57b",
     "src/date-input/element.ts": "sha256:9fe245baa2a279dd3122eced058f9a50bb99ea51c8e4a142fd46c5c9652f0359",
@@ -483,7 +483,7 @@
     "src/delivery-profiles.ts": "sha256:4974c64b36dbf27de64ba6d57a55d171b8d2df8a6ba74579e4044d0739991c89",
     "src/delivery.ts": "sha256:892b6b9f4e6020244f8541b5d64fdde4fce30c7b48037ca80fda0044b7b32e51",
     "src/dialog.ts": "sha256:39f7de10a521478824d102c6852957d625dcffa2e006231dcd68beaee0d10b63",
-    "src/dialog/dialog.ts": "sha256:1beeb8dc5f9375c9137d3743d6387b604dcecb5dc4153b9ae80c13e7e6a1453d",
+    "src/dialog/dialog.ts": "sha256:f4f7759d64dc005e90de5fa5046b159abcd407b78de8c9a1b9f21d3cf3a69f58",
     "src/dialog/focus.ts": "sha256:66a9b8e5e4535e41276728526d545cde22b1cdbdc7a8e9507755c51d2da61d17",
     "src/dialog/index.ts": "sha256:f90096d8bb6352c80ddcaab9160334f7a5294920168f461cb5968a74492f1bc6",
     "src/dialog/template.ts": "sha256:aa8e18d132ec9038aa0b3ac6790c84325b9d80fcf8054803dc6adafe0e15dea4",
@@ -536,7 +536,7 @@
     "src/internal/editor-association.ts": "sha256:526f51516e0d19fddbddb0f0d89453dfb1d5cd926a72626553fa678515693c30",
     "src/internal/editor-popup.ts": "sha256:d2264b26287d540940b99909eba3937e2b0064af0a5e3cd23002fb278dfa693b",
     "src/internal/element-registry.ts": "sha256:57194be3f2617f0bcb75e5d86dcb1d053f262437da1dcc88eecb54f429075e6e",
-    "src/internal/en-element.ts": "sha256:5f6d2c240070ccaf359b86537fd3de0e4265f82943159ff9e79ac141a013947e",
+    "src/internal/en-element.ts": "sha256:5eb1ba01103e074faa028149420fa5742b2245fcfa97713727a259549936260f",
     "src/internal/focus-participant.ts": "sha256:87b166c3d5c96127b335e1902951eba627973706812ead115a45c9a5832b32c0",
     "src/internal/host-descriptions.ts": "sha256:cdaf923f0a78e79bf3fd3754d38e6b737fad5945504086e32a0448c86f64abb3",
     "src/internal/id-reference.ts": "sha256:bab3072382e1cd4407ddb409c5478925b453b3fc56017e60a86ecd3652e52175",
@@ -738,7 +738,7 @@
     "src/validation-summary/element.ts": "sha256:edcab0fbc154011adf9e37d4cfca2cac8029b83b19dbf5cb8dafde1e2bd79bfc",
     "src/validation-summary/index.ts": "sha256:af7123f5972a6bdb21adf6684c4541dbb7569faad289316ab962ef111637523b"
   },
-  "manifestDigest": "sha256:68b1e9ecc9f88ec638cb06b891431ef9b3e6a22919c5a990d3130868c70fd274",
+  "manifestDigest": "sha256:de1f8e80bf10034af12d52d270ddd18c395b72e4eb4facb1eb2a51ec0c46c0f7",
   "corrections": [
     {
       "module": "src/file-upload/element.ts",
@@ -5500,7 +5500,7 @@
       "type": "import('../dialog/types.js').OverlayChangeEvent",
       "source": "src/command-palette/element.ts",
       "className": "EnCommandPalette",
-      "detail": "import(\"@en-reve/primitives/interactions/events.js\").ChangeDetail<boolean, import(\"../dialog.js\").OverlayReason>"
+      "detail": "import(\"@en-reve/primitives/interactions/events.js\").ChangeDetail<boolean, import(\"../tooltip.js\").OverlayReason>"
     },
     {
       "name": "en-selection-change",
@@ -5556,7 +5556,7 @@
       "type": "import('../dialog/types.js').OverlayChangeEvent",
       "source": "src/drawer/drawer.ts",
       "className": "EnDrawer",
-      "detail": "import(\"@en-reve/primitives/interactions/events.js\").ChangeDetail<boolean, import(\"../dialog.js\").OverlayReason>"
+      "detail": "import(\"@en-reve/primitives/interactions/events.js\").ChangeDetail<boolean, import(\"../tooltip.js\").OverlayReason>"
     },
     {
       "name": "en-change",
@@ -5682,7 +5682,7 @@
       "type": "import('../dialog/types.js').OverlayChangeEvent",
       "source": "src/popover/popover.ts",
       "className": "EnPopover",
-      "detail": "import(\"@en-reve/primitives/interactions/events.js\").ChangeDetail<boolean, import(\"../dialog.js\").OverlayReason>"
+      "detail": "import(\"@en-reve/primitives/interactions/events.js\").ChangeDetail<boolean, import(\"../tooltip.js\").OverlayReason>"
     },
     {
       "name": "en-change",
@@ -6034,9 +6034,9 @@
     "enrichment": {
       "version": 1,
       "policy": "authored-css-property-customization-only",
-      "inputManifestDigest": "sha256:6945af70f7351fbda1ac9ff7283e41b7373e7e605a348afefc275007463eb318",
+      "inputManifestDigest": "sha256:2a2c44d6a51a19018f58a4efcc9baca8e3eda434e9f94bf9378118919142f340",
       "contractsDigest": "sha256:6af9ad0013e45dc3f08360d3ef2199ff5a8090964a4acd580cfa01bace406f9c",
-      "manifestDigest": "sha256:68b1e9ecc9f88ec638cb06b891431ef9b3e6a22919c5a990d3130868c70fd274",
+      "manifestDigest": "sha256:de1f8e80bf10034af12d52d270ddd18c395b72e4eb4facb1eb2a51ec0c46c0f7",
       "changes": [
         {
           "module": "src/accordion-item/accordion-item.ts",

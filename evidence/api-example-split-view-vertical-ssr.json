@@ -1,14 +1,17 @@
 {
   "mode": "build-time",
   "caseId": "split-view-vertical",
-  "bytes": 610112,
+  "bytes": 460368,
   "minification": {
-    "inputBytes": 696036,
-    "outputBytes": 609951,
+    "inputBytes": 696129,
+    "outputBytes": 610044,
     "syntaxBytesSaved": 92,
     "cssBytesSaved": 85993,
     "styleBlocks": 16,
-    "cssCacheHits": 16
+    "cssCacheHits": 16,
+    "dsdExternalizedStyles": 9,
+    "dsdUniqueStyleFiles": 70,
+    "dsdSavedBytes": 149837
   },
   "customElementTags": [
     "en-badge",
@@ -19,5 +22,5 @@
     "en-stack",
     "en-textarea"
   ],
-  "buildFingerprint": "sha256:5fc3fa89042191a0e9e4c23476d3f7652b717acab1226aa533dc1099f594d149"
+  "buildFingerprint": "sha256:610bf00313bb0a96efb196337023b79c6aa0e4a5d874bfbb8d7da7a3fc1fd58c"
 }

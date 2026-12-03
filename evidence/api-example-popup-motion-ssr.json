@@ -1,14 +1,17 @@
 {
   "mode": "build-time",
   "caseId": "popup-motion",
-  "bytes": 1750208,
+  "bytes": 500583,
   "minification": {
-    "inputBytes": 1978178,
-    "outputBytes": 1750047,
+    "inputBytes": 1978271,
+    "outputBytes": 1750140,
     "syntaxBytesSaved": 613,
     "cssBytesSaved": 227518,
     "styleBlocks": 52,
-    "cssCacheHits": 52
+    "cssCacheHits": 52,
+    "dsdExternalizedStyles": 44,
+    "dsdUniqueStyleFiles": 70,
+    "dsdSavedBytes": 1249718
   },
   "customElementTags": [
     "en-button",
@@ -27,5 +30,5 @@
     "en-textarea",
     "en-tooltip"
   ],
-  "buildFingerprint": "sha256:5fc3fa89042191a0e9e4c23476d3f7652b717acab1226aa533dc1099f594d149"
+  "buildFingerprint": "sha256:610bf00313bb0a96efb196337023b79c6aa0e4a5d874bfbb8d7da7a3fc1fd58c"
 }

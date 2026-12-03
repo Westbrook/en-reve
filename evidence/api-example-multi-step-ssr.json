@@ -1,14 +1,17 @@
 {
   "mode": "build-time",
   "caseId": "multi-step",
-  "bytes": 1034798,
+  "bytes": 492486,
   "minification": {
-    "inputBytes": 1170957,
-    "outputBytes": 1034637,
+    "inputBytes": 1171050,
+    "outputBytes": 1034730,
     "syntaxBytesSaved": 416,
     "cssBytesSaved": 135904,
     "styleBlocks": 29,
-    "cssCacheHits": 29
+    "cssCacheHits": 29,
+    "dsdExternalizedStyles": 22,
+    "dsdUniqueStyleFiles": 69,
+    "dsdSavedBytes": 542405
   },
   "customElementTags": [
     "en-alert",
@@ -23,5 +26,5 @@
     "en-text-field",
     "en-validation-summary"
   ],
-  "buildFingerprint": "sha256:5fc3fa89042191a0e9e4c23476d3f7652b717acab1226aa533dc1099f594d149"
+  "buildFingerprint": "sha256:610bf00313bb0a96efb196337023b79c6aa0e4a5d874bfbb8d7da7a3fc1fd58c"
 }

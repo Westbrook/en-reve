@@ -1,14 +1,17 @@
 {
   "mode": "build-time",
   "caseId": "child-authored-choices",
-  "bytes": 862811,
+  "bytes": 469584,
   "minification": {
-    "inputBytes": 979526,
-    "outputBytes": 862650,
+    "inputBytes": 979619,
+    "outputBytes": 862743,
     "syntaxBytesSaved": 235,
     "cssBytesSaved": 116641,
     "styleBlocks": 21,
-    "cssCacheHits": 21
+    "cssCacheHits": 21,
+    "dsdExternalizedStyles": 14,
+    "dsdUniqueStyleFiles": 62,
+    "dsdSavedBytes": 393320
   },
   "customElementTags": [
     "en-button",
@@ -18,5 +21,5 @@
     "en-select-option",
     "en-text-field"
   ],
-  "buildFingerprint": "sha256:5fc3fa89042191a0e9e4c23476d3f7652b717acab1226aa533dc1099f594d149"
+  "buildFingerprint": "sha256:610bf00313bb0a96efb196337023b79c6aa0e4a5d874bfbb8d7da7a3fc1fd58c"
 }

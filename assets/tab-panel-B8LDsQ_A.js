@@ -1,1 +1,0 @@
-import{t as e}from"./tab-panel-CQ6uPVC0.js";e();

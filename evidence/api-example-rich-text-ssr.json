@@ -1,14 +1,17 @@
 {
   "mode": "build-time",
   "caseId": "rich-text",
-  "bytes": 1412701,
+  "bytes": 514020,
   "minification": {
-    "inputBytes": 1594811,
-    "outputBytes": 1412540,
+    "inputBytes": 1594904,
+    "outputBytes": 1412633,
     "syntaxBytesSaved": 732,
     "cssBytesSaved": 181539,
     "styleBlocks": 65,
-    "cssCacheHits": 65
+    "cssCacheHits": 65,
+    "dsdExternalizedStyles": 57,
+    "dsdUniqueStyleFiles": 70,
+    "dsdSavedBytes": 898774
   },
   "customElementTags": [
     "en-button",
@@ -22,5 +25,5 @@
     "en-token-editor",
     "en-toolbar"
   ],
-  "buildFingerprint": "sha256:5fc3fa89042191a0e9e4c23476d3f7652b717acab1226aa533dc1099f594d149"
+  "buildFingerprint": "sha256:610bf00313bb0a96efb196337023b79c6aa0e4a5d874bfbb8d7da7a3fc1fd58c"
 }

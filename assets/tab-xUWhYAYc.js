@@ -1,0 +1,1 @@
+import{t as e}from"./tab-Cbq-yGWu.js";e();

@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{a as t,o as n}from"./registration-DO-xSYBj.js";import{n as r,t as i}from"./tree-3XkWC_Kq.js";function a(){return(a=e((()=>{t(),i(),n(customElements,r)})))()}export{a as t};
+//# sourceMappingURL=tree-CRT9AH5n.js.map

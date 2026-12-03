@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{a as t,c as n,f as r,t as i}from"./lit-B8wTlSYy.js";import{n as a,t as o}from"./selection-item-BYAnt-o7.js";var s;function c(){return(c=e((()=>{i(),a(),s=class extends o{static styles=t`:host { display: contents; } :host([hidden]) { display: none !important; }`;render(){return r`<slot>${this.label||n}</slot>`}}})))()}var l;function u(){return(u=e((()=>{c(),l={tagName:`en-segmented-item`,elementClass:s}})))()}export{l as n,u as t};
+//# sourceMappingURL=segmented-item-jyfyPR8S.js.map

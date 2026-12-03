@@ -1,0 +1,1 @@
+import{n as e,t}from"./pagination-pXGmbULv.js";t();export{e as paginationDefinition};

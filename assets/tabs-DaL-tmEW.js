@@ -1,1 +1,0 @@
-import{t as e}from"./tabs-iuneVJ_e.js";e();

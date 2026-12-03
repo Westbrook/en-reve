@@ -1,0 +1,1 @@
+import{n as e,t}from"./icon-D5DXymrm.js";e();export{t as iconDefinition};
