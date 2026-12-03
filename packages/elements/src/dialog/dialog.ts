@@ -10,7 +10,7 @@ import { dialogTemplate, type DialogView } from './template.js';
 
 import { ModalTriggerController } from './trigger-controller.js';
 import { composedContains, focusedElement, restoreFocus } from './focus.js';
-import { ScopedSubtreeController } from '../internal/scoped-subtree.js';
+import type { ScopedSubtreeController } from '../internal/scoped-subtree.js';
 import type { DialogClosedBy, OverlayReason } from './types.js';
 export type { DialogClosedBy, OverlayReason } from './types.js';
 
@@ -107,13 +107,8 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
   #responsiveMedia: MediaQueryList | null = null;
   #responsiveQuery = '';
   #compactPresentation = false;
-  #closeControlSubtree = new ScopedSubtreeController(this, {
-    loaders: dialogCloseControlLoaders,
-    tags: ['en-button', 'en-icon'],
-    target: () => this.renderRoot.querySelector('dialog'),
-    preferScoped: false,
-    fallbackRegistry: () => this.getRenderCreationRegistry(),
-  });
+  #closeControlSubtree?: ScopedSubtreeController;
+  #loadingCloseControls = false;
 
   /** Open state, including a tentative value during en-change. Author writes are silent. */
   get open(): boolean { return this.#open; }
@@ -255,9 +250,34 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
       if (this.dismissible) {
         const registry = this.getRenderCreationRegistry();
         if (registry && (!registry.get('en-button') || !registry.get('en-icon'))) {
-          void this.#closeControlSubtree.activate().catch(() => {});
+          void this.#activateCloseControls();
         }
       }
+    }
+  }
+
+  async #activateCloseControls(): Promise<void> {
+    if (this.#closeControlSubtree) {
+      await this.#closeControlSubtree.activate().catch(() => {});
+      return;
+    }
+    if (this.#loadingCloseControls) return;
+    this.#loadingCloseControls = true;
+    try {
+      const { ScopedSubtreeController } = await import('../internal/scoped-subtree.js');
+      if (!this.isConnected) return;
+      this.#closeControlSubtree = new ScopedSubtreeController(this, {
+        loaders: dialogCloseControlLoaders,
+        tags: ['en-button', 'en-icon'],
+        target: () => this.renderRoot.querySelector('dialog'),
+        preferScoped: false,
+        fallbackRegistry: () => this.getRenderCreationRegistry(),
+      });
+      await this.#closeControlSubtree.activate();
+    } catch {
+      // Optional lazy close-control upgrade failures remain non-fatal.
+    } finally {
+      this.#loadingCloseControls = false;
     }
   }
 
