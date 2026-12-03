@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{f as t,t as n}from"./lit-B8wTlSYy.js";import{t as r}from"./if-defined-zwF_AEjK.js";function i({href:e,label:n}){return t`<a class="en-skip-link" href=${e}>${n}</a>`}function a(){return(a=e((()=>{n(),r()})))()}export{i as n,a as t};
+//# sourceMappingURL=navigation-BfEhpk5Y.js.map

@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{c as t,t as n}from"./lit-B8wTlSYy.js";import{n as r,t as i}from"./selection-item-BX_F7eog.js";var a;function o(){return(o=e((()=>{n(),r(),a=class extends i{render(){return t}}})))()}var s;function c(){return(c=e((()=>{o(),s={tagName:`en-select-option`,elementClass:a}})))()}export{s as n,c as t};
+//# sourceMappingURL=select-option-DMft6ZlT.js.map

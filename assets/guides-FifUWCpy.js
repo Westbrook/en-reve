@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{n as t,t as n}from"./deployment-fragments-C3Yo3Per.js";function r(){return(r=e((()=>{if(new URLSearchParams(location.search).has(`progress-report`)){let e=document.querySelector(`#progress-return`);e&&(e.hidden=!1);for(let e of document.querySelectorAll(`a[data-preserve-report]`)){let t=new URL(e.href);t.searchParams.set(`progress-report`,``),e.href=t.href}}})))()}function i(){return(i=e((()=>{t(),n(),r()})))()}i();
+//# sourceMappingURL=guides-FifUWCpy.js.map

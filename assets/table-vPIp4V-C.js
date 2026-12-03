@@ -1,0 +1,1 @@
+import{t as e}from"./table-B37p_GsG.js";e();

@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{n as t,t as n}from"./dist-Cq_CAgNt.js";function r(e,t={}){let r=t.normalize??(e=>e),i=t.equals??Object.is,a=r(e),o=new n.State(Object.freeze({value:a,revision:0})),s=e=>{let t=r(e),n=o.get();return!i(n.value,t)&&(o.set(Object.freeze({value:t,revision:n.revision+1})),!0)};return{value:new n.Computed(()=>o.get().value),view:new n.Computed(()=>o.get()),set:s,reset:()=>s(a)}}function i(){return(i=e((()=>{t()})))()}export{i as n,r as t};
+//# sourceMappingURL=value-CmXrulxw.js.map

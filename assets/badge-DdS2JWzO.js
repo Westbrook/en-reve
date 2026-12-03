@@ -1,0 +1,1 @@
+import{t as e}from"./badge-Bj3T4XjK.js";e();

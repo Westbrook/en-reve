@@ -1,1 +1,0 @@
-import{t as e}from"./tabs-DRBLlph3.js";e();

@@ -1,0 +1,1 @@
+import{n as e,t}from"./calendar-DN5tt_SP.js";e();export{t as calendarDefinition};

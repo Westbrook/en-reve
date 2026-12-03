@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><base href="https://westbrook.github.io/en-reve/"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="description" content="Use, integrate, theme and extend En Reve with source-backed guides and portable agent skills."><title>en-reve · Handbook</title>
 <link rel="stylesheet" href="/en-reve/styles/tokens.css"><link rel="stylesheet" href="/en-reve/styles/navigation.css"><link rel="stylesheet" href="/en-reve/styles/typography.css">
-  <script type="module" crossorigin src="/en-reve/assets/guides-C5Lua_AU.js"></script>
+  <script type="module" crossorigin src="/en-reve/assets/guides-FifUWCpy.js"></script>
   <link rel="modulepreload" crossorigin href="/en-reve/assets/rolldown-runtime-B0lUwjiP.js">
   <link rel="modulepreload" crossorigin href="/en-reve/assets/deployment-fragments-C3Yo3Per.js">
   <link rel="stylesheet" crossorigin href="/en-reve/assets/guides-DmsiCc-w.css">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#2457d6">
 <link rel="stylesheet" href="/en-reve/installed-app.css">
-<meta name="en-review-build" content="sha256:c61c2a992479029bc249baac8ba2409e1d9703526ecbce0ee266ddf7ad68b3bd"></head><body>
+<meta name="en-review-build" content="sha256:45570da2a1b4d7528add03b03d467c5c408ec1ec82a8750e841b890fbc37ed21"></head><body>
 <a class="en-skip-link" href="/en-reve/guides.html#main">Skip to handbook</a>
 <header><a class="wordmark" data-preserve-report href="/en-reve/">en-reve</a><nav aria-label="Documentation pages"><a data-preserve-report href="/en-reve/showcase">Showcase</a><a data-preserve-report href="/en-reve/api-reference">API reference</a><a data-preserve-report href="/en-reve/api-examples">Live examples</a><a data-preserve-report href="/en-reve/theme-review">Theme Review</a><a href="/en-reve/guides.html" aria-current="page" data-preserve-report>Handbook</a></nav></header>
 <main id="main" tabindex="-1">
@@ -37,7 +37,7 @@
 <section id="developers"><h2>Build an application</h2>
 <h3>1. Choose a pattern and its ownership</h3><p>Use the <a data-preserve-report href="/en-reve/api-reference">searchable API reference</a> for attributes, properties, events, slots, Parts and CSS properties; use the <a data-preserve-report href="/en-reve/component-patterns">native recipes</a> when ordinary HTML is sufficient. Keep routing, transport, persistence and business validation in your application.</p>
 <p>Authored slots support rich application content. Data APIs support keyed collections, virtualization and application-owned rendering where documented. A table cell renderer returns cell content, not another <code>td</code>; activity and carousel renderers similarly receive component-owned wrappers. Use stable keys rather than array positions when items can move.</p>
-<h3>2. Register only what you use</h3><p>Install matching private <code>@en-reve</code> packages through your approved package source or packed artifacts. No public npm availability is implied. With an ESM-capable bundler, this is a complete checkbox setup:</p>
+<h3>2. Register only what you use</h3><p>Install the matching <code>@en-reve</code> packages through your approved package source or packed artifacts. Public npm availability is not yet implied; packages are un-privated but remain at <code>0.1.0</code> pending the release draft. With an ESM-capable bundler, this is a complete checkbox setup:</p>
 <pre tabindex="0" aria-label="Checkbox integration source"><code>import '@en-reve/tokens/default.css';
 import '@en-reve/elements/define/checkbox.js';
 

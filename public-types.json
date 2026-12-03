@@ -354,6 +354,7 @@
     "@en-reve/elements/internal/calendar-adapter.js": "src/internal/calendar-adapter.ts",
     "@en-reve/elements/internal/carousel-context.js": "src/internal/carousel-context.ts",
     "@en-reve/elements/internal/child-upgrades.js": "src/internal/child-upgrades.ts",
+    "@en-reve/elements/internal/color-plane-feature.js": "src/internal/color-plane-feature.ts",
     "@en-reve/elements/internal/context-consumer.js": "src/internal/context-consumer.ts",
     "@en-reve/elements/internal/context-provider.js": "src/internal/context-provider.ts",
     "@en-reve/elements/internal/create-owned-element.js": "src/internal/create-owned-element.ts",
@@ -378,6 +379,8 @@
     "@en-reve/elements/internal/overlay-arrow.js": "src/internal/overlay-arrow.ts",
     "@en-reve/elements/internal/overlay-trigger.js": "src/internal/overlay-trigger.ts",
     "@en-reve/elements/internal/popup-measurement.js": "src/internal/popup-measurement.ts",
+    "@en-reve/elements/internal/registry-scope.js": "src/internal/registry-scope.ts",
+    "@en-reve/elements/internal/scoped-subtree.js": "src/internal/scoped-subtree.ts",
     "@en-reve/elements/internal/selection-item.js": "src/internal/selection-item.ts",
     "@en-reve/elements/internal/time.js": "src/internal/time.ts",
     "@en-reve/elements/lazy-loader.js": "src/lazy-loader.ts",
@@ -965,10 +968,10 @@
     "@en-reve/elements/editor/messages.js#EditorMessages": "src/editor/messages.ts#EditorMessages",
     "@en-reve/elements/element-scope.js#createElementScope": "src/element-scope.ts#createElementScope",
     "@en-reve/elements/element-scope.js#ElementScope": "src/element-scope.ts#ElementScope",
-    "@en-reve/elements/element-scope.js#elementScopeCapabilities": "src/element-scope.ts#elementScopeCapabilities",
-    "@en-reve/elements/element-scope.js#ElementScopeCapabilities": "src/element-scope.ts#ElementScopeCapabilities",
+    "@en-reve/elements/element-scope.js#elementScopeCapabilities": "src/internal/registry-scope.ts#elementScopeCapabilities",
+    "@en-reve/elements/element-scope.js#ElementScopeCapabilities": "src/internal/registry-scope.ts#ElementScopeCapabilities",
     "@en-reve/elements/element-scope.js#ElementScopeOptions": "src/element-scope.ts#ElementScopeOptions",
-    "@en-reve/elements/element-scope.js#registryCreationScope": "src/element-scope.ts#registryCreationScope",
+    "@en-reve/elements/element-scope.js#registryCreationScope": "src/internal/registry-scope.ts#registryCreationScope",
     "@en-reve/elements/element.js#ElementSize": "src/internal/en-element.ts#ElementSize",
     "@en-reve/elements/element.js#EnElement": "src/internal/en-element.ts#EnElement",
     "@en-reve/elements/events.js#CalendarActionEvent": "src/events.ts#CalendarActionEvent",
@@ -1069,8 +1072,8 @@
     "@en-reve/elements/index.js#EditorMessages": "src/editor/messages.ts#EditorMessages",
     "@en-reve/elements/index.js#editorMessagesContext": "src/messages-context.ts#editorMessagesContext",
     "@en-reve/elements/index.js#ElementScope": "src/element-scope.ts#ElementScope",
-    "@en-reve/elements/index.js#elementScopeCapabilities": "src/element-scope.ts#elementScopeCapabilities",
-    "@en-reve/elements/index.js#ElementScopeCapabilities": "src/element-scope.ts#ElementScopeCapabilities",
+    "@en-reve/elements/index.js#elementScopeCapabilities": "src/internal/registry-scope.ts#elementScopeCapabilities",
+    "@en-reve/elements/index.js#ElementScopeCapabilities": "src/internal/registry-scope.ts#ElementScopeCapabilities",
     "@en-reve/elements/index.js#ElementScopeOptions": "src/element-scope.ts#ElementScopeOptions",
     "@en-reve/elements/index.js#ElementSize": "src/internal/en-element.ts#ElementSize",
     "@en-reve/elements/index.js#EnAccordion": "src/accordion/accordion.ts#EnAccordion",
@@ -1218,6 +1221,7 @@
     "@en-reve/elements/index.js#UnavailableDate": "src/internal/date-range.ts#UnavailableDate",
     "@en-reve/elements/index.js#ValidationIssue": "src/validation-summary/element.ts#ValidationIssue",
     "@en-reve/elements/internal/calendar-adapter.js#calendarAdapter": "src/internal/calendar-adapter.ts#calendarAdapter",
+    "@en-reve/elements/internal/calendar-adapter.js#CalendarAdapter": "src/internal/calendar-adapter.ts#CalendarAdapter",
     "@en-reve/elements/internal/calendar-adapter.js#calendarConfiguration": "src/internal/calendar-adapter.ts#calendarConfiguration",
     "@en-reve/elements/internal/calendar-adapter.js#CalendarFields": "src/internal/calendar-adapter.ts#CalendarFields",
     "@en-reve/elements/internal/carousel-context.js#carouselContext": "src/internal/carousel-context.ts#carouselContext",
@@ -1227,6 +1231,9 @@
     "@en-reve/elements/internal/child-upgrades.js#ChildUpgrades": "src/internal/child-upgrades.ts#ChildUpgrades",
     "@en-reve/elements/internal/child-upgrades.js#Host": "src/internal/child-upgrades.ts#Host",
     "@en-reve/elements/internal/child-upgrades.js#registryInitialized": "src/internal/child-upgrades.ts#registryInitialized",
+    "@en-reve/elements/internal/color-plane-feature.js#availableColorPlane": "src/internal/color-plane-feature.ts#availableColorPlane",
+    "@en-reve/elements/internal/color-plane-feature.js#colorPlaneLoaders": "src/internal/color-plane-feature.ts#colorPlaneLoaders",
+    "@en-reve/elements/internal/color-plane-feature.js#loadColorPlane": "src/internal/color-plane-feature.ts#loadColorPlane",
     "@en-reve/elements/internal/context-consumer.js#Host": "src/internal/context-consumer.ts#Host",
     "@en-reve/elements/internal/context-consumer.js#ScopedContext": "src/internal/context-consumer.ts#ScopedContext",
     "@en-reve/elements/internal/context-consumer.js#TargetContext": "src/internal/context-consumer.ts#TargetContext",
@@ -1302,6 +1309,14 @@
     "@en-reve/elements/internal/popup-measurement.js#translatedRect": "src/internal/popup-measurement.ts#translatedRect",
     "@en-reve/elements/internal/popup-measurement.js#verticalSpace": "src/internal/popup-measurement.ts#verticalSpace",
     "@en-reve/elements/internal/popup-measurement.js#viewportBounds": "src/internal/popup-measurement.ts#viewportBounds",
+    "@en-reve/elements/internal/registry-scope.js#elementScopeCapabilities": "src/internal/registry-scope.ts#elementScopeCapabilities",
+    "@en-reve/elements/internal/registry-scope.js#ElementScopeCapabilities": "src/internal/registry-scope.ts#ElementScopeCapabilities",
+    "@en-reve/elements/internal/registry-scope.js#registryCreationScope": "src/internal/registry-scope.ts#registryCreationScope",
+    "@en-reve/elements/internal/registry-scope.js#scopeContext": "src/internal/registry-scope.ts#scopeContext",
+    "@en-reve/elements/internal/scoped-subtree.js#ScopedSubtreeActivateOptions": "src/internal/scoped-subtree.ts#ScopedSubtreeActivateOptions",
+    "@en-reve/elements/internal/scoped-subtree.js#ScopedSubtreeController": "src/internal/scoped-subtree.ts#ScopedSubtreeController",
+    "@en-reve/elements/internal/scoped-subtree.js#ScopedSubtreeOptions": "src/internal/scoped-subtree.ts#ScopedSubtreeOptions",
+    "@en-reve/elements/internal/scoped-subtree.js#ScopedSubtreeState": "src/internal/scoped-subtree.ts#ScopedSubtreeState",
     "@en-reve/elements/internal/selection-item.js#SelectionItemElement": "src/internal/selection-item.ts#SelectionItemElement",
     "@en-reve/elements/internal/time.js#timeError": "src/internal/time.ts#timeError",
     "@en-reve/elements/internal/time.js#TimeOptions": "src/internal/time.ts#TimeOptions",
@@ -1816,8 +1831,8 @@
     "@en-reve/elements#EditorMessages": "src/editor/messages.ts#EditorMessages",
     "@en-reve/elements#editorMessagesContext": "src/messages-context.ts#editorMessagesContext",
     "@en-reve/elements#ElementScope": "src/element-scope.ts#ElementScope",
-    "@en-reve/elements#elementScopeCapabilities": "src/element-scope.ts#elementScopeCapabilities",
-    "@en-reve/elements#ElementScopeCapabilities": "src/element-scope.ts#ElementScopeCapabilities",
+    "@en-reve/elements#elementScopeCapabilities": "src/internal/registry-scope.ts#elementScopeCapabilities",
+    "@en-reve/elements#ElementScopeCapabilities": "src/internal/registry-scope.ts#ElementScopeCapabilities",
     "@en-reve/elements#ElementScopeOptions": "src/element-scope.ts#ElementScopeOptions",
     "@en-reve/elements#ElementSize": "src/internal/en-element.ts#ElementSize",
     "@en-reve/elements#EnAccordion": "src/accordion/accordion.ts#EnAccordion",
@@ -2617,6 +2632,7 @@
     "@en-reve/elements/index.js#UnavailableDate": "type",
     "@en-reve/elements/index.js#ValidationIssue": "type",
     "@en-reve/elements/internal/calendar-adapter.js#calendarAdapter": "value",
+    "@en-reve/elements/internal/calendar-adapter.js#CalendarAdapter": "type",
     "@en-reve/elements/internal/calendar-adapter.js#calendarConfiguration": "value",
     "@en-reve/elements/internal/calendar-adapter.js#CalendarFields": "type",
     "@en-reve/elements/internal/carousel-context.js#carouselContext": "value",
@@ -2626,6 +2642,9 @@
     "@en-reve/elements/internal/child-upgrades.js#ChildUpgrades": "value",
     "@en-reve/elements/internal/child-upgrades.js#Host": "type",
     "@en-reve/elements/internal/child-upgrades.js#registryInitialized": "value",
+    "@en-reve/elements/internal/color-plane-feature.js#availableColorPlane": "value",
+    "@en-reve/elements/internal/color-plane-feature.js#colorPlaneLoaders": "value",
+    "@en-reve/elements/internal/color-plane-feature.js#loadColorPlane": "value",
     "@en-reve/elements/internal/context-consumer.js#Host": "type",
     "@en-reve/elements/internal/context-consumer.js#ScopedContext": "value",
     "@en-reve/elements/internal/context-consumer.js#TargetContext": "value",
@@ -2701,6 +2720,14 @@
     "@en-reve/elements/internal/popup-measurement.js#translatedRect": "value",
     "@en-reve/elements/internal/popup-measurement.js#verticalSpace": "value",
     "@en-reve/elements/internal/popup-measurement.js#viewportBounds": "value",
+    "@en-reve/elements/internal/registry-scope.js#elementScopeCapabilities": "value",
+    "@en-reve/elements/internal/registry-scope.js#ElementScopeCapabilities": "type",
+    "@en-reve/elements/internal/registry-scope.js#registryCreationScope": "value",
+    "@en-reve/elements/internal/registry-scope.js#scopeContext": "value",
+    "@en-reve/elements/internal/scoped-subtree.js#ScopedSubtreeActivateOptions": "type",
+    "@en-reve/elements/internal/scoped-subtree.js#ScopedSubtreeController": "value",
+    "@en-reve/elements/internal/scoped-subtree.js#ScopedSubtreeOptions": "type",
+    "@en-reve/elements/internal/scoped-subtree.js#ScopedSubtreeState": "type",
     "@en-reve/elements/internal/selection-item.js#SelectionItemElement": "value",
     "@en-reve/elements/internal/time.js#timeError": "value",
     "@en-reve/elements/internal/time.js#TimeOptions": "type",
@@ -3368,7 +3395,7 @@
     "@en-reve/primitives": "0.1.0",
     "@en-reve/styles": "0.1.0",
     "@lit/context": "1.1.6",
-    "lit": "3.3.3",
+    "lit": "^3.3.3",
     "prosemirror-commands": "^1.7.2",
     "prosemirror-history": "^1.5.0",
     "prosemirror-keymap": "^1.2.3",
@@ -4275,7 +4302,7 @@
       "name": "EnColorPicker",
       "source": "src/color-picker/element.ts",
       "kind": "ClassDeclaration",
-      "declaration": "export declare class EnColorPicker extends EnElement {\n    static properties: {\n        plane: {\n            type: BooleanConstructor;\n        };\n        brightnessLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        preview: {\n            state: boolean;\n        };\n        format: {};\n        showHex: {\n            type: BooleanConstructor;\n            attribute: string;\n        };\n        editableChannels: {\n            type: BooleanConstructor;\n            attribute: string;\n        };\n        alpha: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        formatLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        alphaLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        hueLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        saturationLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        lightnessLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        value: {\n            noAccessor: boolean;\n        };\n        colorValue: {\n            noAccessor: boolean;\n            attribute: boolean;\n        };\n        label: {\n            useDefault: boolean;\n        };\n        hexLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        redLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        greenLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        blueLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        messages: {\n            attribute: boolean;\n        };\n        validationText: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        invalidMessage: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        disabled: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        draft: {\n            state: boolean;\n        };\n        invalid: {\n            state: boolean;\n        };\n        paintReady: {\n            state: boolean;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    get value(): string;\n    set value(value: string);\n    get colorValue(): ColorValue;\n    set colorValue(value: ColorValue);\n    convertToSRGB(): import(\"@en-reve/primitives/interactions/events.js\").ChangeOutcome;\n    plane: boolean;\n    brightnessLabel: string;\n    format: ColorFormat;\n    showHex: boolean;\n    editableChannels: boolean;\n    alpha: boolean;\n    formatLabel: string;\n    alphaLabel: string;\n    hueLabel: string;\n    saturationLabel: string;\n    lightnessLabel: string;\n    label: string;\n    hexLabel: string;\n    redLabel: string;\n    greenLabel: string;\n    blueLabel: string;\n    invalidMessage: string;\n    messages: ColorPickerMessages | undefined;\n    validationText: string;\n    disabled: boolean;\n    constructor();\n    protected firstUpdated(changed: PropertyValues): void;\n    protected willUpdate(changed: PropertyValues): void;\n    focus(options?: FocusOptions): void;\n    checkValidity(): boolean;\n    reportValidity(): boolean;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
+      "declaration": "export declare class EnColorPicker extends EnElement {\n    static properties: {\n        plane: {\n            type: BooleanConstructor;\n        };\n        brightnessLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        preview: {\n            state: boolean;\n        };\n        format: {};\n        showHex: {\n            type: BooleanConstructor;\n            attribute: string;\n        };\n        editableChannels: {\n            type: BooleanConstructor;\n            attribute: string;\n        };\n        alpha: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        formatLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        alphaLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        hueLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        saturationLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        lightnessLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        value: {\n            noAccessor: boolean;\n        };\n        colorValue: {\n            noAccessor: boolean;\n            attribute: boolean;\n        };\n        label: {\n            useDefault: boolean;\n        };\n        hexLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        redLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        greenLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        blueLabel: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        messages: {\n            attribute: boolean;\n        };\n        validationText: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        invalidMessage: {\n            attribute: string;\n            useDefault: boolean;\n        };\n        disabled: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        draft: {\n            state: boolean;\n        };\n        invalid: {\n            state: boolean;\n        };\n        paintReady: {\n            state: boolean;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    get value(): string;\n    set value(value: string);\n    get colorValue(): ColorValue;\n    set colorValue(value: ColorValue);\n    convertToSRGB(): import(\"@en-reve/primitives/interactions/events.js\").ChangeOutcome;\n    plane: boolean;\n    brightnessLabel: string;\n    format: ColorFormat;\n    showHex: boolean;\n    editableChannels: boolean;\n    alpha: boolean;\n    formatLabel: string;\n    alphaLabel: string;\n    hueLabel: string;\n    saturationLabel: string;\n    lightnessLabel: string;\n    label: string;\n    hexLabel: string;\n    redLabel: string;\n    greenLabel: string;\n    blueLabel: string;\n    invalidMessage: string;\n    messages: ColorPickerMessages | undefined;\n    validationText: string;\n    disabled: boolean;\n    constructor();\n    protected firstUpdated(changed: PropertyValues): void;\n    protected willUpdate(changed: PropertyValues): void;\n    protected updated(changed: PropertyValues): void;\n    focus(options?: FocusOptions): void;\n    checkValidity(): boolean;\n    reportValidity(): boolean;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
       "references": [
         "external:../primitives/dist/interactions/events.d.ts#ChangeOutcome",
         "external:@lit/reactive-element/development/css-tag.d.ts#CSSResult",
@@ -5990,7 +6017,7 @@
       "name": "DialogView",
       "source": "src/dialog/template.ts",
       "kind": "InterfaceDeclaration",
-      "declaration": "export interface DialogView {\n    kind?: 'dialog' | 'alertdialog';\n    description?: string;\n    body?: TemplateResult;\n    footer?: TemplateResult | typeof nothing;\n    surfacePart?: string;\n    surfaceClass: string;\n    placement: string;\n    label: string;\n    closeLabel: string;\n    dismissible: boolean;\n    closedBy: string;\n    cancel: (event: Event) => void;\n    close: () => void;\n    dismiss: () => void;\n    pointerDown: (event: PointerEvent) => void;\n    pointerUp: (event: PointerEvent) => void;\n    pointerCancel: () => void;\n    keyDown: (event: KeyboardEvent) => void;\n}",
+      "declaration": "export interface DialogView {\n    kind?: 'dialog' | 'alertdialog';\n    description?: string;\n    body?: TemplateResult;\n    footer?: TemplateResult | typeof nothing;\n    surfacePart?: string;\n    surfaceClass: string;\n    placement: string;\n    label: string;\n    closeLabel: string;\n    dismissible: boolean;\n    closedBy: string;\n    mounted?: boolean;\n    cancel: (event: Event) => void;\n    close: () => void;\n    dismiss: () => void;\n    pointerDown: (event: PointerEvent) => void;\n    pointerUp: (event: PointerEvent) => void;\n    pointerCancel: () => void;\n    keyDown: (event: KeyboardEvent) => void;\n}",
       "references": [
         "external:@typescript/old/lib/lib.dom.d.ts#Event",
         "external:@typescript/old/lib/lib.dom.d.ts#KeyboardEvent",
@@ -6322,38 +6349,11 @@
         "external:@typescript/old/lib/lib.es5.d.ts#Promise"
       ]
     },
-    "src/element-scope.ts#elementScopeCapabilities": {
-      "name": "elementScopeCapabilities",
-      "source": "src/element-scope.ts",
-      "kind": "FunctionDeclaration",
-      "declaration": "export declare function elementScopeCapabilities(document: Document): ElementScopeCapabilities;",
-      "references": [
-        "external:@typescript/old/lib/lib.dom.d.ts#Document",
-        "src/element-scope.ts#ElementScopeCapabilities"
-      ]
-    },
-    "src/element-scope.ts#ElementScopeCapabilities": {
-      "name": "ElementScopeCapabilities",
-      "source": "src/element-scope.ts",
-      "kind": "InterfaceDeclaration",
-      "declaration": "export interface ElementScopeCapabilities {\n    readonly native: boolean;\n    readonly importMode: 'options' | 'document' | 'global';\n    readonly dormant: boolean;\n}",
-      "references": []
-    },
     "src/element-scope.ts#ElementScopeOptions": {
       "name": "ElementScopeOptions",
       "source": "src/element-scope.ts",
       "kind": "InterfaceDeclaration",
       "declaration": "export interface ElementScopeOptions {\n    readonly document: Document;\n    readonly registry?: 'auto' | 'global' | CustomElementRegistry;\n}",
-      "references": [
-        "external:@typescript/old/lib/lib.dom.d.ts#CustomElementRegistry",
-        "external:@typescript/old/lib/lib.dom.d.ts#Document"
-      ]
-    },
-    "src/element-scope.ts#registryCreationScope": {
-      "name": "registryCreationScope",
-      "source": "src/element-scope.ts",
-      "kind": "FunctionDeclaration",
-      "declaration": "export declare function registryCreationScope(document: Document, registry: CustomElementRegistry | null): Document;",
       "references": [
         "external:@typescript/old/lib/lib.dom.d.ts#CustomElementRegistry",
         "external:@typescript/old/lib/lib.dom.d.ts#Document"
@@ -6721,13 +6721,23 @@
       "name": "calendarAdapter",
       "source": "src/internal/calendar-adapter.ts",
       "kind": "FunctionDeclaration",
-      "declaration": "export declare function calendarAdapter(id: string, locale?: string): {\n    id: string;\n    minimum: string;\n    maximum: string;\n    supported: (date: CalendarDate) => boolean;\n    toFields: (date: CalendarDate) => CalendarFields;\n    fromFields: (fields: CalendarFields) => CalendarDate;\n    dayIdentity: (date: CalendarDate) => number;\n    daysInMonth: (fields: CalendarFields) => number;\n    addDays: (date: CalendarDate, delta: number) => CalendarDate;\n    addMonths: (date: CalendarDate, delta: number) => CalendarDate;\n    grid: (date: CalendarDate, options: CalendarGridOptions) => import(\"@en-reve/primitives/interactions/calendar.js\").CalendarDay[];\n    format: (date: CalendarDate, options: Intl.DateTimeFormatOptions) => string;\n};",
+      "declaration": "export declare function calendarAdapter(id: string, locale?: string): CalendarAdapter;",
+      "references": [
+        "src/internal/calendar-adapter.ts#CalendarAdapter"
+      ]
+    },
+    "src/internal/calendar-adapter.ts#CalendarAdapter": {
+      "name": "CalendarAdapter",
+      "source": "src/internal/calendar-adapter.ts",
+      "kind": "TypeAliasDeclaration",
+      "declaration": "export type CalendarAdapter = {\n    id: string;\n    minimum: string;\n    maximum: string;\n    supported: (date: CalendarDate) => boolean;\n    toFields: (date: CalendarDate) => CalendarFields;\n    fromFields: (fields: CalendarFields) => CalendarDate;\n    dayIdentity: (date: CalendarDate) => number;\n    daysInMonth: (fields: CalendarFields) => number;\n    addDays: (date: CalendarDate, delta: number) => CalendarDate;\n    addMonths: (date: CalendarDate, delta: number) => CalendarDate;\n    grid: (date: CalendarDate, options: CalendarGridOptions) => ReturnType<typeof monthGrid>;\n    format: (date: CalendarDate, options: Intl.DateTimeFormatOptions) => string;\n};",
       "references": [
         "external:../primitives/dist/interactions/calendar.d.ts#CalendarDate",
-        "external:../primitives/dist/interactions/calendar.d.ts#CalendarDay",
         "external:../primitives/dist/interactions/calendar.d.ts#CalendarGridOptions",
+        "external:../primitives/dist/interactions/calendar.d.ts#monthGrid",
         "external:@typescript/old/lib/lib.es5.d.ts#DateTimeFormatOptions",
         "external:@typescript/old/lib/lib.es5.d.ts#Intl",
+        "external:@typescript/old/lib/lib.es5.d.ts#ReturnType",
         "src/internal/calendar-adapter.ts#CalendarFields"
       ]
     },
@@ -6735,14 +6745,9 @@
       "name": "calendarConfiguration",
       "source": "src/internal/calendar-adapter.ts",
       "kind": "FunctionDeclaration",
-      "declaration": "export declare function calendarConfiguration(calendar: string, locale: string, value?: string): {\n    error: string;\n    adapter?: undefined;\n} | {\n    adapter: {\n        id: string;\n        minimum: string;\n        maximum: string;\n        supported: (date: CalendarDate) => boolean;\n        toFields: (date: CalendarDate) => CalendarFields;\n        fromFields: (fields: CalendarFields) => CalendarDate;\n        dayIdentity: (date: CalendarDate) => number;\n        daysInMonth: (fields: CalendarFields) => number;\n        addDays: (date: CalendarDate, delta: number) => CalendarDate;\n        addMonths: (date: CalendarDate, delta: number) => CalendarDate;\n        grid: (date: CalendarDate, options: CalendarGridOptions) => import(\"@en-reve/primitives/interactions/calendar.js\").CalendarDay[];\n        format: (date: CalendarDate, options: Intl.DateTimeFormatOptions) => string;\n    };\n    error?: undefined;\n};",
+      "declaration": "export declare function calendarConfiguration(calendar: string, locale: string, value?: string): {\n    error: string;\n    adapter?: undefined;\n} | {\n    adapter: CalendarAdapter;\n    error?: undefined;\n};",
       "references": [
-        "external:../primitives/dist/interactions/calendar.d.ts#CalendarDate",
-        "external:../primitives/dist/interactions/calendar.d.ts#CalendarDay",
-        "external:../primitives/dist/interactions/calendar.d.ts#CalendarGridOptions",
-        "external:@typescript/old/lib/lib.es5.d.ts#DateTimeFormatOptions",
-        "external:@typescript/old/lib/lib.es5.d.ts#Intl",
-        "src/internal/calendar-adapter.ts#CalendarFields"
+        "src/internal/calendar-adapter.ts#CalendarAdapter"
       ]
     },
     "src/internal/calendar-adapter.ts#CalendarFields": {
@@ -6819,6 +6824,40 @@
       "kind": "FirstStatement",
       "declaration": "export declare const registryInitialized = \"en-internal-registry-initialized\";",
       "references": []
+    },
+    "src/internal/color-plane-feature.ts#availableColorPlane": {
+      "name": "availableColorPlane",
+      "source": "src/internal/color-plane-feature.ts",
+      "kind": "FunctionDeclaration",
+      "declaration": "export declare function availableColorPlane(definition: ElementDefinition): void;",
+      "references": [
+        "external:../primitives/dist/interactions/registration.d.ts#ElementDefinition"
+      ]
+    },
+    "src/internal/color-plane-feature.ts#colorPlaneLoaders": {
+      "name": "colorPlaneLoaders",
+      "source": "src/internal/color-plane-feature.ts",
+      "kind": "FirstStatement",
+      "declaration": "export declare const colorPlaneLoaders: Readonly<{\n    'en-color-plane': () => Promise<ElementDefinition> | Promise<{\n        readonly tagName: \"en-color-plane\";\n        readonly elementClass: typeof import(\"../color-plane.js\").EnColorPlane;\n        readonly dependencies: readonly [\n            {\n                readonly tagName: \"en-color-slider\";\n                readonly elementClass: typeof import(\"../color-slider.js\").EnColorSlider;\n                readonly dependencies: readonly [\n                    {\n                        readonly tagName: \"en-text-field\";\n                        readonly elementClass: typeof import(\"../text-field.js\").EnTextField;\n                    }\n                ];\n            }\n        ];\n    }>;\n}>;",
+      "references": [
+        "external:../primitives/dist/interactions/registration.d.ts#ElementDefinition",
+        "external:@typescript/old/lib/lib.es5.d.ts#Promise",
+        "external:@typescript/old/lib/lib.es5.d.ts#Readonly",
+        "src/color-plane.ts#EnColorPlane",
+        "src/color-slider.ts#EnColorSlider",
+        "src/text-field/element.ts#EnTextField"
+      ]
+    },
+    "src/internal/color-plane-feature.ts#loadColorPlane": {
+      "name": "loadColorPlane",
+      "source": "src/internal/color-plane-feature.ts",
+      "kind": "FunctionDeclaration",
+      "declaration": "export declare function loadColorPlane(options?: DefinitionLoadOptions): Promise<readonly ElementDefinition[]>;",
+      "references": [
+        "external:../primitives/dist/interactions/registration.d.ts#DefinitionLoadOptions",
+        "external:../primitives/dist/interactions/registration.d.ts#ElementDefinition",
+        "external:@typescript/old/lib/lib.es5.d.ts#Promise"
+      ]
     },
     "src/internal/context-consumer.ts#Host": {
       "name": "Host",
@@ -7219,7 +7258,7 @@
       "name": "EnElement",
       "source": "src/internal/en-element.ts",
       "kind": "ClassDeclaration",
-      "declaration": "export declare class EnElement<Events extends {\n    [K in keyof Events]: Event;\n} = {}> extends LitElement {\n    addEventListener: ElementEventListener<this, Events>;\n    removeEventListener: ElementEventRemover<this, Events>;\n    protected getRenderCreationRegistry(): CustomElementRegistry | null | undefined;\n    protected getRenderRegistry(): CustomElementRegistry | null | undefined;\n    attachShadow(options: ShadowRootInit): ShadowRoot;\n    protected createRenderRoot(): HTMLElement | DocumentFragment;\n    protected update(changed: PropertyValues): void;\n    connectedCallback(): void;\n    disconnectedCallback(): void;\n    adoptedCallback(oldDocument?: Document, _newDocument?: Document): void;\n    static properties: PropertyDeclarations;\n    get size(): ElementSize;\n    set size(value: ElementSize);\n}",
+      "declaration": "export declare class EnElement<Events extends {\n    [K in keyof Events]: Event;\n} = {}> extends LitElement {\n    addEventListener: ElementEventListener<this, Events>;\n    removeEventListener: ElementEventRemover<this, Events>;\n    protected getRenderCreationRegistry(): CustomElementRegistry | null | undefined;\n    protected getRenderRegistry(): CustomElementRegistry | null | undefined;\n    attachShadow(options: ShadowRootInit): ShadowRoot;\n    protected createRenderRoot(): HTMLElement | DocumentFragment;\n    protected update(changed: PropertyValues): void;\n    connectedCallback(): void;\n    disconnectedCallback(): void;\n    adoptedCallback(oldDocument?: Document, newDocument?: Document): void;\n    static properties: PropertyDeclarations;\n    get size(): ElementSize;\n    set size(value: ElementSize);\n}",
       "references": [
         "external:@lit/reactive-element/development/reactive-element.d.ts#PropertyDeclarations",
         "external:@lit/reactive-element/development/reactive-element.d.ts#PropertyValues",
@@ -7557,6 +7596,93 @@
         "external:@typescript/old/lib/lib.dom.d.ts#Window"
       ]
     },
+    "src/internal/registry-scope.ts#elementScopeCapabilities": {
+      "name": "elementScopeCapabilities",
+      "source": "src/internal/registry-scope.ts",
+      "kind": "FunctionDeclaration",
+      "declaration": "export declare function elementScopeCapabilities(document: Document): ElementScopeCapabilities;",
+      "references": [
+        "external:@typescript/old/lib/lib.dom.d.ts#Document",
+        "src/internal/registry-scope.ts#ElementScopeCapabilities"
+      ]
+    },
+    "src/internal/registry-scope.ts#ElementScopeCapabilities": {
+      "name": "ElementScopeCapabilities",
+      "source": "src/internal/registry-scope.ts",
+      "kind": "InterfaceDeclaration",
+      "declaration": "export interface ElementScopeCapabilities {\n    readonly native: boolean;\n    readonly importMode: 'options' | 'document' | 'global';\n    readonly dormant: boolean;\n}",
+      "references": []
+    },
+    "src/internal/registry-scope.ts#registryCreationScope": {
+      "name": "registryCreationScope",
+      "source": "src/internal/registry-scope.ts",
+      "kind": "FunctionDeclaration",
+      "declaration": "export declare function registryCreationScope(document: Document, registry: CustomElementRegistry | null): Document;",
+      "references": [
+        "external:@typescript/old/lib/lib.dom.d.ts#CustomElementRegistry",
+        "external:@typescript/old/lib/lib.dom.d.ts#Document"
+      ]
+    },
+    "src/internal/registry-scope.ts#scopeContext": {
+      "name": "scopeContext",
+      "source": "src/internal/registry-scope.ts",
+      "kind": "FunctionDeclaration",
+      "declaration": "export declare function scopeContext(document: Document): Window & typeof globalThis;",
+      "references": [
+        "external:@typescript/old/lib/lib.dom.d.ts#Document",
+        "external:@typescript/old/lib/lib.dom.d.ts#Window"
+      ]
+    },
+    "src/internal/scoped-subtree.ts#ScopedSubtreeActivateOptions": {
+      "name": "ScopedSubtreeActivateOptions",
+      "source": "src/internal/scoped-subtree.ts",
+      "kind": "InterfaceDeclaration",
+      "declaration": "export interface ScopedSubtreeActivateOptions extends DefinitionLoadOptions {\n    readonly signal?: AbortSignal;\n}",
+      "references": [
+        "external:../primitives/dist/interactions/registration.d.ts#DefinitionLoadOptions",
+        "external:@typescript/old/lib/lib.dom.d.ts#AbortSignal"
+      ]
+    },
+    "src/internal/scoped-subtree.ts#ScopedSubtreeController": {
+      "name": "ScopedSubtreeController",
+      "source": "src/internal/scoped-subtree.ts",
+      "kind": "ClassDeclaration",
+      "declaration": "export declare class ScopedSubtreeController implements ReactiveController {\n    constructor(host: HTMLElement & ReactiveControllerHost, options: ScopedSubtreeOptions);\n    get state(): ScopedSubtreeState;\n    get error(): unknown;\n    get ready(): boolean;\n    get scope(): ElementScope | undefined;\n    ensureScope(): ElementScope | undefined;\n    attachScopedRoot(container: HTMLElement): ShadowRoot;\n    prepare(options?: DefinitionLoadOptions): Promise<readonly ElementDefinition[]>;\n    activate(options?: ScopedSubtreeActivateOptions): Promise<void>;\n    cancel(): void;\n    hostDisconnected(): void;\n}",
+      "references": [
+        "external:../primitives/dist/interactions/registration.d.ts#DefinitionLoadOptions",
+        "external:../primitives/dist/interactions/registration.d.ts#ElementDefinition",
+        "external:@lit/reactive-element/development/reactive-controller.d.ts#ReactiveController",
+        "external:@lit/reactive-element/development/reactive-controller.d.ts#ReactiveControllerHost",
+        "external:@typescript/old/lib/lib.dom.d.ts#HTMLElement",
+        "external:@typescript/old/lib/lib.dom.d.ts#ShadowRoot",
+        "external:@typescript/old/lib/lib.es5.d.ts#Promise",
+        "src/element-scope.ts#ElementScope",
+        "src/internal/scoped-subtree.ts#ScopedSubtreeActivateOptions",
+        "src/internal/scoped-subtree.ts#ScopedSubtreeOptions",
+        "src/internal/scoped-subtree.ts#ScopedSubtreeState"
+      ]
+    },
+    "src/internal/scoped-subtree.ts#ScopedSubtreeOptions": {
+      "name": "ScopedSubtreeOptions",
+      "source": "src/internal/scoped-subtree.ts",
+      "kind": "InterfaceDeclaration",
+      "declaration": "export interface ScopedSubtreeOptions {\n    readonly loaders: DefinitionLoaders;\n    readonly tags: readonly string[];\n    readonly target: () => Element | ShadowRoot | null;\n    readonly preferScoped?: boolean;\n    readonly fallbackRegistry?: () => CustomElementRegistry | null | undefined;\n    readonly onReady?: (root: Element | ShadowRoot, signal: AbortSignal) => void | Promise<void>;\n}",
+      "references": [
+        "external:../primitives/dist/interactions/registration.d.ts#DefinitionLoaders",
+        "external:@typescript/old/lib/lib.dom.d.ts#AbortSignal",
+        "external:@typescript/old/lib/lib.dom.d.ts#CustomElementRegistry",
+        "external:@typescript/old/lib/lib.dom.d.ts#Element",
+        "external:@typescript/old/lib/lib.dom.d.ts#ShadowRoot",
+        "external:@typescript/old/lib/lib.es5.d.ts#Promise"
+      ]
+    },
+    "src/internal/scoped-subtree.ts#ScopedSubtreeState": {
+      "name": "ScopedSubtreeState",
+      "source": "src/internal/scoped-subtree.ts",
+      "kind": "TypeAliasDeclaration",
+      "declaration": "export type ScopedSubtreeState = 'dormant' | 'loading' | 'ready' | 'error' | 'canceled';",
+      "references": []
+    },
     "src/internal/selection-item.ts#SelectionItemElement": {
       "name": "SelectionItemElement",
       "source": "src/internal/selection-item.ts",
@@ -7794,7 +7920,7 @@
       "name": "EnMediaViewer",
       "source": "src/media-viewer.ts",
       "kind": "ClassDeclaration",
-      "declaration": "export declare class EnMediaViewer extends EnDialog<{\n    'en-change': import('@en-reve/primitives/interactions/events.js').ChangeEvent<boolean | string>;\n}> {\n    static properties: {\n        items: {\n            attribute: boolean;\n        };\n        activeKey: {\n            attribute: string;\n            noAccessor: boolean;\n        };\n        for: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        kind: {\n            reflect: boolean;\n        };\n        description: {};\n        initialFocus: {\n            attribute: string;\n        };\n        open: {\n            type: BooleanConstructor;\n            reflect: boolean;\n            noAccessor: boolean;\n        };\n        label: {\n            type: StringConstructor;\n            useDefault: boolean;\n        };\n        closeLabel: {\n            type: StringConstructor;\n            attribute: string;\n            useDefault: boolean;\n        };\n        closedBy: {\n            type: StringConstructor;\n            attribute: string;\n            reflect: boolean;\n            noAccessor: boolean;\n        };\n        dismissible: {\n            type: BooleanConstructor;\n        };\n        backdropDismiss: {\n            type: BooleanConstructor;\n            attribute: string;\n            noAccessor: boolean;\n        };\n        presentation: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        responsiveQuery: {\n            type: StringConstructor;\n            attribute: string;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    items: readonly ViewerMedia[];\n    constructor();\n    get activeKey(): string;\n    set activeKey(value: string);\n    protected willUpdate(changed: PropertyValues): void;\n    disconnectedCallback(): void;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
+      "declaration": "export declare class EnMediaViewer extends EnDialog<{\n    'en-change': import('@en-reve/primitives/interactions/events.js').ChangeEvent<boolean | string>;\n}> {\n    static properties: {\n        items: {\n            attribute: boolean;\n        };\n        activeKey: {\n            attribute: string;\n            noAccessor: boolean;\n        };\n        for: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        kind: {\n            reflect: boolean;\n        };\n        description: {};\n        initialFocus: {\n            attribute: string;\n        };\n        open: {\n            type: BooleanConstructor;\n            reflect: boolean;\n            noAccessor: boolean;\n        };\n        label: {\n            type: StringConstructor;\n            useDefault: boolean;\n        };\n        closeLabel: {\n            type: StringConstructor;\n            attribute: string;\n            useDefault: boolean;\n        };\n        closedBy: {\n            type: StringConstructor;\n            attribute: string;\n            reflect: boolean;\n            noAccessor: boolean;\n        };\n        dismissible: {\n            type: BooleanConstructor;\n        };\n        backdropDismiss: {\n            type: BooleanConstructor;\n            attribute: string;\n            noAccessor: boolean;\n        };\n        presentation: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        responsiveQuery: {\n            type: StringConstructor;\n            attribute: string;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    items: readonly ViewerMedia[];\n    constructor();\n    get activeKey(): string;\n    set activeKey(value: string);\n    protected willUpdate(changed: PropertyValues): void;\n    protected updated(changed: PropertyValues): void;\n    disconnectedCallback(): void;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
       "references": [
         "external:../primitives/dist/interactions/events.d.ts#ChangeEvent",
         "external:@lit/reactive-element/development/css-tag.d.ts#CSSResult",
@@ -8085,8 +8211,9 @@
       "name": "EnNumberField",
       "source": "src/number-field/element.ts",
       "kind": "ClassDeclaration",
-      "declaration": "export declare class EnNumberField extends EditableFieldElement {\n    static properties: {\n        min: {\n            type: NumberConstructor;\n        };\n        max: {\n            type: NumberConstructor;\n        };\n        step: {\n            type: NumberConstructor;\n        };\n        decrementLabel: {\n            type: StringConstructor;\n            attribute: string;\n        };\n        incrementLabel: {\n            type: StringConstructor;\n            attribute: string;\n        };\n        readOnly: {\n            type: BooleanConstructor;\n            attribute: string;\n            reflect: boolean;\n        };\n        autocomplete: {\n            type: StringConstructor;\n        };\n        inputMode: {\n            type: StringConstructor;\n            attribute: string;\n        };\n        label: {\n            type: StringConstructor;\n        };\n        description: {\n            type: StringConstructor;\n        };\n        validationText: {\n            attribute: string;\n        };\n        error: {\n            type: StringConstructor;\n            noAccessor: boolean;\n        };\n        value: {\n            type: StringConstructor;\n            noAccessor: boolean;\n            attribute: boolean;\n        };\n        defaultValue: {\n            attribute: string;\n            noAccessor: boolean;\n        };\n        name: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        disabled: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        required: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        placeholder: {\n            type: StringConstructor;\n        };\n    };\n    min: number | undefined;\n    max: number | undefined;\n    step: number;\n    decrementLabel: string;\n    incrementLabel: string;\n    constructor();\n    protected renderControlFrame(): import(\"lit-html\").TemplateResult<1>;\n    protected renderControl(): import(\"lit-html\").TemplateResult<1>;\n}",
+      "declaration": "export declare class EnNumberField extends EditableFieldElement {\n    static properties: {\n        min: {\n            type: NumberConstructor;\n        };\n        max: {\n            type: NumberConstructor;\n        };\n        step: {\n            type: NumberConstructor;\n        };\n        decrementLabel: {\n            type: StringConstructor;\n            attribute: string;\n        };\n        incrementLabel: {\n            type: StringConstructor;\n            attribute: string;\n        };\n        readOnly: {\n            type: BooleanConstructor;\n            attribute: string;\n            reflect: boolean;\n        };\n        autocomplete: {\n            type: StringConstructor;\n        };\n        inputMode: {\n            type: StringConstructor;\n            attribute: string;\n        };\n        label: {\n            type: StringConstructor;\n        };\n        description: {\n            type: StringConstructor;\n        };\n        validationText: {\n            attribute: string;\n        };\n        error: {\n            type: StringConstructor;\n            noAccessor: boolean;\n        };\n        value: {\n            type: StringConstructor;\n            noAccessor: boolean;\n            attribute: boolean;\n        };\n        defaultValue: {\n            attribute: string;\n            noAccessor: boolean;\n        };\n        name: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        disabled: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        required: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        placeholder: {\n            type: StringConstructor;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    min: number | undefined;\n    max: number | undefined;\n    step: number;\n    decrementLabel: string;\n    incrementLabel: string;\n    constructor();\n    protected renderControlFrame(): import(\"lit-html\").TemplateResult<1>;\n    protected renderControl(): import(\"lit-html\").TemplateResult<1>;\n}",
       "references": [
+        "external:@lit/reactive-element/development/css-tag.d.ts#CSSResult",
         "external:@typescript/old/lib/lib.es5.d.ts#BooleanConstructor",
         "external:@typescript/old/lib/lib.es5.d.ts#NumberConstructor",
         "external:@typescript/old/lib/lib.es5.d.ts#StringConstructor",
@@ -8515,8 +8642,9 @@
       "name": "EnRating",
       "source": "src/rating/index.ts",
       "kind": "ClassDeclaration",
-      "declaration": "export declare class EnRating extends NumericChoiceBase {\n    static properties: {\n        max: {\n            type: NumberConstructor;\n        };\n        optionLabel: {\n            attribute: boolean;\n        };\n        error: {\n            noAccessor: boolean;\n        };\n        value: {\n            type: NumberConstructor;\n            noAccessor: boolean;\n            attribute: boolean;\n        };\n        defaultValue: {\n            attribute: string;\n            noAccessor: boolean;\n        };\n        disabled: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        name: {\n            reflect: boolean;\n        };\n        label: {};\n        description: {};\n    };\n    max: number;\n    optionLabel: (value: number, max: number) => string;\n    constructor();\n    protected normalizeValue(value: number): number;\n    protected willUpdate(changes: PropertyValues): void;\n    protected syncControl(): void;\n    protected get validationAnchor(): HTMLInputElement | null;\n    focus(options?: FocusOptions): void;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
+      "declaration": "export declare class EnRating extends NumericChoiceBase {\n    static styles: import(\"lit\").CSSResult[];\n    static properties: {\n        max: {\n            type: NumberConstructor;\n        };\n        optionLabel: {\n            attribute: boolean;\n        };\n        error: {\n            noAccessor: boolean;\n        };\n        value: {\n            type: NumberConstructor;\n            noAccessor: boolean;\n            attribute: boolean;\n        };\n        defaultValue: {\n            attribute: string;\n            noAccessor: boolean;\n        };\n        disabled: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        name: {\n            reflect: boolean;\n        };\n        label: {};\n        description: {};\n    };\n    max: number;\n    optionLabel: (value: number, max: number) => string;\n    constructor();\n    protected normalizeValue(value: number): number;\n    protected willUpdate(changes: PropertyValues): void;\n    protected syncControl(): void;\n    protected get validationAnchor(): HTMLInputElement | null;\n    focus(options?: FocusOptions): void;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
       "references": [
+        "external:@lit/reactive-element/development/css-tag.d.ts#CSSResult",
         "external:@lit/reactive-element/development/reactive-element.d.ts#PropertyValues",
         "external:@typescript/old/lib/lib.dom.d.ts#FocusOptions",
         "external:@typescript/old/lib/lib.dom.d.ts#HTMLInputElement",
@@ -10088,8 +10216,8 @@
   },
   "externalReferences": [
     "external:../primitives/dist/interactions/calendar.d.ts#CalendarDate",
-    "external:../primitives/dist/interactions/calendar.d.ts#CalendarDay",
     "external:../primitives/dist/interactions/calendar.d.ts#CalendarGridOptions",
+    "external:../primitives/dist/interactions/calendar.d.ts#monthGrid",
     "external:../primitives/dist/interactions/chat-editor.d.ts#ChatEditorAdapter",
     "external:../primitives/dist/interactions/chat-editor.d.ts#ChatEditorData",
     "external:../primitives/dist/interactions/chat-editor.d.ts#ChatEditorSnapshot",
@@ -10224,6 +10352,7 @@
     "external:@typescript/old/lib/lib.es5.d.ts#PromiseLike",
     "external:@typescript/old/lib/lib.es5.d.ts#Readonly",
     "external:@typescript/old/lib/lib.es5.d.ts#Record",
+    "external:@typescript/old/lib/lib.es5.d.ts#ReturnType",
     "external:@typescript/old/lib/lib.es5.d.ts#StringConstructor",
     "external:lit-element/development/lit-element.d.ts#LitElement",
     "external:lit-html/development/lit-html.d.ts#TemplateResult",

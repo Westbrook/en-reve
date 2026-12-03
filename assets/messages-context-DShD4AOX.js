@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{a as t}from"./context-consumer-CFLYO2cV.js";function n(e,t){if(!e)return t;if(!t)return e;let r={...e};for(let[i,a]of Object.entries(t))a!=null&&(r[i]=typeof a==`object`&&!Array.isArray(a)?n(Reflect.get(e,i),a):a);return r}var r,i;function a(){return(a=e((()=>{r=t(`@en-reve/editor-messages/v1`),i=t(`@en-reve/color-messages/v1`)})))()}export{n as i,r as n,a as r,i as t};
+//# sourceMappingURL=messages-context-DShD4AOX.js.map

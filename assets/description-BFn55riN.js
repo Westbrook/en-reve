@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{c as t,f as n,t as r}from"./lit-B8wTlSYy.js";function i(e,r=`description`){return n`<div id="description" part=${r} class="en-description"><slot name="description"><span class="en-description-fallback">${e||t}</span></slot></div>`}function a(){return(a=e((()=>{r()})))()}export{a as n,i as t};
+//# sourceMappingURL=description-BFn55riN.js.map

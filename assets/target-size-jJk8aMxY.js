@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{a as t,t as n}from"./lit-B8wTlSYy.js";import{_ as r,g as i,v as a}from"./typography-DoUZoCqL.js";function o(e=!1){return e?t`max(${a(`--en-size-target-min`)}, ${a(`--en-size-target-touch`)})`:a(`--en-size-target-min`)}function s(e=!1,n=a(`--en-size-control-min`)){return t`max(${r(`--en-control-min-size`,n)}, ${o(e)})`}function c(){return(c=e((()=>{n(),i()})))()}export{c as n,o as r,s as t};
+//# sourceMappingURL=target-size-jJk8aMxY.js.map
