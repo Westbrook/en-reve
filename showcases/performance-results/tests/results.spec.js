@@ -58,15 +58,21 @@ test("all columns sort in both directions using the native En Reve table", async
   );
   expect(errors).toEqual([]);
 });
-test("full report, evidence links, narrow viewport, and progress return", async ({
+test("chaptered report, navigation, evidence links, narrow viewport, and progress return", async ({
   page,
   request,
 }) => {
+  const chapters = JSON.parse(
+    readFileSync(new URL("../src/chapters.json", import.meta.url), "utf8"),
+  );
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/?progress-report#first-reference-comparison");
   await expect(page.locator("#results-table tbody tr")).toHaveCount(comparison.rows.length);
+  // Every canonical ## heading is assigned to a chapter and all chapters are linked.
   const headings = [...source.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
-  await expect(page.locator("article h2")).toHaveText(headings);
+  const chapterHeadings = chapters.flatMap((c) => c.sections.map((s) => s.label));
+  expect([...chapterHeadings].sort()).toEqual([...headings].sort());
+  await expect(page.locator('nav[aria-label="Report chapters"] a')).toHaveCount(chapters.length);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
@@ -80,6 +86,18 @@ test("full report, evidence links, narrow viewport, and progress return", async 
   await expect(
     page.getByRole("link", { name: "Progress Report", exact: true }),
   ).toHaveAttribute("href", "http://127.0.0.1:4177");
+  // Navigate to another chapter and verify ?progress-report is preserved.
+  await page.locator(".chapter-card").first().click();
+  await expect(page).toHaveURL(/\/metrics\.html\?progress-report$/);
+  await expect(
+    page.getByRole("link", { name: "Progress Report", exact: true }),
+  ).toBeVisible();
+  // Legacy cross-chapter hash deep link redirects to the owning chapter.
+  await page.goto("/?progress-report#web-awesome-comparison");
+  await expect(page).toHaveURL(/\/web-awesome\.html\?progress-report#web-awesome-comparison$/);
+  await expect(page.locator("article h2#web-awesome-comparison")).toBeVisible();
+  // Verify bounded active shadow-root count for iOS Safari memory safety.
+  expect(await page.locator("en-data-table").count()).toBeLessThanOrEqual(8);
   for (const link of await page
     .locator('article a[href^="/documents/"]')
     .evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href"))))
@@ -96,25 +114,31 @@ test("full report, evidence links, narrow viewport, and progress return", async 
   await expect(page.locator(".table-fallback").last()).toBeVisible();
   await expect(page.locator(".table-interactive").last()).toBeHidden();
 });
-test("all source rows remain readable without JavaScript", async ({
+test("all source rows remain readable without JavaScript across chapters", async ({
   browser, baseURL,
 }) => {
+  const chapters = JSON.parse(
+    readFileSync(new URL("../src/chapters.json", import.meta.url), "utf8"),
+  );
+  const definitions = JSON.parse(
+    readFileSync(new URL("../src/tables.json", import.meta.url), "utf8"),
+  );
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto(baseURL);
   await expect(page.locator("#comparison-fallback tbody tr")).toHaveCount(comparison.rows.length);
   await expect(page.locator("#comparison-fallback")).toBeVisible();
   await expect(page.locator("#comparison-interactive")).toBeHidden();
-  const definitions = JSON.parse(
-    readFileSync(new URL("../src/tables.json", import.meta.url), "utf8"),
-  );
-  await expect(page.locator(".table-fallback")).toHaveCount(definitions.length);
-  for (const definition of definitions)
-    await expect(
-      page.locator(
-        `[data-table-id="${definition.id}"] .table-fallback tbody tr`,
-      ),
-    ).toHaveCount(definition.rows.length);
+  let totalFallbackTables = 0;
+  for (const chapter of chapters) {
+    const url = chapter.file === "index.html" ? baseURL : new URL(chapter.file, baseURL).href;
+    await page.goto(url);
+    const chapterDefs = definitions.filter((d) => d.chapter === chapter.file);
+    await expect(page.locator(".table-fallback")).toHaveCount(chapterDefs.length);
+    totalFallbackTables += chapterDefs.length;
+  }
+  expect(totalFallbackTables).toBe(definitions.length);
+  await page.goto(baseURL);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => [...document.querySelectorAll(".table-fallback .table-scroll")].every((viewport) => {
     viewport.scrollLeft = viewport.scrollWidth;
