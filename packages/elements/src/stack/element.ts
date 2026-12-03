@@ -1,6 +1,6 @@
 import { EnElement } from '../internal/en-element.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { layoutStyles } from '@en-reve/styles/surfaces.js';
+import { stackStyles } from '@en-reve/styles/surfaces.js';
 import { stackTemplate } from './template.js';
 
 /**
@@ -18,7 +18,7 @@ export class EnStack extends EnElement {
     justify: { reflect: true },
     wrap: { type: Boolean, reflect: true },
   };
-  static override styles = [foundationStyles, blockHostStyles, layoutStyles];
+  static override styles = [foundationStyles, blockHostStyles, stackStyles];
 
   declare direction: 'vertical' | 'horizontal';
   declare gap: 'small' | 'medium' | 'large';

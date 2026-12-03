@@ -58,14 +58,14 @@ export function comboboxTemplate(view: ComboboxView, events: ComboboxEvents) {
     </div>
     <div class="en-combobox-popup" part="popup" inert @beforetoggle=${nativeSurfaceBeforeToggle} popover=${view.fallback ? nothing : 'manual'} ?data-fallback=${view.fallback} ?hidden=${view.fallback && !view.open}>
       <div id="listbox" class="en-combobox-listbox" part="listbox" role="listbox" aria-labelledby="control-label" aria-busy=${String(view.loading)}>
-        ${repeat(view.options, option => option.value, option => html`<div id=${option.id} class="en-combobox-option"
+        ${view.open ? repeat(view.options, option => option.value, option => html`<div id=${option.id} class="en-combobox-option"
           part=${`option${option.value === view.selectedValue ? ' option-selected' : ''}${!view.blocked && option.value === view.active?.value ? ' option-active' : ''}${option.disabled || view.blocked ? ' option-disabled' : ''}`}
           role="option" aria-selected=${String(option.value === view.selectedValue)} aria-disabled=${String(Boolean(option.disabled || view.blocked))}
           ?data-active=${!view.blocked && option.value === view.active?.value} data-value=${option.value}
           @mousedown=${events.keepInputFocus} @click=${events.optionClick}>
           <span part="option-label">${option.label}</span>
           <svg class="en-combobox-check" part="option-indicator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"></path></svg>
-        </div>`)}
+        </div>`) : nothing}
       </div>
       <p class="en-combobox-status" part="status" role="status" aria-live="polite" aria-atomic="true">${view.status || nothing}</p>
     </div>

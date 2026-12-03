@@ -1,7 +1,7 @@
 import { EnElement } from '../internal/en-element.js';
 import type { PropertyValues } from 'lit';
 import { foundationStyles, inlineHostStyles } from '@en-reve/styles/foundations.js';
-import { mediaStyles } from '@en-reve/styles/feedback.js';
+import { avatarStyles } from '@en-reve/styles/feedback.js';
 import { avatarTemplate } from './template.js';
 
 let graphemeSegmenter: Intl.Segmenter | undefined;
@@ -22,7 +22,7 @@ export class EnAvatar extends EnElement {
     initials: { type: String },
     failed: { state: true },
   };
-  static override styles = [foundationStyles, inlineHostStyles, mediaStyles];
+  static override styles = [foundationStyles, inlineHostStyles, avatarStyles];
 
   /** Accessible identity. An empty name makes the avatar decorative. */
   declare name: string;

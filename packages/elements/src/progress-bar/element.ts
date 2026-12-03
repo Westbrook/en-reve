@@ -1,7 +1,7 @@
 import {css, html, nothing} from 'lit';
 import { EnElement } from '../internal/en-element.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { feedbackStyles } from '@en-reve/styles/feedback.js';
+import { progressStyles } from '@en-reve/styles/feedback.js';
 import { progressBarTemplate } from './template.js';
 
 /**
@@ -21,7 +21,7 @@ export class EnProgressBar extends EnElement {
     max: { type: Number },
     label: { type: String },
   };
-  static override styles = [foundationStyles, blockHostStyles, feedbackStyles, css`
+  static override styles = [foundationStyles, blockHostStyles, progressStyles, css`
     .circle { display:inline-grid; place-items:center; inline-size:var(--en-size-control-min); block-size:var(--en-size-control-min); position:relative; color:var(--en-progress-color,var(--en-color-action)); }
     .circle progress { position:absolute; inline-size:1px; block-size:1px; clip-path:inset(50%); overflow:hidden; }
     svg { inline-size:100%; block-size:100%; rotate:-90deg; }
