@@ -2,7 +2,7 @@ import { EnElement } from '../internal/en-element.js';
 import { BreadcrumbsProjectionController } from '@en-reve/primitives/interactions/breadcrumbs-projection.js';
 import { breadcrumbsTemplate } from '@en-reve/primitives/templates/breadcrumbs.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { navigationStyles, breadcrumbHostStyles } from '@en-reve/styles/navigation.js';
+import { breadcrumbStyles, breadcrumbHostStyles } from '@en-reve/styles/navigation.js';
 
 /**
  * A named breadcrumb landmark over original native light-DOM anchors and labels.
@@ -23,7 +23,7 @@ export class EnBreadcrumbs extends EnElement {
 	static override properties = {
 		label: { type: String, useDefault: true },
 	};
-	static override styles = [foundationStyles, blockHostStyles, navigationStyles, breadcrumbHostStyles];
+	static override styles = [foundationStyles, blockHostStyles, breadcrumbStyles, breadcrumbHostStyles];
 
 	readonly #projection = new BreadcrumbsProjectionController(this);
 

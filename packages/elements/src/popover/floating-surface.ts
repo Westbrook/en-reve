@@ -7,7 +7,7 @@ import type { PropertyValues } from 'lit';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import type { ChangeOutcome } from '@en-reve/primitives/interactions/events.js';
 import { foundationStyles } from '@en-reve/styles/foundations.js';
-import { overlayStyles } from '@en-reve/styles/overlays.js';
+import { popoverOverlayStyles } from '@en-reve/styles/overlays.js';
 import { focusedElement, restoreFocus } from '../dialog/focus.js';
 import type { OverlayReason } from '../dialog/types.js';
 import { observeIdReference, referenceRoot } from '../internal/id-reference.js';
@@ -34,7 +34,7 @@ export class FloatingSurface extends EnElement<OverlayEventMap> {
     open: { type: Boolean, reflect: true, noAccessor: true },
     for: { type: String, reflect: true },
   };
-  static override styles = [foundationStyles, overlayStyles];
+  static override styles = [foundationStyles, popoverOverlayStyles];
 
   #open = false;
   #revision = 0;

@@ -5793,5 +5793,7 @@ Each Tier-4 optimization was branched from Tier 3 (`6e838d0`) and each Tier-5 op
 | Tier 6A: split `layoutStyles`/`feedbackStyles`/`mediaStyles` slices | expA-20261203-load | 2026-12-03 | 396.0 | 228.0 | 330.7 | 194.9 | — |
 | Tier 6B: defer closed `EnCombobox` options + fast-path `FloatingSurface` | expB-20261203-load | 2026-12-03 | 396.0 | 240.0 | 330.1 | 200.7 | — |
 | En Reve Tier 6A+B combined (`-3.80 kB` JS, `CLS = 0.0000`, `n=10`) | expAB-20261203-load | 2026-12-03 | 368.0 | 228.0 | 303.1 | 194.7 | — |
+| En Reve Tier 6C: split `navigationStyles`/`overlayStyles` (`-2.99 kB` JS -> `466.13 kB`, 3-engine qual 22/22, `CLS = 0.0000`, `n=10`) | tier6c-20261203-load | 2026-12-03 | 376.0 | 226.0 | 312.5 | 196.8 | — |
+| En Reve Tier 6C interactions (`n=5`, `CLS = 0.0000`) | tier6c-20261203-inp | 2026-12-03 | — | 224.0 | — | 188.2 | 80.0 |
 
 Note: Two additional isolated candidates in the same session (`EnCard` pre-render slot check + `HostDescriptions` fast-path, `expC-20261203-load`: `334.4 / 206.8 ms` cards; showcase `content-visibility: auto`, `expD-20261203-load`: `334.5 / 209.1 ms` cards) were flat on `Card frame opportunity ms` and discarded.

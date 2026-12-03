@@ -3,10 +3,9 @@ import { NavigationDisclosure, type DisclosureEventMap } from './disclosure.js';
 export type { DisclosureEventMap, DisclosureChangeEvent, DisclosureToggleEvent, DisclosureReason } from './disclosure.js';
 import { EnElement } from '../internal/en-element.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { navigationStyles, navigationHostStyles } from '@en-reve/styles/navigation.js';
+import { sectionNavigationStyles, navigationHostStyles, navigationDisclosureStyles } from '@en-reve/styles/navigation.js';
 import { slottedNavigationTemplate } from '@en-reve/primitives/templates/slotted-navigation.js';
 import { html, type PropertyValues } from 'lit';
-import { navigationDisclosureStyles } from '@en-reve/styles/navigation.js';
 import type { EnNavigationGroup } from '../navigation-group.js';
 
 /**
@@ -54,7 +53,7 @@ export class EnNavigation extends EnElement<DisclosureEventMap> {
     compact: { state: true },
     ready: { state: true },
   };
-  static override styles = [foundationStyles, blockHostStyles, navigationStyles, navigationHostStyles, navigationDisclosureStyles];
+  static override styles = [foundationStyles, blockHostStyles, sectionNavigationStyles, navigationHostStyles, navigationDisclosureStyles];
 
   /** Accessible name of the internal navigation landmark. Supply a contextual, localized name. */
   declare label: string;
