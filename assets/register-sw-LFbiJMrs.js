@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";function t(){if(typeof window>`u`||!(`serviceWorker`in navigator)||new URLSearchParams(window.location.search).has(`theme-preview`))return;let e=`/en-reve/`,t=()=>{navigator.serviceWorker.register(`${e}sw.js`,{scope:e}).catch(()=>{})};document.readyState===`complete`?t():window.addEventListener(`load`,t,{once:!0})}function n(){return(n=e((()=>{})))()}export{t as n,n as t};
+//# sourceMappingURL=register-sw-LFbiJMrs.js.map

@@ -5797,3 +5797,30 @@ Each Tier-4 optimization was branched from Tier 3 (`6e838d0`) and each Tier-5 op
 | En Reve Tier 6C interactions (`n=5`, `CLS = 0.0000`) | tier6c-20261203-inp | 2026-12-03 | — | 224.0 | — | 188.2 | 80.0 |
 
 Note: Two additional isolated candidates in the same session (`EnCard` pre-render slot check + `HostDescriptions` fast-path, `expC-20261203-load`: `334.4 / 206.8 ms` cards; showcase `content-visibility: auto`, `expD-20261203-load`: `334.5 / 209.1 ms` cards) were flat on `Card frame opportunity ms` and discarded.
+
+### Contemporaneous 9-system + En Reve `8c65e9e6` desktop comparison (2026-12-03, Linux x86_64)
+
+Same-session comparison on Linux x86_64 (`Chromium 153.0.8010.12`, protocol `764099c6...`): all 9 native showcases (`cmp9-20261203-desktop-load`, `n=3` cold/warm, `53/54` ok with 1 transient Chromium crash on `spectrum-web-components` cold retained explicitly) alongside `En Reve` `8c65e9e6` (Tiers 1–6C, `466.13 kB` raw / `116.15 kB` gzip JS, `cmp9-cur-20261203-desktop-load`, `n=5` cold/warm, `10/10` ok). Frozen `showcases/en-reve/vendor/*.tgz` tarballs remain intact for historical receipts; not pooled with historical macOS acquisitions.
+
+| System | Run ID | Date (UTC) | Profile/cache | n / failures | FCP ms | LCP ms | CLS | Card frame opportunity ms |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Fluent Web Components | cmp9-20261203-desktop-load | 2026-12-03 | desktop/cold | 3 / 0 | 388.0 | 388.0 | 0.0001 | 308.1 |
+| En Reve (`8c65e9e6`, Tiers 1–6C) | cmp9-cur-20261203-desktop-load | 2026-12-03 | desktop/cold | 5 / 0 | 428.0 | 428.0 | 0.0000 | 355.1 |
+| Web Awesome | cmp9-20261203-desktop-load | 2026-12-03 | desktop/cold | 3 / 0 | 444.0 | 444.0 | 0.0000 | 338.7 |
+| En Reve (frozen `6d09b31c`) | cmp9-20261203-desktop-load | 2026-12-03 | desktop/cold | 3 / 0 | 456.0 | 456.0 | 0.0000 | 395.6 |
+| Fluent React | cmp9-20261203-desktop-load | 2026-12-03 | desktop/cold | 3 / 0 | 504.0 | 504.0 | 0.0000 | 494.6 |
+| Radix React | cmp9-20261203-desktop-load | 2026-12-03 | desktop/cold | 3 / 0 | 580.0 | 580.0 | 0.0000 | 396.1 |
+| shadcn React | cmp9-20261203-desktop-load | 2026-12-03 | desktop/cold | 3 / 0 | 620.0 | 620.0 | 0.0056 | 527.0 |
+| Spectrum WC | cmp9-20261203-desktop-load | 2026-12-03 | desktop/cold | 3 / 1 | 634.0 | 634.0 | 0.0000 | 557.6 |
+| Astryx React | cmp9-20261203-desktop-load | 2026-12-03 | desktop/cold | 3 / 0 | 732.0 | 732.0 | 0.0000 | 678.6 |
+| Spectrum React S2 | cmp9-20261203-desktop-load | 2026-12-03 | desktop/cold | 3 / 0 | 828.0 | 828.0 | 0.0000 | 762.0 |
+| Fluent Web Components | cmp9-20261203-desktop-load | 2026-12-03 | desktop/warm | 3 / 0 | 184.0 | 184.0 | 0.0001 | 138.4 |
+| Fluent React | cmp9-20261203-desktop-load | 2026-12-03 | desktop/warm | 3 / 0 | 220.0 | 220.0 | 0.0000 | 165.3 |
+| shadcn React | cmp9-20261203-desktop-load | 2026-12-03 | desktop/warm | 3 / 0 | 232.0 | 232.0 | 0.0000 | 166.8 |
+| Web Awesome | cmp9-20261203-desktop-load | 2026-12-03 | desktop/warm | 3 / 0 | 240.0 | 240.0 | 0.0000 | 198.4 |
+| En Reve (`8c65e9e6`, Tiers 1–6C) | cmp9-cur-20261203-desktop-load | 2026-12-03 | desktop/warm | 5 / 0 | 248.0 | 248.0 | 0.0000 | 228.8 |
+| En Reve (frozen `6d09b31c`) | cmp9-20261203-desktop-load | 2026-12-03 | desktop/warm | 3 / 0 | 268.0 | 268.0 | 0.0000 | 227.4 |
+| Spectrum WC | cmp9-20261203-desktop-load | 2026-12-03 | desktop/warm | 3 / 0 | 268.0 | 268.0 | 0.0000 | 248.2 |
+| Astryx React | cmp9-20261203-desktop-load | 2026-12-03 | desktop/warm | 3 / 0 | 340.0 | 340.0 | 0.0000 | 306.0 |
+| Radix React | cmp9-20261203-desktop-load | 2026-12-03 | desktop/warm | 3 / 0 | 372.0 | 372.0 | 0.0000 | 173.3 |
+| Spectrum React S2 | cmp9-20261203-desktop-load | 2026-12-03 | desktop/warm | 3 / 0 | 504.0 | 504.0 | 0.0000 | 440.6 |
