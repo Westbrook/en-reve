@@ -17,6 +17,7 @@ primitives. The public prefix is `en-*`; packages use `@en-reve`.
   assembled applications and local candidate editing/export/reopen.
 - [Portable agent skills](skills/README.md): component authoring, functional/accessibility testing,
   documentation, consumption, application building and theme authoring, versioned with the source.
+  Install them into your agent with `npx skills add Westbrook/en-reve`.
 
 The documentation's live catalog is authoritative for the current inventory;
 old review counts are historical. The [consumer evidence audit](plans/consumer-evidence-audit-2026-10-02.md)
@@ -113,3 +114,25 @@ and load `@en-reve/tokens/default.css` through the application's stylesheet
 pipeline. For server rendering, import `@en-reve/ssr/install.js` before element
 definitions, then use `renderToString()` from `@en-reve/ssr`. See
 `skills/en-reve-consume/SKILL.md` and `packages/elements/README.md`.
+
+## Adopting the agent skills
+
+The `skills/` directory ships seven portable skills (`en-reve-component`,
+`en-reve-test`, `en-reve-accessibility`, `en-reve-document`, `en-reve-app`,
+`en-reve-consume`, `en-reve-theme`). Install them into the skill directory supported by
+your agent with the Vercel skills CLI — the same `npx` mechanism used for other
+published skill packs:
+
+```sh
+npx skills add Westbrook/en-reve                          # all seven skills
+npx skills add Westbrook/en-reve --skill en-reve-consume  # only what you need
+npx skills add Westbrook/en-reve@v0.1.0                   # pin a release tag
+npx skills update                                         # refresh after a release
+```
+
+The CLI detects the agent and installs non-interactively; inspect the installed files
+before relying on them. Alternatively, download a skill from the documentation build
+(`/guides/skills/<name>/SKILL.md`) and copy it into the skill directory supported by
+your agent as `SKILL.md`. GitHub main is mutable — pin a tag or commit when recording
+a release decision. See [skills/README.md](skills/README.md) for the full routing
+table.

@@ -2,9 +2,23 @@
 
 These portable skills help an agent write, test, document and consume the library. They
 are versioned with the source; they do not replace package contracts or authorize
-publication. Each folder contains a self-contained `SKILL.md` and can be copied
-into the skill directory supported by the consuming agent. No personal skill
-installation is performed by the library build.
+publication. Each folder contains a self-contained `SKILL.md`.
+
+Install them into the skill directory supported by your agent with the Vercel skills
+CLI (the same `npx` mechanism used for other published skill packs):
+
+```sh
+npx skills add Westbrook/en-reve                          # all seven skills
+npx skills add Westbrook/en-reve --skill en-reve-consume  # only what you need
+npx skills add Westbrook/en-reve@v0.1.0                   # pin a release tag
+npx skills update                                         # refresh after a release
+```
+
+The CLI detects the agent and installs non-interactively; inspect the installed files
+before relying on them. Alternatively, download a skill from the documentation build
+(`/guides/skills/<name>/SKILL.md`), inspect it, and copy it into the skill directory
+supported by your agent as `SKILL.md`. No personal skill installation is performed by
+the library build or the docs build.
 
 - [en-reve-component](en-reve-component/SKILL.md): author components and their
   reusable layers, registration, SSR and public contract.
@@ -22,8 +36,9 @@ installation is performed by the library build.
   full/partial scopes, registration policy and candidate review.
 
 The documentation build distributes the exact files at `/guides/skills/` and
-records their SHA-256 digests in `/guides/contract-index.json`. Copy each file into
-its named folder as `SKILL.md`. Inspect a downloaded skill before installing it.
+records their SHA-256 digests in `/guides/contract-index.json`. The CLI install path
+above and the download path both land the same files; prefer the CLI when your agent
+supports it, and inspect any skill before installing or relying on it.
 `en-reve-consume` provides one shared entry point and routes to element-specific
 contracts and existing recipes, including the companion elements without a
 primary example link. It does not require installing a separate skill per tag.
