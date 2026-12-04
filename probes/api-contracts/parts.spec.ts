@@ -44,7 +44,7 @@ for(const component of components) test(`${component.tagName} advertised Parts a
     if(tag==='en-combobox'){host.items=[{value:'one',label:'One',description:'Description'},{value:'two',label:'Two',disabled:true}];host.value='one';}
     if(tag==='en-command-palette')host.commands=[{action:'one',label:'One',description:'Description',shortcut:'Ctrl+K'}];
     if(tag==='en-validation-summary')host.items=[{target:'anchor',message:'Required'}];
-    if(tag==='en-data-table'){host.columns=[{key:'name',label:'Name',compare:(a:any,b:any)=>a.name.localeCompare(b.name),renderCell:(row:any)=>row.name}];host.items=[{id:'one',name:'One'}];host.selection='multiple';}
+    if(tag==='en-data-table'){host.columns=[{key:'name',label:'Name',compare:(a:any,b:any)=>a.name.localeCompare(b.name),renderCell:(row:any)=>row.name}];host.items=[{id:'one',name:'One'},{id:'two',name:'Two'}];host.pageSize=1;host.selection='multiple';}
     if(tag==='en-pagination'){host.pageCount=50;host.page=5;}
     if(tag==='en-calendar'){host.value='2026-09-19';host.selection='range';host.today='2026-09-19';host.rangeValue={start:'2026-09-18',end:'2026-09-20'};}
     if(tag==='en-tree-item'){host.reorderable=true;host.innerHTML='<en-tree-item value="child" label="Child"></en-tree-item>';}
@@ -94,8 +94,9 @@ for(const component of components) test(`${component.tagName} advertised Parts a
   },{tag:component.tagName,state,attributes:(component.attributes??[]).map((a:any)=>a.name)});
   if(state==='populated'&&component.tagName==='en-combobox')await page.locator('#subject').getByRole('combobox').press('ArrowDown');
   if(state==='alternate'&&['en-menu','en-context-menu'].includes(component.tagName)){await expect(page.locator('#fixture > en-menu > en-menu-item').getByRole('menuitem')).toBeVisible();await page.locator('#subject').evaluate(async(e:any)=>{e.open=true;await e.updateComplete;});await expect(page.locator('#subject [part=back]')).toBeAttached();}
+  if(state==='populated'&&component.tagName==='en-date-picker')await page.locator('#subject').evaluate((host:any)=>host.showPicker());
   if(state==='range-preview'&&['en-calendar','en-date-picker'].includes(component.tagName)){
-   await page.locator('#subject').evaluate(async(host:any)=>{const calendar=host.localName==='en-calendar'?host:host.shadowRoot.querySelector('en-calendar');await calendar.updateComplete;calendar.shadowRoot.querySelector('[data-date="2026-09-20"]')?.dispatchEvent(new PointerEvent('pointerenter'));await calendar.updateComplete;});
+   await page.locator('#subject').evaluate(async(host:any)=>{if(host.localName==='en-date-picker')await host.showPicker();const calendar=host.localName==='en-calendar'?host:host.shadowRoot.querySelector('en-calendar');await calendar.updateComplete;calendar.shadowRoot.querySelector('[data-date="2026-09-20"]')?.dispatchEvent(new PointerEvent('pointerenter'));await calendar.updateComplete;});
   }
   if(state==='range-preview'&&component.tagName==='en-rich-text-editor'){
    const editor=page.locator('#subject');

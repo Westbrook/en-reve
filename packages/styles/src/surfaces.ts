@@ -22,19 +22,21 @@ const stackRules = css`
   .en-stack[data-gap='small'] { gap: ${o('--en-stack-gap', t('--en-space-2'))}; }
   .en-stack[data-gap='medium'] { gap: ${o('--en-stack-gap', t('--en-space-4'))}; }
   .en-stack[data-gap='large'] { gap: ${o('--en-stack-gap', t('--en-space-6'))}; }
-  .en-stack > slot { display: contents; }
-  .en-stack > * { min-inline-size: 0; }
 `;
 
-export const stackStyles = /*#__PURE__*/ (() => sizedStyles(stackRules))();
+export const stackStyles = /*#__PURE__*/ (() => sizedStyles(css`
+  ${stackRules}
+  .en-stack > slot { display: contents; }
+  .en-stack > * { min-inline-size: 0; }
+`))();
 
 /** Intrinsic layout recipes. Only .en-query-region opts into size containment. */
 export const layoutStyles = /*#__PURE__*/ (() => sizedStyles(css`
   ${stackRules}
   .en-cluster { display: flex; align-items: center; flex-wrap: wrap; gap: ${o('--en-cluster-gap', t('--en-space-actions'))}; min-inline-size: 0; }
   .en-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, ${o('--en-grid-item-min', t('--en-layout-form-max'))}), 1fr)); gap: ${o('--en-grid-gap', t('--en-space-4'))}; min-inline-size: 0; }
-  .en-cluster > slot, .en-grid > slot { display: contents; }
-  .en-cluster > *, .en-grid > * { min-inline-size: 0; }
+  .en-stack > slot, .en-cluster > slot, .en-grid > slot { display: contents; }
+  .en-stack > *, .en-cluster > *, .en-grid > * { min-inline-size: 0; }
   .en-scroll-region { min-inline-size: 0; min-block-size: 0; overflow: auto; scrollbar-gutter: stable; }
   .en-query-region { container-type: inline-size; container-name: en-layout; }
   .en-split-view {
