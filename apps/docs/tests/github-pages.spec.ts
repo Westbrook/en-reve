@@ -7,6 +7,7 @@ const origin='https://westbrook.github.io';
 const prefix='/en-reve/';
 const types:Record<string,string>={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.md':'text/plain'};
 test.skip(!root,'Requires a separately built EN_GITHUB_PAGES_BUILD.');
+test.use({ serviceWorkers: 'block' });
 test.beforeEach(async({context,page},info)=>{
  const failures:string[]=[];
  page.on('pageerror',error=>failures.push(error.message));
