@@ -8,6 +8,7 @@ import { deploymentBase, deploymentPaths, deploymentDocument, deploymentURL } fr
 import { injectStickerSheet, injectWorkflows, injectThemeReview, injectShowcase, injectConversation, injectAPIReference, injectAPIExample, injectReviewBuild } from './document.mjs';
 import { createDocumentStylesInliner } from './document-styles.mjs';
 import { createDSDStylesExternalizer } from './dsd-styles.mjs';
+import { writeServiceWorker } from './service-worker.mjs';
 import { createDocumentMinifier } from '../../../tooling/minify/document.mjs';
 import { minifyLitTemplates } from '../../../tooling/minify/literals.mjs';
 import { prepareDocs } from './prepare-docs.mjs';
@@ -157,6 +158,9 @@ if (base !== '/') {
   for (const artifact of [...index.artifacts, ...index.skills]) artifact.href = deploymentURL(artifact.href, base);
   await writeFile(path, JSON.stringify(index, null, 2) + '\n');
 }
+
+const sw = await writeServiceWorker({ outputRoot });
+console.log(`Generated offline service worker sw.js (${sw.cacheName}, ${sw.precacheCount} precached entries).`);
 
 // The manifest binds local review files to the actual pages and executable assets.
 // It excludes itself to avoid a circular hash; package version strings are not identity.

@@ -4,6 +4,7 @@ if (!customElements.get('en-virtual-collection-demo')) customElements.define('en
 import { registerAll } from '@en-reve/elements/catalog.js';
 import { StickerApp } from './app.js';
 import { attachThemePreview } from './theme-review/preview.js';
+import { registerDocsServiceWorker } from './register-sw.js';
 
 registerAll();
 customElements.define('en-sticker-app', StickerApp);
@@ -14,3 +15,4 @@ if (app) {
   app.progressReportEnabled = new URLSearchParams(location.search).has('progress-report');
   attachThemePreview(app);
 }
+registerDocsServiceWorker();
