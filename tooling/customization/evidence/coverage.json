@@ -600,7 +600,7 @@
     "packages/styles/src/recipes.ts": "012c4dc23dcdc8824b90648c68438d1173fa57511ccbb4a95fbcb7cbd3c51e84",
     "packages/styles/src/rich-text-editor.ts": "e5694bb11b7fa4392a71e7d9cf54ab2cc9a96730c64b7bc6d0638ecca07afd3c",
     "packages/styles/src/selection.ts": "74e6b437c3eee26e07fe5d51d56b252424795d5a63170e20bb65e24bf56fb094",
-    "packages/styles/src/surfaces.ts": "c6a1131b536924fb43e96f64305de2a0eb2690ab6d4f56ec6cd173a387b62052",
+    "packages/styles/src/surfaces.ts": "1842bc1e401de179d2be88ff32bdddec87a359c0502e27651c5ea4ba6175f0e3",
     "packages/styles/src/table.ts": "3c27f720c2bd00cb8b6bb1f4bbf54e3df1b6159a392aedb8db606f5b57c0494f",
     "packages/styles/src/toast.ts": "b49bee460c454bc2a5e2d03f7bacc1d20f50bba290d68d260f474544f373a117",
     "packages/styles/src/token-editor.ts": "8ee080fc7fb825f69aa1e9422a67470ecdc9093134dbdb81e98e9192f64d2775",
@@ -6530,7 +6530,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/surfaces.ts",
-          "line": 55,
+          "line": 57,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6538,7 +6538,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/surfaces.ts",
-          "line": 57,
+          "line": 59,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -14186,7 +14186,7 @@
         {
           "cssName": "--en-cluster-gap",
           "file": "packages/styles/src/surfaces.ts",
-          "line": 34,
+          "line": 36,
           "form": "override",
           "expression": "o('--en-cluster-gap', t('--en-space-actions'))",
           "fallback": "t('--en-space-actions')"
@@ -16026,7 +16026,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/surfaces.ts",
-          "line": 55,
+          "line": 57,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -40185,7 +40185,7 @@
         {
           "cssName": "--en-grid-gap",
           "file": "packages/styles/src/surfaces.ts",
-          "line": 35,
+          "line": 37,
           "form": "override",
           "expression": "o('--en-grid-gap', t('--en-space-4'))",
           "fallback": "t('--en-space-4')"
@@ -40264,7 +40264,7 @@
         {
           "cssName": "--en-grid-item-min",
           "file": "packages/styles/src/surfaces.ts",
-          "line": 35,
+          "line": 37,
           "form": "override",
           "expression": "o('--en-grid-item-min', t('--en-layout-form-max'))",
           "fallback": "t('--en-layout-form-max')"
@@ -47357,7 +47357,7 @@
         {
           "cssName": "--en-layout-form-max",
           "file": "packages/styles/src/surfaces.ts",
-          "line": 35,
+          "line": 37,
           "form": "token",
           "expression": "t('--en-layout-form-max')",
           "fallback": "defaultCSSValue(\"--en-layout-form-max\")"
@@ -76488,7 +76488,7 @@
         {
           "cssName": "--en-size-splitter",
           "file": "packages/styles/src/surfaces.ts",
-          "line": 41,
+          "line": 43,
           "form": "token",
           "expression": "t('--en-size-splitter')",
           "fallback": "defaultCSSValue(\"--en-size-splitter\")"
@@ -76496,7 +76496,7 @@
         {
           "cssName": "--en-size-splitter",
           "file": "packages/styles/src/surfaces.ts",
-          "line": 49,
+          "line": 51,
           "form": "token",
           "expression": "t('--en-size-splitter')",
           "fallback": "defaultCSSValue(\"--en-size-splitter\")"
@@ -78372,7 +78372,7 @@
         {
           "cssName": "--en-size-target-min",
           "file": "packages/styles/src/surfaces.ts",
-          "line": 41,
+          "line": 43,
           "form": "token",
           "expression": "t('--en-size-target-min')",
           "fallback": "defaultCSSValue(\"--en-size-target-min\")"
@@ -78380,7 +78380,7 @@
         {
           "cssName": "--en-size-target-min",
           "file": "packages/styles/src/surfaces.ts",
-          "line": 49,
+          "line": 51,
           "form": "token",
           "expression": "t('--en-size-target-min')",
           "fallback": "defaultCSSValue(\"--en-size-target-min\")"
@@ -86740,7 +86740,7 @@
         {
           "cssName": "--en-space-4",
           "file": "packages/styles/src/surfaces.ts",
-          "line": 35,
+          "line": 37,
           "form": "token",
           "expression": "t('--en-space-4')",
           "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -87415,7 +87415,7 @@
         {
           "cssName": "--en-space-actions",
           "file": "packages/styles/src/surfaces.ts",
-          "line": 34,
+          "line": 36,
           "form": "token",
           "expression": "t('--en-space-actions')",
           "fallback": "defaultCSSValue(\"--en-space-actions\")"
@@ -91855,7 +91855,7 @@
         {
           "cssName": "--en-split-ratio",
           "file": "packages/styles/src/surfaces.ts",
-          "line": 44,
+          "line": 46,
           "form": "var",
           "expression": "var(--en-split-ratio, 0.5)",
           "fallback": "0.5"
@@ -91863,7 +91863,7 @@
         {
           "cssName": "--en-split-ratio",
           "file": "packages/styles/src/surfaces.ts",
-          "line": 48,
+          "line": 50,
           "form": "var",
           "expression": "var(--en-split-ratio, 0.5)",
           "fallback": "0.5"
