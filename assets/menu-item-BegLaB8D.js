@@ -1,0 +1,1 @@
+import{t as e}from"./menu-item-Cjld2_k0.js";e();

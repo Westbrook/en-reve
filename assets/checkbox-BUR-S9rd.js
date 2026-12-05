@@ -1,0 +1,1 @@
+import{n as e,t}from"./checkbox-C21KaJ6r.js";e();export{t as checkboxDefinition};

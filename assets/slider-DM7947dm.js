@@ -1,1 +1,0 @@
-import{t as e}from"./slider-mM1INRZ4.js";e();

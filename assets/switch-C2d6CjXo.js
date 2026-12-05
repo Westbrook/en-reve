@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{n as t,t as n}from"./choice-base-BKBrHzZ1.js";var r;function i(){return(i=e((()=>{t(),r=class extends n{get kind(){return`switch`}}})))()}var a;function o(){return(o=e((()=>{i(),a={tagName:`en-switch`,elementClass:r}})))()}export{a as n,o as t};
+//# sourceMappingURL=switch-C2d6CjXo.js.map

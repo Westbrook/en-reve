@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{a as t,o as n}from"./registration-DO-xSYBj.js";import{n as r,t as i}from"./date-input-t1XS5SPu.js";function a(){return(a=e((()=>{t(),r(),n(customElements,i)})))()}a();
+//# sourceMappingURL=date-input-DPO1asu7.js.map

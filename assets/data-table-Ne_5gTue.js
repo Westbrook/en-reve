@@ -1,0 +1,1 @@
+import{t as e}from"./data-table-BvIW_3T0.js";e();
