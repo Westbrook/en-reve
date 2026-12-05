@@ -26,22 +26,25 @@ export function createCandidateFileIntake<Context, Result>(options: CandidateFil
 		if (event.dataTransfer) event.dataTransfer.dropEffect = enabled() ? 'copy' : 'none';
 	};
 
-	const open = async (files: readonly File[]): Promise<void> => {
+	const open = async (files: readonly File[]): Promise<boolean> => {
 		const revision = ++generation;
 		const context = options.context();
-		if (context === undefined) return;
+		if (context === undefined) return false;
 		const current = (): boolean => revision === generation && options.isCurrent(context);
 		try {
 			if (files.length !== 1) throw new Error('Choose or drop exactly one theme review JSON file.');
 			const file = files[0]!;
 			if (file.size > MAX_CANDIDATE_FILE_BYTES) throw new Error('Choose a theme review JSON file of 8 MB or smaller.');
 			const text = await file.text();
-			if (!current()) return;
+			if (!current()) return false;
 			const result = options.parse(text, context);
-			if (current()) options.accept(result);
+			if (!current()) return false;
+			options.accept(result);
+			return true;
 		} catch (error) {
 			// A late rejection is just as stale as a late successful read.
 			if (current()) options.reject(error);
+			return false;
 		}
 	};
 

@@ -10,6 +10,7 @@ import { appearanceItems, isAppearance, type Appearance } from '../appearance.js
 import { previewPairCSS, resolvePreviewPair } from '../preview-theme.js';
 import { attachDocumentTheme, type DocumentTheme } from '../theme-review/document-theme.js';
 import { createCandidateFileIntake } from '../theme-review/candidate-file-intake.js';
+import { openFileWithPicker, saveTextWithPicker, supportsFileSystemAccess, type FileSystemFileHandleLike } from '../theme-review/file-system-access.js';
 import { exportReviewBundle, loadReviewBuild, reopenReviewBundle, type ReviewBuild } from '../theme-review/bundle.js';
 import { createReviewWorkspace, type ReviewWorkspace } from '../theme-review/workspace.js';
 import { createShowcaseState, people, type CardId, type ShowcaseState } from './model.js';
@@ -39,6 +40,9 @@ export class ShowcaseApp extends LitElement {
 	private themeError = '';
 	private generation = 0;
 	private lifecycle?: AbortController;
+	private fsAvailable = false;
+	private fileHandle?: FileSystemFileHandleLike;
+	private fsBusy = false;
 	readonly resets = new Map<CardId, number>();
 	private intake = createCandidateFileIntake({
 		context: () => this.build,
@@ -46,6 +50,7 @@ export class ShowcaseApp extends LitElement {
 		parse: (contents, build) => reopenReviewBundle(contents, build),
 		accept: opened => {
 			this.generation++;
+			this.fileHandle = undefined;
 			this.workspace = createReviewWorkspace(opened.draft, opened.pair);
 			this.selectedTheme = 'imported'; this.themeTitle = opened.title; this.rationale = opened.rationale;
 			this.themeError = ''; this.themeStatus = `Applied ${opened.title}. Demo edits are preserved.`;
@@ -68,10 +73,11 @@ export class ShowcaseApp extends LitElement {
 	protected firstUpdated() { this.connect(); }
 	protected updated() { this.documentTheme?.refresh(); }
 	disconnectedCallback() {
-		this.generation++; this.lifecycle?.abort(); this.intake.invalidate(); this.intake.clearDrag();
+		this.generation++; this.fileHandle = undefined; this.fsBusy = false; this.lifecycle?.abort(); this.intake.invalidate(); this.intake.clearDrag();
 		this.documentTheme?.disconnect(); this.documentTheme = undefined; super.disconnectedCallback();
 	}
 	private connect() {
+		this.fsAvailable = supportsFileSystemAccess(this.ownerDocument.defaultView);
 		this.documentTheme ??= attachDocumentTheme({ root: this });
 		this.lifecycle?.abort(); const lifecycle = this.lifecycle = new AbortController();
 		this.flagged = new URLSearchParams(location.search).has('progress-report');
@@ -91,7 +97,7 @@ export class ShowcaseApp extends LitElement {
 	}
 	private paint() { this.documentTheme?.apply(this.workspace?.presentation ?? this.baseline, { appearance: this.appearance, direction: this.direction }); }
 	private async chooseTheme(id: string) {
-		this.intake.invalidate(); const generation = ++this.generation;
+		this.intake.invalidate(); this.fileHandle = undefined; const generation = ++this.generation;
 		if (id === 'default') {
 			this.workspace = undefined; this.selectedTheme = id; this.themeTitle = 'en-reve'; this.rationale = '';
 			this.themeError = ''; this.themeStatus = 'Default theme restored. Demo edits are preserved.'; this.paint(); this.touch(); return;
@@ -119,17 +125,54 @@ export class ShowcaseApp extends LitElement {
         this.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 10_000);
         this.themeStatus = `CSS prepared. Apply data-en-theme="${theme.name}" and data-en-appearance="auto", "light" or "dark" to its boundary. Fonts are separate assets.`; this.touch();
     }
+    private serializeTheme() {
+		const workspace = this.workspace ?? createReviewWorkspace(undefined, { name: 'en-reve', light: createReviewDraft({ mode: 'light' }), dark: createReviewDraft({ mode: 'dark' }) });
+		const json = exportReviewBundle(workspace.draft, this.build!, { title: this.themeTitle, rationale: this.rationale || 'Default en-reve theme, exported from the showcase.' }, {}, { pair: workspace.pair });
+		const suggestedName = `${this.selectedTheme === 'imported' ? 'showcase-theme' : this.selectedTheme}.json`;
+		return { json, suggestedName };
+	}
     private downloadTheme() {
 		if (!this.build) return;
 		try {
-			const workspace = this.workspace ?? createReviewWorkspace(undefined, { name: 'en-reve', light: createReviewDraft({ mode: 'light' }), dark: createReviewDraft({ mode: 'dark' }) });
-			const json = exportReviewBundle(workspace.draft, this.build, { title: this.themeTitle, rationale: this.rationale || 'Default en-reve theme, exported from the showcase.' }, {}, { pair: workspace.pair });
+			const { json, suggestedName } = this.serializeTheme();
 			const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
 			const link = this.ownerDocument.createElement('a'); link.href = url;
-			link.download = `${this.selectedTheme === 'imported' ? 'showcase-theme' : this.selectedTheme}.json`;
+			link.download = suggestedName;
 			this.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 10_000);
 			this.themeStatus = 'Theme JSON prepared. Drop it here or reopen it in Theme Review.'; this.touch();
 		} catch (error) { this.themeError = error instanceof Error ? error.message : 'Download failed.'; this.touch(); }
+	}
+	private async openThemeFileSystem() {
+		if (!this.build || this.fsBusy) return;
+		this.fsBusy = true; this.themeError = ''; this.touch();
+		try {
+			const opened = await openFileWithPicker(this.ownerDocument.defaultView);
+			if (!opened || !this.isConnected) return;
+			const accepted = await this.intake.open([opened.file]);
+			if (accepted && this.isConnected) {
+				this.fileHandle = opened.handle;
+				this.themeStatus = `Opened ${opened.handle.name}. Save JSON writes back to this file.`;
+			}
+		} catch (error) {
+			if (this.isConnected) { this.themeError = error instanceof Error ? error.message : 'File could not be opened.'; }
+		} finally {
+			if (this.isConnected) { this.fsBusy = false; this.touch(); }
+		}
+	}
+	private async saveThemeFileSystem() {
+		if (!this.build || this.fsBusy) return;
+		this.fsBusy = true; this.themeError = ''; this.touch();
+		try {
+			const { json, suggestedName } = this.serializeTheme();
+			const saved = await saveTextWithPicker(this.ownerDocument.defaultView, { text: json, suggestedName, handle: this.fileHandle });
+			if (!saved || !this.isConnected) return;
+			this.fileHandle = saved.handle;
+			this.themeStatus = saved.inPlace ? `Saved ${saved.name} in place.` : `Saved ${saved.name}. Future saves write directly to this file.`;
+		} catch (error) {
+			if (this.isConnected) { this.themeError = error instanceof Error ? error.message : 'Save failed.'; }
+		} finally {
+			if (this.isConnected) { this.fsBusy = false; this.touch(); }
+		}
 	}
 	field(id: string) { return this.querySelector<Field>(`#${id}`)!; }
 	value(id: string) { return this.field(id).value; }
@@ -215,6 +258,7 @@ export class ShowcaseApp extends LitElement {
 							<input id="showcase-theme-file" type="file" accept=".json,application/json" aria-label="Choose theme JSON" hidden ?disabled=${!this.build} @change=${this.intake.change}>
 							<en-button variant="secondary" ?disabled=${!this.build} @click=${() => this.downloadTheme()}>Download JSON</en-button>
 							<en-button variant="secondary" ?disabled=${!this.build || !this.workspace} @click=${() => this.downloadCSS()}>Download CSS</en-button>
+							${this.fsAvailable ? html`<en-button variant="secondary" ?disabled=${!this.build || this.fsBusy} @click=${() => void this.openThemeFileSystem()}>Open file</en-button><en-button variant="secondary" ?disabled=${!this.build || this.fsBusy} @click=${() => void this.saveThemeFileSystem()}>${this.fileHandle ? `Save ${this.fileHandle.name}` : 'Save JSON'}</en-button>` : nothing}
                             <en-button variant="ghost" @click=${() => { void this.chooseTheme('default'); }}>Reset theme</en-button>
 						</div>
 						<p class="showcase-theme-status" role="status" aria-atomic="true">${this.themeStatus}${singleMode ? ' This file contains one fixed appearance.' : ''}</p>
