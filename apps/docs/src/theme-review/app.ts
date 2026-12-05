@@ -16,6 +16,7 @@ import {impactTemplate} from './impact-view.js';
 import { managedTokenEditorTemplate } from './editor.js';
 import { createReviewWorkspace, type PreviewAppearance, type PreviewPreference, type ReviewWorkspace } from './workspace.js';
 import { createCandidateFileIntake } from './candidate-file-intake.js';
+import { openFileWithPicker, saveTextWithPicker, supportsFileSystemAccess, type FileSystemFileHandleLike } from './file-system-access.js';
 import { attachDocumentTheme, type DocumentTheme } from './document-theme.js';
 import { exportReviewBundle, loadReviewBuild, reopenReviewBundle, reviewPages } from './bundle.js';
 import type { PreviewReceipt, ReviewBuild } from './bundle.js';
@@ -89,6 +90,9 @@ export class ThemeReviewApp extends LitElement {
 	private importedRedo?: SavedDraft;
 	private lifecycle?: AbortController;
 	private flagged = false;
+	private fsAvailable = false;
+	private fileHandle?: FileSystemFileHandleLike;
+	private fsBusy = false;
  private visualEvidence?:VisualEvidence;
  private visualReference?:ReturnType<typeof evidenceReference>;
  private visualURLs=new Map<string,string>();
@@ -178,13 +182,14 @@ export class ThemeReviewApp extends LitElement {
 		return this;
 	}
 	connectedCallback() { super.connectedCallback(); if (this.hasUpdated) this.connect(); }
-	disconnectedCallback() { this.assessmentGeneration++;this.assessmentBusy=false;this.visualGeneration++;this.visualBusy=false;this.releaseVisualURLs(); this.documentTheme?.disconnect(); this.documentTheme = undefined; this.intake.invalidate(); this.intake.clearDrag(); this.lifecycle?.abort(); this.pendingRequests.clear(); this.listeningDocuments.clear(); this.candidatePreview = undefined; super.disconnectedCallback(); }
+	disconnectedCallback() { this.fileHandle = undefined; this.fsBusy = false; this.assessmentGeneration++;this.assessmentBusy=false;this.visualGeneration++;this.visualBusy=false;this.releaseVisualURLs(); this.documentTheme?.disconnect(); this.documentTheme = undefined; this.intake.invalidate(); this.intake.clearDrag(); this.lifecycle?.abort(); this.pendingRequests.clear(); this.listeningDocuments.clear(); this.candidatePreview = undefined; super.disconnectedCallback(); }
 	protected firstUpdated() { this.connect(); }
 	protected updated() {
 		if (this.pageAppearance === 'candidate') this.documentTheme?.apply(this.workspace.presentation, {direction:this.direction,appearance:this.workspace.previewAppearance});
 		else this.documentTheme?.reset();
 	}
 	private connect() {
+		this.fsAvailable = supportsFileSystemAccess(this.ownerDocument.defaultView);
         if(this.visualEvidence)for(const artifact of this.visualEvidence.report.artifacts){const bytes=this.visualEvidence.files.get(artifact.path);if(artifact.mediaType==='image/png'&&bytes&&!this.visualURLs.has(artifact.path))this.visualURLs.set(artifact.path,URL.createObjectURL(new Blob([bytes],{type:'image/png'})));}
 		this.documentTheme ??= attachDocumentTheme({root:this});
 		this.lifecycle?.abort();
@@ -243,21 +248,73 @@ export class ThemeReviewApp extends LitElement {
 	}
 	private selectToken(id:string) { this.relatedPinJump = undefined; this.selected = id; this.editorError = ''; this.touch(); }
 	private href(path:string) { return path + (this.flagged ? (path.includes('?') ? '&' : '?')+'progress-report' : ''); }
+	private serializeCandidate() {
+		const titleField = this.querySelector('en-text-field[name="candidate-title"]') as HTMLElement & {value:string;reportValidity():boolean};
+		if (!titleField.reportValidity()) { this.error = 'Add a title before exporting.'; this.touch(); return undefined; }
+		const json = exportReviewBundle(this.draft,this.build!,{title:this.candidateTitle,rationale:this.rationale},this.receipts,{pair:this.workspace.pair,impact:this.impactSelection(),visualEvidence:this.visualReference});
+		const candidate = this.preparedCandidate();
+		const suggestedName = this.workspace.pair ? `theme-pair-${this.workspace.identity.slice(7,31)}.json` : `${candidate.id}.json`;
+		return { json, suggestedName };
+	}
 	private async exportCandidate() {
 		if (!this.build) return;
-		const titleField = this.querySelector('en-text-field[name="candidate-title"]') as HTMLElement & {value:string;reportValidity():boolean};
-		if (!titleField.reportValidity()) { this.error = 'Add a title before exporting.'; this.touch(); return; }
 		try {
-			const json = exportReviewBundle(this.draft,this.build,{title:this.candidateTitle,rationale:this.rationale},this.receipts,{pair:this.workspace.pair,impact:this.impactSelection(),visualEvidence:this.visualReference});
-			const candidate = this.preparedCandidate();
-			const url = URL.createObjectURL(new Blob([json],{type:'application/json'}));
-			const link = this.ownerDocument.createElement('a'); link.href = url; link.download = this.workspace.pair ? `theme-pair-${this.workspace.identity.slice(7,31)}.json` : `${candidate.id}.json`;
+			const serialized = this.serializeCandidate();
+			if (!serialized) return;
+			const url = URL.createObjectURL(new Blob([serialized.json],{type:'application/json'}));
+			const link = this.ownerDocument.createElement('a'); link.href = url; link.download = serialized.suggestedName;
 			this.append(link); link.click(); link.remove(); setTimeout(()=>URL.revokeObjectURL(url),10_000);
 			this.error = ''; this.message = 'Candidate prepared and download requested. Keep the JSON file to reopen this exact draft.'; this.touch();
 		} catch(error) { this.error = error instanceof Error ? error.message : 'Export failed. Your draft is unchanged.'; this.touch(); }
 	}
+	private async openCandidateFromFileSystem() {
+		if (!this.build || this.fsBusy) return;
+		this.fsBusy = true; this.error = ''; this.touch();
+		try {
+			const opened = await openFileWithPicker(this.ownerDocument.defaultView);
+			if (!opened || !this.isConnected) return;
+			const accepted = await this.intake.open([opened.file]);
+			if (accepted && this.isConnected) {
+				this.fileHandle = opened.handle;
+				this.message = `Candidate reopened from ${opened.handle.name}. Save writes directly back to this file; Undo returns to your previous draft.`;
+			}
+		} catch(error) {
+			if (this.isConnected) {
+				this.error = error instanceof Error ? error.message : 'This candidate could not be opened.';
+				this.message = 'Open failed. Your current draft is unchanged.';
+			}
+		} finally {
+			if (this.isConnected) { this.fsBusy = false; this.touch(); }
+		}
+	}
+	private async saveCandidateToFileSystem(saveAs = false) {
+		if (!this.build || this.fsBusy) return;
+		this.fsBusy = true; this.error = ''; this.touch();
+		try {
+			const serialized = this.serializeCandidate();
+			if (!serialized) return;
+			const saved = await saveTextWithPicker(this.ownerDocument.defaultView, {
+				text: serialized.json,
+				suggestedName: serialized.suggestedName,
+				handle: saveAs ? undefined : this.fileHandle,
+			});
+			if (!saved || !this.isConnected) return;
+			this.fileHandle = saved.handle;
+			this.error = '';
+			this.message = saved.inPlace
+				? `Saved ${saved.name} in place.`
+				: `Saved ${saved.name}. Future saves write directly to this file.`;
+		} catch(error) {
+			if (this.isConnected) {
+				this.error = error instanceof Error ? error.message : 'Save failed. Your draft is unchanged.';
+			}
+		} finally {
+			if (this.isConnected) { this.fsBusy = false; this.touch(); }
+		}
+	}
 	private acceptReopened(opened: ReturnType<typeof reopenReviewBundle>) {
 		const workspace = createReviewWorkspace(opened.draft, opened.pair);
+		this.fileHandle = undefined;
 		this.importedPrevious = this.saveDraft(); this.importedRedo = undefined; this.workspace = workspace; this.importedBoundary = this.workspace.identity;
 		this.visualReference=opened.visualEvidence;this.candidateTitle = opened.title; this.rationale = opened.rationale; this.metadataGeneration += 1;
 		this.editorResetRevision++;
@@ -456,6 +513,7 @@ export class ThemeReviewApp extends LitElement {
 					<en-button variant="ghost" ?disabled=${!this.workspace.canRedo && !this.importedRedo} @click=${()=>this.redo()}>Redo</en-button>
 					<en-button variant="ghost" @click=${()=>this.change(()=>this.workspace.reset(),this.workspace.pair ? 'Both appearances reset to their base rules and initial shared density.' : 'Draft reset to its original base.',{resetInputs:true})}>${this.workspace.pair ? 'Reset both appearances' : 'Reset draft'}</en-button>
 					<en-button ?disabled=${!this.build} @click=${()=>this.exportCandidate()}>Export candidate</en-button>
+					${this.fsAvailable ? html`<en-button variant="secondary" ?disabled=${!this.build || this.fsBusy} @click=${()=>void this.openCandidateFromFileSystem()}>Open file</en-button><en-button variant="secondary" ?disabled=${!this.build || this.fsBusy} @click=${()=>void this.saveCandidateToFileSystem(false)}>${this.fileHandle ? `Save ${this.fileHandle.name}` : 'Save to file'}</en-button>${this.fileHandle ? html`<en-button variant="ghost" ?disabled=${!this.build || this.fsBusy} @click=${()=>void this.saveCandidateToFileSystem(true)}>Save as…</en-button>` : nothing}` : nothing}
 					<div class="review-file-drop" role="group" aria-label="Reopen a candidate" aria-describedby="review-file-help"
 						aria-disabled=${String(!this.build)} ?data-drag-active=${this.candidateDragActive}
 						@dragenter=${this.intake.dragenter} @dragover=${this.intake.dragover} @dragleave=${this.intake.dragleave}
