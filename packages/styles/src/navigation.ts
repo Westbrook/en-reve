@@ -91,7 +91,7 @@ export const navigationStyles = /*#__PURE__*/ (() => sizedStyles(css`
     transform: translateY(calc(-100% - 2 * ${t('--en-space-3')}));
     transition: none;
   }
-  .en-skip-link:focus { transform: none; }
+  .en-skip-link:focus-visible { transform: none; }
   ${pressStyles(css`:is(.en-navigation-link, summary)`, css`:is(.en-navigation-link, summary):not([aria-disabled='true']):not([data-press='none']):active`, pressRecipes.navigation)}
   ${pressStyles(css`::slotted(a[href])`, css`::slotted(a[href]:not([aria-disabled='true']):not([data-press='none']):active)`, pressRecipes.navigation)}
   ${focusStylesFor(css`:where(.en-navigation-link, .en-skip-link)`)}

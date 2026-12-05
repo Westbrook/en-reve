@@ -31,7 +31,7 @@ export const formNavigationStyles = css`
   .en-validation-summary__list li + li { margin-block-start: ${t('--en-space-2')}; }
   .en-validation-summary ::slotted(a), .en-validation-summary a { color: inherit; text-underline-offset: .15em; }
   @media (hover: hover) { .en-validation-summary ::slotted(a:hover), .en-validation-summary a:hover { text-decoration-thickness: 2px; } }
-  ${focusVisibleStylesFor(css`.en-validation-summary:focus, .en-validation-summary a:focus-visible, .en-validation-summary ::slotted(a:focus-visible)`)}
+  ${focusVisibleStylesFor(css`.en-validation-summary:focus-visible, .en-validation-summary a:focus-visible, .en-validation-summary ::slotted(a:focus-visible)`)}
   @media (forced-colors: active) {
     .en-validation-summary, .en-progress-step[data-status='error'] { border-color: CanvasText; }
     .en-progress-step[aria-current='step'] { border-color: Highlight; }

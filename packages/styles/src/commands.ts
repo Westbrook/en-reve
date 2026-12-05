@@ -108,16 +108,16 @@ export const menuStyles = sizedStyles(css`
   .en-menu[data-replaced] > slot::slotted(en-menu) { pointer-events: auto; }
   .en-menu[data-replacement] { inline-size: var(--_en-menu-replacement-width); min-inline-size: 0; pointer-events: auto; }
   ${rowGeometry(css`.en-menu-back`)}
-  ${commandPaint(css`.en-menu-back`, css`.en-menu-back:focus`)}
+  ${commandPaint(css`.en-menu-back`, css`.en-menu-back:focus-visible`)}
   .en-menu-back { appearance: none; text-align: start; }
   .en-menu-back-icon { inline-size: 1em; block-size: 1em; flex: 0 0 auto; transform: rotate(90deg); }
   :host(:dir(rtl)) .en-menu-back-icon { transform: rotate(-90deg); }
-  ${commandFocus(css`.en-menu-back:focus`,css`.en-menu-back`)}
+  ${commandFocus(css`.en-menu-back:focus-visible`,css`.en-menu-back`)}
   .en-menu[popover]:not(:popover-open), .en-menu[hidden] { display: none; }
-  ${focusVisibleStylesFor(css`.en-menu:focus`,{family:'overlay',inset:true,restSelector:css`.en-menu`,baseShadow:o('--en-option-list-shadow',t('--en-shadow-overlay')),baseTransitions:surfaceTransitions})}
+  ${focusVisibleStylesFor(css`.en-menu:focus-visible`,{family:'overlay',inset:true,restSelector:css`.en-menu`,baseShadow:o('--en-option-list-shadow',t('--en-shadow-overlay')),baseTransitions:surfaceTransitions})}
   @media (forced-colors: active) {
     .en-menu { color: CanvasText; background: Canvas; border-color: CanvasText; box-shadow: none; }
-    .en-menu:focus { outline-color: Highlight; }
+    .en-menu:focus-visible { outline-color: Highlight; }
   }
 `);
 
@@ -125,7 +125,7 @@ export const menuStyles = sizedStyles(css`
 export const menuItemStyles = sizedStyles(css`
   :host(:focus-within) { position: relative; z-index: 1; }
   ${rowGeometry(css`.en-menu-item`)}
-  ${commandPaint(css`.en-menu-item`, css`.en-menu-item:not([aria-disabled='true']):focus`)}
+  ${commandPaint(css`.en-menu-item`, css`.en-menu-item:not([aria-disabled='true']):focus-visible`)}
   .en-menu-item { appearance: none; }
   .en-menu-item-check, .en-menu-item-submenu { display: inline-flex; flex: 0 0 auto; inline-size: 1em; block-size: 1em; }
   .en-menu-item-check svg, .en-menu-item-submenu svg { inline-size: 100%; block-size: 100%; }
@@ -140,9 +140,9 @@ export const menuItemStyles = sizedStyles(css`
     .en-menu-item { color: CanvasText; background: Canvas; }
     .en-menu-item[aria-disabled='true'] { color: GrayText; }
   }
-  ${commandFocus(css`.en-menu-item:focus`,css`.en-menu-item`)}
+  ${commandFocus(css`.en-menu-item:focus-visible`,css`.en-menu-item`)}
   @media (forced-colors: active) {
-    .en-menu-item[aria-disabled='true']:focus { color: GrayText; background: Canvas; outline-color: CanvasText; }
+    .en-menu-item[aria-disabled='true']:focus-visible { color: GrayText; background: Canvas; outline-color: CanvasText; }
   }
 `);
 

@@ -235,7 +235,7 @@ export const controlPresentations = {
           + authorPaint(part(ctx, 'options', 'border-width: 0;') + part(ctx, 'option', 'border-width: 0;')
             + part(ctx, 'options', declarations({background: ctx.role('background'), 'box-shadow': ctx.role('shadow')}))
             + part(ctx, 'option', declarations({background: 'transparent', color: ctx.role('color')}))
-            + part(ctx, 'option-enabled', 'background: transparent;', ':hover')
+            + `@media (hover: hover) { ${part(ctx, 'option-enabled', 'background: transparent;', ':hover')} }`
             + part(ctx, 'option-enabled', 'background: transparent;', ':active')
             + part(ctx, 'option-selected', declarations({background: ctx.role('selected-background'), color: ctx.role('color'), 'box-shadow': ctx.role('selected-shadow'), 'font-weight': ctx.role('weight')}))
             + part(ctx, 'option-disabled', declarations({opacity: ctx.role('disabled-opacity')})));

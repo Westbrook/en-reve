@@ -2,7 +2,7 @@ en-api-reference-app { display:block; }
 en-api-reference-app main { max-inline-size:90rem; margin-inline:auto; padding:clamp(var(--en-space-4),3vw,var(--en-space-12)); }
 en-api-reference-app :is(main, .api-component, .api-section, .api-chooser > *) { min-inline-size:0; }
 en-api-reference-app .api-skip { position:fixed; inset-block-start:var(--en-space-2); inset-inline-start:var(--en-space-2); transform:translateY(-200%); z-index:100; padding:var(--en-space-3) var(--en-space-4); background:var(--en-color-surface); color:var(--en-color-text); border:var(--en-border-width) solid currentColor; }
-en-api-reference-app .api-skip:focus { transform:none; }
+en-api-reference-app .api-skip:focus-visible { transform:none; }
 en-api-reference-app .page-heading { display:flex; flex-wrap:wrap; gap:var(--en-space-4); justify-content:space-between; align-items:start; margin-block-end:var(--en-space-8); }
 en-api-reference-app .lede { max-inline-size:65ch; }
 en-api-reference-app .api-chooser { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--en-space-4); max-inline-size:60rem; }

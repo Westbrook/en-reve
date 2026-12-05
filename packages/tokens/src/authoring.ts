@@ -158,7 +158,7 @@ export function createThemeCompanion(theme: ResolvedTheme, recipe: ThemeCompanio
     if (rule.presentation === 'dotted-underline') {
       const links = [selectors[0] + '::part(control)', selectors[1] + '.en-link'];
       return base + '\n' + style(links, 'color: var(--en-color-link); text-decoration: underline dotted; text-decoration-color: color-mix(in oklab, currentColor 70%, transparent); text-underline-offset: .1em;')
-        + '\n' + style(links.map(s => s + ':hover'), 'text-decoration-style: solid; text-decoration-color: currentColor;');
+        + '\n@media (hover: hover) { ' + style(links.map(s => s + ':hover'), 'text-decoration-style: solid; text-decoration-color: currentColor;') + ' }';
     }
     if (rule.presentation === 'joined') return base + '\n' + [
       block('::part(options)', 'inline-size: fit-content; max-inline-size: 100%; flex-wrap: nowrap; gap: 0; padding: 0; border: 0; border-radius: 0; background: transparent; min-block-size: 0;'),
@@ -167,7 +167,7 @@ export function createThemeCompanion(theme: ResolvedTheme, recipe: ThemeCompanio
       block('::part(option-start)', 'border-start-start-radius: var(--en-radius-control); border-end-start-radius: var(--en-radius-control);'),
       block('::part(option-end)', 'border-start-end-radius: var(--en-radius-control); border-end-end-radius: var(--en-radius-control);'),
       block('::part(option-selected)', 'position: relative; z-index: 1; background: var(--en-color-selected); border-color: var(--en-color-action);'),
-      block('::part(option-enabled):hover', 'background: var(--en-color-selected);'),
+      `@media (hover: hover) { ${block('::part(option-enabled):hover', 'background: var(--en-color-selected);')} }`,
       block('::part(option-enabled):active', 'background: var(--en-color-accent-subtle);'),
       block('::part(option-disabled)', 'color: var(--en-color-text-muted); cursor: default;'),
       block('::part(option):focus-within', 'z-index: 2;'),

@@ -32,7 +32,7 @@ export const chatStyles = css`
 	[data-workflow='chat'] .chat-qa > summary { cursor: pointer; padding-block: var(--en-space-2); min-block-size: var(--en-size-target-min); }
 	[data-workflow='chat'] .chat-qa > :not(summary) { margin-block-start: var(--en-space-3); }
 	[data-workflow='chat'] .chat-qa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--en-layout-panel-preferred)), 1fr)); gap: var(--en-space-fields); }
-	[data-workflow='chat'] :where(.chat-transcript, .chat-turn, .chat-context-heading):focus { outline: var(--en-focus-width) solid var(--en-color-focus); outline-offset: var(--en-focus-offset); }
+	[data-workflow='chat'] :where(.chat-transcript, .chat-turn, .chat-context-heading):focus-visible { outline: var(--en-focus-width) solid var(--en-color-focus); outline-offset: var(--en-focus-offset); }
 	@media (forced-colors: active) {
 		[data-workflow='chat'] .chat-artwork { background: CanvasText; }
 		[data-workflow='chat'] .chat-problem { color: CanvasText; }

@@ -99,7 +99,7 @@ export const spectrumPresentations = {
             if (/\.en-number-group\b/.test(selector)) {
               return ctx.style([`${native}:not([data-invalid]):not([aria-invalid="true"]):not([aria-disabled="true"]):has(> .en-number-input:enabled:not([aria-disabled="true"]):not([aria-invalid="true"]):not(:user-invalid)):focus-within`], paint);
             }
-            return ctx.style([`${native}:enabled:not([aria-disabled="true"]):not([aria-invalid="true"]):not(:user-invalid):focus`], paint);
+            return ctx.style([`${native}:enabled:not([aria-disabled="true"]):not([aria-invalid="true"]):not(:user-invalid):focus-visible`], paint);
           }
           const host = `${selector}:not(:disabled):not([aria-disabled="true"])`;
           if (/\ben-number-field\b/.test(selector)) {
@@ -110,8 +110,8 @@ export const spectrumPresentations = {
           // A reported invalid native draft can precede host-visible feedback.
           // Keep that error paint without making this rule more specific than
           // the visible-invalid Part rule that follows.
-          const control = ctx.style([`${host}::part(control):enabled:where(:not(:user-invalid)):focus`], paint)
-            + '\n' + ctx.style([`${host}::part(control-invalid):enabled:focus`], invalidPaint);
+          const control = ctx.style([`${host}::part(control):enabled:where(:not(:user-invalid)):focus-visible`], paint)
+            + '\n' + ctx.style([`${host}::part(control-invalid):enabled:focus-visible`], invalidPaint);
           // The explicit Part follows visible feedback, never pristine constraint
           // validity. Adorned text fields own their border on the wrapper.
           return /\ben-text-field\b/.test(selector)
