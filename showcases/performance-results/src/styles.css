@@ -114,9 +114,11 @@ nav a {
   color: var(--en-color-text-muted);
   text-decoration: none;
 }
-nav a:hover {
-  color: var(--en-color-action-text);
-  background: var(--en-color-surface-subtle);
+@media (hover: hover) {
+  nav a:hover {
+    color: var(--en-color-action-text);
+    background: var(--en-color-surface-subtle);
+  }
 }
 nav a[aria-current="page"] {
   color: var(--en-color-text);
@@ -407,9 +409,11 @@ article h3 {
   font-size: 0.82rem;
   line-height: 1.5;
 }
-.chapter-card:hover {
-  border-color: var(--en-color-action);
-  background: var(--en-color-surface-subtle);
+@media (hover: hover) {
+  .chapter-card:hover {
+    border-color: var(--en-color-action);
+    background: var(--en-color-surface-subtle);
+  }
 }
 .chapter-card__meta {
   display: flex;
@@ -443,9 +447,11 @@ article h3 {
   text-decoration: none;
   color: var(--en-color-text);
 }
-.pager-link:hover {
-  border-color: var(--en-color-action);
-  background: var(--en-color-surface-subtle);
+@media (hover: hover) {
+  .pager-link:hover {
+    border-color: var(--en-color-action);
+    background: var(--en-color-surface-subtle);
+  }
 }
 .pager-link span {
   font-size: 0.72rem;

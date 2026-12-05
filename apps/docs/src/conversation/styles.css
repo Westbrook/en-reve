@@ -51,7 +51,7 @@
   .outline-time { font-size:.6875rem; color:var(--en-color-text-muted); margin-inline-start:auto; white-space:nowrap; }
   .response-actions { display:flex; align-items:center; gap:.25rem; margin-block:.625rem .25rem; }
   .conversation-icon-button { display:grid; place-items:center; background:transparent; border:1px solid transparent; border-radius:var(--en-radius-control); inline-size:2rem; block-size:2rem; padding:.5rem; cursor:pointer; color:var(--en-color-text-muted); }
-  .conversation-icon-button:hover { background:var(--en-color-surface-subtle); }
+  @media (hover: hover) { .conversation-icon-button:hover { background:var(--en-color-surface-subtle); } }
   .conversation-icon-button[aria-pressed="true"] { background:var(--en-color-accent-subtle); color:var(--en-color-action); border-color:var(--en-color-action); }
   .conversation-icon-button svg, .conversation-glyph svg { display:block; inline-size:1rem; block-size:1rem; }
   .response-actions en-button { --en-control-min-size:2rem; }
@@ -95,7 +95,7 @@
   .conversation-footer en-icon { --en-icon-size:.875rem; }
   .conversation-sr-only { position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   .conversation-skip { position:fixed; inset-block-start:max(.5rem, env(safe-area-inset-top)); inset-inline-start:max(.5rem, env(safe-area-inset-left)); transform:translateY(calc(-200% - env(safe-area-inset-top))); z-index:200; padding:.5rem 1rem; background:var(--en-color-surface); }
-  .conversation-skip:focus { transform:translateY(0); }
+  .conversation-skip:focus-visible { transform:translateY(0); }
   .conversation-thinking { font-size:.875rem; color:var(--en-color-text-muted); display:flex; gap:.75rem; align-items:center; padding-block:1rem; }
   .conversation-thinking span { inline-size:.5rem; block-size:.5rem; border-radius:50%; background:var(--en-color-action); }
   .conversation-chart { margin:0; padding:1.25rem; border:1px solid var(--en-color-line); border-radius:var(--en-radius-container); }

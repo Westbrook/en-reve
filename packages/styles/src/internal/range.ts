@@ -84,7 +84,8 @@ export const rangeStyles = css`
       .en-range::-webkit-slider-thumb { background: Highlight; border-color: Highlight; box-shadow: none; }
       .en-range:disabled::-webkit-slider-thumb { background: GrayText; border-color: GrayText; box-shadow: none; }
       .en-range:focus-visible::-webkit-slider-thumb { outline-color: CanvasText; }
-      .en-range:enabled:not([aria-disabled='true']):is(:hover, :focus-visible)::-webkit-slider-thumb { box-shadow: none; }
+      .en-range:enabled:not([aria-disabled='true']):focus-visible::-webkit-slider-thumb { box-shadow: none; }
+      @media (hover: hover) { .en-range:enabled:not([aria-disabled='true']):hover::-webkit-slider-thumb { box-shadow: none; } }
     }
   }
   @supports selector(input::-moz-range-thumb) {
@@ -105,7 +106,8 @@ export const rangeStyles = css`
       .en-range::-moz-range-thumb { background: Highlight; border-color: Highlight; box-shadow: none; }
       .en-range:disabled::-moz-range-thumb { background: GrayText; border-color: GrayText; box-shadow: none; }
       .en-range:focus-visible::-moz-range-thumb { outline-color: CanvasText; }
-      .en-range:enabled:not([aria-disabled='true']):is(:hover, :focus-visible)::-moz-range-thumb { box-shadow: none; }
+      .en-range:enabled:not([aria-disabled='true']):focus-visible::-moz-range-thumb { box-shadow: none; }
+      @media (hover: hover) { .en-range:enabled:not([aria-disabled='true']):hover::-moz-range-thumb { box-shadow: none; } }
     }
   }
   .en-range:disabled { cursor: default; }

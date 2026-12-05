@@ -24,7 +24,13 @@ async function fixture(page:Page) {
 const paint=(page:Page,id:string)=>page.locator('#'+id).evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.backgroundImage,s.color,s.borderTopColor];});
 
 test('all exported and documentation hover selectors are capability-gated',async({page})=>{
- await page.setContent(`<style>${await styles()}\n${await readFile(new URL('../src/site.css',import.meta.url),'utf8')}</style>`);
+ const extra=await Promise.all([
+  '../src/site.css',
+  '../src/conversation/styles.css',
+  '../src/api-example/index.css',
+  '../../../showcases/performance-results/src/styles.css',
+ ].map(path=>readFile(new URL(path,import.meta.url),'utf8')));
+ await page.setContent(`<style>${await styles()}\n${extra.join('\n')}</style>`);
  const result=await page.evaluate(()=>{
   const ungated:string[]=[];let count=0;
   function walk(rules:CSSRuleList,gated=false) {for(const r of Array.from(rules)) {
