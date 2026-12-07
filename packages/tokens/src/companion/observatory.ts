@@ -2,7 +2,10 @@ import { authorPaint, type CompanionPresentationRegistry } from './presentation.
 
 export const observatoryTargets = {
 	'observatory-canvas': ['[data-en-theme]'],
-	'observatory-surface': ['en-card', 'en-dialog', 'en-popover', '.en-card', '.en-dialog', '.en-popover'],
+	'observatory-surface': [
+		'en-card', 'en-dialog', 'en-drawer', 'en-popover', 'en-hover-card', 'en-menu', 'en-tooltip', 'en-toast',
+		'.en-card', '.en-dialog', '.en-popover', '.en-menu', '.en-tooltip', '.en-listbox',
+	],
 	'observatory-control': [
 		'en-button', 'en-toggle-button', 'en-segmented-control', 'en-badge', 'en-tag',
 		'en-text-field', 'en-select', 'en-textarea', 'en-combobox', 'en-search-input', 'en-number-field',
@@ -15,27 +18,13 @@ export const observatoryPresentations = {
 			roles: {},
 			render(ctx) {
 				const isDark = ctx.mode === 'dark';
-				const bg = isDark
-					? [
-						'background-color: #090d15;',
-						'background-image:',
-						'  radial-gradient(ellipse 75% 50% at 82% 10%, rgba(96, 126, 244, 0.28), transparent 62%),',
-						'  radial-gradient(ellipse 60% 48% at 14% 78%, rgba(44, 134, 152, 0.22), transparent 58%),',
-						'  radial-gradient(ellipse 45% 40% at 52% 42%, rgba(124, 147, 248, 0.12), transparent 65%),',
-						'  linear-gradient(to right, rgba(232, 237, 245, 0.04) 1px, transparent 1px),',
-						'  linear-gradient(to bottom, rgba(232, 237, 245, 0.04) 1px, transparent 1px);',
-						'background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px;',
-					].join(' ')
-					: [
-						'background-color: #ece2d0;',
-						'background-image:',
-						'  radial-gradient(ellipse 80% 55% at 78% 6%, rgba(255, 252, 244, 0.92), transparent 60%),',
-						'  radial-gradient(ellipse 65% 55% at 14% 84%, rgba(186, 162, 122, 0.34), transparent 60%),',
-						'  radial-gradient(ellipse 45% 38% at 50% 42%, rgba(45, 70, 150, 0.06), transparent 64%),',
-						'  linear-gradient(to right, rgba(23, 26, 31, 0.045) 1px, transparent 1px),',
-						'  linear-gradient(to bottom, rgba(23, 26, 31, 0.045) 1px, transparent 1px);',
-						'background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px;',
-					].join(' ');
+				const gradient = isDark
+					? 'radial-gradient(ellipse 75% 50% at 82% 10%, rgba(96, 126, 244, 0.28), transparent 62%), radial-gradient(ellipse 60% 48% at 14% 78%, rgba(44, 134, 152, 0.22), transparent 58%), radial-gradient(ellipse 45% 40% at 52% 42%, rgba(124, 147, 248, 0.12), transparent 65%), #090d15'
+					: 'radial-gradient(ellipse 80% 55% at 78% 6%, rgba(255, 252, 244, 0.92), transparent 60%), radial-gradient(ellipse 65% 55% at 14% 84%, rgba(186, 162, 122, 0.34), transparent 60%), radial-gradient(ellipse 45% 38% at 50% 42%, rgba(45, 70, 150, 0.06), transparent 64%), #ece2d0';
+				const bg = [
+					`--en-canvas-background: ${gradient};`,
+					`background: ${gradient};`,
+				].join(' ');
 				return authorPaint(ctx.style(ctx.selectors, bg));
 			},
 		},
@@ -48,7 +37,7 @@ export const observatoryPresentations = {
 				const hosts = ctx.selectors.filter(s => !/:where\(\.en-/.test(s));
 				const natives = ctx.selectors.filter(s => /:where\(\.en-/.test(s));
 				const surfaceParts = hosts.flatMap(s =>
-					/\ben-card\b/.test(s) ? [`${s}::part(base)`] : [`${s}::part(surface)`],
+					/\ben-(?:card|toast)\b/.test(s) ? [`${s}::part(base)`] : [`${s}::part(surface)`],
 				);
 				const allSurfaces = [...surfaceParts, ...natives];
 				const tick = isDark ? 'rgba(232, 237, 245, 0.36)' : 'rgba(23, 26, 31, 0.28)';
@@ -74,7 +63,8 @@ export const observatoryPresentations = {
 					].join(' ');
 				return authorPaint(
 					ctx.style(allSurfaces, glass)
-					+ `\n@supports (backdrop-filter: blur(1px)) { ${ctx.style(allSurfaces, 'backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5);')} }`,
+					+ `\n@supports (backdrop-filter: blur(1px)) { ${ctx.style(allSurfaces, 'backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5);')} }`
+					+ `\n@media (prefers-reduced-transparency: reduce) { ${ctx.style(allSurfaces, 'background: var(--en-color-surface); backdrop-filter: none; -webkit-backdrop-filter: none;')} }`,
 				);
 			},
 		},

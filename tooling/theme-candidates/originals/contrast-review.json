@@ -1,5 +1,5 @@
 {
-	"scope": "Authored opaque token pairs relevant to existing consumers; excludes translucent compositing, rendered focus adjacency, disabled text exemptions and manual accessibility review.",
+	"scope": "Authored opaque token pairs plus composited translucent-glass checks for observatory; excludes rendered focus adjacency, disabled text exemptions and manual accessibility review.",
 	"cases": [
 		{
 			"id": "vellum",
@@ -2917,6 +2917,34 @@
 					"ratio": 4.313,
 					"minimum": 3,
 					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "companion.glass-base-light",
+					"ratio": 14.783,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "companion.glass-base-light",
+					"ratio": 6.795,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "companion.glass-bloom-light",
+					"ratio": 13.568,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "companion.glass-bloom-light",
+					"ratio": 6.237,
+					"minimum": 4.5,
+					"pass": true
 				}
 			]
 		},
@@ -3307,6 +3335,34 @@
 					"background": "color.surface-subtle",
 					"ratio": 4.215,
 					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "companion.glass-base-dark",
+					"ratio": 15.946,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "companion.glass-base-dark",
+					"ratio": 7.877,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "companion.glass-bloom-dark",
+					"ratio": 13.63,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "companion.glass-bloom-dark",
+					"ratio": 6.732,
+					"minimum": 4.5,
 					"pass": true
 				}
 			]

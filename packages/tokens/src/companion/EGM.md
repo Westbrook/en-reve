@@ -1,10 +1,10 @@
 # Tokens Companion Presentations
 
 ## Overview
-Defines the shared companion presentation contract and CSS emission helpers (`presentation.ts`) alongside 16 target maps and presentation registries (`astryx.ts`, `collections.ts`, `controls.ts`, `display.ts`, `feedback.ts`, `fluent.ts`, `navigation.ts`, `radix.ts`, `slider.ts`, `source-alert.ts`, `source-shapes.ts`, `specialized.ts`, `spectrum-tabs.ts`, `spectrum.ts`, `typography.ts`, `web-awesome-details.ts`) that compile typed token role lookups into scoped CSS rules for documented custom element Parts and native CSS helper recipes.
+Defines the shared companion presentation contract and CSS emission helpers (`presentation.ts`) alongside 18 target maps and presentation registries (`astryx.ts`, `collections.ts`, `controls.ts`, `display.ts`, `feedback.ts`, `fluent.ts`, `navigation.ts`, `observatory.ts`, `radix.ts`, `sleeve.ts`, `slider.ts`, `source-alert.ts`, `source-shapes.ts`, `specialized.ts`, `spectrum-tabs.ts`, `spectrum.ts`, `typography.ts`, `web-awesome-details.ts`) that compile typed token role lookups into scoped CSS rules for documented custom element Parts and native CSS helper recipes.
 
 ## Interface
-- `[presentation.ts:CompanionPresentationContext]` / `[presentation.ts:CompanionPresentationDefinition]` / `[presentation.ts:CompanionPresentationRegistry]` Core companion presentation interfaces.
+- `[presentation.ts:CompanionPresentationContext]` / `[presentation.ts:CompanionPresentationDefinition]` / `[presentation.ts:CompanionPresentationRegistry]` Core companion presentation interfaces (including `mode: 'light' | 'dark'` on `CompanionPresentationContext`).
 - `[presentation.ts:declarations]` / `[presentation.ts:authorPaint]` / `[presentation.ts:nativeSurface]` Pure CSS formatting, `@media (forced-colors: none)` wrapping, and zero-specificity native tag-guard helpers.
 - `[astryx.ts:astryxTargets]` / `[astryx.ts:astryxPresentations]` / `[astryx.ts:sourceSizedRoles]` / `[astryx.ts:sourceSizedValue]` Target map, presentation registry, and sized-role `calc(...)` helpers.
 - `[collections.ts:collectionsTargets]` / `[collections.ts:collectionsPresentations]` Calendar, date-picker, table, data-table, and carousel presentations.
@@ -13,7 +13,9 @@ Defines the shared companion presentation contract and CSS emission helpers (`pr
 - `[feedback.ts:feedbackTargets]` / `[feedback.ts:feedbackPresentations]` Badge, avatar, alert, tag, toast, progress, spinner, skeleton, code, keycap, progress-steps, presence, and activity presentations.
 - `[fluent.ts:fluentTargets]` / `[fluent.ts:fluentPresentations]` Fluent-style field, number-field, checkbox, switch, and native-field presentations.
 - `[navigation.ts:navigationTargets]` / `[navigation.ts:navigationPresentations]` Tabs, accordion, breadcrumbs, menu-item, listbox, and tree presentations.
+- `[observatory.ts:observatoryTargets]` / `[observatory.ts:observatoryPresentations]` Atmospheric canvas (`--en-canvas-background`), multi-stop refractive glass surfaces with corner registration ticks and `prefers-reduced-transparency` opaque fallbacks, and tactile telemetry controls.
 - `[radix.ts:radixTargets]` / `[radix.ts:radixPresentations]` Radix-style translucent material card, inline code, and keycap presentations.
+- `[sleeve.ts:sleeveTargets]` / `[sleeve.ts:sleevePresentations]` Mid-century record-sleeve canvas band (`--en-canvas-background`), tilted stamp segmented controls and tabs, crisp offset-shadow actions, Swiss-framed surfaces, and stamp badges/fields.
 - `[slider.ts:sliderTargets]` / `[slider.ts:sliderPresentations]` Filled slider presentations for `en-slider`, `en-range-slider`, and `.en-range`.
 - `[source-alert.ts:sourceAlertTargets]` / `[source-alert.ts:sourceAlertPresentations]` Outlined, outlined-trailing, plate, and callout alert presentations.
 - `[source-shapes.ts:sourceShapeTargets]` / `[source-shapes.ts:sourceShapePresentations]` Shared source shapes (`filled-radio`, `enclosed-tabs`, `inset-card`, `themed-code`, `compact-keycap`, `enclosed-accordion`, `padded-dialog`, `padded-popover`).

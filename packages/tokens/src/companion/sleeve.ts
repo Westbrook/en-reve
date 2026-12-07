@@ -5,7 +5,7 @@ export const sleeveTargets = {
 	'sleeve-segmented': ['en-segmented-control'],
 	'sleeve-tabs': ['en-tabs', 'en-tab'],
 	'sleeve-action': ['en-button', 'en-toggle-button', '.en-button'],
-	'sleeve-surface': ['en-card', 'en-dialog', 'en-popover', 'en-alert', '.en-card'],
+	'sleeve-surface': ['en-card', 'en-dialog', 'en-drawer', 'en-popover', 'en-hover-card', 'en-menu', 'en-tooltip', 'en-toast', 'en-alert', '.en-card', '.en-menu', '.en-tooltip', '.en-listbox'],
 	'sleeve-stamp': [
 		'en-badge', 'en-tag', 'en-pagination', 'en-accordion-item',
 		'en-checkbox', 'en-switch', 'en-radio', 'en-slider',
@@ -19,11 +19,13 @@ export const sleevePresentations = {
 			roles: {},
 			render(ctx) {
 				const isDark = ctx.mode === 'dark';
+				const gradient = isDark
+					? 'radial-gradient(circle at 88% 8%, rgba(255, 107, 79, 0.14), transparent 36%), linear-gradient(180deg, rgba(255, 107, 79, 0.05) 0, transparent 240px), #110e0d'
+					: 'radial-gradient(circle at 88% 8%, rgba(188, 34, 9, 0.08), transparent 36%), linear-gradient(180deg, rgba(188, 34, 9, 0.045) 0, transparent 240px), #f6efea';
 				return authorPaint(ctx.style(ctx.selectors, [
+					`--en-canvas-background: ${gradient};`,
 					'border-block-start: 10px solid var(--en-color-action);',
-					isDark
-						? 'background-image: radial-gradient(circle at 88% 8%, rgba(255, 107, 79, 0.14), transparent 36%), linear-gradient(180deg, rgba(255, 107, 79, 0.04) 0, transparent 220px);'
-						: 'background-image: radial-gradient(circle at 88% 8%, rgba(188, 34, 9, 0.08), transparent 36%), linear-gradient(180deg, rgba(188, 34, 9, 0.04) 0, transparent 220px);',
+					`background: ${gradient};`,
 				].join(' ')));
 			},
 		},
@@ -145,8 +147,10 @@ export const sleevePresentations = {
 			render(ctx) {
 				const cards = ctx.selectors.filter(s => /\ben-card\b|\.en-card\b/.test(s));
 				const cardParts = cards.map(s => /:where\(\.en-/.test(s) ? s : `${s}::part(base)`);
-				const overlays = ctx.selectors.filter(s => /\ben-(?:dialog|popover)\b/.test(s)).map(s => `${s}::part(surface)`);
-				const alerts = ctx.selectors.filter(s => /\ben-alert\b/.test(s)).map(s => `${s}::part(base)`);
+				const overlays = ctx.selectors
+					.filter(s => /\ben-(?:dialog|drawer|popover|hover-card|menu|tooltip)\b|\.en-(?:menu|tooltip|listbox)\b/.test(s))
+					.map(s => /:where\(\.en-/.test(s) ? s : `${s}::part(surface)`);
+				const alerts = ctx.selectors.filter(s => /\ben-(?:alert|toast)\b/.test(s)).map(s => `${s}::part(base)`);
 				return authorPaint([
 					cardParts.length ? ctx.style(cardParts, [
 						'border-radius: 0;',
