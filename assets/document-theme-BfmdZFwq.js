@@ -1,1 +1,0 @@
-import{n as e,t}from"./document-theme-da0_FCOg.js";e();export{t as attachDocumentTheme};
