@@ -154,7 +154,7 @@ export function createThemeCompanion(theme: ResolvedTheme, recipe: ThemeCompanio
     });
     const base = style(selectors, declarations.join('\n'));
     const block = (suffix: string, css: string) => style(selectors.map(selector => selector + suffix), css);
-    if (presentation) return base + '\n' + presentation.render({ selectors, style, block, role: role => {
+    if (presentation) return base + '\n' + presentation.render({ mode: theme.mode, selectors, style, block, role: role => {
       const id = rule.roles?.[role];
       return id === undefined ? undefined : theme.tokens[id].cssValue;
     } });
