@@ -38,6 +38,7 @@ export const sleevePresentations = {
 				const option = ctx.selectors.map(s => `${s}::part(option)`);
 				const optionHover = ctx.selectors.map(s => `${s}::part(option-enabled):hover`);
 				const selected = ctx.selectors.map(s => `${s}::part(option-selected)`);
+				const selectedHover = ctx.selectors.map(s => `${s}::part(option-selected):hover`);
 				return authorPaint([
 					ctx.style(options, 'background: transparent; border: none; padding: 0.35rem 0.2rem; gap: 0.55rem; overflow: visible;'),
 					ctx.style(option, [
@@ -53,7 +54,7 @@ export const sleevePresentations = {
 						'transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;',
 					].join(' ')),
 					`@media (prefers-reduced-motion: no-preference) { ${ctx.style(option, 'transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, rotate 180ms cubic-bezier(0.2, 0.8, 0.2, 1), scale 180ms cubic-bezier(0.2, 0.8, 0.2, 1);')} }`,
-					`@media (hover: hover) { ${ctx.style(optionHover, 'background: var(--en-color-surface-subtle); border-bottom-color: var(--en-color-action); rotate: -1deg;')} }`,
+					`@media (hover: hover) { ${ctx.style(optionHover, 'background: var(--en-color-surface-subtle); color: var(--en-color-text); border-bottom-color: var(--en-color-action); rotate: -1deg;')} }`,
 					ctx.style(selected, [
 						'background: var(--en-color-action);',
 						'color: var(--en-color-on-action);',
@@ -63,6 +64,7 @@ export const sleevePresentations = {
 						'z-index: 1;',
 						'box-shadow: 4px 4px 0 var(--en-color-text);',
 					].join(' ')),
+					`@media (hover: hover) { ${ctx.style(selectedHover, 'background: var(--en-color-action-hover); color: var(--en-color-on-action); border-bottom-color: var(--en-color-action-hover); rotate: -3deg; scale: 1.06;')} }`,
 				].join('\n'));
 			},
 		},
@@ -75,7 +77,8 @@ export const sleevePresentations = {
 				const tabs = ctx.selectors.filter(s => /\ben-tab\b/.test(s));
 				const controls = tabs.map(s => `${s}::part(base)`);
 				const selected = tabs.flatMap(s => [`${s}[aria-selected="true"]::part(base)`, `${s}[selected]::part(base)`]);
-				const hovered = tabs.map(s => `${s}:not([disabled]):not([aria-disabled="true"])::part(base):hover`);
+				const selectedHovered = tabs.flatMap(s => [`${s}[aria-selected="true"]::part(base):hover`, `${s}[selected]::part(base):hover`]);
+				const hovered = tabs.map(s => `${s}:not([disabled]):not([aria-disabled="true"]):not([aria-selected="true"]):not([selected])::part(base):hover`);
 				return authorPaint([
 					lists.length ? ctx.style(lists, 'background: transparent; border: none; border-bottom: 2px solid var(--en-color-line); gap: 0.55rem; padding-block: 0.35rem; overflow: visible;') : '',
 					controls.length ? ctx.style(controls, [
@@ -87,7 +90,7 @@ export const sleevePresentations = {
 						'text-transform: uppercase;',
 					].join(' ')) : '',
 					controls.length ? `@media (prefers-reduced-motion: no-preference) { ${ctx.style(controls, 'transition: background-color 150ms ease, color 150ms ease, rotate 180ms cubic-bezier(0.2, 0.8, 0.2, 1), scale 180ms cubic-bezier(0.2, 0.8, 0.2, 1);')} }` : '',
-					hovered.length ? `@media (hover: hover) { ${ctx.style(hovered, 'background: var(--en-color-surface-subtle); rotate: -1deg;')} }` : '',
+					hovered.length ? `@media (hover: hover) { ${ctx.style(hovered, 'background: var(--en-color-surface-subtle); color: var(--en-color-text); rotate: -1deg;')} }` : '',
 					selected.length ? ctx.style(selected, [
 						'background: var(--en-color-action);',
 						'color: var(--en-color-on-action);',
@@ -97,6 +100,7 @@ export const sleevePresentations = {
 						'z-index: 1;',
 						'box-shadow: 4px 4px 0 var(--en-color-text);',
 					].join(' ')) : '',
+					selectedHovered.length ? `@media (hover: hover) { ${ctx.style(selectedHovered, 'background: var(--en-color-action-hover); color: var(--en-color-on-action); border-color: var(--en-color-action-hover); rotate: -2.5deg; scale: 1.05;')} }` : '',
 				].filter(Boolean).join('\n'));
 			},
 		},
@@ -114,6 +118,7 @@ export const sleevePresentations = {
 				const secondary = buttons.map(s => `${s}[variant="secondary"]::part(control)`);
 				const secondaryHover = buttons.map(s => `${s}[variant="secondary"]:not([disabled])::part(control):hover`);
 				const pressedToggle = toggles.map(s => `${s}[pressed]::part(control)`);
+				const pressedToggleHover = toggles.map(s => `${s}[pressed]:not([disabled])::part(control):hover`);
 				return authorPaint([
 					controls.length ? ctx.style(controls, [
 						'border-radius: 0;',
@@ -136,6 +141,7 @@ export const sleevePresentations = {
 						'z-index: 1;',
 						'box-shadow: 4px 4px 0 var(--en-color-text);',
 					].join(' ')) : '',
+					pressedToggleHover.length ? `@media (hover: hover) { ${ctx.style(pressedToggleHover, 'background: var(--en-color-action-hover); color: var(--en-color-on-action); rotate: -2.5deg; scale: 1.05;')} }` : '',
 					controls.length ? `@media (prefers-reduced-motion: no-preference) { ${ctx.style(controls, 'transition: background-color 150ms ease, color 150ms ease, rotate 180ms cubic-bezier(0.2, 0.8, 0.2, 1), scale 180ms cubic-bezier(0.2, 0.8, 0.2, 1), translate 100ms ease, box-shadow 100ms ease;')} }` : '',
 				].filter(Boolean).join('\n'));
 			},
