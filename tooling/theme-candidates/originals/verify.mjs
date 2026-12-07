@@ -3,8 +3,8 @@ import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createReviewDraft,contrastRatio,flattenTokens} from '@en-reve/tokens';
 const root=resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const defs=JSON.parse(await readFile(`${root}/definitions.json`)).filter(def=>['vellum','signal','kinetic'].includes(def.id));
-if(defs.length!==3)throw new Error('Expected all three original theme definitions.');
+const defs=JSON.parse(await readFile(`${root}/definitions.json`)).filter(def=>['vellum','signal','kinetic','observatory','sleeve'].includes(def.id));
+if(defs.length!==5)throw new Error('Expected all five original theme definitions.');
 const cases=[];let failures=0;
 for(const def of defs)for(const mode of ['light','dark']){
  const draft=createReviewDraft(def.baseOptions[mode]);const edits=JSON.parse(await readFile(`${root}/${def.inputs[mode]}`));

@@ -1301,5 +1301,1248 @@
 				}
 			}
 		}
+	},
+	{
+		"id": "observatory",
+		"label": "Observatory",
+		"inputs": {
+			"light": "originals/observatory.light.json",
+			"dark": "originals/observatory.dark.json"
+		},
+		"density": "comfortable",
+		"title": "Observatory · Atmospheric glass & archival field study",
+		"rationale": "Synthesizes the coastal telemetry glass of Saltmere, the warm parchment editorial contrast of Folvra, and the wet-lacquer optical reticle precision of Exuvia. Light mode pairs archival parchment with obsidian ink, editorial serif headings, pill actions and crimson optical focus; dark mode shifts to a midnight coastal observatory with refractive frosted surfaces, tabular monospace telemetry and luminous periwinkle-indigo actions.",
+		"reference": {
+			"flavor": "Original design study inspired by ThreeUI Saltmere, Folvra, and Exuvia",
+			"designReport": "plans/theme-refresh-originals.md"
+		},
+		"baseOptions": {
+			"light": {
+				"mode": "light",
+				"density": "comfortable",
+				"source": {
+					"font": {
+						"body": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Instrument Sans",
+									"Inter",
+									"system-ui",
+									"-apple-system",
+									"sans-serif"
+								]
+							}
+						},
+						"ui": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Instrument Sans",
+									"Inter",
+									"system-ui",
+									"-apple-system",
+									"sans-serif"
+								]
+							}
+						},
+						"data": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"JetBrains Mono",
+									"IBM Plex Mono",
+									"ui-monospace",
+									"SFMono-Regular",
+									"monospace"
+								]
+							}
+						},
+						"metadata": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"JetBrains Mono",
+									"IBM Plex Mono",
+									"ui-monospace",
+									"SFMono-Regular",
+									"monospace"
+								]
+							}
+						},
+						"code": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"JetBrains Mono",
+									"IBM Plex Mono",
+									"ui-monospace",
+									"SFMono-Regular",
+									"monospace"
+								]
+							}
+						},
+						"heading-large": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Iowan Old Style",
+									"Palatino Linotype",
+									"Georgia",
+									"ui-serif",
+									"serif"
+								]
+							},
+							"size": {
+								"$type": "dimension",
+								"$value": {
+									"value": 2.75,
+									"unit": "rem"
+								}
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 400
+							}
+						},
+						"heading-medium": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Iowan Old Style",
+									"Palatino Linotype",
+									"Georgia",
+									"ui-serif",
+									"serif"
+								]
+							},
+							"size": {
+								"$type": "dimension",
+								"$value": {
+									"value": 1.875,
+									"unit": "rem"
+								}
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 500
+							}
+						},
+						"heading-small": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Instrument Sans",
+									"Inter",
+									"system-ui",
+									"sans-serif"
+								]
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 600
+							}
+						}
+					},
+					"shadow": {
+						"card": {
+							"$type": "shadow",
+							"$value": [
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0.09019607843137255,
+											0.10196078431372549,
+											0.12156862745098039
+										],
+										"alpha": 0.08
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 8,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 24,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								}
+							]
+						},
+						"overlay": {
+							"$type": "shadow",
+							"$value": [
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0.09019607843137255,
+											0.10196078431372549,
+											0.12156862745098039
+										],
+										"alpha": 0.14
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 12,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 32,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								}
+							]
+						},
+						"dialog": {
+							"$type": "shadow",
+							"$value": [
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0.09019607843137255,
+											0.10196078431372549,
+											0.12156862745098039
+										],
+										"alpha": 0.2
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 20,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 48,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								}
+							]
+						}
+					},
+					"radius": {
+						"control": {
+							"$type": "dimension",
+							"$value": {
+								"value": 999,
+								"unit": "px"
+							}
+						},
+						"container": {
+							"$type": "dimension",
+							"$value": {
+								"value": 1,
+								"unit": "rem"
+							}
+						},
+						"dialog": {
+							"$type": "dimension",
+							"$value": {
+								"value": 1.25,
+								"unit": "rem"
+							}
+						}
+					},
+					"component": {
+						"button": {
+							"radius": {
+								"$type": "dimension",
+								"$value": {
+									"value": 999,
+									"unit": "px"
+								}
+							}
+						},
+						"card": {
+							"radius": {
+								"$type": "dimension",
+								"$value": {
+									"value": 1,
+									"unit": "rem"
+								}
+							}
+						}
+					}
+				}
+			},
+			"dark": {
+				"mode": "dark",
+				"density": "comfortable",
+				"source": {
+					"font": {
+						"body": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Instrument Sans",
+									"Inter",
+									"system-ui",
+									"-apple-system",
+									"sans-serif"
+								]
+							}
+						},
+						"ui": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Instrument Sans",
+									"Inter",
+									"system-ui",
+									"-apple-system",
+									"sans-serif"
+								]
+							}
+						},
+						"data": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"JetBrains Mono",
+									"IBM Plex Mono",
+									"ui-monospace",
+									"SFMono-Regular",
+									"monospace"
+								]
+							}
+						},
+						"metadata": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"JetBrains Mono",
+									"IBM Plex Mono",
+									"ui-monospace",
+									"SFMono-Regular",
+									"monospace"
+								]
+							}
+						},
+						"code": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"JetBrains Mono",
+									"IBM Plex Mono",
+									"ui-monospace",
+									"SFMono-Regular",
+									"monospace"
+								]
+							}
+						},
+						"heading-large": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Iowan Old Style",
+									"Palatino Linotype",
+									"Georgia",
+									"ui-serif",
+									"serif"
+								]
+							},
+							"size": {
+								"$type": "dimension",
+								"$value": {
+									"value": 2.75,
+									"unit": "rem"
+								}
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 400
+							}
+						},
+						"heading-medium": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Iowan Old Style",
+									"Palatino Linotype",
+									"Georgia",
+									"ui-serif",
+									"serif"
+								]
+							},
+							"size": {
+								"$type": "dimension",
+								"$value": {
+									"value": 1.875,
+									"unit": "rem"
+								}
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 500
+							}
+						},
+						"heading-small": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Instrument Sans",
+									"Inter",
+									"system-ui",
+									"sans-serif"
+								]
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 600
+							}
+						}
+					},
+					"shadow": {
+						"card": {
+							"$type": "shadow",
+							"$value": [
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0.0196078431372549,
+											0.03137254901960784,
+											0.058823529411764705
+										],
+										"alpha": 0.42
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 10,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 28,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								}
+							]
+						},
+						"overlay": {
+							"$type": "shadow",
+							"$value": [
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0.0196078431372549,
+											0.03137254901960784,
+											0.058823529411764705
+										],
+										"alpha": 0.56
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 16,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 36,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								}
+							]
+						},
+						"dialog": {
+							"$type": "shadow",
+							"$value": [
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0.0196078431372549,
+											0.03137254901960784,
+											0.058823529411764705
+										],
+										"alpha": 0.68
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 24,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 56,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								}
+							]
+						}
+					},
+					"radius": {
+						"control": {
+							"$type": "dimension",
+							"$value": {
+								"value": 999,
+								"unit": "px"
+							}
+						},
+						"container": {
+							"$type": "dimension",
+							"$value": {
+								"value": 1,
+								"unit": "rem"
+							}
+						},
+						"dialog": {
+							"$type": "dimension",
+							"$value": {
+								"value": 1.25,
+								"unit": "rem"
+							}
+						}
+					},
+					"component": {
+						"button": {
+							"radius": {
+								"$type": "dimension",
+								"$value": {
+									"value": 999,
+									"unit": "px"
+								}
+							}
+						},
+						"card": {
+							"radius": {
+								"$type": "dimension",
+								"$value": {
+									"value": 1,
+									"unit": "rem"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"companion": {
+			"schemaVersion": 1,
+			"id": "observatory-variants",
+			"rules": [
+				{
+					"target": "button",
+					"variant": "primary",
+					"tokens": {
+						"--en-button-rest-background": "color.action",
+						"--en-button-rest-color": "color.on-action",
+						"--en-button-hover-background": "color.action-hover",
+						"--en-button-hover-color": "color.on-action",
+						"--en-button-pressed-background": "color.action-pressed",
+						"--en-button-pressed-color": "color.on-action",
+						"--en-button-border-color": "color.action"
+					}
+				},
+				{
+					"target": "button",
+					"variant": "secondary",
+					"tokens": {
+						"--en-button-rest-background": "color.surface",
+						"--en-button-rest-color": "color.text",
+						"--en-button-hover-background": "color.surface-subtle",
+						"--en-button-hover-color": "color.text",
+						"--en-button-pressed-background": "color.selected",
+						"--en-button-pressed-color": "color.text",
+						"--en-button-border-color": "color.boundary"
+					}
+				},
+				{
+					"target": "button",
+					"variant": "ghost",
+					"tokens": {
+						"--en-button-rest-color": "color.text",
+						"--en-button-hover-background": "color.surface-subtle",
+						"--en-button-hover-color": "color.text",
+						"--en-button-pressed-background": "color.selected",
+						"--en-button-pressed-color": "color.text",
+						"--en-button-shadow": "shadow.none",
+						"--en-button-pressed-shadow": "shadow.none"
+					}
+				},
+				{
+					"target": "button",
+					"variant": "danger",
+					"tokens": {
+						"--en-button-rest-background": "color.surface",
+						"--en-button-rest-color": "color.danger-text",
+						"--en-button-hover-background": "color.surface-subtle",
+						"--en-button-hover-color": "color.danger-text",
+						"--en-button-pressed-background": "color.selected",
+						"--en-button-pressed-color": "color.danger-text",
+						"--en-button-border-color": "color.danger-text",
+						"--en-button-shadow": "shadow.none",
+						"--en-button-pressed-shadow": "shadow.none"
+					}
+				},
+				{
+					"target": "observatory-surface",
+					"presentation": "refractive-glass",
+					"tokens": {}
+				},
+				{
+					"target": "observatory-control",
+					"presentation": "tactile-telemetry",
+					"tokens": {}
+				}
+			]
+		}
+	},
+	{
+		"id": "sleeve",
+		"label": "Sleeve",
+		"inputs": {
+			"light": "originals/sleeve.light.json",
+			"dark": "originals/sleeve.dark.json"
+		},
+		"density": "comfortable",
+		"title": "Sleeve · Blue Note tilted-stamp print system",
+		"rationale": "Expands the Reid Miles Blue Note record-sleeve aesthetic and tilted-stamp en-segmented-control treatment from Westbrook/music across the entire En Reve component set. Sharp zero-radius geometry, condensed bold uppercase display type, unframed bottom-ruled tracks, hard offset ink shadows, and a playful hand-stamped tilt (-2deg to -3deg) on selected segments, tabs, toggle buttons, current pagination items, and accent badges—all guarded for forced colors and reduced motion.",
+		"reference": {
+			"flavor": "Original design study expanding Westbrook/music blue-note-sleeve across all components",
+			"designReport": "plans/theme-refresh-originals.md"
+		},
+		"baseOptions": {
+			"light": {
+				"mode": "light",
+				"density": "comfortable",
+				"source": {
+					"font": {
+						"body": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Instrument Sans",
+									"Inter",
+									"system-ui",
+									"-apple-system",
+									"sans-serif"
+								]
+							}
+						},
+						"ui": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Instrument Sans",
+									"Inter",
+									"system-ui",
+									"-apple-system",
+									"sans-serif"
+								]
+							}
+						},
+						"data": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"JetBrains Mono",
+									"IBM Plex Mono",
+									"ui-monospace",
+									"SFMono-Regular",
+									"monospace"
+								]
+							}
+						},
+						"metadata": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"JetBrains Mono",
+									"IBM Plex Mono",
+									"ui-monospace",
+									"SFMono-Regular",
+									"monospace"
+								]
+							}
+						},
+						"code": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"JetBrains Mono",
+									"IBM Plex Mono",
+									"ui-monospace",
+									"SFMono-Regular",
+									"monospace"
+								]
+							}
+						},
+						"heading-small": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Barlow Condensed",
+									"Arial Narrow",
+									"Helvetica Neue",
+									"system-ui",
+									"sans-serif"
+								]
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 700
+							}
+						},
+						"heading-medium": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Barlow Condensed",
+									"Arial Narrow",
+									"Helvetica Neue",
+									"system-ui",
+									"sans-serif"
+								]
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 800
+							}
+						},
+						"heading-large": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Barlow Condensed",
+									"Arial Narrow",
+									"Helvetica Neue",
+									"system-ui",
+									"sans-serif"
+								]
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 800
+							}
+						}
+					},
+					"shadow": {
+						"card": {
+							"$type": "shadow",
+							"$value": [
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0.09019607843137255,
+											0.07450980392156863,
+											0.06666666666666667
+										],
+										"alpha": 1
+									},
+									"offsetX": {
+										"value": 4,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 4,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 0,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								}
+							]
+						},
+						"overlay": {
+							"$type": "shadow",
+							"$value": [
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0.09019607843137255,
+											0.07450980392156863,
+											0.06666666666666667
+										],
+										"alpha": 1
+									},
+									"offsetX": {
+										"value": 4,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 4,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 0,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								}
+							]
+						},
+						"dialog": {
+							"$type": "shadow",
+							"$value": [
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0.09019607843137255,
+											0.07450980392156863,
+											0.06666666666666667
+										],
+										"alpha": 1
+									},
+									"offsetX": {
+										"value": 6,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 6,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 0,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								}
+							]
+						}
+					},
+					"radius": {
+						"control": {
+							"$type": "dimension",
+							"$value": {
+								"value": 0,
+								"unit": "px"
+							}
+						},
+						"container": {
+							"$type": "dimension",
+							"$value": {
+								"value": 0,
+								"unit": "px"
+							}
+						},
+						"dialog": {
+							"$type": "dimension",
+							"$value": {
+								"value": 2,
+								"unit": "px"
+							}
+						}
+					},
+					"component": {
+						"button": {
+							"radius": {
+								"$type": "dimension",
+								"$value": {
+									"value": 0,
+									"unit": "px"
+								}
+							}
+						},
+						"card": {
+							"radius": {
+								"$type": "dimension",
+								"$value": {
+									"value": 0,
+									"unit": "px"
+								}
+							}
+						}
+					}
+				}
+			},
+			"dark": {
+				"mode": "dark",
+				"density": "comfortable",
+				"source": {
+					"font": {
+						"body": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Instrument Sans",
+									"Inter",
+									"system-ui",
+									"-apple-system",
+									"sans-serif"
+								]
+							}
+						},
+						"ui": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Instrument Sans",
+									"Inter",
+									"system-ui",
+									"-apple-system",
+									"sans-serif"
+								]
+							}
+						},
+						"data": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"JetBrains Mono",
+									"IBM Plex Mono",
+									"ui-monospace",
+									"SFMono-Regular",
+									"monospace"
+								]
+							}
+						},
+						"metadata": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"JetBrains Mono",
+									"IBM Plex Mono",
+									"ui-monospace",
+									"SFMono-Regular",
+									"monospace"
+								]
+							}
+						},
+						"code": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"JetBrains Mono",
+									"IBM Plex Mono",
+									"ui-monospace",
+									"SFMono-Regular",
+									"monospace"
+								]
+							}
+						},
+						"heading-small": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Barlow Condensed",
+									"Arial Narrow",
+									"Helvetica Neue",
+									"system-ui",
+									"sans-serif"
+								]
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 700
+							}
+						},
+						"heading-medium": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Barlow Condensed",
+									"Arial Narrow",
+									"Helvetica Neue",
+									"system-ui",
+									"sans-serif"
+								]
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 800
+							}
+						},
+						"heading-large": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Barlow Condensed",
+									"Arial Narrow",
+									"Helvetica Neue",
+									"system-ui",
+									"sans-serif"
+								]
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 800
+							}
+						}
+					},
+					"shadow": {
+						"card": {
+							"$type": "shadow",
+							"$value": [
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0.9607843137254902,
+											0.9333333333333333,
+											0.9176470588235294
+										],
+										"alpha": 1
+									},
+									"offsetX": {
+										"value": 4,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 4,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 0,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								}
+							]
+						},
+						"overlay": {
+							"$type": "shadow",
+							"$value": [
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0.9607843137254902,
+											0.9333333333333333,
+											0.9176470588235294
+										],
+										"alpha": 1
+									},
+									"offsetX": {
+										"value": 4,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 4,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 0,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								}
+							]
+						},
+						"dialog": {
+							"$type": "shadow",
+							"$value": [
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0.9607843137254902,
+											0.9333333333333333,
+											0.9176470588235294
+										],
+										"alpha": 1
+									},
+									"offsetX": {
+										"value": 6,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 6,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 0,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								}
+							]
+						}
+					},
+					"radius": {
+						"control": {
+							"$type": "dimension",
+							"$value": {
+								"value": 0,
+								"unit": "px"
+							}
+						},
+						"container": {
+							"$type": "dimension",
+							"$value": {
+								"value": 0,
+								"unit": "px"
+							}
+						},
+						"dialog": {
+							"$type": "dimension",
+							"$value": {
+								"value": 2,
+								"unit": "px"
+							}
+						}
+					},
+					"component": {
+						"button": {
+							"radius": {
+								"$type": "dimension",
+								"$value": {
+									"value": 0,
+									"unit": "px"
+								}
+							}
+						},
+						"card": {
+							"radius": {
+								"$type": "dimension",
+								"$value": {
+									"value": 0,
+									"unit": "px"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"companion": {
+			"schemaVersion": 1,
+			"id": "sleeve-variants",
+			"rules": [
+				{
+					"target": "button",
+					"variant": "primary",
+					"tokens": {
+						"--en-button-rest-background": "color.action",
+						"--en-button-rest-color": "color.on-action",
+						"--en-button-hover-background": "color.action-hover",
+						"--en-button-hover-color": "color.on-action",
+						"--en-button-pressed-background": "color.action-pressed",
+						"--en-button-pressed-color": "color.on-action",
+						"--en-button-border-color": "color.action"
+					}
+				},
+				{
+					"target": "button",
+					"variant": "secondary",
+					"tokens": {
+						"--en-button-rest-background": "color.surface",
+						"--en-button-rest-color": "color.text",
+						"--en-button-hover-background": "color.surface-subtle",
+						"--en-button-hover-color": "color.text",
+						"--en-button-pressed-background": "color.selected",
+						"--en-button-pressed-color": "color.text",
+						"--en-button-border-color": "color.boundary"
+					}
+				},
+				{
+					"target": "button",
+					"variant": "ghost",
+					"tokens": {
+						"--en-button-rest-color": "color.text",
+						"--en-button-hover-background": "color.surface-subtle",
+						"--en-button-hover-color": "color.text",
+						"--en-button-pressed-background": "color.selected",
+						"--en-button-pressed-color": "color.text",
+						"--en-button-shadow": "shadow.none",
+						"--en-button-pressed-shadow": "shadow.none"
+					}
+				},
+				{
+					"target": "button",
+					"variant": "danger",
+					"tokens": {
+						"--en-button-rest-background": "color.surface",
+						"--en-button-rest-color": "color.danger-text",
+						"--en-button-hover-background": "color.surface-subtle",
+						"--en-button-hover-color": "color.danger-text",
+						"--en-button-pressed-background": "color.selected",
+						"--en-button-pressed-color": "color.danger-text",
+						"--en-button-border-color": "color.danger-text",
+						"--en-button-shadow": "shadow.none",
+						"--en-button-pressed-shadow": "shadow.none"
+					}
+				},
+				{
+					"target": "sleeve-segmented",
+					"presentation": "tilted-stamp",
+					"tokens": {}
+				},
+				{
+					"target": "sleeve-tabs",
+					"presentation": "tilted-stamp",
+					"tokens": {}
+				},
+				{
+					"target": "sleeve-action",
+					"presentation": "print-stamp",
+					"tokens": {}
+				},
+				{
+					"target": "sleeve-surface",
+					"presentation": "swiss-frame",
+					"tokens": {}
+				},
+				{
+					"target": "sleeve-stamp",
+					"presentation": "component-stamps",
+					"tokens": {}
+				}
+			]
+		}
 	}
 ]
