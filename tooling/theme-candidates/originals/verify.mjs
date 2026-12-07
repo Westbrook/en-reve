@@ -3,8 +3,8 @@ import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createReviewDraft,contrastRatio,flattenTokens} from '@en-reve/tokens';
 const root=resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const defs=JSON.parse(await readFile(`${root}/definitions.json`)).filter(def=>['vellum','signal','kinetic'].includes(def.id));
-if(defs.length!==3)throw new Error('Expected all three original theme definitions.');
+const defs=JSON.parse(await readFile(`${root}/definitions.json`)).filter(def=>['vellum','signal','kinetic','observatory','sleeve'].includes(def.id));
+if(defs.length!==5)throw new Error('Expected all five original theme definitions.');
 const cases=[];let failures=0;
 for(const def of defs)for(const mode of ['light','dark']){
  const draft=createReviewDraft(def.baseOptions[mode]);const edits=JSON.parse(await readFile(`${root}/${def.inputs[mode]}`));
@@ -28,9 +28,28 @@ for(const def of defs)for(const mode of ['light','dark']){
  for(const state of ['hover','active','pressed','selected'])check('component.option.focus-color',`component.option.${state}-background`,3);
  check('component.option.focus-color','component.option-list.background',3);
  check('color.boundary','color.surface',3);check('color.boundary','color.surface-subtle',3);
+ const composite=(fg,bg)=>{const a=fg.alpha??1;return {colorSpace:'srgb',components:[0,1,2].map(i=>fg.components[i]*a+bg.components[i]*(1-a)),alpha:1};};
+ if(def.id==='observatory'){
+  const srgb=(r,g,b,a=1)=>({colorSpace:'srgb',components:[r/255,g/255,b/255],alpha:a});
+  const glassLayers=mode==='dark'
+   ?[
+     ['glass-base-dark',composite(srgb(16,22,36,0.54),srgb(9,13,21))],
+     ['glass-bloom-dark',composite(srgb(16,22,36,0.54),composite(srgb(96,126,244,0.28),srgb(9,13,21)))],
+    ]
+   :[
+     ['glass-base-light',composite(srgb(248,243,233,0.56),srgb(236,226,208))],
+     ['glass-bloom-light',composite(srgb(248,243,233,0.56),composite(srgb(186,162,122,0.34),srgb(236,226,208)))],
+    ];
+  for(const [label,bg] of glassLayers)for(const text of ['text','text-muted']){
+   const fg=v(`color.${text}`);
+   const ratio=contrastRatio(fg,bg),pass=ratio>=4.5;
+   checks.push({foreground:`color.${text}`,background:`companion.${label}`,ratio:Number(ratio.toFixed(3)),minimum:4.5,pass});
+   if(!pass){failures++;console.log(def.id,mode,'FAIL',ratio.toFixed(2),`color.${text} / companion.${label}`);}
+  }
+ }
  const groups={};for(const e of edits.filter(x=>x.type==='token')){const family=e.id.startsWith('component.')?e.id.split('.').slice(0,2).join('.'):e.id.split('.')[0];groups[family]=(groups[family]??0)+1;}
  cases.push({id:def.id,mode,sourceHash:draft.theme.sourceHash,tokenEditCount:edits.filter(e=>e.type==='token').length,sourceDefinitionCount:Object.keys(flattenTokens(def.baseOptions[mode].source)).length,tokenGroups:groups,compilerDiagnostics:draft.theme.diagnostics,checks});
 }
-if(process.argv.includes('--write-artifact'))await writeFile(`${root}/originals/contrast-review.json`,JSON.stringify({scope:'Authored opaque token pairs relevant to existing consumers; excludes translucent compositing, rendered focus adjacency, disabled text exemptions and manual accessibility review.',cases},null,'\t')+'\n');
+if(process.argv.includes('--write-artifact'))await writeFile(`${root}/originals/contrast-review.json`,JSON.stringify({scope:'Authored opaque token pairs plus composited translucent-glass checks for observatory; excludes rendered focus adjacency, disabled text exemptions and manual accessibility review.',cases},null,'\t')+'\n');
 console.log(JSON.stringify({branches:cases.length,checks:cases.reduce((n,c)=>n+c.checks.length,0),failures}));
 process.exitCode=failures?1:0;

@@ -29,7 +29,7 @@ en-sticker-app[data-syntax-theme] { color-scheme: inherit; --syntax-comment: var
 @layer en.docs {
   * { box-sizing: border-box; }
   html { scroll-padding-block-start: 0; }
-  body { margin: 0; background: var(--en-color-canvas); color: var(--en-color-text); font-family: var(--en-font-body-family); font-style: var(--en-font-body-style); letter-spacing: var(--en-font-body-tracking); font-size: var(--en-font-body-size); line-height: var(--en-font-body-line-height); }
+  body { margin: 0; background: var(--en-canvas-background, var(--en-color-canvas)); color: var(--en-color-text); font-family: var(--en-font-body-family); font-style: var(--en-font-body-style); letter-spacing: var(--en-font-body-tracking); font-size: var(--en-font-body-size); line-height: var(--en-font-body-line-height); }
   en-sticker-app { display: block; }
   button, input, select { font: inherit; }
   button, select { cursor: pointer; }

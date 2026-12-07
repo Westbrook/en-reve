@@ -2,6 +2,7 @@ import type { TokenType } from '../types.js';
 
 /** Trusted component anatomy; imported recipes contain token IDs, never CSS. */
 export interface CompanionPresentationContext {
+  readonly mode: 'light' | 'dark';
   readonly selectors: readonly string[];
   readonly role: (name: string) => string | undefined;
   /** Emit every trusted selector rule through the shared boundary policy. */

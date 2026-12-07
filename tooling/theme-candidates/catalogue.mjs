@@ -13,6 +13,8 @@ export const candidateRecipes = Object.freeze({
 	vellum: 'originals/vellum',
 	signal: 'originals/signal',
 	kinetic: 'originals/kinetic',
+	observatory: 'originals/observatory',
+	sleeve: 'originals/sleeve',
 });
 export const candidateIds = Object.freeze(Object.keys(candidateRecipes));
 

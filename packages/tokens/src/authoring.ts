@@ -19,6 +19,8 @@ import { radixTargets, radixPresentations } from './companion/radix.js';
 import { sliderTargets, sliderPresentations } from './companion/slider.js';
 import { webAwesomeDetailsTargets, webAwesomeDetailsPresentations } from './companion/web-awesome-details.js';
 import { sourceAlertTargets, sourceAlertPresentations } from './companion/source-alert.js';
+import { observatoryTargets, observatoryPresentations } from './companion/observatory.js';
+import { sleeveTargets, sleevePresentations } from './companion/sleeve.js';
 
 /** Opt-in: application-owned component tokens remain legal. Warnings don't affect identity. */
 export function unknownComponentHooks(theme: Pick<ResolvedTheme, 'tokens'>): readonly ThemeDiagnostic[] {
@@ -61,11 +63,13 @@ const targets = {
   ...controlTargets, ...displayTargets, ...feedbackTargets,
   ...navigationTargets, ...collectionsTargets, ...specializedTargets, ...typographyTargets,
   ...spectrumTargets, ...spectrumTabsTargets, ...fluentTargets, ...astryxTargets, ...sourceShapeTargets, ...radixTargets, ...sliderTargets, ...webAwesomeDetailsTargets, ...sourceAlertTargets,
+  ...observatoryTargets, ...sleeveTargets,
 } as const;
 const presentations = {
   ...controlPresentations, ...displayPresentations, ...feedbackPresentations,
   ...navigationPresentations, ...collectionsPresentations, ...specializedPresentations, ...typographyPresentations,
   ...spectrumPresentations, ...spectrumTabsPresentations, ...fluentPresentations, ...astryxPresentations, ...sourceShapePresentations, ...radixPresentations, ...sliderPresentations, ...webAwesomeDetailsPresentations, ...sourceAlertPresentations,
+  ...observatoryPresentations, ...sleevePresentations,
 } as const satisfies CompanionPresentationRegistry;
 type PresentationNames<Registry> = { [Target in keyof Registry]: keyof Registry[Target] }[keyof Registry] & string;
 export interface ThemeCompanionRule {
@@ -150,7 +154,7 @@ export function createThemeCompanion(theme: ResolvedTheme, recipe: ThemeCompanio
     });
     const base = style(selectors, declarations.join('\n'));
     const block = (suffix: string, css: string) => style(selectors.map(selector => selector + suffix), css);
-    if (presentation) return base + '\n' + presentation.render({ selectors, style, block, role: role => {
+    if (presentation) return base + '\n' + presentation.render({ mode: theme.mode, selectors, style, block, role: role => {
       const id = rule.roles?.[role];
       return id === undefined ? undefined : theme.tokens[id].cssValue;
     } });

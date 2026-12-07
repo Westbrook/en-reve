@@ -1,12 +1,12 @@
 {
-	"scope": "Authored opaque token pairs relevant to existing consumers; excludes translucent compositing, rendered focus adjacency, disabled text exemptions and manual accessibility review.",
+	"scope": "Authored opaque token pairs plus composited translucent-glass checks for observatory; excludes rendered focus adjacency, disabled text exemptions and manual accessibility review.",
 	"cases": [
 		{
 			"id": "vellum",
 			"mode": "light",
-			"sourceHash": "sha256:621f75163a6e6e64f209e57598bec8a56d9deb4b15ce3561d9c4c3301ec7bb13",
+			"sourceHash": "sha256:2f1252c8e8e6e37ec1ecfef2c17159a1ff21f866fef95c12231dcb57b7ed8bae",
 			"tokenEditCount": 196,
-			"sourceDefinitionCount": 11,
+			"sourceDefinitionCount": 39,
 			"tokenGroups": {
 				"palette": 17,
 				"color": 10,
@@ -425,9 +425,9 @@
 		{
 			"id": "vellum",
 			"mode": "dark",
-			"sourceHash": "sha256:b5ffd00ce3016cd95c17a68f99eeacd1250823c2707de94f272867d556447f4e",
+			"sourceHash": "sha256:701bbf0fe9cddd7ce276c14b20f5b3707f2f04cee00431d27ce0bd81a22b64f3",
 			"tokenEditCount": 196,
-			"sourceDefinitionCount": 11,
+			"sourceDefinitionCount": 39,
 			"tokenGroups": {
 				"palette": 17,
 				"color": 10,
@@ -846,9 +846,9 @@
 		{
 			"id": "signal",
 			"mode": "light",
-			"sourceHash": "sha256:b601c28570bb10df73bdab48b580b5240f4f3b3f8055a68b5edd0ad6e2d7608a",
+			"sourceHash": "sha256:45b1078b0d90f3b78beb4a5c19fbf5858b59805cb324aee09470521dc54ba4b4",
 			"tokenEditCount": 196,
-			"sourceDefinitionCount": 11,
+			"sourceDefinitionCount": 39,
 			"tokenGroups": {
 				"palette": 17,
 				"color": 10,
@@ -1267,9 +1267,9 @@
 		{
 			"id": "signal",
 			"mode": "dark",
-			"sourceHash": "sha256:f3f63157f867bc64ac7ad82c3ec229cfb052067b34979cc89032685da999eecd",
+			"sourceHash": "sha256:f400e3f94b3f97fa3436579b306cbfa67685a2c66995f1f77b8b64c85472e716",
 			"tokenEditCount": 196,
-			"sourceDefinitionCount": 11,
+			"sourceDefinitionCount": 39,
 			"tokenGroups": {
 				"palette": 17,
 				"color": 10,
@@ -1688,9 +1688,9 @@
 		{
 			"id": "kinetic",
 			"mode": "light",
-			"sourceHash": "sha256:58297868677f9da73eb0431675f501ee02cc83ba758b37860a926acb52dc8162",
+			"sourceHash": "sha256:ad056571991986b8987d89bb53b75a5fa826a0c27b582706dee3ec5eb849577a",
 			"tokenEditCount": 196,
-			"sourceDefinitionCount": 12,
+			"sourceDefinitionCount": 40,
 			"tokenGroups": {
 				"palette": 17,
 				"color": 10,
@@ -2110,9 +2110,9 @@
 		{
 			"id": "kinetic",
 			"mode": "dark",
-			"sourceHash": "sha256:d6e1cfc244c65bff04704518539fc854caea74328e20580f5374dd84f3d979e8",
+			"sourceHash": "sha256:7915dd666107bbce4970463a3f254285e3768afdd3f5c75659512524623ba317",
 			"tokenEditCount": 196,
-			"sourceDefinitionCount": 12,
+			"sourceDefinitionCount": 40,
 			"tokenGroups": {
 				"palette": 17,
 				"color": 10,
@@ -2524,6 +2524,1626 @@
 					"foreground": "color.boundary",
 					"background": "color.surface-subtle",
 					"ratio": 3.915,
+					"minimum": 3,
+					"pass": true
+				}
+			]
+		},
+		{
+			"id": "observatory",
+			"mode": "light",
+			"sourceHash": "sha256:35ccf4b3a2dc2cf0ba2fc17d0d294432b44e642f9ea1d82fba9a0234eeccd636",
+			"tokenEditCount": 15,
+			"sourceDefinitionCount": 21,
+			"tokenGroups": {
+				"palette": 15
+			},
+			"compilerDiagnostics": [],
+			"checks": [
+				{
+					"foreground": "color.text",
+					"background": "color.canvas",
+					"ratio": 14.196,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.canvas",
+					"ratio": 6.526,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "color.surface",
+					"ratio": 15.632,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.surface",
+					"ratio": 7.186,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "color.surface-raised",
+					"ratio": 16.455,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.surface-raised",
+					"ratio": 7.564,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "color.surface-subtle",
+					"ratio": 12.844,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.surface-subtle",
+					"ratio": 5.904,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "color.selected",
+					"ratio": 13.697,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.selected",
+					"ratio": 6.296,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.action-text",
+					"background": "color.surface",
+					"ratio": 7.751,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.action-text",
+					"background": "color.surface-subtle",
+					"ratio": 6.369,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.action-text",
+					"background": "color.accent-subtle",
+					"ratio": 6.363,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.danger-text",
+					"background": "color.surface",
+					"ratio": 6.521,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.danger-text",
+					"background": "color.surface-subtle",
+					"ratio": 5.358,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.danger-text",
+					"background": "color.accent-subtle",
+					"ratio": 5.353,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.warning-text",
+					"background": "color.surface",
+					"ratio": 6.539,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.warning-text",
+					"background": "color.surface-subtle",
+					"ratio": 5.372,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.warning-text",
+					"background": "color.accent-subtle",
+					"ratio": 5.367,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.success-text",
+					"background": "color.surface",
+					"ratio": 6.877,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.success-text",
+					"background": "color.surface-subtle",
+					"ratio": 5.65,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.success-text",
+					"background": "color.accent-subtle",
+					"ratio": 5.645,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.on-brand",
+					"background": "color.brand",
+					"ratio": 8.649,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.on-action",
+					"background": "color.action",
+					"ratio": 8.649,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.on-action",
+					"background": "color.action-hover",
+					"ratio": 9.943,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.on-action",
+					"background": "color.action-pressed",
+					"ratio": 11.373,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.hover-color",
+					"background": "component.option.hover-background",
+					"ratio": 12.844,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.active-color",
+					"background": "component.option.active-background",
+					"ratio": 12.844,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.pressed-color",
+					"background": "component.option.pressed-background",
+					"ratio": 13.697,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.selected-color",
+					"background": "component.option.selected-background",
+					"ratio": 13.697,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.editor-token.color",
+					"background": "component.editor-token.background",
+					"ratio": 12.844,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.editor-token.color",
+					"background": "component.editor-token.hover-background",
+					"ratio": 13.697,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.editor-token.color",
+					"background": "component.editor-token.pressed-background",
+					"ratio": 12.832,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.color",
+					"background": "component.toast.background",
+					"ratio": 15.632,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.info-icon-color",
+					"background": "component.toast.background",
+					"ratio": 7.751,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.success-icon-color",
+					"background": "component.toast.background",
+					"ratio": 6.877,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.warning-icon-color",
+					"background": "component.toast.background",
+					"ratio": 6.539,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.danger-icon-color",
+					"background": "component.toast.background",
+					"ratio": 6.521,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "component.presence.background",
+					"ratio": 15.632,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "component.presence.background",
+					"ratio": 7.186,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "component.activity.background",
+					"ratio": 15.632,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "component.activity.background",
+					"ratio": 7.186,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "component.presence.hover-background",
+					"ratio": 12.844,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "component.presence.hover-background",
+					"ratio": 5.904,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.focus",
+					"background": "color.surface",
+					"ratio": 5.531,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.focus",
+					"background": "color.surface-subtle",
+					"ratio": 4.545,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.focus",
+					"background": "color.selected",
+					"ratio": 4.846,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option.hover-background",
+					"ratio": 4.545,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option.active-background",
+					"ratio": 4.545,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option.pressed-background",
+					"ratio": 4.846,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option.selected-background",
+					"ratio": 4.846,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option-list.background",
+					"ratio": 5.822,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.boundary",
+					"background": "color.surface",
+					"ratio": 5.249,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.boundary",
+					"background": "color.surface-subtle",
+					"ratio": 4.313,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "companion.glass-base-light",
+					"ratio": 14.783,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "companion.glass-base-light",
+					"ratio": 6.795,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "companion.glass-bloom-light",
+					"ratio": 13.568,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "companion.glass-bloom-light",
+					"ratio": 6.237,
+					"minimum": 4.5,
+					"pass": true
+				}
+			]
+		},
+		{
+			"id": "observatory",
+			"mode": "dark",
+			"sourceHash": "sha256:5c4f0058d51d23919b838e1105bfced3d636288b72059ed9d26bd8acfebfce69",
+			"tokenEditCount": 15,
+			"sourceDefinitionCount": 21,
+			"tokenGroups": {
+				"palette": 15
+			},
+			"compilerDiagnostics": [],
+			"checks": [
+				{
+					"foreground": "color.text",
+					"background": "color.canvas",
+					"ratio": 16.196,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.canvas",
+					"ratio": 8,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "color.surface",
+					"ratio": 14.818,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.surface",
+					"ratio": 7.32,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "color.surface-raised",
+					"ratio": 13.038,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.surface-raised",
+					"ratio": 6.44,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "color.surface-subtle",
+					"ratio": 13.868,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.surface-subtle",
+					"ratio": 6.85,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "color.selected",
+					"ratio": 11.407,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.selected",
+					"ratio": 5.635,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.action-text",
+					"background": "color.surface",
+					"ratio": 6.127,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.action-text",
+					"background": "color.surface-subtle",
+					"ratio": 5.734,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.action-text",
+					"background": "color.accent-subtle",
+					"ratio": 5.243,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.danger-text",
+					"background": "color.surface",
+					"ratio": 7.421,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.danger-text",
+					"background": "color.surface-subtle",
+					"ratio": 6.945,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.danger-text",
+					"background": "color.accent-subtle",
+					"ratio": 6.35,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.warning-text",
+					"background": "color.surface",
+					"ratio": 9.705,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.warning-text",
+					"background": "color.surface-subtle",
+					"ratio": 9.082,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.warning-text",
+					"background": "color.accent-subtle",
+					"ratio": 8.304,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.success-text",
+					"background": "color.surface",
+					"ratio": 9.96,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.success-text",
+					"background": "color.surface-subtle",
+					"ratio": 9.321,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.success-text",
+					"background": "color.accent-subtle",
+					"ratio": 8.522,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.on-brand",
+					"background": "color.brand",
+					"ratio": 5.967,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.on-action",
+					"background": "color.action",
+					"ratio": 5.967,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.on-action",
+					"background": "color.action-hover",
+					"ratio": 6.573,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.on-action",
+					"background": "color.action-pressed",
+					"ratio": 7.222,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.hover-color",
+					"background": "component.option.hover-background",
+					"ratio": 13.868,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.active-color",
+					"background": "component.option.active-background",
+					"ratio": 13.868,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.pressed-color",
+					"background": "component.option.pressed-background",
+					"ratio": 11.407,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.selected-color",
+					"background": "component.option.selected-background",
+					"ratio": 11.407,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.editor-token.color",
+					"background": "component.editor-token.background",
+					"ratio": 13.868,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.editor-token.color",
+					"background": "component.editor-token.hover-background",
+					"ratio": 11.407,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.editor-token.color",
+					"background": "component.editor-token.pressed-background",
+					"ratio": 12.68,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.color",
+					"background": "component.toast.background",
+					"ratio": 14.818,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.info-icon-color",
+					"background": "component.toast.background",
+					"ratio": 6.127,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.success-icon-color",
+					"background": "component.toast.background",
+					"ratio": 9.96,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.warning-icon-color",
+					"background": "component.toast.background",
+					"ratio": 9.705,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.danger-icon-color",
+					"background": "component.toast.background",
+					"ratio": 7.421,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "component.presence.background",
+					"ratio": 14.818,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "component.presence.background",
+					"ratio": 7.32,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "component.activity.background",
+					"ratio": 14.818,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "component.activity.background",
+					"ratio": 7.32,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "component.presence.hover-background",
+					"ratio": 13.868,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "component.presence.hover-background",
+					"ratio": 6.85,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.focus",
+					"background": "color.surface",
+					"ratio": 6.277,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.focus",
+					"background": "color.surface-subtle",
+					"ratio": 5.875,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.focus",
+					"background": "color.selected",
+					"ratio": 4.832,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option.hover-background",
+					"ratio": 5.875,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option.active-background",
+					"ratio": 5.875,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option.pressed-background",
+					"ratio": 4.832,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option.selected-background",
+					"ratio": 4.832,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option-list.background",
+					"ratio": 5.523,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.boundary",
+					"background": "color.surface",
+					"ratio": 4.504,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.boundary",
+					"background": "color.surface-subtle",
+					"ratio": 4.215,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "companion.glass-base-dark",
+					"ratio": 15.946,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "companion.glass-base-dark",
+					"ratio": 7.877,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "companion.glass-bloom-dark",
+					"ratio": 13.63,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "companion.glass-bloom-dark",
+					"ratio": 6.732,
+					"minimum": 4.5,
+					"pass": true
+				}
+			]
+		},
+		{
+			"id": "sleeve",
+			"mode": "light",
+			"sourceHash": "sha256:52a8160689f5b19897b47bc030f77be0f449f1ccfd99a3471cab062681f44bde",
+			"tokenEditCount": 15,
+			"sourceDefinitionCount": 19,
+			"tokenGroups": {
+				"palette": 15
+			},
+			"compilerDiagnostics": [],
+			"checks": [
+				{
+					"foreground": "color.text",
+					"background": "color.canvas",
+					"ratio": 16.22,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.canvas",
+					"ratio": 7.294,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "color.surface",
+					"ratio": 17.937,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.surface",
+					"ratio": 8.066,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "color.surface-raised",
+					"ratio": 18.459,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.surface-raised",
+					"ratio": 8.3,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "color.surface-subtle",
+					"ratio": 14.237,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.surface-subtle",
+					"ratio": 6.402,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "color.selected",
+					"ratio": 14.341,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.selected",
+					"ratio": 6.449,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.action-text",
+					"background": "color.surface",
+					"ratio": 6.053,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.action-text",
+					"background": "color.surface-subtle",
+					"ratio": 4.805,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.action-text",
+					"background": "color.accent-subtle",
+					"ratio": 5.076,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.danger-text",
+					"background": "color.surface",
+					"ratio": 7.314,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.danger-text",
+					"background": "color.surface-subtle",
+					"ratio": 5.805,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.danger-text",
+					"background": "color.accent-subtle",
+					"ratio": 6.133,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.warning-text",
+					"background": "color.surface",
+					"ratio": 6.855,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.warning-text",
+					"background": "color.surface-subtle",
+					"ratio": 5.441,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.warning-text",
+					"background": "color.accent-subtle",
+					"ratio": 5.748,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.success-text",
+					"background": "color.surface",
+					"ratio": 7.15,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.success-text",
+					"background": "color.surface-subtle",
+					"ratio": 5.675,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.success-text",
+					"background": "color.accent-subtle",
+					"ratio": 5.996,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.on-brand",
+					"background": "color.brand",
+					"ratio": 6.23,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.on-action",
+					"background": "color.action",
+					"ratio": 6.23,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.on-action",
+					"background": "color.action-hover",
+					"ratio": 7.378,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.on-action",
+					"background": "color.action-pressed",
+					"ratio": 8.731,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.hover-color",
+					"background": "component.option.hover-background",
+					"ratio": 14.237,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.active-color",
+					"background": "component.option.active-background",
+					"ratio": 14.237,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.pressed-color",
+					"background": "component.option.pressed-background",
+					"ratio": 14.341,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.selected-color",
+					"background": "component.option.selected-background",
+					"ratio": 14.341,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.editor-token.color",
+					"background": "component.editor-token.background",
+					"ratio": 14.237,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.editor-token.color",
+					"background": "component.editor-token.hover-background",
+					"ratio": 14.341,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.editor-token.color",
+					"background": "component.editor-token.pressed-background",
+					"ratio": 15.041,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.color",
+					"background": "component.toast.background",
+					"ratio": 17.937,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.info-icon-color",
+					"background": "component.toast.background",
+					"ratio": 6.053,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.success-icon-color",
+					"background": "component.toast.background",
+					"ratio": 7.15,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.warning-icon-color",
+					"background": "component.toast.background",
+					"ratio": 6.855,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.danger-icon-color",
+					"background": "component.toast.background",
+					"ratio": 7.314,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "component.presence.background",
+					"ratio": 17.937,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "component.presence.background",
+					"ratio": 8.066,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "component.activity.background",
+					"ratio": 17.937,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "component.activity.background",
+					"ratio": 8.066,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "component.presence.hover-background",
+					"ratio": 14.237,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "component.presence.hover-background",
+					"ratio": 6.402,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.focus",
+					"background": "color.surface",
+					"ratio": 6.053,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.focus",
+					"background": "color.surface-subtle",
+					"ratio": 4.805,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.focus",
+					"background": "color.selected",
+					"ratio": 4.84,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option.hover-background",
+					"ratio": 4.805,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option.active-background",
+					"ratio": 4.805,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option.pressed-background",
+					"ratio": 4.84,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option.selected-background",
+					"ratio": 4.84,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option-list.background",
+					"ratio": 6.23,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.boundary",
+					"background": "color.surface",
+					"ratio": 5.931,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.boundary",
+					"background": "color.surface-subtle",
+					"ratio": 4.707,
+					"minimum": 3,
+					"pass": true
+				}
+			]
+		},
+		{
+			"id": "sleeve",
+			"mode": "dark",
+			"sourceHash": "sha256:1e58731a326a18eadb2f125ccf4924f448434b0c376f4ca5f7acf7af6bea8ba5",
+			"tokenEditCount": 15,
+			"sourceDefinitionCount": 19,
+			"tokenGroups": {
+				"palette": 15
+			},
+			"compilerDiagnostics": [],
+			"checks": [
+				{
+					"foreground": "color.text",
+					"background": "color.canvas",
+					"ratio": 16.752,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.canvas",
+					"ratio": 8.373,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "color.surface",
+					"ratio": 15.759,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.surface",
+					"ratio": 7.876,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "color.surface-raised",
+					"ratio": 13.374,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.surface-raised",
+					"ratio": 6.684,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "color.surface-subtle",
+					"ratio": 14.284,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.surface-subtle",
+					"ratio": 7.14,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "color.selected",
+					"ratio": 12.888,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "color.selected",
+					"ratio": 6.442,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.action-text",
+					"background": "color.surface",
+					"ratio": 6.431,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.action-text",
+					"background": "color.surface-subtle",
+					"ratio": 5.829,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.action-text",
+					"background": "color.accent-subtle",
+					"ratio": 5.543,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.danger-text",
+					"background": "color.surface",
+					"ratio": 7.605,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.danger-text",
+					"background": "color.surface-subtle",
+					"ratio": 6.894,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.danger-text",
+					"background": "color.accent-subtle",
+					"ratio": 6.555,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.warning-text",
+					"background": "color.surface",
+					"ratio": 12.618,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.warning-text",
+					"background": "color.surface-subtle",
+					"ratio": 11.438,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.warning-text",
+					"background": "color.accent-subtle",
+					"ratio": 10.876,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.success-text",
+					"background": "color.surface",
+					"ratio": 10.701,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.success-text",
+					"background": "color.surface-subtle",
+					"ratio": 9.7,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.success-text",
+					"background": "color.accent-subtle",
+					"ratio": 9.224,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.on-brand",
+					"background": "color.brand",
+					"ratio": 6.033,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.on-action",
+					"background": "color.action",
+					"ratio": 6.033,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.on-action",
+					"background": "color.action-hover",
+					"ratio": 6.574,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.on-action",
+					"background": "color.action-pressed",
+					"ratio": 7.166,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.hover-color",
+					"background": "component.option.hover-background",
+					"ratio": 14.284,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.active-color",
+					"background": "component.option.active-background",
+					"ratio": 14.284,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.pressed-color",
+					"background": "component.option.pressed-background",
+					"ratio": 12.888,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.selected-color",
+					"background": "component.option.selected-background",
+					"ratio": 12.888,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.editor-token.color",
+					"background": "component.editor-token.background",
+					"ratio": 14.284,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.editor-token.color",
+					"background": "component.editor-token.hover-background",
+					"ratio": 12.888,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.editor-token.color",
+					"background": "component.editor-token.pressed-background",
+					"ratio": 13.583,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.color",
+					"background": "component.toast.background",
+					"ratio": 15.759,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.info-icon-color",
+					"background": "component.toast.background",
+					"ratio": 6.431,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.success-icon-color",
+					"background": "component.toast.background",
+					"ratio": 10.701,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.warning-icon-color",
+					"background": "component.toast.background",
+					"ratio": 12.618,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.toast.danger-icon-color",
+					"background": "component.toast.background",
+					"ratio": 7.605,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "component.presence.background",
+					"ratio": 15.759,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "component.presence.background",
+					"ratio": 7.876,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "component.activity.background",
+					"ratio": 15.759,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "component.activity.background",
+					"ratio": 7.876,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text",
+					"background": "component.presence.hover-background",
+					"ratio": 14.284,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.text-muted",
+					"background": "component.presence.hover-background",
+					"ratio": 7.14,
+					"minimum": 4.5,
+					"pass": true
+				},
+				{
+					"foreground": "color.focus",
+					"background": "color.surface",
+					"ratio": 7.547,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.focus",
+					"background": "color.surface-subtle",
+					"ratio": 6.841,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.focus",
+					"background": "color.selected",
+					"ratio": 6.173,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option.hover-background",
+					"ratio": 6.841,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option.active-background",
+					"ratio": 6.841,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option.pressed-background",
+					"ratio": 6.173,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option.selected-background",
+					"ratio": 6.173,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "component.option.focus-color",
+					"background": "component.option-list.background",
+					"ratio": 6.405,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.boundary",
+					"background": "color.surface",
+					"ratio": 4.336,
+					"minimum": 3,
+					"pass": true
+				},
+				{
+					"foreground": "color.boundary",
+					"background": "color.surface-subtle",
+					"ratio": 3.931,
 					"minimum": 3,
 					"pass": true
 				}
