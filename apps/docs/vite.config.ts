@@ -38,6 +38,7 @@ export default defineConfig(async () => {
         themeCustomization: fileURLToPath(new URL('./theme-customization.html', import.meta.url)),
         componentPatterns: fileURLToPath(new URL('./component-patterns.html', import.meta.url)),
         showcase: fileURLToPath(new URL('./showcase.html', import.meta.url)),
+        themeStudies: fileURLToPath(new URL('./theme-studies.html', import.meta.url)),
         conversation: fileURLToPath(new URL('./conversation.html', import.meta.url)),
         sticker: fileURLToPath(new URL('./index.html', import.meta.url)),
         workflows: fileURLToPath(new URL('./workflows.html', import.meta.url)),

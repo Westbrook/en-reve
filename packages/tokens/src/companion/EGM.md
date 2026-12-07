@@ -13,7 +13,7 @@ Defines the shared companion presentation contract and CSS emission helpers (`pr
 - `[feedback.ts:feedbackTargets]` / `[feedback.ts:feedbackPresentations]` Badge, avatar, alert, tag, toast, progress, spinner, skeleton, code, keycap, progress-steps, presence, and activity presentations.
 - `[fluent.ts:fluentTargets]` / `[fluent.ts:fluentPresentations]` Fluent-style field, number-field, checkbox, switch, and native-field presentations.
 - `[navigation.ts:navigationTargets]` / `[navigation.ts:navigationPresentations]` Tabs, accordion, breadcrumbs, menu-item, listbox, and tree presentations.
-- `[observatory.ts:observatoryTargets]` / `[observatory.ts:observatoryPresentations]` Atmospheric canvas (`--en-canvas-background`), multi-stop refractive glass surfaces with corner registration ticks and `prefers-reduced-transparency` opaque fallbacks, and tactile telemetry controls.
+- `[observatory.ts:observatoryTargets]` / `[observatory.ts:observatoryPresentations]` Atmospheric canvas (`--en-canvas-background`), multi-stop refractive glass surfaces with top-edge specular rim highlights and `prefers-reduced-transparency` opaque fallbacks, and tactile telemetry controls.
 - `[radix.ts:radixTargets]` / `[radix.ts:radixPresentations]` Radix-style translucent material card, inline code, and keycap presentations.
 - `[sleeve.ts:sleeveTargets]` / `[sleeve.ts:sleevePresentations]` Mid-century record-sleeve canvas band (`--en-canvas-background`), tilted stamp segmented controls and tabs, crisp offset-shadow actions, Swiss-framed surfaces, and stamp badges/fields.
 - `[slider.ts:sliderTargets]` / `[slider.ts:sliderPresentations]` Filled slider presentations for `en-slider`, `en-range-slider`, and `.en-range`.

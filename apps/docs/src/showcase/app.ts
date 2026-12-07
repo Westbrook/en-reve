@@ -64,7 +64,7 @@ export class ShowcaseApp extends LitElement {
 	get data() { return this.state.get(); }
 	private touch() { this.revision.set(this.revision.get() + 1); }
 	patch(patch: Partial<ShowcaseState>) { this.state.set({ ...this.data, ...patch }); }
-	href(path: string) { return path + (this.flagged ? '?progress-report' : ''); }
+	href(path: string) { return path + (this.flagged ? `${path.includes('?') ? '&' : '?'}progress-report` : ''); }
 	protected createRenderRoot() {
 		if (this.hasAttribute('data-ssr')) { hydrate(this.render(), this, { host: this }); this.removeAttribute('data-ssr'); }
 		return this;
@@ -240,6 +240,7 @@ export class ShowcaseApp extends LitElement {
 					<div class="header-context"><span>Design system</span><en-badge class="version">0.1.0 · design review</en-badge></div>
 					<nav class="header-context" aria-label="Documentation pages">
 						<a href=${this.href('/')}>Sticker sheet</a><a href=${this.href('/showcase')} aria-current="page">Showcase</a>
+						<a href=${this.href('/theme-studies.html')}>Theme Studies</a>
 						<a href=${this.href('/conversation.html')}>Conversation</a>
 						<a href=${this.href('/workflows')}>Workflows</a><a href=${this.href('/theme-review')}>Theme Review</a><a href=${this.href('/api-reference')}>API reference</a><a href=${this.href('/guides.html')}>Handbook</a>
 					</nav>
@@ -263,7 +264,7 @@ export class ShowcaseApp extends LitElement {
 						</div>
 						<p class="showcase-theme-status" role="status" aria-atomic="true">${this.themeStatus}${singleMode ? ' This file contains one fixed appearance.' : ''}</p>
 						${this.themeError ? html`<en-alert variant="danger" class="showcase-theme-error">${this.themeError}</en-alert>` : nothing}
-						<p><a href=${this.href('/component-patterns.html')}>Explore the new component patterns.</a></p><details class="showcase-theme-help"><summary>About theme files</summary><p>Choose one of eight inspired themes or five original directions and download its current JSON. Files belong to this documentation checkpoint; earlier files retain their original review context. Use Theme Review to edit a candidate. Theme changes keep the examples’ values, selection, and open panels. JSON includes the trusted variant companion for this build; CSS combines both appearances and those variant rules.</p><p><a href=${this.href('/reviews/theme-customization/theme-refresh-report.md')}>Read the theme research and API recommendations.</a></p></details>
+						<p><a href=${this.href('/component-patterns.html')}>Explore the new component patterns.</a> · <a href=${this.href(`/theme-studies.html${this.selectedTheme !== 'imported' ? `?theme=${encodeURIComponent(this.selectedTheme)}${this.appearance !== 'auto' ? `&appearance=${encodeURIComponent(this.appearance)}` : ''}` : ''}`)}>Open bespoke Theme Study →</a></p><details class="showcase-theme-help"><summary>About theme files</summary><p>Choose one of eight inspired themes or five original directions and download its current JSON. Files belong to this documentation checkpoint; earlier files retain their original review context. Use Theme Review to edit a candidate. Theme changes keep the examples’ values, selection, and open panels. JSON includes the trusted variant companion for this build; CSS combines both appearances and those variant rules.</p><p><a href=${this.href('/reviews/theme-customization/theme-refresh-report.md')}>Read the theme research and API recommendations.</a></p></details>
 					</section>
 					${showcaseGrid(this)}
 					${scopeTemplate()}

@@ -1,0 +1,322 @@
+.studies-page {
+	min-block-size: 100svh;
+	padding-block-end: 4rem;
+}
+
+.studies-main {
+	max-inline-size: 1320px;
+	margin-inline: auto;
+	padding: 2rem clamp(1rem, 3vw, 2.5rem) 0;
+	display: grid;
+	gap: 1.75rem;
+}
+
+.studies-intro {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem 2rem;
+}
+
+.studies-intro h1 {
+	margin: 0 0 0.35rem;
+	font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+	line-height: 1.08;
+	letter-spacing: -0.025em;
+}
+
+.studies-intro p {
+	margin: 0;
+	max-inline-size: 62ch;
+	color: var(--en-color-text-muted);
+}
+
+.studies-controls {
+	display: grid;
+	gap: 1rem;
+	padding: 1.15rem 1.25rem;
+	border-radius: var(--en-radius-surface, 12px);
+	border: 1px solid var(--en-color-border);
+	background: var(--en-color-surface);
+}
+
+.studies-controls-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 1rem 1.25rem;
+}
+
+.studies-controls-row > en-select {
+	min-inline-size: min(100%, 15rem);
+}
+
+.studies-controls-actions {
+	margin-inline-start: auto;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.studies-rail {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+	padding-block-start: 0.25rem;
+	border-block-start: 1px solid var(--en-color-border-subtle, var(--en-color-border));
+}
+
+.studies-pill {
+	appearance: none;
+	font: inherit;
+	font-size: 0.8125rem;
+	line-height: 1.2;
+	padding: 0.42rem 0.78rem;
+	border-radius: var(--en-radius-pill, 999px);
+	border: 1px solid var(--en-color-border);
+	background: transparent;
+	color: var(--en-color-text-muted);
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+@media (hover: hover) {
+	.studies-pill:hover {
+		color: var(--en-color-text);
+		border-color: var(--en-color-text-muted);
+	}
+}
+
+.studies-pill:focus-visible {
+	outline: var(--en-focus-width, 2px) solid var(--en-color-focus);
+	outline-offset: var(--en-focus-offset, 2px);
+}
+
+.studies-pill[aria-pressed='true'] {
+	background: var(--en-color-action);
+	color: var(--en-color-on-action);
+	border-color: var(--en-color-action);
+	font-weight: 600;
+}
+
+.studies-stage-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.5rem 1.5rem;
+}
+
+.studies-stage-kicker {
+	font-family: var(--en-font-metadata-family, ui-monospace, monospace);
+	font-size: 0.75rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--en-color-text-muted);
+	margin: 0 0 0.25rem;
+}
+
+.studies-stage-title {
+	margin: 0;
+	font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+	line-height: 1.15;
+}
+
+.studies-stage-summary {
+	margin: 0.3rem 0 0;
+	max-inline-size: 68ch;
+	color: var(--en-color-text-muted);
+}
+
+/* Shared study layout primitives */
+.study-shell {
+	display: grid;
+	gap: 1.25rem;
+}
+
+.study-grid-2 {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+	gap: 1.25rem;
+	align-items: start;
+}
+
+.study-grid-3 {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+	gap: 1.25rem;
+	align-items: start;
+}
+
+.study-split-main {
+	display: grid;
+	grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+	gap: 1.25rem;
+	align-items: start;
+}
+
+.study-split-sidebar {
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+	gap: 1.25rem;
+	align-items: start;
+}
+
+@media (max-width: 860px) {
+	.study-split-main,
+	.study-split-sidebar {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.study-stack {
+	display: grid;
+	gap: 0.9rem;
+}
+
+.study-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.65rem;
+}
+
+.study-row-between {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.65rem;
+}
+
+.study-kpi-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+	gap: 0.85rem;
+}
+
+.study-kpi {
+	display: grid;
+	gap: 0.2rem;
+	padding: 0.85rem 1rem;
+	border-radius: var(--en-radius-control, 8px);
+	border: 1px solid var(--en-color-border);
+	background: var(--en-color-surface-subtle, var(--en-color-surface));
+}
+
+.study-kpi-label {
+	font-size: 0.75rem;
+	color: var(--en-color-text-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.study-kpi-value {
+	font-size: 1.55rem;
+	font-weight: 700;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+
+.study-muted {
+	color: var(--en-color-text-muted);
+	margin: 0;
+	font-size: 0.92rem;
+}
+
+.study-card-title {
+	margin: 0;
+	font-size: 1.05rem;
+	font-weight: 650;
+}
+
+.study-divider {
+	border: 0;
+	border-block-start: 1px solid var(--en-color-border);
+	margin: 0.25rem 0;
+}
+
+.study-track-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 0.5rem;
+}
+
+.study-track-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.55rem 0.75rem;
+	border-radius: var(--en-radius-control, 6px);
+	border: 1px solid var(--en-color-border);
+}
+
+.study-swatch-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+}
+
+/* Observatory bespoke hero typography & floating telemetry strip */
+.study-shell[data-study='observatory'] .study-hero-metric {
+	font-family: var(--en-font-heading-large-family, Georgia, serif);
+	font-size: clamp(2.1rem, 4vw, 3.2rem);
+	font-weight: 400;
+	line-height: 1.04;
+	letter-spacing: -0.02em;
+	margin: 0.25rem 0 0;
+}
+
+/* Sleeve bespoke Blue Note Reid Miles poster display */
+.study-shell[data-study='sleeve'] .sleeve-poster-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-block-end: 1rem;
+	border-block-end: 3px solid var(--en-color-text);
+}
+
+.study-shell[data-study='sleeve'] .sleeve-catalog-no {
+	font-family: var(--en-font-metadata-family, monospace);
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--en-color-action);
+	margin: 0 0 0.25rem;
+}
+
+.study-shell[data-study='sleeve'] .sleeve-poster-title {
+	margin: 0;
+	font-family: var(--en-font-heading-large-family, sans-serif);
+	font-size: clamp(2.2rem, 5vw, 3.8rem);
+	line-height: 0.92;
+	letter-spacing: -0.03em;
+	text-transform: uppercase;
+}
+
+/* Vellum bespoke folio header */
+.study-shell[data-study='vellum'] .vellum-folio-title {
+	margin: 0;
+	font-family: var(--en-font-heading-large-family, Georgia, serif);
+	font-size: clamp(1.75rem, 3vw, 2.4rem);
+	font-weight: 500;
+	line-height: 1.15;
+}
+
+/* Holotable monospace readout */
+.study-shell[data-study='holotable-inspired'] .holo-readout {
+	font-family: var(--en-font-metadata-family, ui-monospace, monospace);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}

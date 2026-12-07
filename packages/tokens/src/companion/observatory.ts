@@ -40,23 +40,16 @@ export const observatoryPresentations = {
 					/\ben-(?:card|toast)\b/.test(s) ? [`${s}::part(base)`] : [`${s}::part(surface)`],
 				);
 				const allSurfaces = [...surfaceParts, ...natives];
-				const tick = isDark ? 'rgba(232, 237, 245, 0.36)' : 'rgba(23, 26, 31, 0.28)';
 				const glass = isDark
 					? [
-						`background: linear-gradient(to right, ${tick}, ${tick}) top left / 10px 1px no-repeat,`,
-						`  linear-gradient(to bottom, ${tick}, ${tick}) top left / 1px 10px no-repeat,`,
-						`  linear-gradient(to left, ${tick}, ${tick}) bottom right / 10px 1px no-repeat,`,
-						`  linear-gradient(to top, ${tick}, ${tick}) bottom right / 1px 10px no-repeat,`,
+						'background: radial-gradient(65% 1px at 50% 0%, rgba(255, 255, 255, 0.55), transparent 100%) top center / 100% 1px no-repeat,',
 						'  linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.025) 42%, rgba(124, 147, 248, 0.11) 100%),',
 						'  rgba(16, 22, 36, 0.54);',
 						'border: 1px solid rgba(232, 237, 245, 0.16);',
 						'box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.45), 0 22px 48px -14px rgba(3, 6, 14, 0.72);',
 					].join(' ')
 					: [
-						`background: linear-gradient(to right, ${tick}, ${tick}) top left / 10px 1px no-repeat,`,
-						`  linear-gradient(to bottom, ${tick}, ${tick}) top left / 1px 10px no-repeat,`,
-						`  linear-gradient(to left, ${tick}, ${tick}) bottom right / 10px 1px no-repeat,`,
-						`  linear-gradient(to top, ${tick}, ${tick}) bottom right / 1px 10px no-repeat,`,
+						'background: radial-gradient(65% 1px at 50% 0%, rgba(255, 255, 255, 0.96), transparent 100%) top center / 100% 1px no-repeat,',
 						'  linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(248, 243, 233, 0.56) 52%, rgba(218, 204, 178, 0.36) 100%);',
 						'border: 1px solid rgba(23, 26, 31, 0.14);',
 						'box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(107, 100, 87, 0.18), 0 16px 36px -12px rgba(34, 28, 18, 0.18);',
