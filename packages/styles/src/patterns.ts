@@ -30,7 +30,8 @@ export const patternStyles = sizedStyles(css`
   .en-selection-list .en-choice { flex:1; }
   .en-choice small, .en-choice-card small { display: block; color: ${t('--en-color-text-muted')}; }
   .en-tags { display: flex; flex-wrap: wrap; gap: ${t('--en-space-2')}; }
-  .en-tag { display: inline-flex; align-items: center; gap: ${t('--en-space-1')}; border: ${t('--en-border-width')} solid ${t('--en-color-boundary')}; border-radius: ${t('--en-radius-control')}; padding-inline-start: ${t('--en-space-2')}; background: ${t('--en-color-surface-subtle')}; }
+  .en-tag { display: inline-flex; align-items: center; gap: ${t('--en-space-1')}; border: ${t('--en-border-width')} solid ${t('--en-color-boundary')}; border-radius: ${t('--en-radius-control')}; padding-inline: ${t('--en-space-2')}; background: ${t('--en-color-surface-subtle')}; }
+  .en-tag:has(> .en-button) { padding-inline-end: 0; }
   ${insetActionContext(css`.en-tag`, css`.en-tag > .en-button`, t('--en-radius-control'), t('--en-border-width'))}
   .en-tag { gap:0; }
   .en-tag > .en-button { padding-inline:${t('--en-space-1')}; }
