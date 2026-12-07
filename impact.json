@@ -328,7 +328,7 @@
     "packages/elements/src/color-picker/element.ts": "sha256:e28237304a9d23c1c7bb87f640cb3292a086211505fb98ea6e53348d56cf3a5d",
     "packages/elements/src/segmented-control/element.ts": "sha256:9e8d54085d822b5561564903cbad7a9dbb994a932b73550059fbbb36b9d42e2b",
     "packages/elements/src/segmented-item/element.ts": "sha256:c7824d7376f773d09f844c64b911abe2712fce977ba101b14785a8b725b985f1",
-    "apps/docs/src/site.css": "sha256:f3eea512972301bbdd28f184e6953c4bd7a2b81a56dee53b55f72f26ad706849",
+    "apps/docs/src/site.css": "sha256:b7407703e855971855ff6c5f7a422926bdb4333dfe6f9770d18260fe68f884b4",
     "apps/docs/src/api-example/styles.css": "sha256:195427522f5c7ec8e7f2437b23cfc4f203d26d4e89f6b87deb97a81e92cf25f6",
     "packages/elements/src/color-picker.ts": "sha256:bcb27ec7e6ae1ef0c28a2949f9b663db2db308a78f577507be625fc4d90ab736",
     "packages/primitives/src/interactions/calendar.ts": "sha256:4fde2203e52315d6f937b93ba4baa5c2073e8cb0aa007a93a5ff658fe6670503",
@@ -338,7 +338,7 @@
     "packages/elements/src/context.ts": "sha256:29fbfc890cea12284aa07516e4911c2a29a90ef3e04be6ed8f35af470891cdc2",
     "packages/tokens/src/index.ts": "sha256:855141bdfcc8591254477e456833b4038ee3753533a82638d2a9db2f2076bbf7",
     "packages/tokens/src/admin.ts": "sha256:f731c64a6266480f372cea122b14b0e857cbf97635bbdadeb97f17e5b79414a1",
-    "packages/tokens/src/authoring.ts": "sha256:c5e6b119facbd7a34f0bc95484dfd4f5eaf062fd67d0f28c77ad692bf86754cd",
+    "packages/tokens/src/authoring.ts": "sha256:7aaf09d57b22f8eaa722094d29e6dfe16afb1684daad69f6f40feec4407b26bb",
     "packages/tokens/src/candidate.ts": "sha256:01587c9ece1c4ebe1056d8197935efde2be43f9a66140e2732b19a8311dfb822",
     "packages/tokens/src/color.ts": "sha256:0ca5135270a976fbe375b39d24d77a1c050ca39dd2a29b225bab8a02a4df8b6e",
     "packages/tokens/src/css.ts": "sha256:d05f9e91431d1acc1fa3b1ab0e1180d3a288908d5a4e625f2b02eaf520f906e6",
@@ -3319,6 +3319,12 @@
         "dependencies": [
           "token:component.calendar.release-duration"
         ],
+        "complete": true
+      },
+      {
+        "id": "property:--en-canvas-background",
+        "kind": "style",
+        "dependencies": [],
         "complete": true
       },
       {
@@ -11621,6 +11627,7 @@
         "kind": "style",
         "dependencies": [
           "property:--en-border-width",
+          "property:--en-canvas-background",
           "property:--en-color-action",
           "property:--en-color-action-text",
           "property:--en-color-boundary",
@@ -26859,6 +26866,14 @@
         "form": "var",
         "expression": "var(--en-color-text-muted)",
         "fallback": null
+      },
+      {
+        "cssName": "--en-canvas-background",
+        "file": "apps/docs/src/site.css",
+        "line": 32,
+        "form": "var",
+        "expression": "var(--en-canvas-background, var(--en-color-canvas))",
+        "fallback": "var(--en-color-canvas)"
       },
       {
         "cssName": "--en-color-canvas",
@@ -51570,5 +51585,5 @@
     "packages/elements/src/select-option/index.ts": [],
     "packages/elements/src/avatar/index.ts": []
   },
-  "digest": "sha256:1d4b638252e427b7793f2891fb09ee55d3e8d636c256ded943acc39e982dcad8"
+  "digest": "sha256:b00881397cc9ece63ab722406a884099ca4d089b808a83f6ddada67abf6c9282"
 }

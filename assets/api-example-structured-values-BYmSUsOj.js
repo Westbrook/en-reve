@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{n as t,t as n}from"./deployment-fragments-C3Yo3Per.js";import"./site-VwscaYpA.js";import{t as r}from"./main-CdxGlpMX.js";function i(){return(i=e((async()=>{t(),n(),await r()})))()}await i();
+//# sourceMappingURL=api-example-structured-values-BYmSUsOj.js.map
