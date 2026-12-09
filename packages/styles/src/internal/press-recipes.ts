@@ -5,8 +5,8 @@ import type { PressRecipe } from './press.js';
 /** Explicit public names form the reviewed discovery contract. Geometry is opt-in per family. */
 export const pressRecipes = {
   'segmented': {
-    scale: css`var(--en-segmented-pressed-scale, 1)`,
-    offset: css`var(--en-segmented-pressed-offset, 0px)`,
+    scale: css`var(--en-segmented-pressed-scale, ${t('--en-motion-press-scale')})`,
+    offset: css`var(--en-segmented-pressed-offset, ${t('--en-motion-press-offset')})`,
     press: css`var(--en-segmented-press-duration, ${t('--en-duration-press')})`,
     release: css`var(--en-segmented-release-duration, ${t('--en-duration-release')})`,
     shadow: css`var(--en-segmented-pressed-shadow, 0 0 0 0 transparent)`,

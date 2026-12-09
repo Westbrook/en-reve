@@ -580,7 +580,7 @@
     "packages/styles/src/internal/joined-buttons.ts": "b1da89b4fbcf688c559231188184707a5ff6d6a9539f62bd16bb884effd4b7f8",
     "packages/styles/src/internal/link-rules.ts": "2c5fb4eab47894ac186eda66b34e44246f3bb9a66548a531a81704285ea53c83",
     "packages/styles/src/internal/option-paint.ts": "7cea57f0c68c5d4f9d7d0f33d121b6839f4a76c3691c105898db31b497b7506f",
-    "packages/styles/src/internal/press-recipes.ts": "2a4991fcc0e4724e7270d17000443b4206748b296807f5e263a79a3e7125a863",
+    "packages/styles/src/internal/press-recipes.ts": "79cca1f440e98efb76163a7e68e6fdfef6501e4465c08f8301ac8046aad79b80",
     "packages/styles/src/internal/press.ts": "b718ce374be2feb438b46fdb291b9a87fd4bcc5d833c0d5e82506ee91e9c46ef",
     "packages/styles/src/internal/radio-rules.ts": "7a1429ad10a9fb30ca5d9e87ccbe62b396e04426bf0cf012e1f58862b3f9bb63",
     "packages/styles/src/internal/range.ts": "8a7cea195ac36a71eef0fb6ac074b7e45df8b041195bfd03715bc6231e90cf37",
@@ -617,7 +617,7 @@
     "productionFiles": 603,
     "registryContracts": 760,
     "discoveredNames": 714,
-    "sourceReferences": 2586,
+    "sourceReferences": 2588,
     "authoredAnnotations": 1011,
     "cemAssociations": 1251,
     "reviewedFindings": 16,
@@ -48455,6 +48455,14 @@
           "form": "token",
           "expression": "t('--en-motion-press-offset')",
           "fallback": "defaultCSSValue(\"--en-motion-press-offset\")"
+        },
+        {
+          "cssName": "--en-motion-press-offset",
+          "file": "packages/styles/src/internal/press-recipes.ts",
+          "line": 9,
+          "form": "token",
+          "expression": "t('--en-motion-press-offset')",
+          "fallback": "defaultCSSValue(\"--en-motion-press-offset\")"
         }
       ],
       "declarations": [],
@@ -48525,6 +48533,14 @@
           "cssName": "--en-motion-press-scale",
           "file": "packages/styles/src/internal/button-rules.ts",
           "line": 93,
+          "form": "token",
+          "expression": "t('--en-motion-press-scale')",
+          "fallback": "defaultCSSValue(\"--en-motion-press-scale\")"
+        },
+        {
+          "cssName": "--en-motion-press-scale",
+          "file": "packages/styles/src/internal/press-recipes.ts",
+          "line": 8,
           "form": "token",
           "expression": "t('--en-motion-press-scale')",
           "fallback": "defaultCSSValue(\"--en-motion-press-scale\")"
@@ -71313,8 +71329,8 @@
           "file": "packages/styles/src/internal/press-recipes.ts",
           "line": 9,
           "form": "var",
-          "expression": "var(--en-segmented-pressed-offset, 0px)",
-          "fallback": "0px"
+          "expression": "var(--en-segmented-pressed-offset, ${t('--en-motion-press-offset')})",
+          "fallback": "${t('--en-motion-press-offset')}"
         }
       ],
       "declarations": [],
@@ -71408,8 +71424,8 @@
           "file": "packages/styles/src/internal/press-recipes.ts",
           "line": 8,
           "form": "var",
-          "expression": "var(--en-segmented-pressed-scale, 1)",
-          "fallback": "1"
+          "expression": "var(--en-segmented-pressed-scale, ${t('--en-motion-press-scale')})",
+          "fallback": "${t('--en-motion-press-scale')}"
         }
       ],
       "declarations": [],

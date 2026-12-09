@@ -1,6 +1,6 @@
 # Customization contract coverage
 
-760 registry contracts; 603 production source files; 2586 lexical references; 1011 authored annotations.
+760 registry contracts; 603 production source files; 2588 lexical references; 1011 authored annotations.
 
 - References are lexical production-source evidence, not proof of runtime behavior, cascade reach, visual state coverage or accessibility.
 - Source locations include raw var(), imported token()/rawToken()/override() aliases and explicitly bounded focus, sizing and toast expansions.
@@ -351,8 +351,8 @@
 | `--en-media-radius` | override / theme | no | `packages/styles/src/content.ts:91`, `packages/styles/src/content.ts:109`, `packages/styles/src/feedback.ts:82` | — |
 | `--en-menu-max-inline-size` | override / theme | yes | `packages/styles/src/commands.ts:99`, `packages/styles/src/commands.ts:100` | en-context-menu, en-menu |
 | `--en-menu-min-inline-size` | override / theme | yes | `packages/styles/src/commands.ts:99` | en-context-menu, en-menu |
-| `--en-motion-press-offset` | semantic / semantic | yes | `packages/styles/src/internal/button-rules.ts:88`, `packages/styles/src/internal/button-rules.ts:94` | — |
-| `--en-motion-press-scale` | semantic / semantic | yes | `packages/styles/src/internal/button-rules.ts:87`, `packages/styles/src/internal/button-rules.ts:93` | — |
+| `--en-motion-press-offset` | semantic / semantic | yes | `packages/styles/src/internal/button-rules.ts:88`, `packages/styles/src/internal/button-rules.ts:94`, `packages/styles/src/internal/press-recipes.ts:9` | — |
+| `--en-motion-press-scale` | semantic / semantic | yes | `packages/styles/src/internal/button-rules.ts:87`, `packages/styles/src/internal/button-rules.ts:93`, `packages/styles/src/internal/press-recipes.ts:8` | — |
 | `--en-motion-surface-offset` | semantic / semantic | yes | `packages/styles/src/internal/surface-motion.ts:6`, `packages/styles/src/toast.ts:49` | en-command-palette, en-dialog, en-drawer, en-media-viewer, en-sheet |
 | `--en-motion-surface-scale` | semantic / semantic | yes | `packages/styles/src/internal/surface-motion.ts:7` | en-command-palette, en-dialog, en-drawer, en-media-viewer, en-sheet |
 | `--en-navigation-active-background` | override / theme | no | `packages/styles/src/navigation.ts:62`, `packages/styles/src/navigation.ts:65`, `packages/styles/src/navigation.ts:163`, `packages/styles/src/navigation.ts:166`, `packages/styles/src/navigation.ts:244` | en-navigation |
