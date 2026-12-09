@@ -29,7 +29,7 @@ export const pressRecipes = {
     paint: css`background: var(--en-tab-pressed-background, ${t("--en-color-accent-subtle")}); color: var(--en-tab-pressed-color, var(--en-tab-color, ${t("--en-color-action-text")}));`,
   },
   'rating': {
-    scale: css`var(--en-rating-pressed-scale, var(--_en-source-rating-pressed-scale, 1))`,
+    scale: css`var(--en-rating-pressed-scale, var(--_en-source-rating-pressed-scale, ${t('--en-motion-press-scale')}))`,
     offset: css`var(--en-rating-pressed-offset, var(--_en-source-rating-pressed-offset, 0px))`,
     press: css`var(--en-rating-press-duration, ${t('--en-duration-press')})`,
     release: css`var(--en-rating-release-duration, ${t('--en-duration-release')})`,
@@ -37,7 +37,7 @@ export const pressRecipes = {
     paint: css`background: var(--en-rating-pressed-background, var(--_en-source-rating-pressed-background, ${t("--en-color-accent-subtle")})); color: var(--en-rating-pressed-color, ${t("--en-color-text")});`,
   },
   'combobox-trigger': {
-    scale: css`var(--en-combobox-trigger-pressed-scale, 1)`,
+    scale: css`var(--en-combobox-trigger-pressed-scale, ${t('--en-motion-press-scale')})`,
     offset: css`var(--en-combobox-trigger-pressed-offset, 0px)`,
     press: css`var(--en-combobox-trigger-press-duration, ${t('--en-duration-press')})`,
     release: css`var(--en-combobox-trigger-release-duration, ${t('--en-duration-release')})`,
@@ -69,7 +69,7 @@ export const pressRecipes = {
     paint: css``,
   },
   'calendar': {
-    scale: css`var(--en-calendar-pressed-scale, 1)`,
+    scale: css`var(--en-calendar-pressed-scale, ${t('--en-motion-press-scale')})`,
     offset: css`var(--en-calendar-pressed-offset, 0px)`,
     press: css`var(--en-calendar-press-duration, ${t('--en-duration-press')})`,
     release: css`var(--en-calendar-release-duration, ${t('--en-duration-release')})`,
@@ -77,7 +77,7 @@ export const pressRecipes = {
     paint: css``,
   },
   'checkbox': {
-    scale: css`var(--en-checkbox-pressed-scale, 1)`,
+    scale: css`var(--en-checkbox-pressed-scale, ${t('--en-motion-press-scale')})`,
     offset: css`var(--en-checkbox-pressed-offset, 0px)`,
     press: css`var(--en-checkbox-press-duration, ${t('--en-duration-press')})`,
     release: css`var(--en-checkbox-release-duration, ${t('--en-duration-release')})`,
@@ -85,7 +85,7 @@ export const pressRecipes = {
     paint: css`border-color: var(--en-checkbox-pressed-border-color, ${t("--en-color-action-pressed")});`,
   },
   'radio': {
-    scale: css`var(--en-radio-pressed-scale, 1)`,
+    scale: css`var(--en-radio-pressed-scale, ${t('--en-motion-press-scale')})`,
     offset: css`var(--en-radio-pressed-offset, 0px)`,
     press: css`var(--en-radio-press-duration, ${t('--en-duration-press')})`,
     release: css`var(--en-radio-release-duration, ${t('--en-duration-release')})`,
@@ -109,7 +109,7 @@ export const pressRecipes = {
     paint: css`background: var(--en-select-pressed-background, var(--en-input-background, ${t("--en-color-accent-subtle")})); color: var(--en-select-pressed-color, var(--en-input-color, ${t("--en-color-text")}));`,
   },
   'number-step': {
-    scale: css`var(--en-number-step-pressed-scale, var(--en-button-pressed-scale, 1))`,
+    scale: css`var(--en-number-step-pressed-scale, var(--en-button-pressed-scale, ${t('--en-motion-press-scale')}))`,
     offset: css`var(--en-number-step-pressed-offset, var(--en-button-pressed-offset, 0px))`,
     press: css`var(--en-number-step-press-duration, ${t('--en-duration-press')})`,
     release: css`var(--en-number-step-release-duration, ${t('--en-duration-release')})`,
