@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "source-backed-customization-coverage",
-  "registryDigest": "6d3baa02c7db5403049e3a990f2855d4284a0b620cf29f788f1f90d7712a77ad",
+  "registryDigest": "63d5205080fdcc031618be7367c0b3cf268fa2bef26b177f9395b07576570ac1",
   "sourceDigests": {
     "packages/elements/src/accordion-item.ts": "1cd0f3f1e14dfafd1419a9c163d4b76b47673efb5d59df331f3a6ece78c7e5e7",
     "packages/elements/src/accordion-item/accordion-item.ts": "1425d5f53382705a3e9899fb6f5b5e2c25a4ebea46f6f52e50ca2802c1b667b1",
@@ -561,14 +561,14 @@
     "packages/styles/src/controls.ts": "6ab77cb35dcb28f0768b94d8b790e95e15edba194885d8d4bd938bfc390d5bad",
     "packages/styles/src/css/recipes.css": "41f13688cd0fe227d7481ceae8a9f2a709f165f9d1205ad52b3fda8e4a72f462",
     "packages/styles/src/css/surface.css": "25e8ef02fcccfc959d581caa6c47cdb955b7eabbce205649f38789c8ff7be607",
-    "packages/styles/src/css/typography.css": "b8051c13f5c9278c9977c6a5a97d63c17706ff560bbef672230ac9454a89a300",
+    "packages/styles/src/css/typography.css": "981e698f5844bb3d7f871236a63dbc0e9c9368cf13f52da85d4071f0587e5a68",
     "packages/styles/src/feedback.ts": "9365bc3b61a390041c5280f47db0f4d539f1ae8bdbe967450033132f671a483e",
     "packages/styles/src/file-upload.ts": "bdaff96f531969e9893b3551ae0ca51f04a7d4651a0b7cda9ed4105c08e2953b",
     "packages/styles/src/form-navigation.ts": "a2f4c1b8829030dea0ba9c5263c70304becc345876073d10cbc892563e5fd5a5",
-    "packages/styles/src/foundations.ts": "391d469c9a97787a5a36cfc49eff5e44f77adca7032ad5eac8e59893de427843",
+    "packages/styles/src/foundations.ts": "bae116bf27b64d6f7d9877282d2a7304e5cb394c67a10987e65a3f0a8869ba04",
     "packages/styles/src/index.ts": "a02223724b10ea589cbdf0c9a046d87530fcdc2a362dce8870d09fa5ced7c9c7",
     "packages/styles/src/internal/breadcrumbs.ts": "00ce62ea0e2abfdfd452ab18ce341c7596a8b4aabc4f2c295a7c29039e1e73bc",
-    "packages/styles/src/internal/button-rules.ts": "59876830f174855bf45bf22ffdc5292350627d74ed96775f6a5ff3752243e423",
+    "packages/styles/src/internal/button-rules.ts": "9158b2968f9859a66209c62971800aa0b1e8d3e11cceab96fe64c8941cbad63f",
     "packages/styles/src/internal/choice-label.ts": "822c19fe1fd88ad8629679bd91f4ee924857f513df33434ca2650175942cee1a",
     "packages/styles/src/internal/control-shared.ts": "1f546e56ef7ff6f109b1cf3590bd98adf14480fae7d1c11ba8e5c6ca3fffd4d2",
     "packages/styles/src/internal/control-size.ts": "b2665b36eaa31afe98fc8870e0ed49c079189272f57f11660697fd4c3bec59f2",
@@ -593,9 +593,9 @@
     "packages/styles/src/links.ts": "ee10c358bee73a5677b3adfaeebffb28c62f22fa652afae0ea813a2454f92138",
     "packages/styles/src/metadata.ts": "ad9141714e19d3f98326debfbaa09e438e3eea323d9571f65117f85b165214ea",
     "packages/styles/src/navigation.ts": "e9a3a491d75a3aadd6a76407a998855e763859a8325ac71ec0078e854215bb5e",
-    "packages/styles/src/overlays.ts": "f7bb288d905894d08e642614b875f37596a814007f5f5b5ba75a19fcc62425c2",
+    "packages/styles/src/overlays.ts": "7f50479a56faeaa4e3da43800573d16cb007a8975bada9deef61aef77ebe333a",
     "packages/styles/src/pagination.ts": "becd01190a4f95878fa7a28526a994276cf3528465bb9f3dc29913154dfa8d01",
-    "packages/styles/src/patterns.ts": "1ae2582a669694eddbf6927772e0f5d947be8b68f531b45f96067d397508f750",
+    "packages/styles/src/patterns.ts": "411b822b4218ff856df93ccdebbd814f032cd875c72ab0931b89edb75241135c",
     "packages/styles/src/radio.ts": "95d073cca188f45cbc5e163527b4efaac19fc5fb26d23b1ceba7d9fad46dbd57",
     "packages/styles/src/recipes.ts": "012c4dc23dcdc8824b90648c68438d1173fa57511ccbb4a95fbcb7cbd3c51e84",
     "packages/styles/src/rich-text-editor.ts": "e5694bb11b7fa4392a71e7d9cf54ab2cc9a96730c64b7bc6d0638ecca07afd3c",
@@ -617,7 +617,7 @@
     "productionFiles": 603,
     "registryContracts": 760,
     "discoveredNames": 714,
-    "sourceReferences": 2583,
+    "sourceReferences": 2586,
     "authoredAnnotations": 1011,
     "cemAssociations": 1251,
     "reviewedFindings": 16,
@@ -3726,7 +3726,7 @@
         "tokenId": "component.accordion.press-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "120ms",
           "cssExpression": "var(--en-duration-press)",
           "tokenIds": [
             "duration.press"
@@ -4106,7 +4106,7 @@
         "tokenId": "component.accordion.pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-motion-press-scale)",
           "tokenIds": [
             "motion.press-scale"
@@ -4296,7 +4296,7 @@
         "tokenId": "component.accordion.release-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "160ms",
           "cssExpression": "var(--en-duration-release)",
           "tokenIds": [
             "duration.release"
@@ -6186,7 +6186,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 108,
+          "line": 110,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6322,7 +6322,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/overlays.ts",
-          "line": 76,
+          "line": 78,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6330,7 +6330,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/overlays.ts",
-          "line": 81,
+          "line": 83,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6338,7 +6338,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/overlays.ts",
-          "line": 120,
+          "line": 122,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6346,7 +6346,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/overlays.ts",
-          "line": 153,
+          "line": 155,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6354,7 +6354,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/overlays.ts",
-          "line": 191,
+          "line": 193,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6362,7 +6362,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/overlays.ts",
-          "line": 218,
+          "line": 220,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6402,7 +6402,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/patterns.ts",
-          "line": 34,
+          "line": 35,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6410,7 +6410,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/patterns.ts",
-          "line": 38,
+          "line": 39,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6418,7 +6418,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/patterns.ts",
-          "line": 48,
+          "line": 49,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6426,7 +6426,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/patterns.ts",
-          "line": 53,
+          "line": 54,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6434,7 +6434,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/patterns.ts",
-          "line": 55,
+          "line": 56,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6442,7 +6442,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/patterns.ts",
-          "line": 65,
+          "line": 66,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6450,7 +6450,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/patterns.ts",
-          "line": 70,
+          "line": 71,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6725,7 +6725,7 @@
         {
           "cssName": "--en-button-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 72,
+          "line": 74,
           "form": "var",
           "expression": "var(--en-button-background, color-mix(in srgb, ${t('--en-color-surface')} 82%, currentColor))",
           "fallback": "color-mix(in srgb, ${t('--en-color-surface')} 82%, currentColor)"
@@ -6733,7 +6733,7 @@
         {
           "cssName": "--en-button-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 75,
+          "line": 77,
           "form": "var",
           "expression": "var(--en-button-background, ${t('--en-color-danger-text')})",
           "fallback": "${t('--en-color-danger-text')}"
@@ -6749,7 +6749,7 @@
         {
           "cssName": "--en-button-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 35,
+          "line": 37,
           "form": "override",
           "expression": "o('--en-button-background', t('--en-color-action-hover'))",
           "fallback": "t('--en-color-action-hover')"
@@ -6757,7 +6757,7 @@
         {
           "cssName": "--en-button-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 36,
+          "line": 38,
           "form": "override",
           "expression": "o('--en-button-background', t('--en-color-action-pressed'))",
           "fallback": "t('--en-color-action-pressed')"
@@ -6765,7 +6765,7 @@
         {
           "cssName": "--en-button-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 38,
+          "line": 40,
           "form": "override",
           "expression": "o('--en-button-background', t('--en-color-surface-subtle'))",
           "fallback": "t('--en-color-surface-subtle')"
@@ -6773,7 +6773,7 @@
         {
           "cssName": "--en-button-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 48,
+          "line": 50,
           "form": "override",
           "expression": "o('--en-button-background', t('--en-color-selected'))",
           "fallback": "t('--en-color-selected')"
@@ -6781,7 +6781,7 @@
         {
           "cssName": "--en-button-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 51,
+          "line": 53,
           "form": "override",
           "expression": "o('--en-button-background', t('--en-color-surface'))",
           "fallback": "t('--en-color-surface')"
@@ -6789,7 +6789,7 @@
         {
           "cssName": "--en-button-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 56,
+          "line": 58,
           "form": "override",
           "expression": "o('--en-button-background', t('--en-color-surface-subtle'))",
           "fallback": "t('--en-color-surface-subtle')"
@@ -6971,7 +6971,7 @@
         {
           "cssName": "--en-button-border-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 40,
+          "line": 42,
           "form": "override",
           "expression": "o('--en-button-border-color', t('--en-color-boundary'))",
           "fallback": "t('--en-color-boundary')"
@@ -6979,7 +6979,7 @@
         {
           "cssName": "--en-button-border-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 45,
+          "line": 47,
           "form": "override",
           "expression": "o('--en-button-border-color', t('--en-color-line'))",
           "fallback": "t('--en-color-line')"
@@ -6987,7 +6987,7 @@
         {
           "cssName": "--en-button-border-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 53,
+          "line": 55,
           "form": "override",
           "expression": "o('--en-button-border-color', t('--en-color-danger-text'))",
           "fallback": "t('--en-color-danger-text')"
@@ -7136,7 +7136,7 @@
         {
           "cssName": "--en-button-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 76,
+          "line": 78,
           "form": "var",
           "expression": "var(--en-button-color, ${t('--en-color-surface')})",
           "fallback": "${t('--en-color-surface')}"
@@ -7152,7 +7152,7 @@
         {
           "cssName": "--en-button-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 39,
+          "line": 41,
           "form": "override",
           "expression": "o('--en-button-color', t('--en-color-text'))",
           "fallback": "t('--en-color-text')"
@@ -7160,7 +7160,7 @@
         {
           "cssName": "--en-button-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 44,
+          "line": 46,
           "form": "override",
           "expression": "o('--en-button-color', t('--en-color-action-text'))",
           "fallback": "t('--en-color-action-text')"
@@ -7168,7 +7168,7 @@
         {
           "cssName": "--en-button-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 52,
+          "line": 54,
           "form": "override",
           "expression": "o('--en-button-color', t('--en-color-danger-text'))",
           "fallback": "t('--en-color-danger-text')"
@@ -8044,7 +8044,7 @@
         {
           "cssName": "--en-button-hover-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 62,
+          "line": 64,
           "form": "var",
           "expression": "var(--en-button-hover-background)",
           "fallback": null
@@ -8165,7 +8165,7 @@
         {
           "cssName": "--en-button-hover-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 63,
+          "line": 65,
           "form": "var",
           "expression": "var(--en-button-hover-color)",
           "fallback": null
@@ -8395,7 +8395,7 @@
         {
           "cssName": "--en-button-popup-pressed-offset",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 92,
+          "line": 94,
           "form": "var",
           "expression": "var(--en-button-popup-pressed-offset, var(--en-button-pressed-offset, ${t('--en-motion-press-offset')}))",
           "fallback": "var(--en-button-pressed-offset, ${t('--en-motion-press-offset')})"
@@ -8496,7 +8496,7 @@
         "tokenId": "component.button.popup-pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-button-pressed-scale)",
           "tokenIds": [
             "component.button.pressed-scale"
@@ -8509,7 +8509,7 @@
         {
           "cssName": "--en-button-popup-pressed-scale",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 91,
+          "line": 93,
           "form": "var",
           "expression": "var(--en-button-popup-pressed-scale, var(--en-button-pressed-scale, ${t('--en-motion-press-scale')}))",
           "fallback": "var(--en-button-pressed-scale, ${t('--en-motion-press-scale')})"
@@ -8610,7 +8610,7 @@
         "tokenId": "component.button.press-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "120ms",
           "cssExpression": "var(--en-duration-press)",
           "tokenIds": [
             "duration.press"
@@ -8623,7 +8623,7 @@
         {
           "cssName": "--en-button-press-duration",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 87,
+          "line": 89,
           "form": "var",
           "expression": "var(--en-button-press-duration, ${t('--en-duration-press')})",
           "fallback": "${t('--en-duration-press')}"
@@ -8752,7 +8752,7 @@
         {
           "cssName": "--en-button-pressed-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 67,
+          "line": 69,
           "form": "var",
           "expression": "var(--en-button-pressed-background)",
           "fallback": null
@@ -8760,7 +8760,7 @@
         {
           "cssName": "--en-button-pressed-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 72,
+          "line": 74,
           "form": "var",
           "expression": "var(--en-button-pressed-background, var(--en-button-background, color-mix(in srgb, ${t('--en-color-surface')} 82%, currentColor)))",
           "fallback": "var(--en-button-background, color-mix(in srgb, ${t('--en-color-surface')} 82%, currentColor))"
@@ -8768,7 +8768,7 @@
         {
           "cssName": "--en-button-pressed-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 75,
+          "line": 77,
           "form": "var",
           "expression": "var(--en-button-pressed-background, var(--en-button-background, ${t('--en-color-danger-text')}))",
           "fallback": "var(--en-button-background, ${t('--en-color-danger-text')})"
@@ -8897,7 +8897,7 @@
         {
           "cssName": "--en-button-pressed-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 68,
+          "line": 70,
           "form": "var",
           "expression": "var(--en-button-pressed-color)",
           "fallback": null
@@ -8905,7 +8905,7 @@
         {
           "cssName": "--en-button-pressed-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 76,
+          "line": 78,
           "form": "var",
           "expression": "var(--en-button-pressed-color, var(--en-button-color, ${t('--en-color-surface')}))",
           "fallback": "var(--en-button-color, ${t('--en-color-surface')})"
@@ -9020,7 +9020,7 @@
         {
           "cssName": "--en-button-pressed-offset",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 86,
+          "line": 88,
           "form": "var",
           "expression": "var(--en-button-pressed-offset, ${t('--en-motion-press-offset')})",
           "fallback": "${t('--en-motion-press-offset')}"
@@ -9028,7 +9028,7 @@
         {
           "cssName": "--en-button-pressed-offset",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 92,
+          "line": 94,
           "form": "var",
           "expression": "var(--en-button-pressed-offset, ${t('--en-motion-press-offset')})",
           "fallback": "${t('--en-motion-press-offset')}"
@@ -9138,7 +9138,7 @@
         "tokenId": "component.button.pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-motion-press-scale)",
           "tokenIds": [
             "motion.press-scale"
@@ -9151,7 +9151,7 @@
         {
           "cssName": "--en-button-pressed-scale",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 85,
+          "line": 87,
           "form": "var",
           "expression": "var(--en-button-pressed-scale, ${t('--en-motion-press-scale')})",
           "fallback": "${t('--en-motion-press-scale')}"
@@ -9159,7 +9159,7 @@
         {
           "cssName": "--en-button-pressed-scale",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 91,
+          "line": 93,
           "form": "var",
           "expression": "var(--en-button-pressed-scale, ${t('--en-motion-press-scale')})",
           "fallback": "${t('--en-motion-press-scale')}"
@@ -9281,7 +9281,7 @@
         {
           "cssName": "--en-button-pressed-shadow",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 79,
+          "line": 81,
           "form": "var",
           "expression": "var(--en-button-pressed-shadow, var(--en-button-shadow, 0 0 0 0 transparent))",
           "fallback": "var(--en-button-shadow, 0 0 0 0 transparent)"
@@ -9573,7 +9573,7 @@
         "tokenId": "component.button.release-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "160ms",
           "cssExpression": "var(--en-duration-release)",
           "tokenIds": [
             "duration.release"
@@ -9586,7 +9586,7 @@
         {
           "cssName": "--en-button-release-duration",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 88,
+          "line": 90,
           "form": "var",
           "expression": "var(--en-button-release-duration, ${t('--en-duration-release')})",
           "fallback": "${t('--en-duration-release')}"
@@ -9949,7 +9949,7 @@
         {
           "cssName": "--en-button-shadow",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 79,
+          "line": 81,
           "form": "var",
           "expression": "var(--en-button-shadow, 0 0 0 0 transparent)",
           "fallback": "0 0 0 0 transparent"
@@ -10518,7 +10518,7 @@
         "tokenId": "component.calendar.press-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "120ms",
           "cssExpression": "var(--en-duration-press)",
           "tokenIds": [
             "duration.press"
@@ -10803,7 +10803,7 @@
         "tokenId": "component.calendar.pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-motion-press-scale)",
           "tokenIds": [
             "motion.press-scale"
@@ -11245,7 +11245,7 @@
         "tokenId": "component.calendar.release-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "160ms",
           "cssExpression": "var(--en-duration-release)",
           "tokenIds": [
             "duration.release"
@@ -12729,7 +12729,7 @@
         "tokenId": "component.checkbox.press-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "120ms",
           "cssExpression": "var(--en-duration-press)",
           "tokenIds": [
             "duration.press"
@@ -13014,7 +13014,7 @@
         "tokenId": "component.checkbox.pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-motion-press-scale)",
           "tokenIds": [
             "motion.press-scale"
@@ -13204,7 +13204,7 @@
         "tokenId": "component.checkbox.release-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "160ms",
           "cssExpression": "var(--en-duration-release)",
           "tokenIds": [
             "duration.release"
@@ -14800,6 +14800,14 @@
         },
         {
           "cssName": "--en-color-action",
+          "file": "packages/styles/src/foundations.ts",
+          "line": 25,
+          "form": "token",
+          "expression": "t('--en-color-action')",
+          "fallback": "defaultCSSValue(\"--en-color-action\")"
+        },
+        {
+          "cssName": "--en-color-action",
           "file": "packages/styles/src/internal/button-rules.ts",
           "line": 22,
           "form": "token",
@@ -14921,7 +14929,7 @@
         {
           "cssName": "--en-color-action",
           "file": "packages/styles/src/patterns.ts",
-          "line": 40,
+          "line": 41,
           "form": "token",
           "expression": "t('--en-color-action')",
           "fallback": "defaultCSSValue(\"--en-color-action\")"
@@ -14929,7 +14937,7 @@
         {
           "cssName": "--en-color-action",
           "file": "packages/styles/src/patterns.ts",
-          "line": 43,
+          "line": 44,
           "form": "token",
           "expression": "t('--en-color-action')",
           "fallback": "defaultCSSValue(\"--en-color-action\")"
@@ -14937,7 +14945,7 @@
         {
           "cssName": "--en-color-action",
           "file": "packages/styles/src/patterns.ts",
-          "line": 47,
+          "line": 48,
           "form": "token",
           "expression": "t('--en-color-action')",
           "fallback": "defaultCSSValue(\"--en-color-action\")"
@@ -15171,7 +15179,7 @@
         {
           "cssName": "--en-color-action-hover",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 35,
+          "line": 37,
           "form": "token",
           "expression": "t('--en-color-action-hover')",
           "fallback": "defaultCSSValue(\"--en-color-action-hover\")"
@@ -15276,7 +15284,7 @@
         {
           "cssName": "--en-color-action-pressed",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 36,
+          "line": 38,
           "form": "token",
           "expression": "t('--en-color-action-pressed')",
           "fallback": "defaultCSSValue(\"--en-color-action-pressed\")"
@@ -15433,7 +15441,7 @@
         {
           "cssName": "--en-color-action-text",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 44,
+          "line": 46,
           "form": "token",
           "expression": "t('--en-color-action-text')",
           "fallback": "defaultCSSValue(\"--en-color-action-text\")"
@@ -15457,7 +15465,7 @@
         {
           "cssName": "--en-color-action-text",
           "file": "packages/styles/src/patterns.ts",
-          "line": 40,
+          "line": 41,
           "form": "token",
           "expression": "t('--en-color-action-text')",
           "fallback": "defaultCSSValue(\"--en-color-action-text\")"
@@ -15465,7 +15473,7 @@
         {
           "cssName": "--en-color-action-text",
           "file": "packages/styles/src/patterns.ts",
-          "line": 43,
+          "line": 44,
           "form": "token",
           "expression": "t('--en-color-action-text')",
           "fallback": "defaultCSSValue(\"--en-color-action-text\")"
@@ -15810,7 +15818,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 40,
+          "line": 42,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -15898,7 +15906,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/overlays.ts",
-          "line": 76,
+          "line": 78,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -15906,7 +15914,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/overlays.ts",
-          "line": 81,
+          "line": 83,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -15914,7 +15922,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/overlays.ts",
-          "line": 120,
+          "line": 122,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -15922,7 +15930,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/overlays.ts",
-          "line": 153,
+          "line": 155,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -15930,7 +15938,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/overlays.ts",
-          "line": 191,
+          "line": 193,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -15938,7 +15946,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/overlays.ts",
-          "line": 218,
+          "line": 220,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -15970,7 +15978,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/patterns.ts",
-          "line": 38,
+          "line": 39,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -15978,7 +15986,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/patterns.ts",
-          "line": 48,
+          "line": 49,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -15986,7 +15994,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/patterns.ts",
-          "line": 53,
+          "line": 54,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -15994,7 +16002,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/patterns.ts",
-          "line": 65,
+          "line": 66,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -16002,7 +16010,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/patterns.ts",
-          "line": 70,
+          "line": 71,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -16419,7 +16427,7 @@
         {
           "cssName": "--en-color-danger-text",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 52,
+          "line": 54,
           "form": "token",
           "expression": "t('--en-color-danger-text')",
           "fallback": "defaultCSSValue(\"--en-color-danger-text\")"
@@ -16427,7 +16435,7 @@
         {
           "cssName": "--en-color-danger-text",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 53,
+          "line": 55,
           "form": "token",
           "expression": "t('--en-color-danger-text')",
           "fallback": "defaultCSSValue(\"--en-color-danger-text\")"
@@ -16435,7 +16443,7 @@
         {
           "cssName": "--en-color-danger-text",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 75,
+          "line": 77,
           "form": "token",
           "expression": "t('--en-color-danger-text')",
           "fallback": "defaultCSSValue(\"--en-color-danger-text\")"
@@ -16545,7 +16553,7 @@
         {
           "cssName": "--en-color-focus",
           "file": "packages/styles/src/foundations.ts",
-          "line": 44,
+          "line": 53,
           "form": "token",
           "expression": "t('--en-color-focus')",
           "fallback": "defaultCSSValue(\"--en-color-focus\")"
@@ -16928,7 +16936,7 @@
         {
           "cssName": "--en-color-line",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 45,
+          "line": 47,
           "form": "token",
           "expression": "t('--en-color-line')",
           "fallback": "defaultCSSValue(\"--en-color-line\")"
@@ -16968,7 +16976,7 @@
         {
           "cssName": "--en-color-line",
           "file": "packages/styles/src/patterns.ts",
-          "line": 55,
+          "line": 56,
           "form": "token",
           "expression": "t('--en-color-line')",
           "fallback": "defaultCSSValue(\"--en-color-line\")"
@@ -17971,7 +17979,7 @@
         "tokenId": "component.color-plane-thumb.press-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "120ms",
           "cssExpression": "var(--en-duration-press)",
           "tokenIds": [
             "duration.press"
@@ -18066,7 +18074,7 @@
         "tokenId": "component.color-plane-thumb.pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-motion-press-scale)",
           "tokenIds": [
             "motion.press-scale"
@@ -18161,7 +18169,7 @@
         "tokenId": "component.color-plane-thumb.release-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "160ms",
           "cssExpression": "var(--en-duration-release)",
           "tokenIds": [
             "duration.release"
@@ -18346,7 +18354,7 @@
         {
           "cssName": "--en-color-scrim",
           "file": "packages/styles/src/overlays.ts",
-          "line": 38,
+          "line": 39,
           "form": "token",
           "expression": "t('--en-color-scrim')",
           "fallback": "defaultCSSValue(\"--en-color-scrim\")"
@@ -18354,7 +18362,7 @@
         {
           "cssName": "--en-color-scrim",
           "file": "packages/styles/src/overlays.ts",
-          "line": 134,
+          "line": 136,
           "form": "token",
           "expression": "t('--en-color-scrim')",
           "fallback": "defaultCSSValue(\"--en-color-scrim\")"
@@ -18470,8 +18478,16 @@
         },
         {
           "cssName": "--en-color-selected",
+          "file": "packages/styles/src/foundations.ts",
+          "line": 38,
+          "form": "token",
+          "expression": "t('--en-color-selected')",
+          "fallback": "defaultCSSValue(\"--en-color-selected\")"
+        },
+        {
+          "cssName": "--en-color-selected",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 48,
+          "line": 50,
           "form": "token",
           "expression": "t('--en-color-selected')",
           "fallback": "defaultCSSValue(\"--en-color-selected\")"
@@ -18495,7 +18511,7 @@
         {
           "cssName": "--en-color-selected",
           "file": "packages/styles/src/patterns.ts",
-          "line": 40,
+          "line": 41,
           "form": "token",
           "expression": "t('--en-color-selected')",
           "fallback": "defaultCSSValue(\"--en-color-selected\")"
@@ -18503,7 +18519,7 @@
         {
           "cssName": "--en-color-selected",
           "file": "packages/styles/src/patterns.ts",
-          "line": 43,
+          "line": 44,
           "form": "token",
           "expression": "t('--en-color-selected')",
           "fallback": "defaultCSSValue(\"--en-color-selected\")"
@@ -19457,7 +19473,7 @@
         {
           "cssName": "--en-color-surface",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 51,
+          "line": 53,
           "form": "token",
           "expression": "t('--en-color-surface')",
           "fallback": "defaultCSSValue(\"--en-color-surface\")"
@@ -19465,7 +19481,7 @@
         {
           "cssName": "--en-color-surface",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 72,
+          "line": 74,
           "form": "token",
           "expression": "t('--en-color-surface')",
           "fallback": "defaultCSSValue(\"--en-color-surface\")"
@@ -19473,7 +19489,7 @@
         {
           "cssName": "--en-color-surface",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 76,
+          "line": 78,
           "form": "token",
           "expression": "t('--en-color-surface')",
           "fallback": "defaultCSSValue(\"--en-color-surface\")"
@@ -19521,7 +19537,7 @@
         {
           "cssName": "--en-color-surface",
           "file": "packages/styles/src/patterns.ts",
-          "line": 38,
+          "line": 39,
           "form": "token",
           "expression": "t('--en-color-surface')",
           "fallback": "defaultCSSValue(\"--en-color-surface\")"
@@ -19529,7 +19545,7 @@
         {
           "cssName": "--en-color-surface",
           "file": "packages/styles/src/patterns.ts",
-          "line": 70,
+          "line": 71,
           "form": "token",
           "expression": "t('--en-color-surface')",
           "fallback": "defaultCSSValue(\"--en-color-surface\")"
@@ -19785,7 +19801,7 @@
         {
           "cssName": "--en-color-surface-raised",
           "file": "packages/styles/src/overlays.ts",
-          "line": 75,
+          "line": 77,
           "form": "token",
           "expression": "t('--en-color-surface-raised')",
           "fallback": "defaultCSSValue(\"--en-color-surface-raised\")"
@@ -19793,7 +19809,7 @@
         {
           "cssName": "--en-color-surface-raised",
           "file": "packages/styles/src/overlays.ts",
-          "line": 122,
+          "line": 124,
           "form": "token",
           "expression": "t('--en-color-surface-raised')",
           "fallback": "defaultCSSValue(\"--en-color-surface-raised\")"
@@ -19801,7 +19817,7 @@
         {
           "cssName": "--en-color-surface-raised",
           "file": "packages/styles/src/overlays.ts",
-          "line": 193,
+          "line": 195,
           "form": "token",
           "expression": "t('--en-color-surface-raised')",
           "fallback": "defaultCSSValue(\"--en-color-surface-raised\")"
@@ -19809,7 +19825,7 @@
         {
           "cssName": "--en-color-surface-raised",
           "file": "packages/styles/src/overlays.ts",
-          "line": 217,
+          "line": 219,
           "form": "token",
           "expression": "t('--en-color-surface-raised')",
           "fallback": "defaultCSSValue(\"--en-color-surface-raised\")"
@@ -20006,7 +20022,7 @@
         {
           "cssName": "--en-color-surface-subtle",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 38,
+          "line": 40,
           "form": "token",
           "expression": "t('--en-color-surface-subtle')",
           "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
@@ -20014,7 +20030,7 @@
         {
           "cssName": "--en-color-surface-subtle",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 56,
+          "line": 58,
           "form": "token",
           "expression": "t('--en-color-surface-subtle')",
           "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
@@ -20102,7 +20118,7 @@
         {
           "cssName": "--en-color-surface-subtle",
           "file": "packages/styles/src/patterns.ts",
-          "line": 52,
+          "line": 53,
           "form": "token",
           "expression": "t('--en-color-surface-subtle')",
           "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
@@ -20110,7 +20126,7 @@
         {
           "cssName": "--en-color-surface-subtle",
           "file": "packages/styles/src/patterns.ts",
-          "line": 59,
+          "line": 60,
           "form": "token",
           "expression": "t('--en-color-surface-subtle')",
           "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
@@ -20514,8 +20530,16 @@
         },
         {
           "cssName": "--en-color-text",
-          "file": "packages/styles/src/internal/button-rules.ts",
+          "file": "packages/styles/src/foundations.ts",
           "line": 39,
+          "form": "token",
+          "expression": "t('--en-color-text')",
+          "fallback": "defaultCSSValue(\"--en-color-text\")"
+        },
+        {
+          "cssName": "--en-color-text",
+          "file": "packages/styles/src/internal/button-rules.ts",
+          "line": 41,
           "form": "token",
           "expression": "t('--en-color-text')",
           "fallback": "defaultCSSValue(\"--en-color-text\")"
@@ -20675,7 +20699,7 @@
         {
           "cssName": "--en-color-text",
           "file": "packages/styles/src/overlays.ts",
-          "line": 123,
+          "line": 125,
           "form": "token",
           "expression": "t('--en-color-text')",
           "fallback": "defaultCSSValue(\"--en-color-text\")"
@@ -20683,7 +20707,7 @@
         {
           "cssName": "--en-color-text",
           "file": "packages/styles/src/overlays.ts",
-          "line": 194,
+          "line": 196,
           "form": "token",
           "expression": "t('--en-color-text')",
           "fallback": "defaultCSSValue(\"--en-color-text\")"
@@ -21206,7 +21230,7 @@
         {
           "cssName": "--en-color-text-muted",
           "file": "packages/styles/src/css/typography.css",
-          "line": 32,
+          "line": 36,
           "form": "token",
           "expression": "--token(--en-color-text-muted)",
           "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
@@ -21390,7 +21414,7 @@
         {
           "cssName": "--en-color-text-muted",
           "file": "packages/styles/src/patterns.ts",
-          "line": 57,
+          "line": 58,
           "form": "token",
           "expression": "t('--en-color-text-muted')",
           "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
@@ -21398,7 +21422,7 @@
         {
           "cssName": "--en-color-text-muted",
           "file": "packages/styles/src/patterns.ts",
-          "line": 59,
+          "line": 60,
           "form": "token",
           "expression": "t('--en-color-text-muted')",
           "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
@@ -21914,7 +21938,7 @@
         "tokenId": "component.combobox-trigger.press-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "120ms",
           "cssExpression": "var(--en-duration-press)",
           "tokenIds": [
             "duration.press"
@@ -22294,7 +22318,7 @@
         "tokenId": "component.combobox-trigger.pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-motion-press-scale)",
           "tokenIds": [
             "motion.press-scale"
@@ -22484,7 +22508,7 @@
         "tokenId": "component.combobox-trigger.release-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "160ms",
           "cssExpression": "var(--en-duration-release)",
           "tokenIds": [
             "duration.release"
@@ -23505,7 +23529,7 @@
         {
           "cssName": "--en-control-min-size",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 105,
+          "line": 107,
           "form": "override",
           "expression": "o('--en-control-min-size', t('--en-size-control-min'))",
           "fallback": "t('--en-size-control-min')"
@@ -26233,7 +26257,7 @@
         {
           "cssName": "--en-duration-fast",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 32,
+          "line": 34,
           "form": "token",
           "expression": "t('--en-duration-fast')",
           "fallback": "defaultCSSValue(\"--en-duration-fast\")"
@@ -26241,7 +26265,7 @@
         {
           "cssName": "--en-duration-fast",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 33,
+          "line": 35,
           "form": "token",
           "expression": "t('--en-duration-fast')",
           "fallback": "defaultCSSValue(\"--en-duration-fast\")"
@@ -26249,7 +26273,7 @@
         {
           "cssName": "--en-duration-fast",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 132,
+          "line": 134,
           "form": "token",
           "expression": "t('--en-duration-fast')",
           "fallback": "defaultCSSValue(\"--en-duration-fast\")"
@@ -27599,8 +27623,8 @@
         ],
         "consumerStatus": "source-token",
         "tokenDefault": {
-          "cssValue": "80ms",
-          "cssExpression": "80ms",
+          "cssValue": "120ms",
+          "cssExpression": "120ms",
           "tokenIds": [],
           "provenance": "literal",
           "fullThemeValue": "expression"
@@ -27610,7 +27634,7 @@
         {
           "cssName": "--en-duration-press",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 87,
+          "line": 89,
           "form": "token",
           "expression": "t('--en-duration-press')",
           "fallback": "defaultCSSValue(\"--en-duration-press\")"
@@ -27832,8 +27856,8 @@
         ],
         "consumerStatus": "source-token",
         "tokenDefault": {
-          "cssValue": "80ms",
-          "cssExpression": "80ms",
+          "cssValue": "160ms",
+          "cssExpression": "160ms",
           "tokenIds": [],
           "provenance": "literal",
           "fullThemeValue": "expression"
@@ -27843,7 +27867,7 @@
         {
           "cssName": "--en-duration-release",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 88,
+          "line": 90,
           "form": "token",
           "expression": "t('--en-duration-release')",
           "fallback": "defaultCSSValue(\"--en-duration-release\")"
@@ -30076,7 +30100,7 @@
         {
           "cssName": "--en-ease-standard",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 32,
+          "line": 34,
           "form": "token",
           "expression": "t('--en-ease-standard')",
           "fallback": "defaultCSSValue(\"--en-ease-standard\")"
@@ -30084,7 +30108,7 @@
         {
           "cssName": "--en-ease-standard",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 33,
+          "line": 35,
           "form": "token",
           "expression": "t('--en-ease-standard')",
           "fallback": "defaultCSSValue(\"--en-ease-standard\")"
@@ -30092,7 +30116,7 @@
         {
           "cssName": "--en-ease-standard",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 132,
+          "line": 134,
           "form": "token",
           "expression": "t('--en-ease-standard')",
           "fallback": "defaultCSSValue(\"--en-ease-standard\")"
@@ -31261,7 +31285,7 @@
         "tokenId": "component.editor-token.press-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "120ms",
           "cssExpression": "var(--en-duration-press)",
           "tokenIds": [
             "duration.press"
@@ -31872,7 +31896,7 @@
         "tokenId": "component.editor-token.pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-motion-press-scale)",
           "tokenIds": [
             "motion.press-scale"
@@ -32233,7 +32257,7 @@
         "tokenId": "component.editor-token.release-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "160ms",
           "cssExpression": "var(--en-duration-release)",
           "tokenIds": [
             "duration.release"
@@ -33440,7 +33464,7 @@
         {
           "cssName": "--en-focus-offset",
           "file": "packages/styles/src/foundations.ts",
-          "line": 45,
+          "line": 54,
           "form": "token",
           "expression": "t('--en-focus-offset')",
           "fallback": "defaultCSSValue(\"--en-focus-offset\")"
@@ -33726,7 +33750,7 @@
         {
           "cssName": "--en-focus-width",
           "file": "packages/styles/src/foundations.ts",
-          "line": 44,
+          "line": 53,
           "form": "token",
           "expression": "t('--en-focus-width')",
           "fallback": "defaultCSSValue(\"--en-focus-width\")"
@@ -34543,7 +34567,7 @@
         {
           "cssName": "--en-font-code-family",
           "file": "packages/styles/src/patterns.ts",
-          "line": 52,
+          "line": 53,
           "form": "token",
           "expression": "t('--en-font-code-family')",
           "fallback": "defaultCSSValue(\"--en-font-code-family\")"
@@ -34607,7 +34631,7 @@
         {
           "cssName": "--en-font-data-family",
           "file": "packages/styles/src/css/typography.css",
-          "line": 38,
+          "line": 42,
           "form": "token",
           "expression": "--token(--en-font-data-family)",
           "fallback": "defaultCSSValue(\"--en-font-data-family\")"
@@ -34680,7 +34704,7 @@
         {
           "cssName": "--en-font-data-line-height",
           "file": "packages/styles/src/css/typography.css",
-          "line": 38,
+          "line": 42,
           "form": "token",
           "expression": "--token(--en-font-data-line-height)",
           "fallback": "defaultCSSValue(\"--en-font-data-line-height\")"
@@ -34769,7 +34793,7 @@
         {
           "cssName": "--en-font-data-size",
           "file": "packages/styles/src/css/typography.css",
-          "line": 38,
+          "line": 42,
           "form": "token",
           "expression": "--token(--en-font-data-size)",
           "fallback": "defaultCSSValue(\"--en-font-data-size\")"
@@ -35078,7 +35102,7 @@
         {
           "cssName": "--en-font-data-style",
           "file": "packages/styles/src/css/typography.css",
-          "line": 39,
+          "line": 43,
           "form": "token",
           "expression": "--token(--en-font-data-style)",
           "fallback": "defaultCSSValue(\"--en-font-data-style\")"
@@ -35143,7 +35167,7 @@
         {
           "cssName": "--en-font-data-tracking",
           "file": "packages/styles/src/css/typography.css",
-          "line": 40,
+          "line": 44,
           "form": "token",
           "expression": "--token(--en-font-data-tracking)",
           "fallback": "defaultCSSValue(\"--en-font-data-tracking\")"
@@ -35208,7 +35232,7 @@
         {
           "cssName": "--en-font-data-weight",
           "file": "packages/styles/src/css/typography.css",
-          "line": 38,
+          "line": 42,
           "form": "token",
           "expression": "--token(--en-font-data-weight)",
           "fallback": "defaultCSSValue(\"--en-font-data-weight\")"
@@ -35280,7 +35304,7 @@
         {
           "cssName": "--en-font-heading-large-family",
           "file": "packages/styles/src/css/typography.css",
-          "line": 27,
+          "line": 30,
           "form": "token",
           "expression": "--token(--en-font-heading-large-family)",
           "fallback": "defaultCSSValue(\"--en-font-heading-large-family\")"
@@ -35353,7 +35377,7 @@
         {
           "cssName": "--en-font-heading-large-line-height",
           "file": "packages/styles/src/css/typography.css",
-          "line": 27,
+          "line": 30,
           "form": "token",
           "expression": "--token(--en-font-heading-large-line-height)",
           "fallback": "defaultCSSValue(\"--en-font-heading-large-line-height\")"
@@ -35426,7 +35450,7 @@
         {
           "cssName": "--en-font-heading-large-size",
           "file": "packages/styles/src/css/typography.css",
-          "line": 27,
+          "line": 30,
           "form": "token",
           "expression": "--token(--en-font-heading-large-size)",
           "fallback": "defaultCSSValue(\"--en-font-heading-large-size\")"
@@ -35711,7 +35735,7 @@
         {
           "cssName": "--en-font-heading-large-style",
           "file": "packages/styles/src/css/typography.css",
-          "line": 28,
+          "line": 31,
           "form": "token",
           "expression": "--token(--en-font-heading-large-style)",
           "fallback": "defaultCSSValue(\"--en-font-heading-large-style\")"
@@ -35763,9 +35787,9 @@
           "syntax": "*",
           "inherits": true,
           "typed": {
-            "eligible": true,
+            "eligible": false,
             "syntax": "<length>",
-            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+            "reason": "The resolved length uses relative units. A typed registration needs a separate computationally independent initial value and an explicit author decision."
           }
         },
         "consumers": [
@@ -35773,8 +35797,8 @@
         ],
         "consumerStatus": "source-token",
         "tokenDefault": {
-          "cssValue": "0px",
-          "cssExpression": "0px",
+          "cssValue": "-0.05rem",
+          "cssExpression": "-0.05rem",
           "tokenIds": [],
           "provenance": "literal",
           "fullThemeValue": "expression"
@@ -35784,7 +35808,7 @@
         {
           "cssName": "--en-font-heading-large-tracking",
           "file": "packages/styles/src/css/typography.css",
-          "line": 29,
+          "line": 32,
           "form": "token",
           "expression": "--token(--en-font-heading-large-tracking)",
           "fallback": "defaultCSSValue(\"--en-font-heading-large-tracking\")"
@@ -35857,7 +35881,7 @@
         {
           "cssName": "--en-font-heading-large-weight",
           "file": "packages/styles/src/css/typography.css",
-          "line": 27,
+          "line": 30,
           "form": "token",
           "expression": "--token(--en-font-heading-large-weight)",
           "fallback": "defaultCSSValue(\"--en-font-heading-large-weight\")"
@@ -35929,7 +35953,7 @@
         {
           "cssName": "--en-font-heading-medium-family",
           "file": "packages/styles/src/css/typography.css",
-          "line": 22,
+          "line": 24,
           "form": "token",
           "expression": "--token(--en-font-heading-medium-family)",
           "fallback": "defaultCSSValue(\"--en-font-heading-medium-family\")"
@@ -36002,7 +36026,7 @@
         {
           "cssName": "--en-font-heading-medium-line-height",
           "file": "packages/styles/src/css/typography.css",
-          "line": 22,
+          "line": 24,
           "form": "token",
           "expression": "--token(--en-font-heading-medium-line-height)",
           "fallback": "defaultCSSValue(\"--en-font-heading-medium-line-height\")"
@@ -36075,7 +36099,7 @@
         {
           "cssName": "--en-font-heading-medium-size",
           "file": "packages/styles/src/css/typography.css",
-          "line": 22,
+          "line": 24,
           "form": "token",
           "expression": "--token(--en-font-heading-medium-size)",
           "fallback": "defaultCSSValue(\"--en-font-heading-medium-size\")"
@@ -36360,7 +36384,7 @@
         {
           "cssName": "--en-font-heading-medium-style",
           "file": "packages/styles/src/css/typography.css",
-          "line": 23,
+          "line": 25,
           "form": "token",
           "expression": "--token(--en-font-heading-medium-style)",
           "fallback": "defaultCSSValue(\"--en-font-heading-medium-style\")"
@@ -36412,9 +36436,9 @@
           "syntax": "*",
           "inherits": true,
           "typed": {
-            "eligible": true,
+            "eligible": false,
             "syntax": "<length>",
-            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+            "reason": "The resolved length uses relative units. A typed registration needs a separate computationally independent initial value and an explicit author decision."
           }
         },
         "consumers": [
@@ -36422,8 +36446,8 @@
         ],
         "consumerStatus": "source-token",
         "tokenDefault": {
-          "cssValue": "0px",
-          "cssExpression": "0px",
+          "cssValue": "-0.0225rem",
+          "cssExpression": "-0.0225rem",
           "tokenIds": [],
           "provenance": "literal",
           "fullThemeValue": "expression"
@@ -36433,7 +36457,7 @@
         {
           "cssName": "--en-font-heading-medium-tracking",
           "file": "packages/styles/src/css/typography.css",
-          "line": 24,
+          "line": 26,
           "form": "token",
           "expression": "--token(--en-font-heading-medium-tracking)",
           "fallback": "defaultCSSValue(\"--en-font-heading-medium-tracking\")"
@@ -36506,7 +36530,7 @@
         {
           "cssName": "--en-font-heading-medium-weight",
           "file": "packages/styles/src/css/typography.css",
-          "line": 22,
+          "line": 24,
           "form": "token",
           "expression": "--token(--en-font-heading-medium-weight)",
           "fallback": "defaultCSSValue(\"--en-font-heading-medium-weight\")"
@@ -36578,7 +36602,7 @@
         {
           "cssName": "--en-font-heading-small-family",
           "file": "packages/styles/src/css/typography.css",
-          "line": 17,
+          "line": 18,
           "form": "token",
           "expression": "--token(--en-font-heading-small-family)",
           "fallback": "defaultCSSValue(\"--en-font-heading-small-family\")"
@@ -36651,7 +36675,7 @@
         {
           "cssName": "--en-font-heading-small-line-height",
           "file": "packages/styles/src/css/typography.css",
-          "line": 17,
+          "line": 18,
           "form": "token",
           "expression": "--token(--en-font-heading-small-line-height)",
           "fallback": "defaultCSSValue(\"--en-font-heading-small-line-height\")"
@@ -36724,7 +36748,7 @@
         {
           "cssName": "--en-font-heading-small-size",
           "file": "packages/styles/src/css/typography.css",
-          "line": 17,
+          "line": 18,
           "form": "token",
           "expression": "--token(--en-font-heading-small-size)",
           "fallback": "defaultCSSValue(\"--en-font-heading-small-size\")"
@@ -37009,7 +37033,7 @@
         {
           "cssName": "--en-font-heading-small-style",
           "file": "packages/styles/src/css/typography.css",
-          "line": 18,
+          "line": 19,
           "form": "token",
           "expression": "--token(--en-font-heading-small-style)",
           "fallback": "defaultCSSValue(\"--en-font-heading-small-style\")"
@@ -37082,7 +37106,7 @@
         {
           "cssName": "--en-font-heading-small-tracking",
           "file": "packages/styles/src/css/typography.css",
-          "line": 19,
+          "line": 20,
           "form": "token",
           "expression": "--token(--en-font-heading-small-tracking)",
           "fallback": "defaultCSSValue(\"--en-font-heading-small-tracking\")"
@@ -37163,7 +37187,7 @@
         {
           "cssName": "--en-font-heading-small-weight",
           "file": "packages/styles/src/css/typography.css",
-          "line": 17,
+          "line": 18,
           "form": "token",
           "expression": "--token(--en-font-heading-small-weight)",
           "fallback": "defaultCSSValue(\"--en-font-heading-small-weight\")"
@@ -38686,7 +38710,7 @@
         {
           "cssName": "--en-font-metadata-family",
           "file": "packages/styles/src/css/typography.css",
-          "line": 33,
+          "line": 37,
           "form": "token",
           "expression": "--token(--en-font-metadata-family)",
           "fallback": "defaultCSSValue(\"--en-font-metadata-family\")"
@@ -38767,7 +38791,7 @@
         {
           "cssName": "--en-font-metadata-line-height",
           "file": "packages/styles/src/css/typography.css",
-          "line": 33,
+          "line": 37,
           "form": "token",
           "expression": "--token(--en-font-metadata-line-height)",
           "fallback": "defaultCSSValue(\"--en-font-metadata-line-height\")"
@@ -38856,7 +38880,7 @@
         {
           "cssName": "--en-font-metadata-size",
           "file": "packages/styles/src/css/typography.css",
-          "line": 33,
+          "line": 37,
           "form": "token",
           "expression": "--token(--en-font-metadata-size)",
           "fallback": "defaultCSSValue(\"--en-font-metadata-size\")"
@@ -39149,7 +39173,7 @@
         {
           "cssName": "--en-font-metadata-style",
           "file": "packages/styles/src/css/typography.css",
-          "line": 34,
+          "line": 38,
           "form": "token",
           "expression": "--token(--en-font-metadata-style)",
           "fallback": "defaultCSSValue(\"--en-font-metadata-style\")"
@@ -39222,7 +39246,7 @@
         {
           "cssName": "--en-font-metadata-tracking",
           "file": "packages/styles/src/css/typography.css",
-          "line": 35,
+          "line": 39,
           "form": "token",
           "expression": "--token(--en-font-metadata-tracking)",
           "fallback": "defaultCSSValue(\"--en-font-metadata-tracking\")"
@@ -39295,7 +39319,7 @@
         {
           "cssName": "--en-font-metadata-weight",
           "file": "packages/styles/src/css/typography.css",
-          "line": 33,
+          "line": 37,
           "form": "token",
           "expression": "--token(--en-font-metadata-weight)",
           "fallback": "defaultCSSValue(\"--en-font-metadata-weight\")"
@@ -39367,7 +39391,7 @@
         {
           "cssName": "--en-font-ui-family",
           "file": "packages/styles/src/foundations.ts",
-          "line": 25,
+          "line": 26,
           "form": "token",
           "expression": "t('--en-font-ui-family')",
           "fallback": "defaultCSSValue(\"--en-font-ui-family\")"
@@ -39456,7 +39480,7 @@
         {
           "cssName": "--en-font-ui-line-height",
           "file": "packages/styles/src/foundations.ts",
-          "line": 30,
+          "line": 31,
           "form": "token",
           "expression": "t('--en-font-ui-line-height')",
           "fallback": "defaultCSSValue(\"--en-font-ui-line-height\")"
@@ -39577,7 +39601,7 @@
         {
           "cssName": "--en-font-ui-size",
           "file": "packages/styles/src/foundations.ts",
-          "line": 28,
+          "line": 29,
           "form": "token",
           "expression": "t('--en-font-ui-size')",
           "fallback": "defaultCSSValue(\"--en-font-ui-size\")"
@@ -39910,7 +39934,7 @@
         {
           "cssName": "--en-font-ui-style",
           "file": "packages/styles/src/foundations.ts",
-          "line": 26,
+          "line": 27,
           "form": "token",
           "expression": "t('--en-font-ui-style')",
           "fallback": "defaultCSSValue(\"--en-font-ui-style\")"
@@ -39999,7 +40023,7 @@
         {
           "cssName": "--en-font-ui-tracking",
           "file": "packages/styles/src/foundations.ts",
-          "line": 27,
+          "line": 28,
           "form": "token",
           "expression": "t('--en-font-ui-tracking')",
           "fallback": "defaultCSSValue(\"--en-font-ui-tracking\")"
@@ -40096,7 +40120,7 @@
         {
           "cssName": "--en-font-ui-weight",
           "file": "packages/styles/src/foundations.ts",
-          "line": 29,
+          "line": 30,
           "form": "token",
           "expression": "t('--en-font-ui-weight')",
           "fallback": "defaultCSSValue(\"--en-font-ui-weight\")"
@@ -40343,7 +40367,7 @@
         {
           "cssName": "--en-icon-size",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 108,
+          "line": 110,
           "form": "override",
           "expression": "o('--en-icon-size', t('--en-size-icon'))",
           "fallback": "t('--en-size-icon')"
@@ -47325,7 +47349,7 @@
         {
           "cssName": "--en-layout-form-max",
           "file": "packages/styles/src/overlays.ts",
-          "line": 90,
+          "line": 92,
           "form": "token",
           "expression": "t('--en-layout-form-max')",
           "fallback": "defaultCSSValue(\"--en-layout-form-max\")"
@@ -47333,7 +47357,7 @@
         {
           "cssName": "--en-layout-form-max",
           "file": "packages/styles/src/overlays.ts",
-          "line": 117,
+          "line": 119,
           "form": "token",
           "expression": "t('--en-layout-form-max')",
           "fallback": "defaultCSSValue(\"--en-layout-form-max\")"
@@ -47341,7 +47365,7 @@
         {
           "cssName": "--en-layout-form-max",
           "file": "packages/styles/src/overlays.ts",
-          "line": 161,
+          "line": 163,
           "form": "token",
           "expression": "t('--en-layout-form-max')",
           "fallback": "defaultCSSValue(\"--en-layout-form-max\")"
@@ -47349,7 +47373,7 @@
         {
           "cssName": "--en-layout-form-max",
           "file": "packages/styles/src/overlays.ts",
-          "line": 188,
+          "line": 190,
           "form": "token",
           "expression": "t('--en-layout-form-max')",
           "fallback": "defaultCSSValue(\"--en-layout-form-max\")"
@@ -47961,7 +47985,7 @@
         {
           "cssName": "--en-layout-prose-max",
           "file": "packages/styles/src/css/typography.css",
-          "line": 12,
+          "line": 13,
           "form": "token",
           "expression": "--token(--en-layout-prose-max)",
           "fallback": "defaultCSSValue(\"--en-layout-prose-max\")"
@@ -48419,7 +48443,7 @@
         {
           "cssName": "--en-motion-press-offset",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 86,
+          "line": 88,
           "form": "token",
           "expression": "t('--en-motion-press-offset')",
           "fallback": "defaultCSSValue(\"--en-motion-press-offset\")"
@@ -48427,7 +48451,7 @@
         {
           "cssName": "--en-motion-press-offset",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 92,
+          "line": 94,
           "form": "token",
           "expression": "t('--en-motion-press-offset')",
           "fallback": "defaultCSSValue(\"--en-motion-press-offset\")"
@@ -48481,8 +48505,8 @@
         ],
         "consumerStatus": "source-token",
         "tokenDefault": {
-          "cssValue": "1",
-          "cssExpression": "1",
+          "cssValue": "0.97",
+          "cssExpression": "0.97",
           "tokenIds": [],
           "provenance": "literal",
           "fullThemeValue": "expression"
@@ -48492,7 +48516,7 @@
         {
           "cssName": "--en-motion-press-scale",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 85,
+          "line": 87,
           "form": "token",
           "expression": "t('--en-motion-press-scale')",
           "fallback": "defaultCSSValue(\"--en-motion-press-scale\")"
@@ -48500,7 +48524,7 @@
         {
           "cssName": "--en-motion-press-scale",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 91,
+          "line": 93,
           "form": "token",
           "expression": "t('--en-motion-press-scale')",
           "fallback": "defaultCSSValue(\"--en-motion-press-scale\")"
@@ -50830,7 +50854,7 @@
         "tokenId": "component.navigation.press-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "120ms",
           "cssExpression": "var(--en-duration-press)",
           "tokenIds": [
             "duration.press"
@@ -51227,7 +51251,7 @@
         "tokenId": "component.navigation.pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-motion-press-scale)",
           "tokenIds": [
             "motion.press-scale"
@@ -51417,7 +51441,7 @@
         "tokenId": "component.navigation.release-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "160ms",
           "cssExpression": "var(--en-duration-release)",
           "tokenIds": [
             "duration.release"
@@ -51616,7 +51640,7 @@
         "tokenId": "component.number-step.press-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "120ms",
           "cssExpression": "var(--en-duration-press)",
           "tokenIds": [
             "duration.press"
@@ -51901,7 +51925,7 @@
         "tokenId": "component.number-step.pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-motion-press-scale)",
           "tokenIds": [
             "motion.press-scale"
@@ -52091,7 +52115,7 @@
         "tokenId": "component.number-step.release-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "160ms",
           "cssExpression": "var(--en-duration-release)",
           "tokenIds": [
             "duration.release"
@@ -57576,7 +57600,7 @@
         "tokenId": "component.option.press-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "120ms",
           "cssExpression": "var(--en-duration-press)",
           "tokenIds": [
             "duration.press"
@@ -58162,7 +58186,7 @@
         "tokenId": "component.option.pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-motion-press-scale)",
           "tokenIds": [
             "motion.press-scale"
@@ -58665,7 +58689,7 @@
         "tokenId": "component.option.release-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "160ms",
           "cssExpression": "var(--en-duration-release)",
           "tokenIds": [
             "duration.release"
@@ -59722,7 +59746,7 @@
         {
           "cssName": "--en-overlay-arrow-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 72,
+          "line": 74,
           "form": "override",
           "expression": "o('--en-overlay-arrow-size', t('--en-space-2'))",
           "fallback": "t('--en-space-2')"
@@ -59730,7 +59754,7 @@
         {
           "cssName": "--en-overlay-arrow-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 73,
+          "line": 75,
           "form": "override",
           "expression": "o('--en-overlay-arrow-size', t('--en-space-2'))",
           "fallback": "t('--en-space-2')"
@@ -59738,7 +59762,7 @@
         {
           "cssName": "--en-overlay-arrow-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 214,
+          "line": 216,
           "form": "override",
           "expression": "o('--en-overlay-arrow-size', t('--en-space-2'))",
           "fallback": "t('--en-space-2')"
@@ -59746,7 +59770,7 @@
         {
           "cssName": "--en-overlay-arrow-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 215,
+          "line": 217,
           "form": "override",
           "expression": "o('--en-overlay-arrow-size', t('--en-space-2'))",
           "fallback": "t('--en-space-2')"
@@ -59906,7 +59930,7 @@
         {
           "cssName": "--en-overlay-background",
           "file": "packages/styles/src/overlays.ts",
-          "line": 75,
+          "line": 77,
           "form": "override",
           "expression": "o('--en-overlay-background', t('--en-color-surface-raised'))",
           "fallback": "t('--en-color-surface-raised')"
@@ -59914,7 +59938,7 @@
         {
           "cssName": "--en-overlay-background",
           "file": "packages/styles/src/overlays.ts",
-          "line": 122,
+          "line": 124,
           "form": "override",
           "expression": "o('--en-overlay-background', t('--en-color-surface-raised'))",
           "fallback": "t('--en-color-surface-raised')"
@@ -59922,7 +59946,7 @@
         {
           "cssName": "--en-overlay-background",
           "file": "packages/styles/src/overlays.ts",
-          "line": 193,
+          "line": 195,
           "form": "override",
           "expression": "o('--en-overlay-background', t('--en-color-surface-raised'))",
           "fallback": "t('--en-color-surface-raised')"
@@ -59930,7 +59954,7 @@
         {
           "cssName": "--en-overlay-background",
           "file": "packages/styles/src/overlays.ts",
-          "line": 217,
+          "line": 219,
           "form": "override",
           "expression": "o('--en-overlay-background', t('--en-color-surface-raised'))",
           "fallback": "t('--en-color-surface-raised')"
@@ -60284,7 +60308,7 @@
         {
           "cssName": "--en-overlay-border-color",
           "file": "packages/styles/src/overlays.ts",
-          "line": 76,
+          "line": 78,
           "form": "override",
           "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
           "fallback": "t('--en-color-boundary')"
@@ -60292,7 +60316,7 @@
         {
           "cssName": "--en-overlay-border-color",
           "file": "packages/styles/src/overlays.ts",
-          "line": 81,
+          "line": 83,
           "form": "override",
           "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
           "fallback": "t('--en-color-boundary')"
@@ -60300,7 +60324,7 @@
         {
           "cssName": "--en-overlay-border-color",
           "file": "packages/styles/src/overlays.ts",
-          "line": 120,
+          "line": 122,
           "form": "override",
           "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
           "fallback": "t('--en-color-boundary')"
@@ -60308,7 +60332,7 @@
         {
           "cssName": "--en-overlay-border-color",
           "file": "packages/styles/src/overlays.ts",
-          "line": 153,
+          "line": 155,
           "form": "override",
           "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
           "fallback": "t('--en-color-boundary')"
@@ -60316,7 +60340,7 @@
         {
           "cssName": "--en-overlay-border-color",
           "file": "packages/styles/src/overlays.ts",
-          "line": 191,
+          "line": 193,
           "form": "override",
           "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
           "fallback": "t('--en-color-boundary')"
@@ -60324,7 +60348,7 @@
         {
           "cssName": "--en-overlay-border-color",
           "file": "packages/styles/src/overlays.ts",
-          "line": 218,
+          "line": 220,
           "form": "override",
           "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
           "fallback": "t('--en-color-boundary')"
@@ -60686,7 +60710,7 @@
         {
           "cssName": "--en-overlay-color",
           "file": "packages/styles/src/overlays.ts",
-          "line": 123,
+          "line": 125,
           "form": "override",
           "expression": "o('--en-overlay-color', t('--en-color-text'))",
           "fallback": "t('--en-color-text')"
@@ -60694,7 +60718,7 @@
         {
           "cssName": "--en-overlay-color",
           "file": "packages/styles/src/overlays.ts",
-          "line": 194,
+          "line": 196,
           "form": "override",
           "expression": "o('--en-overlay-color', t('--en-color-text'))",
           "fallback": "t('--en-color-text')"
@@ -62434,7 +62458,7 @@
         {
           "cssName": "--en-overlay-max-block-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 101,
+          "line": 103,
           "form": "override",
           "expression": "o('--en-overlay-max-block-size', css`calc(100dvh - ${t('--en-space-8')})`)",
           "fallback": "css`calc(100dvh - ${t('--en-space-8')})`"
@@ -62442,7 +62466,7 @@
         {
           "cssName": "--en-overlay-max-block-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 118,
+          "line": 120,
           "form": "override",
           "expression": "o('--en-overlay-max-block-size', css`calc(100dvh - ${t('--en-space-8')})`)",
           "fallback": "css`calc(100dvh - ${t('--en-space-8')})`"
@@ -62450,7 +62474,7 @@
         {
           "cssName": "--en-overlay-max-block-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 172,
+          "line": 174,
           "form": "override",
           "expression": "o('--en-overlay-max-block-size', css`calc(100dvh - ${t('--en-space-8')})`)",
           "fallback": "css`calc(100dvh - ${t('--en-space-8')})`"
@@ -62458,7 +62482,7 @@
         {
           "cssName": "--en-overlay-max-block-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 189,
+          "line": 191,
           "form": "override",
           "expression": "o('--en-overlay-max-block-size', css`calc(100dvh - ${t('--en-space-8')})`)",
           "fallback": "css`calc(100dvh - ${t('--en-space-8')})`"
@@ -62793,7 +62817,7 @@
         {
           "cssName": "--en-overlay-max-inline-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 90,
+          "line": 92,
           "form": "override",
           "expression": "o('--en-overlay-max-inline-size', t('--en-layout-form-max'))",
           "fallback": "t('--en-layout-form-max')"
@@ -62801,7 +62825,7 @@
         {
           "cssName": "--en-overlay-max-inline-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 117,
+          "line": 119,
           "form": "override",
           "expression": "o('--en-overlay-max-inline-size', css`var(--_en-source-overlay-max-inline-size, ${t('--en-layout-form-max')})`)",
           "fallback": "css`var(--_en-source-overlay-max-inline-size, ${t('--en-layout-form-max')})`"
@@ -62809,7 +62833,7 @@
         {
           "cssName": "--en-overlay-max-inline-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 161,
+          "line": 163,
           "form": "override",
           "expression": "o('--en-overlay-max-inline-size', t('--en-layout-form-max'))",
           "fallback": "t('--en-layout-form-max')"
@@ -62817,7 +62841,7 @@
         {
           "cssName": "--en-overlay-max-inline-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 188,
+          "line": 190,
           "form": "override",
           "expression": "o('--en-overlay-max-inline-size', css`var(--_en-source-overlay-max-inline-size, ${t('--en-layout-form-max')})`)",
           "fallback": "css`var(--_en-source-overlay-max-inline-size, ${t('--en-layout-form-max')})`"
@@ -63100,47 +63124,23 @@
         {
           "cssName": "--en-overlay-padding",
           "file": "packages/styles/src/overlays.ts",
-          "line": 62,
+          "line": 64,
           "form": "override",
           "expression": "o('--en-overlay-padding', t('--en-space-2'))",
           "fallback": "t('--en-space-2')"
-        },
-        {
-          "cssName": "--en-overlay-padding",
-          "file": "packages/styles/src/overlays.ts",
-          "line": 68,
-          "form": "override",
-          "expression": "o('--en-overlay-padding', t('--en-space-panel'))",
-          "fallback": "t('--en-space-panel')"
         },
         {
           "cssName": "--en-overlay-padding",
           "file": "packages/styles/src/overlays.ts",
           "line": 70,
           "form": "override",
-          "expression": "o('--en-overlay-padding', t('--en-space-2'))",
-          "fallback": "t('--en-space-2')"
-        },
-        {
-          "cssName": "--en-overlay-padding",
-          "file": "packages/styles/src/overlays.ts",
-          "line": 119,
-          "form": "override",
           "expression": "o('--en-overlay-padding', t('--en-space-panel'))",
           "fallback": "t('--en-space-panel')"
         },
         {
           "cssName": "--en-overlay-padding",
           "file": "packages/styles/src/overlays.ts",
-          "line": 190,
-          "form": "override",
-          "expression": "o('--en-overlay-padding', t('--en-space-panel'))",
-          "fallback": "t('--en-space-panel')"
-        },
-        {
-          "cssName": "--en-overlay-padding",
-          "file": "packages/styles/src/overlays.ts",
-          "line": 204,
+          "line": 72,
           "form": "override",
           "expression": "o('--en-overlay-padding', t('--en-space-2'))",
           "fallback": "t('--en-space-2')"
@@ -63148,15 +63148,39 @@
         {
           "cssName": "--en-overlay-padding",
           "file": "packages/styles/src/overlays.ts",
-          "line": 210,
+          "line": 121,
           "form": "override",
           "expression": "o('--en-overlay-padding', t('--en-space-panel'))",
           "fallback": "t('--en-space-panel')"
+        },
+        {
+          "cssName": "--en-overlay-padding",
+          "file": "packages/styles/src/overlays.ts",
+          "line": 192,
+          "form": "override",
+          "expression": "o('--en-overlay-padding', t('--en-space-panel'))",
+          "fallback": "t('--en-space-panel')"
+        },
+        {
+          "cssName": "--en-overlay-padding",
+          "file": "packages/styles/src/overlays.ts",
+          "line": 206,
+          "form": "override",
+          "expression": "o('--en-overlay-padding', t('--en-space-2'))",
+          "fallback": "t('--en-space-2')"
         },
         {
           "cssName": "--en-overlay-padding",
           "file": "packages/styles/src/overlays.ts",
           "line": 212,
+          "form": "override",
+          "expression": "o('--en-overlay-padding', t('--en-space-panel'))",
+          "fallback": "t('--en-space-panel')"
+        },
+        {
+          "cssName": "--en-overlay-padding",
+          "file": "packages/styles/src/overlays.ts",
+          "line": 214,
           "form": "override",
           "expression": "o('--en-overlay-padding', t('--en-space-2'))",
           "fallback": "t('--en-space-2')"
@@ -63521,7 +63545,7 @@
         {
           "cssName": "--en-overlay-radius",
           "file": "packages/styles/src/overlays.ts",
-          "line": 60,
+          "line": 62,
           "form": "override",
           "expression": "o('--en-overlay-radius', t('--en-radius-container'))",
           "fallback": "t('--en-radius-container')"
@@ -63529,7 +63553,7 @@
         {
           "cssName": "--en-overlay-radius",
           "file": "packages/styles/src/overlays.ts",
-          "line": 62,
+          "line": 64,
           "form": "override",
           "expression": "o('--en-overlay-radius', t('--en-radius-control'))",
           "fallback": "t('--en-radius-control')"
@@ -63537,7 +63561,7 @@
         {
           "cssName": "--en-overlay-radius",
           "file": "packages/styles/src/overlays.ts",
-          "line": 121,
+          "line": 123,
           "form": "override",
           "expression": "o('--en-overlay-radius', t('--en-radius-dialog'))",
           "fallback": "t('--en-radius-dialog')"
@@ -63545,7 +63569,7 @@
         {
           "cssName": "--en-overlay-radius",
           "file": "packages/styles/src/overlays.ts",
-          "line": 192,
+          "line": 194,
           "form": "override",
           "expression": "o('--en-overlay-radius', t('--en-radius-dialog'))",
           "fallback": "t('--en-radius-dialog')"
@@ -63553,7 +63577,7 @@
         {
           "cssName": "--en-overlay-radius",
           "file": "packages/styles/src/overlays.ts",
-          "line": 202,
+          "line": 204,
           "form": "override",
           "expression": "o('--en-overlay-radius', t('--en-radius-container'))",
           "fallback": "t('--en-radius-container')"
@@ -63561,7 +63585,7 @@
         {
           "cssName": "--en-overlay-radius",
           "file": "packages/styles/src/overlays.ts",
-          "line": 204,
+          "line": 206,
           "form": "override",
           "expression": "o('--en-overlay-radius', t('--en-radius-control'))",
           "fallback": "t('--en-radius-control')"
@@ -67341,7 +67365,7 @@
         {
           "cssName": "--en-prose-max-inline-size",
           "file": "packages/styles/src/css/typography.css",
-          "line": 12,
+          "line": 13,
           "form": "var",
           "expression": "var(--en-prose-max-inline-size, --token(--en-layout-prose-max))",
           "fallback": "--token(--en-layout-prose-max)"
@@ -67408,7 +67432,7 @@
         "tokenId": "component.radio.press-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "120ms",
           "cssExpression": "var(--en-duration-press)",
           "tokenIds": [
             "duration.press"
@@ -67693,7 +67717,7 @@
         "tokenId": "component.radio.pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-motion-press-scale)",
           "tokenIds": [
             "motion.press-scale"
@@ -67883,7 +67907,7 @@
         "tokenId": "component.radio.release-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "160ms",
           "cssExpression": "var(--en-duration-release)",
           "tokenIds": [
             "duration.release"
@@ -68504,7 +68528,7 @@
         {
           "cssName": "--en-radius-container",
           "file": "packages/styles/src/overlays.ts",
-          "line": 60,
+          "line": 62,
           "form": "token",
           "expression": "t('--en-radius-container')",
           "fallback": "defaultCSSValue(\"--en-radius-container\")"
@@ -68512,7 +68536,7 @@
         {
           "cssName": "--en-radius-container",
           "file": "packages/styles/src/overlays.ts",
-          "line": 202,
+          "line": 204,
           "form": "token",
           "expression": "t('--en-radius-container')",
           "fallback": "defaultCSSValue(\"--en-radius-container\")"
@@ -69090,7 +69114,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/overlays.ts",
-          "line": 62,
+          "line": 64,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -69098,7 +69122,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/overlays.ts",
-          "line": 204,
+          "line": 206,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -69122,7 +69146,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/patterns.ts",
-          "line": 34,
+          "line": 35,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -69130,7 +69154,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/patterns.ts",
-          "line": 38,
+          "line": 39,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -69138,7 +69162,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/patterns.ts",
-          "line": 48,
+          "line": 49,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -69146,7 +69170,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/patterns.ts",
-          "line": 52,
+          "line": 53,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -69154,7 +69178,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/patterns.ts",
-          "line": 59,
+          "line": 60,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -69162,7 +69186,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/patterns.ts",
-          "line": 65,
+          "line": 66,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -69170,7 +69194,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/patterns.ts",
-          "line": 70,
+          "line": 71,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -69540,7 +69564,7 @@
         {
           "cssName": "--en-radius-dialog",
           "file": "packages/styles/src/overlays.ts",
-          "line": 121,
+          "line": 123,
           "form": "token",
           "expression": "t('--en-radius-dialog')",
           "fallback": "defaultCSSValue(\"--en-radius-dialog\")"
@@ -69548,7 +69572,7 @@
         {
           "cssName": "--en-radius-dialog",
           "file": "packages/styles/src/overlays.ts",
-          "line": 192,
+          "line": 194,
           "form": "token",
           "expression": "t('--en-radius-dialog')",
           "fallback": "defaultCSSValue(\"--en-radius-dialog\")"
@@ -69981,7 +70005,7 @@
         "tokenId": "component.rating.press-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "120ms",
           "cssExpression": "var(--en-duration-press)",
           "tokenIds": [
             "duration.press"
@@ -70361,7 +70385,7 @@
         "tokenId": "component.rating.pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-motion-press-scale)",
           "tokenIds": [
             "motion.press-scale"
@@ -70551,7 +70575,7 @@
         "tokenId": "component.rating.release-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "160ms",
           "cssExpression": "var(--en-duration-release)",
           "tokenIds": [
             "duration.release"
@@ -70894,7 +70918,7 @@
         "tokenId": "component.segmented.press-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "120ms",
           "cssExpression": "var(--en-duration-press)",
           "tokenIds": [
             "duration.press"
@@ -71369,7 +71393,7 @@
         "tokenId": "component.segmented.pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-motion-press-scale)",
           "tokenIds": [
             "motion.press-scale"
@@ -71559,7 +71583,7 @@
         "tokenId": "component.segmented.release-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "160ms",
           "cssExpression": "var(--en-duration-release)",
           "tokenIds": [
             "duration.release"
@@ -71734,7 +71758,7 @@
         "tokenId": "component.select.press-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "120ms",
           "cssExpression": "var(--en-duration-press)",
           "tokenIds": [
             "duration.press"
@@ -72114,7 +72138,7 @@
         "tokenId": "component.select.pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-motion-press-scale)",
           "tokenIds": [
             "motion.press-scale"
@@ -72304,7 +72328,7 @@
         "tokenId": "component.select.release-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "160ms",
           "cssExpression": "var(--en-duration-release)",
           "tokenIds": [
             "duration.release"
@@ -72408,7 +72432,7 @@
         {
           "cssName": "--en-shadow-dialog",
           "file": "packages/styles/src/overlays.ts",
-          "line": 34,
+          "line": 35,
           "form": "token",
           "expression": "t('--en-shadow-dialog')",
           "fallback": "defaultCSSValue(\"--en-shadow-dialog\")"
@@ -72416,7 +72440,7 @@
         {
           "cssName": "--en-shadow-dialog",
           "file": "packages/styles/src/overlays.ts",
-          "line": 82,
+          "line": 84,
           "form": "token",
           "expression": "t('--en-shadow-dialog')",
           "fallback": "defaultCSSValue(\"--en-shadow-dialog\")"
@@ -72424,7 +72448,7 @@
         {
           "cssName": "--en-shadow-dialog",
           "file": "packages/styles/src/overlays.ts",
-          "line": 96,
+          "line": 98,
           "form": "token",
           "expression": "t('--en-shadow-dialog')",
           "fallback": "defaultCSSValue(\"--en-shadow-dialog\")"
@@ -72432,7 +72456,7 @@
         {
           "cssName": "--en-shadow-dialog",
           "file": "packages/styles/src/overlays.ts",
-          "line": 130,
+          "line": 132,
           "form": "token",
           "expression": "t('--en-shadow-dialog')",
           "fallback": "defaultCSSValue(\"--en-shadow-dialog\")"
@@ -72440,7 +72464,7 @@
         {
           "cssName": "--en-shadow-dialog",
           "file": "packages/styles/src/overlays.ts",
-          "line": 154,
+          "line": 156,
           "form": "token",
           "expression": "t('--en-shadow-dialog')",
           "fallback": "defaultCSSValue(\"--en-shadow-dialog\")"
@@ -72448,7 +72472,7 @@
         {
           "cssName": "--en-shadow-dialog",
           "file": "packages/styles/src/overlays.ts",
-          "line": 167,
+          "line": 169,
           "form": "token",
           "expression": "t('--en-shadow-dialog')",
           "fallback": "defaultCSSValue(\"--en-shadow-dialog\")"
@@ -72607,7 +72631,7 @@
         {
           "cssName": "--en-shadow-overlay",
           "file": "packages/styles/src/overlays.ts",
-          "line": 29,
+          "line": 30,
           "form": "token",
           "expression": "t('--en-shadow-overlay')",
           "fallback": "defaultCSSValue(\"--en-shadow-overlay\")"
@@ -72615,7 +72639,7 @@
         {
           "cssName": "--en-shadow-overlay",
           "file": "packages/styles/src/overlays.ts",
-          "line": 83,
+          "line": 85,
           "form": "token",
           "expression": "t('--en-shadow-overlay')",
           "fallback": "defaultCSSValue(\"--en-shadow-overlay\")"
@@ -72623,7 +72647,7 @@
         {
           "cssName": "--en-shadow-overlay",
           "file": "packages/styles/src/overlays.ts",
-          "line": 127,
+          "line": 129,
           "form": "token",
           "expression": "t('--en-shadow-overlay')",
           "fallback": "defaultCSSValue(\"--en-shadow-overlay\")"
@@ -72631,7 +72655,7 @@
         {
           "cssName": "--en-shadow-overlay",
           "file": "packages/styles/src/overlays.ts",
-          "line": 198,
+          "line": 200,
           "form": "token",
           "expression": "t('--en-shadow-overlay')",
           "fallback": "defaultCSSValue(\"--en-shadow-overlay\")"
@@ -72639,7 +72663,7 @@
         {
           "cssName": "--en-shadow-overlay",
           "file": "packages/styles/src/overlays.ts",
-          "line": 221,
+          "line": 223,
           "form": "token",
           "expression": "t('--en-shadow-overlay')",
           "fallback": "defaultCSSValue(\"--en-shadow-overlay\")"
@@ -74147,7 +74171,7 @@
         {
           "cssName": "--en-size-control-min",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 105,
+          "line": 107,
           "form": "token",
           "expression": "t('--en-size-control-min')",
           "fallback": "defaultCSSValue(\"--en-size-control-min\")"
@@ -74405,7 +74429,7 @@
         {
           "cssName": "--en-size-icon",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 108,
+          "line": 110,
           "form": "token",
           "expression": "t('--en-size-icon')",
           "fallback": "defaultCSSValue(\"--en-size-icon\")"
@@ -76136,7 +76160,7 @@
         {
           "cssName": "--en-size-spinner",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 108,
+          "line": 110,
           "form": "token",
           "expression": "t('--en-size-spinner')",
           "fallback": "defaultCSSValue(\"--en-size-spinner\")"
@@ -78180,7 +78204,7 @@
         {
           "cssName": "--en-size-target-min",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 105,
+          "line": 107,
           "form": "token",
           "expression": "t('--en-size-target-min')",
           "fallback": "defaultCSSValue(\"--en-size-target-min\")"
@@ -82826,7 +82850,7 @@
         "tokenId": "component.slider-thumb.press-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "120ms",
           "cssExpression": "var(--en-duration-press)",
           "tokenIds": [
             "duration.press"
@@ -82949,7 +82973,7 @@
         "tokenId": "component.slider-thumb.pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-motion-press-scale)",
           "tokenIds": [
             "motion.press-scale"
@@ -83222,7 +83246,7 @@
         "tokenId": "component.slider-thumb.release-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "160ms",
           "cssExpression": "var(--en-duration-release)",
           "tokenIds": [
             "duration.release"
@@ -84869,7 +84893,7 @@
         {
           "cssName": "--en-space-1",
           "file": "packages/styles/src/patterns.ts",
-          "line": 36,
+          "line": 37,
           "form": "token",
           "expression": "t('--en-space-1')",
           "fallback": "defaultCSSValue(\"--en-space-1\")"
@@ -84877,7 +84901,7 @@
         {
           "cssName": "--en-space-1",
           "file": "packages/styles/src/patterns.ts",
-          "line": 38,
+          "line": 39,
           "form": "token",
           "expression": "t('--en-space-1')",
           "fallback": "defaultCSSValue(\"--en-space-1\")"
@@ -84885,7 +84909,7 @@
         {
           "cssName": "--en-space-1",
           "file": "packages/styles/src/patterns.ts",
-          "line": 74,
+          "line": 75,
           "form": "token",
           "expression": "t('--en-space-1')",
           "fallback": "defaultCSSValue(\"--en-space-1\")"
@@ -85523,7 +85547,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 105,
+          "line": 107,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -85619,15 +85643,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/overlays.ts",
-          "line": 62,
-          "form": "token",
-          "expression": "t('--en-space-2')",
-          "fallback": "defaultCSSValue(\"--en-space-2\")"
-        },
-        {
-          "cssName": "--en-space-2",
-          "file": "packages/styles/src/overlays.ts",
-          "line": 70,
+          "line": 64,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -85643,7 +85659,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/overlays.ts",
-          "line": 73,
+          "line": 74,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -85651,7 +85667,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/overlays.ts",
-          "line": 204,
+          "line": 75,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -85659,7 +85675,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/overlays.ts",
-          "line": 212,
+          "line": 206,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -85675,7 +85691,15 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/overlays.ts",
-          "line": 215,
+          "line": 216,
+          "form": "token",
+          "expression": "t('--en-space-2')",
+          "fallback": "defaultCSSValue(\"--en-space-2\")"
+        },
+        {
+          "cssName": "--en-space-2",
+          "file": "packages/styles/src/overlays.ts",
+          "line": 217,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -85715,7 +85739,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/patterns.ts",
-          "line": 37,
+          "line": 38,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -85723,7 +85747,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/patterns.ts",
-          "line": 46,
+          "line": 47,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -85731,7 +85755,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/patterns.ts",
-          "line": 56,
+          "line": 57,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -85739,15 +85763,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/patterns.ts",
-          "line": 63,
-          "form": "token",
-          "expression": "t('--en-space-2')",
-          "fallback": "defaultCSSValue(\"--en-space-2\")"
-        },
-        {
-          "cssName": "--en-space-2",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 71,
+          "line": 64,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -85764,6 +85780,14 @@
           "cssName": "--en-space-2",
           "file": "packages/styles/src/patterns.ts",
           "line": 73,
+          "form": "token",
+          "expression": "t('--en-space-2')",
+          "fallback": "defaultCSSValue(\"--en-space-2\")"
+        },
+        {
+          "cssName": "--en-space-2",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 74,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -86278,7 +86302,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/overlays.ts",
-          "line": 45,
+          "line": 46,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -86286,7 +86310,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/overlays.ts",
-          "line": 139,
+          "line": 141,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -86302,7 +86326,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/patterns.ts",
-          "line": 48,
+          "line": 49,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -86310,7 +86334,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/patterns.ts",
-          "line": 57,
+          "line": 58,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -86318,7 +86342,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/patterns.ts",
-          "line": 59,
+          "line": 60,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -86326,7 +86350,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/patterns.ts",
-          "line": 62,
+          "line": 63,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -86334,7 +86358,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/patterns.ts",
-          "line": 65,
+          "line": 66,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -86342,7 +86366,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/patterns.ts",
-          "line": 68,
+          "line": 69,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -86350,7 +86374,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/patterns.ts",
-          "line": 70,
+          "line": 71,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -86596,7 +86620,7 @@
         {
           "cssName": "--en-space-4",
           "file": "packages/styles/src/css/typography.css",
-          "line": 14,
+          "line": 15,
           "form": "token",
           "expression": "--token(--en-space-4)",
           "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -86620,7 +86644,7 @@
         {
           "cssName": "--en-space-4",
           "file": "packages/styles/src/overlays.ts",
-          "line": 35,
+          "line": 36,
           "form": "token",
           "expression": "t('--en-space-4')",
           "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -86628,7 +86652,7 @@
         {
           "cssName": "--en-space-4",
           "file": "packages/styles/src/overlays.ts",
-          "line": 60,
+          "line": 62,
           "form": "token",
           "expression": "t('--en-space-4')",
           "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -86636,7 +86660,7 @@
         {
           "cssName": "--en-space-4",
           "file": "packages/styles/src/overlays.ts",
-          "line": 131,
+          "line": 133,
           "form": "token",
           "expression": "t('--en-space-4')",
           "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -86644,7 +86668,7 @@
         {
           "cssName": "--en-space-4",
           "file": "packages/styles/src/overlays.ts",
-          "line": 202,
+          "line": 204,
           "form": "token",
           "expression": "t('--en-space-4')",
           "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -86660,7 +86684,7 @@
         {
           "cssName": "--en-space-4",
           "file": "packages/styles/src/patterns.ts",
-          "line": 51,
+          "line": 52,
           "form": "token",
           "expression": "t('--en-space-4')",
           "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -86668,7 +86692,7 @@
         {
           "cssName": "--en-space-4",
           "file": "packages/styles/src/patterns.ts",
-          "line": 54,
+          "line": 55,
           "form": "token",
           "expression": "t('--en-space-4')",
           "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -86947,7 +86971,7 @@
         {
           "cssName": "--en-space-6",
           "file": "packages/styles/src/css/typography.css",
-          "line": 15,
+          "line": 16,
           "form": "token",
           "expression": "--token(--en-space-6)",
           "fallback": "defaultCSSValue(\"--en-space-6\")"
@@ -86995,7 +87019,7 @@
         {
           "cssName": "--en-space-6",
           "file": "packages/styles/src/patterns.ts",
-          "line": 49,
+          "line": 50,
           "form": "token",
           "expression": "t('--en-space-6')",
           "fallback": "defaultCSSValue(\"--en-space-6\")"
@@ -87145,7 +87169,7 @@
         {
           "cssName": "--en-space-8",
           "file": "packages/styles/src/overlays.ts",
-          "line": 101,
+          "line": 103,
           "form": "token",
           "expression": "t('--en-space-8')",
           "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -87153,7 +87177,7 @@
         {
           "cssName": "--en-space-8",
           "file": "packages/styles/src/overlays.ts",
-          "line": 117,
+          "line": 119,
           "form": "token",
           "expression": "t('--en-space-8')",
           "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -87161,7 +87185,7 @@
         {
           "cssName": "--en-space-8",
           "file": "packages/styles/src/overlays.ts",
-          "line": 118,
+          "line": 120,
           "form": "token",
           "expression": "t('--en-space-8')",
           "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -87169,7 +87193,7 @@
         {
           "cssName": "--en-space-8",
           "file": "packages/styles/src/overlays.ts",
-          "line": 172,
+          "line": 174,
           "form": "token",
           "expression": "t('--en-space-8')",
           "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -87177,7 +87201,7 @@
         {
           "cssName": "--en-space-8",
           "file": "packages/styles/src/overlays.ts",
-          "line": 188,
+          "line": 190,
           "form": "token",
           "expression": "t('--en-space-8')",
           "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -87185,7 +87209,7 @@
         {
           "cssName": "--en-space-8",
           "file": "packages/styles/src/overlays.ts",
-          "line": 189,
+          "line": 191,
           "form": "token",
           "expression": "t('--en-space-8')",
           "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -87319,7 +87343,7 @@
         {
           "cssName": "--en-space-actions",
           "file": "packages/styles/src/overlays.ts",
-          "line": 47,
+          "line": 48,
           "form": "token",
           "expression": "t('--en-space-actions')",
           "fallback": "defaultCSSValue(\"--en-space-actions\")"
@@ -87327,7 +87351,7 @@
         {
           "cssName": "--en-space-actions",
           "file": "packages/styles/src/overlays.ts",
-          "line": 141,
+          "line": 143,
           "form": "token",
           "expression": "t('--en-space-actions')",
           "fallback": "defaultCSSValue(\"--en-space-actions\")"
@@ -88429,7 +88453,7 @@
         {
           "cssName": "--en-space-control-block",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 108,
+          "line": 110,
           "form": "token",
           "expression": "t('--en-space-control-block')",
           "fallback": "defaultCSSValue(\"--en-space-control-block\")"
@@ -88437,7 +88461,7 @@
         {
           "cssName": "--en-space-control-block",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 113,
+          "line": 115,
           "form": "token",
           "expression": "t('--en-space-control-block')",
           "fallback": "defaultCSSValue(\"--en-space-control-block\")"
@@ -90617,7 +90641,7 @@
         {
           "cssName": "--en-space-panel",
           "file": "packages/styles/src/overlays.ts",
-          "line": 68,
+          "line": 70,
           "form": "token",
           "expression": "t('--en-space-panel')",
           "fallback": "defaultCSSValue(\"--en-space-panel\")"
@@ -90625,7 +90649,7 @@
         {
           "cssName": "--en-space-panel",
           "file": "packages/styles/src/overlays.ts",
-          "line": 119,
+          "line": 121,
           "form": "token",
           "expression": "t('--en-space-panel')",
           "fallback": "defaultCSSValue(\"--en-space-panel\")"
@@ -90633,7 +90657,7 @@
         {
           "cssName": "--en-space-panel",
           "file": "packages/styles/src/overlays.ts",
-          "line": 190,
+          "line": 192,
           "form": "token",
           "expression": "t('--en-space-panel')",
           "fallback": "defaultCSSValue(\"--en-space-panel\")"
@@ -90641,7 +90665,7 @@
         {
           "cssName": "--en-space-panel",
           "file": "packages/styles/src/overlays.ts",
-          "line": 210,
+          "line": 212,
           "form": "token",
           "expression": "t('--en-space-panel')",
           "fallback": "defaultCSSValue(\"--en-space-panel\")"
@@ -92946,7 +92970,7 @@
         "tokenId": "component.switch.press-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "120ms",
           "cssExpression": "var(--en-duration-press)",
           "tokenIds": [
             "duration.press"
@@ -93231,7 +93255,7 @@
         "tokenId": "component.switch.pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-motion-press-scale)",
           "tokenIds": [
             "motion.press-scale"
@@ -93421,7 +93445,7 @@
         "tokenId": "component.switch.release-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "160ms",
           "cssExpression": "var(--en-duration-release)",
           "tokenIds": [
             "duration.release"
@@ -94208,7 +94232,7 @@
         "tokenId": "component.tab.press-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "120ms",
           "cssExpression": "var(--en-duration-press)",
           "tokenIds": [
             "duration.press"
@@ -94597,7 +94621,7 @@
         "tokenId": "component.tab.pressed-scale",
         "tokenType": "number",
         "tokenDefault": {
-          "cssValue": "1",
+          "cssValue": "0.97",
           "cssExpression": "var(--en-motion-press-scale)",
           "tokenIds": [
             "motion.press-scale"
@@ -94787,7 +94811,7 @@
         "tokenId": "component.tab.release-duration",
         "tokenType": "duration",
         "tokenDefault": {
-          "cssValue": "80ms",
+          "cssValue": "160ms",
           "cssExpression": "var(--en-duration-release)",
           "tokenIds": [
             "duration.release"

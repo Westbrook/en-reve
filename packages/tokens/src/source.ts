@@ -84,8 +84,12 @@ export function createSourceTokens(mode: ThemeMode = 'light', density: ThemeDens
     }
     add(`font.${role}.weight`,'fontWeight',weight,`${role} weight remains independent of the shared UI metrics.`);
   }
+  const trackingDefaults: Record<string, DimensionValue> = {
+    'heading-medium': { value: -0.0225, unit: 'rem' },
+    'heading-large': { value: -0.05, unit: 'rem' },
+  };
   for (const role of [...Object.keys(fonts),'input','label-strong']) {
-    add(`font.${role}.tracking`,'dimension',['input','label-strong'].includes(role) ? '{font.ui.tracking}' : {value:0,unit:'px'},'Role tracking; independent of size scaling.');
+    add(`font.${role}.tracking`,'dimension',['input','label-strong'].includes(role) ? '{font.ui.tracking}' : (trackingDefaults[role] ?? {value:0,unit:'px'}),'Role tracking; independent of size scaling.');
     add(`font.${role}.style`,'fontStyle',['input','label-strong'].includes(role) ? '{font.ui.style}' : 'normal','Role font style; assets and synthetic-style policy belong to the application.');
   }
   add('font.code.family','fontFamily',['ui-monospace','monospace'],'Monospaced code stack.');
@@ -233,14 +237,14 @@ export function createSourceTokens(mode: ThemeMode = 'light', density: ThemeDens
   add('shadow.none','shadow',emptyShadow,'No decorative elevation.');
   for (const role of ['surface','card','button']) add(`component.${role}.shadow`,'shadow','{shadow.none}','Optional decorative elevation, independent of the focus halo.');
   add('component.button.pressed-shadow','shadow','{shadow.none}','Optional held button elevation; primary focus remains immediate.');
-  add('motion.press-scale','number',1,'Whole-button held scale.');
+  add('motion.press-scale','number',0.97,'Whole-button held scale.');
   add('component.button.pressed-scale','number','{motion.press-scale}','Whole-button press scale, clamped to .9–1; layout allocation stays unchanged.');
   dimension('motion.press-offset',0,'px','Opt-in whole-button vertical movement, clamped to ±2px.');
   add('component.button.pressed-offset','dimension','{motion.press-offset}','Optional whole-button held translation.');
   add('component.button.popup-pressed-scale','number','{component.button.pressed-scale}','Popup-trigger held scale; inherits ordinary button motion unless refined.');
   add('component.button.popup-pressed-offset','dimension','{component.button.pressed-offset}','Popup-trigger held translation; themes may opt popup triggers out with zero.');
-  for (const phase of ['press','release']) {
-    add(`duration.${phase}`,'duration',{value:80,unit:'ms'},'Button press timing.');
+  for (const [phase,ms] of [['press',120],['release',160]] as const) {
+    add(`duration.${phase}`,'duration',{value:ms,unit:'ms'},'Button press timing.');
     add(`component.button.${phase}-duration`,'duration',`{duration.${phase}}`,'Optional button press timing, clamped to 200ms; reduced motion removes movement.');
   }
   for (const family of ['popup','dialog','toast']) for (const phase of ['enter','exit']) {
