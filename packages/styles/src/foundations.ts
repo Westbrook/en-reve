@@ -22,7 +22,7 @@ export const foundationStyles = sizedStyles(css`
   :host, .en-foundation {
     box-sizing: border-box;
     color: ${t('--en-color-text')};
-    caret-color: ${t('--en-color-action')};
+    caret-color: ${t('--en-color-caret')};
     font-family: ${t('--en-font-ui-family')};
     font-style: ${t('--en-font-ui-style')};
     letter-spacing: ${t('--en-font-ui-tracking')};
@@ -35,7 +35,7 @@ export const foundationStyles = sizedStyles(css`
   }
   @media (forced-colors: none) {
     :host ::selection, .en-foundation ::selection {
-      background: ${t('--en-color-selected')};
+      background: ${t('--en-color-selection-background')};
       color: ${t('--en-color-text')};
     }
   }

@@ -28,6 +28,8 @@ export function createSourceTokens(mode: ThemeMode = 'light', density: ThemeDens
   add('color.brand','color','{palette.accent}','Brand identity color; independent of action-specific overrides.');
   add('color.action-text','color','{color.action}','Action text on neutral surfaces, independent of filled action backgrounds.');
   add('color.link','color','{color.action-text}','Link text color; may be customized independently of other action text.');
+  add('color.selection-background','color','{color.selected}','Text selection highlight background; inherits selected tint unless independently customized.');
+  add('color.caret','color','{color.action}','Text input insertion caret color; inherits action accent unless independently customized.');
   add('palette.emphasis','color',colorFromHex(mode === 'light' ? '#000000' : '#FFFFFF'),'Endpoint for action emphasis.');
   add('palette.foreground-light','color',colorFromHex('#FFFFFF'),'Light foreground candidate for filled brand and action surfaces.');
   add('palette.foreground-dark','color',colorFromHex('#101B39'),'Dark foreground candidate for filled brand and action surfaces.');
@@ -85,8 +87,8 @@ export function createSourceTokens(mode: ThemeMode = 'light', density: ThemeDens
     add(`font.${role}.weight`,'fontWeight',weight,`${role} weight remains independent of the shared UI metrics.`);
   }
   const trackingDefaults: Record<string, DimensionValue> = {
-    'heading-medium': { value: -0.0225, unit: 'rem' },
-    'heading-large': { value: -0.05, unit: 'rem' },
+    'heading-medium': { value: -0.015, unit: 'em' },
+    'heading-large': { value: -0.025, unit: 'em' },
   };
   for (const role of [...Object.keys(fonts),'input','label-strong']) {
     add(`font.${role}.tracking`,'dimension',['input','label-strong'].includes(role) ? '{font.ui.tracking}' : (trackingDefaults[role] ?? {value:0,unit:'px'}),'Role tracking; independent of size scaling.');
