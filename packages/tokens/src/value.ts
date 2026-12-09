@@ -21,7 +21,7 @@ export function cssName(id: string): string {
 }
 export function validateValue(type: TokenType, value: unknown, id = ''): void {
   const fail = (detail: string): never => { throw new TokenError('invalid-value', `${id || 'Token'}: expected ${type}; ${detail}`, id); };
-  const dimension = (v: unknown): v is DimensionValue => isRecord(v) && finite(v.value) && (v.unit === 'px' || v.unit === 'rem');
+  const dimension = (v: unknown): v is DimensionValue => isRecord(v) && finite(v.value) && (v.unit === 'px' || v.unit === 'rem' || v.unit === 'em');
   const color = (v: unknown): v is ColorValue => isRecord(v) && v.colorSpace === 'srgb' && Array.isArray(v.components) && v.components.length === 3 && v.components.every(c => finite(c) && c >= 0 && c <= 1) && (v.alpha === undefined || (finite(v.alpha) && v.alpha >= 0 && v.alpha <= 1));
   switch (type) {
     case 'color': if (!color(value)) fail('this implementation supports bounded sRGB components and alpha only'); break;

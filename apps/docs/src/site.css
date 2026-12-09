@@ -28,18 +28,21 @@ en-sticker-app[data-syntax-theme] { color-scheme: inherit; --syntax-comment: var
 
 @layer en.docs {
   * { box-sizing: border-box; }
-  html { scroll-padding-block-start: 0; }
-  body { margin: 0; background: var(--en-canvas-background, var(--en-color-canvas)); color: var(--en-color-text); font-family: var(--en-font-body-family); font-style: var(--en-font-body-style); letter-spacing: var(--en-font-body-tracking); font-size: var(--en-font-body-size); line-height: var(--en-font-body-line-height); }
+  html { scroll-padding-block-start: 0; scrollbar-gutter: stable; }
+  html:has(en-dialog[open], en-drawer[open]) { overflow: hidden; }
+  body { margin: 0; background: var(--en-canvas-background, var(--en-color-canvas)); color: var(--en-color-text); caret-color: var(--en-color-caret); font-family: var(--en-font-body-family); font-style: var(--en-font-body-style); letter-spacing: var(--en-font-body-tracking); font-size: var(--en-font-body-size); line-height: var(--en-font-body-line-height); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  @media (forced-colors: none) { ::selection { background: var(--en-color-selection-background); color: var(--en-color-text); } }
   en-sticker-app { display: block; }
   button, input, select { font: inherit; }
   button, select { cursor: pointer; }
-  a:not(:where(en-navigation > a, en-breadcrumbs > a)) { color: inherit; text-underline-offset: var(--en-border-width); }
+  a:not(:where(en-navigation > a, en-breadcrumbs > a)) { color: inherit; text-underline-offset: 0.16em; }
   :focus-visible { outline: var(--en-focus-width) solid var(--en-color-focus); outline-offset: var(--en-focus-offset); }
   button { color: var(--en-color-text); }
   h1,h2,h3,p { margin: 0; }
-  h1 { font-size: var(--en-font-heading-large-size);  line-height: var(--en-font-heading-large-line-height); font-weight: var(--en-font-heading-large-weight); }
-  h2 { font-size: var(--en-font-heading-medium-size); font-weight: var(--en-font-heading-medium-weight); line-height: var(--en-font-heading-medium-line-height);  }
-  h3 { font-size: var(--en-font-label-strong-size); font-weight: var(--en-font-label-strong-weight); }
+  p { text-wrap: pretty; }
+  h1 { font-size: var(--en-font-heading-large-size); line-height: var(--en-font-heading-large-line-height); font-weight: var(--en-font-heading-large-weight); letter-spacing: var(--en-font-heading-large-tracking); text-wrap: balance; }
+  h2 { font-size: var(--en-font-heading-medium-size); font-weight: var(--en-font-heading-medium-weight); line-height: var(--en-font-heading-medium-line-height); letter-spacing: var(--en-font-heading-medium-tracking); text-wrap: balance; }
+  h3 { font-size: var(--en-font-label-strong-size); font-weight: var(--en-font-label-strong-weight); text-wrap: balance; }
   code { font-family: var(--en-font-code-family); font-style:var(--en-font-code-style); letter-spacing:var(--en-font-code-tracking); font-size: var(--en-font-metadata-size); overflow-wrap: anywhere; }
   .site-header,.site-footer { display:flex;align-items:center;flex-wrap:wrap;gap:var(--en-space-6);padding:var(--en-space-4) var(--en-space-8); }
   .site-header { border-block-end:var(--en-border-width) solid var(--en-color-line);background:var(--en-color-surface); }

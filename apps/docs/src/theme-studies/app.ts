@@ -156,9 +156,8 @@ export class ThemeStudiesApp extends LitElement {
 					<section aria-label=${`${study.name} reference UI`}>
 						<div class="studies-stage-header">
 							<div>
-								<p class="studies-stage-kicker">${study.kicker}</p>
 								<h2 class="studies-stage-title">${study.title}</h2>
-								<p class="studies-stage-summary">${study.summary}</p>
+								<p class="studies-stage-summary">${study.summary} <span class="studies-stage-kicker">(${study.kicker})</span></p>
 							</div>
 						</div>
 					</section>

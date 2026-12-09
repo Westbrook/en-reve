@@ -31,7 +31,7 @@
     "otherDeepImports": "Importable for staging compatibility; unsupported implementation details. No package export is removed by this policy."
   },
   "generatorDigest": "sha256:653b8ea8844aaf62e27fe630941e20e7ce70fa8c6d6ea8e783dacc04cb29dcaa:sha256:fb7c7a872e975328c4f45a302225cd8ecd5cc63e848347d1277ebbbe2807315f",
-  "manifestDigest": "sha256:de1f8e80bf10034af12d52d270ddd18c395b72e4eb4facb1eb2a51ec0c46c0f7",
+  "manifestDigest": "sha256:cd5e2fb0d0edce05bebb1a2e05cc05d68db73197e3ff3828be1fd34dfdb57789",
   "typeDigest": "sha256:fd3082a498c52e322a8979294a8cfc33f3ceab5c62413fd00f3ae6b0d0269d3f",
   "entrypoints": {
     "@en-reve/elements": {
@@ -7237,6 +7237,25 @@
         {
           "name": "--en-overlay-radius",
           "description": "Corner radius.",
+          "inheritedFrom": {
+            "name": "EnPopover",
+            "module": "src/popover/popover.ts"
+          },
+          "x-en-reve-customization": {
+            "kind": "override",
+            "family": "overlays",
+            "reset": "theme",
+            "tokenId": null,
+            "managed": {
+              "supported": false,
+              "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
+            },
+            "consumerStatus": "connected"
+          }
+        },
+        {
+          "name": "--en-overlay-transform-origin",
+          "description": "Opt-in transform-origin override; defaults to placement-computed trigger origin.",
           "inheritedFrom": {
             "name": "EnPopover",
             "module": "src/popover/popover.ts"
@@ -31523,6 +31542,21 @@
         }
       ],
       "cssProperties": [
+        {
+          "name": "--en-canvas-background",
+          "description": "Optional theme-boundary atmospheric or graphic canvas backdrop; full themes reset to initial.",
+          "x-en-reve-customization": {
+            "kind": "override",
+            "family": "surfaces",
+            "reset": "theme",
+            "tokenId": null,
+            "managed": {
+              "supported": false,
+              "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
+            },
+            "consumerStatus": "connected"
+          }
+        },
         {
           "name": "--en-card-background",
           "description": "Card fill falling back to the shared surface background.",
@@ -56243,6 +56277,21 @@
             },
             "consumerStatus": "connected"
           }
+        },
+        {
+          "name": "--en-overlay-transform-origin",
+          "description": "Opt-in transform-origin override; defaults to placement-computed trigger origin.",
+          "x-en-reve-customization": {
+            "kind": "override",
+            "family": "overlays",
+            "reset": "theme",
+            "tokenId": null,
+            "managed": {
+              "supported": false,
+              "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
+            },
+            "consumerStatus": "connected"
+          }
         }
       ]
     },
@@ -56752,6 +56801,21 @@
         {
           "name": "--en-overlay-radius",
           "description": "Tooltip corner radius.",
+          "x-en-reve-customization": {
+            "kind": "override",
+            "family": "overlays",
+            "reset": "theme",
+            "tokenId": null,
+            "managed": {
+              "supported": false,
+              "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
+            },
+            "consumerStatus": "connected"
+          }
+        },
+        {
+          "name": "--en-overlay-transform-origin",
+          "description": "Opt-in transform-origin override; defaults to placement-computed trigger origin.",
           "x-en-reve-customization": {
             "kind": "override",
             "family": "overlays",

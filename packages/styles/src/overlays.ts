@@ -26,6 +26,7 @@ export const overlayStyles = /*#__PURE__*/ (() => sizedStyles(css`
     font: inherit;
     text-align: start;
     overflow: auto;
+    overscroll-behavior: contain;
     box-shadow: ${t('--en-shadow-overlay')};
   }
   ${nativeSurfaceMotion(css`.en-popover[popover]`, css`.en-popover:popover-open`, css`.en-popover[popover]:not(:popover-open)`, 'fade')}
@@ -55,11 +56,12 @@ export const overlayStyles = /*#__PURE__*/ (() => sizedStyles(css`
     padding: var(--_en-overlay-focus-clearance);
     scroll-padding: var(--_en-overlay-focus-clearance);
     overflow: auto;
+    overscroll-behavior: contain;
   }
   .en-overlay-close { margin-inline-start: auto; }
-  .en-popover { position: fixed; display: flex; flex-direction: column; margin: 0; row-gap: ${t('--en-space-4')}; border-radius: ${o('--en-overlay-radius', t('--en-radius-container'))}; }
+  .en-popover { position: fixed; display: flex; flex-direction: column; margin: 0; row-gap: ${t('--en-space-4')}; border-radius: ${o('--en-overlay-radius', t('--en-radius-container'))}; transform-origin: var(--en-overlay-transform-origin, var(--_en-overlay-transform-origin, center)); }
   [popover].en-popover:not(:popover-open), [popover].en-tooltip:not(:popover-open) { display: none; }
-  .en-tooltip { position: fixed; inline-size: max-content; margin: 0; row-gap: ${t('--en-space-2')}; padding: ${o('--en-overlay-padding', t('--en-space-2'))}; border-radius: ${o('--en-overlay-radius', t('--en-radius-control'))}; overflow-wrap: break-word; }
+  .en-tooltip { position: fixed; inline-size: max-content; margin: 0; row-gap: ${t('--en-space-2')}; padding: ${o('--en-overlay-padding', t('--en-space-2'))}; border-radius: ${o('--en-overlay-radius', t('--en-radius-control'))}; overflow-wrap: break-word; transform-origin: var(--en-overlay-transform-origin, var(--_en-overlay-transform-origin, center)); }
   .en-overlay-content { display:contents; }
   [data-arrow].en-popover, [data-arrow].en-tooltip { overflow:visible; padding:0; }
   [data-arrow] > .en-overlay-content {

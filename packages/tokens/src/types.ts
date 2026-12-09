@@ -1,6 +1,6 @@
 export type TokenType = 'color' | 'dimension' | 'number' | 'fontFamily' | 'fontWeight' | 'fontStyle' | 'duration' | 'cubicBezier' | 'shadow';
 export interface ColorValue { colorSpace: 'srgb'; components: readonly [number, number, number]; alpha?: number; }
-export interface DimensionValue { value: number; unit: 'px' | 'rem'; }
+export interface DimensionValue { value: number; unit: 'px' | 'rem' | 'em'; }
 export interface DurationValue { value: number; unit: 'ms' | 's'; }
 export interface ShadowValue { color: ColorValue; offsetX: DimensionValue; offsetY: DimensionValue; blur: DimensionValue; spread: DimensionValue; inset?: boolean; }
 /** A nested DTCG document. See README for the deliberately supported subset. */

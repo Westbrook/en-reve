@@ -8073,6 +8073,21 @@
           ],
           "cssProperties": [
             {
+              "name": "--en-canvas-background",
+              "description": "Optional theme-boundary atmospheric or graphic canvas backdrop; full themes reset to initial.",
+              "x-en-reve-customization": {
+                "kind": "override",
+                "family": "surfaces",
+                "reset": "theme",
+                "tokenId": null,
+                "managed": {
+                  "supported": false,
+                  "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
+                },
+                "consumerStatus": "connected"
+              }
+            },
+            {
               "name": "--en-card-background",
               "description": "Card fill falling back to the shared surface background.",
               "x-en-reve-customization": {
@@ -52626,6 +52641,25 @@
                 },
                 "consumerStatus": "connected"
               }
+            },
+            {
+              "name": "--en-overlay-transform-origin",
+              "description": "Opt-in transform-origin override; defaults to placement-computed trigger origin.",
+              "inheritedFrom": {
+                "name": "EnPopover",
+                "module": "src/popover/popover.ts"
+              },
+              "x-en-reve-customization": {
+                "kind": "override",
+                "family": "overlays",
+                "reset": "theme",
+                "tokenId": null,
+                "managed": {
+                  "supported": false,
+                  "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
+                },
+                "consumerStatus": "connected"
+              }
             }
           ],
           "cssParts": [
@@ -76177,6 +76211,21 @@
             {
               "name": "--en-overlay-radius",
               "description": "Corner radius.",
+              "x-en-reve-customization": {
+                "kind": "override",
+                "family": "overlays",
+                "reset": "theme",
+                "tokenId": null,
+                "managed": {
+                  "supported": false,
+                  "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
+                },
+                "consumerStatus": "connected"
+              }
+            },
+            {
+              "name": "--en-overlay-transform-origin",
+              "description": "Opt-in transform-origin override; defaults to placement-computed trigger origin.",
               "x-en-reve-customization": {
                 "kind": "override",
                 "family": "overlays",
@@ -121202,6 +121251,21 @@
             {
               "name": "--en-overlay-radius",
               "description": "Tooltip corner radius.",
+              "x-en-reve-customization": {
+                "kind": "override",
+                "family": "overlays",
+                "reset": "theme",
+                "tokenId": null,
+                "managed": {
+                  "supported": false,
+                  "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
+                },
+                "consumerStatus": "connected"
+              }
+            },
+            {
+              "name": "--en-overlay-transform-origin",
+              "description": "Opt-in transform-origin override; defaults to placement-computed trigger origin.",
               "x-en-reve-customization": {
                 "kind": "override",
                 "family": "overlays",

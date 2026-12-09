@@ -9,6 +9,7 @@ import { cardTemplate } from './template.js';
  * @tagname en-card
  * @cssprop --en-card-shadow - Optional theme presentation; see the customization registry for state, fallback and reachability.
  * @cssprop --en-surface-shadow - Optional theme presentation; see the customization registry for state, fallback and reachability.
+ * @cssprop --en-canvas-background - Optional theme-boundary atmospheric or graphic canvas backdrop; full themes reset to initial.
  * @cssprop --en-surface-background - Surface fill.
  * @cssprop --en-card-background - Card fill falling back to the shared surface background.
  * @cssprop --en-surface-color - Surface text color.
