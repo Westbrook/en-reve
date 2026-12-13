@@ -686,3 +686,34 @@ test('system radio colors override the optional selected color and retain disabl
   expect(disabled.dot).toBe(system.disabled);
   expect(disabled.rim).toBe(system.disabled);
 });
+
+test('choice label-text remains exposed to the wrapping label when scrolled off-screen and preserves display:none naming', async ({page}) => {
+  await page.evaluate(() => {
+    const scroller = document.createElement('div');
+    scroller.id = 'choice-scroll-repro';
+    scroller.style.cssText = 'height: 160px; overflow-y: auto;';
+    scroller.innerHTML = `
+      <en-checkbox id="scroll-cb" value="true"><span slot="label">Include style description</span></en-checkbox>
+      <en-switch id="scroll-sw" description="Toggle preview"><span slot="label">Live preview</span></en-switch>
+      <en-radio id="scroll-rd" value="a"><span slot="label">Option A</span></en-radio>
+      <div style="height: 600px;"></div>
+    `;
+    document.body.append(scroller);
+    scroller.scrollTop = 500;
+  });
+
+  for (const [id, role, name] of [
+    ['scroll-cb', 'checkbox', 'Include style description'],
+    ['scroll-sw', 'switch', 'Live preview'],
+    ['scroll-rd', 'radio', 'Option A'],
+  ] as const) {
+    const host = page.locator(`#${id}`);
+    await expect(host.locator('[part=label-text]')).not.toHaveAttribute('aria-hidden', 'true');
+    await expect(host.locator('#control')).toHaveAttribute('aria-labelledby', 'label-text');
+    await expect(host.getByRole(role)).toHaveAccessibleName(name);
+  }
+
+  await page.addStyleTag({content: '#scroll-cb::part(label-text) { display: none; }'});
+  await expect(page.locator('#scroll-cb')).toMatchAriaSnapshot('- checkbox "Include style description"');
+});
+
