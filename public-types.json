@@ -8586,9 +8586,10 @@
       "name": "EnRadio",
       "source": "src/radio/index.ts",
       "kind": "ClassDeclaration",
-      "declaration": "export declare class EnRadio extends ChoiceBase {\n    protected get kind(): 'radio';\n    protected get effectiveDisabled(): boolean;\n    protected get controlTabIndex(): number;\n    get radioValidationAnchor(): HTMLInputElement | undefined;\n    setRadioOwner(owner: RadioOwner | undefined, checked: boolean, disabled: boolean, tabIndex: number): void;\n    protected handleChange(event: Event): void;\n    protected get formValue(): string | null;\n    protected formValidation(): FormValidation;\n    formResetCallback(): void;\n    formStateRestoreCallback(state: string | File | FormData, mode?: 'restore' | 'autocomplete'): void;\n    protected updated(changes: PropertyValues): void;\n}",
+      "declaration": "export declare class EnRadio extends ChoiceBase {\n    static styles: import(\"lit\").CSSResult[];\n    protected get kind(): 'radio';\n    protected get effectiveDisabled(): boolean;\n    protected get controlTabIndex(): number;\n    get radioValidationAnchor(): HTMLInputElement | undefined;\n    setRadioOwner(owner: RadioOwner | undefined, checked: boolean, disabled: boolean, tabIndex: number): void;\n    protected handleChange(event: Event): void;\n    protected get formValue(): string | null;\n    protected formValidation(): FormValidation;\n    formResetCallback(): void;\n    formStateRestoreCallback(state: string | File | FormData, mode?: 'restore' | 'autocomplete'): void;\n    protected updated(changes: PropertyValues): void;\n}",
       "references": [
         "external:../primitives/dist/interactions/form-controller.d.ts#FormValidation",
+        "external:@lit/reactive-element/development/css-tag.d.ts#CSSResult",
         "external:@lit/reactive-element/development/reactive-element.d.ts#PropertyValues",
         "external:@typescript/old/lib/lib.dom.d.ts#Event",
         "external:@typescript/old/lib/lib.dom.d.ts#File",

@@ -1,0 +1,1 @@
+import{n as e,t}from"./carousel-BruFX2HM.js";e();export{t as carouselDefinition};

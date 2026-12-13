@@ -1,1 +1,0 @@
-import{n as e,t}from"./color-plane-CkgMakfm.js";e();export{t as colorPlaneDefinition};

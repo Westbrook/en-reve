@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{a as t,o as n}from"./registration-DO-xSYBj.js";import{n as r,t as i}from"./swatch-d4tZ3H-Y.js";function a(){return(a=e((()=>{t(),i(),n(customElements,r)})))()}export{a as t};
+//# sourceMappingURL=swatch-n9qEX94z.js.map

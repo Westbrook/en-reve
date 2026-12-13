@@ -1,0 +1,1 @@
+import{t as e}from"./table-BaI87D3P.js";e();

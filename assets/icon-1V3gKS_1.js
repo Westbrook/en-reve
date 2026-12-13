@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{a as t,o as n}from"./registration-DO-xSYBj.js";import{n as r,t as i}from"./icon-k8wIGTo_.js";function a(){return(a=e((()=>{t(),r(),n(customElements,i)})))()}export{a as t};
+//# sourceMappingURL=icon-1V3gKS_1.js.map

@@ -1,0 +1,1 @@
+import{n as e,t}from"./color-plane-DNODzEXB.js";e();export{t as colorPlaneDefinition};

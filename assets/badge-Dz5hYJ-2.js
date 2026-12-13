@@ -1,0 +1,1 @@
+import{t as e}from"./badge-Cx98R-9x.js";e();

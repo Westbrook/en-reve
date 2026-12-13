@@ -43,7 +43,7 @@
       "tokenId": "component.accordion.press-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "120ms",
         "cssExpression": "var(--en-duration-press)",
         "tokenIds": [
           "duration.press"
@@ -247,7 +247,7 @@
       "tokenId": "component.accordion.pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-motion-press-scale)",
         "tokenIds": [
           "motion.press-scale"
@@ -349,7 +349,7 @@
       "tokenId": "component.accordion.release-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "160ms",
         "cssExpression": "var(--en-duration-release)",
         "tokenIds": [
           "duration.release"
@@ -1772,7 +1772,7 @@
       "tokenId": "component.button.popup-pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-button-pressed-scale)",
         "tokenIds": [
           "component.button.pressed-scale"
@@ -1823,7 +1823,7 @@
       "tokenId": "component.button.press-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "120ms",
         "cssExpression": "var(--en-duration-press)",
         "tokenIds": [
           "duration.press"
@@ -2043,7 +2043,7 @@
       "tokenId": "component.button.pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-motion-press-scale)",
         "tokenIds": [
           "motion.press-scale"
@@ -2199,7 +2199,7 @@
       "tokenId": "component.button.release-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "160ms",
         "cssExpression": "var(--en-duration-release)",
         "tokenIds": [
           "duration.release"
@@ -2620,7 +2620,7 @@
       "tokenId": "component.calendar.press-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "120ms",
         "cssExpression": "var(--en-duration-press)",
         "tokenIds": [
           "duration.press"
@@ -2773,7 +2773,7 @@
       "tokenId": "component.calendar.pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-motion-press-scale)",
         "tokenIds": [
           "motion.press-scale"
@@ -2998,7 +2998,7 @@
       "tokenId": "component.calendar.release-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "160ms",
         "cssExpression": "var(--en-duration-release)",
         "tokenIds": [
           "duration.release"
@@ -3006,6 +3006,45 @@
         "provenance": "alias",
         "fullThemeValue": "initial"
       }
+    },
+    {
+      "cssName": "--en-canvas-background",
+      "kind": "override",
+      "family": "surfaces",
+      "concepts": [
+        "paint"
+      ],
+      "syntax": "<background>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [
+          "color.canvas"
+        ],
+        "cssNames": [],
+        "description": "Optional theme-boundary atmospheric or graphic canvas backdrop; full themes reset to initial."
+      },
+      "reset": "theme",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": false,
+        "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": false,
+          "reason": "Optional hook: typed registration requires an initial value that would suppress contextual var() fallbacks and selected-size behavior."
+        }
+      },
+      "consumers": [
+        "packages/styles/src/css/surface.css"
+      ],
+      "consumerStatus": "connected"
     },
     {
       "cssName": "--en-card-background",
@@ -3677,7 +3716,7 @@
       "tokenId": "component.checkbox.press-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "120ms",
         "cssExpression": "var(--en-duration-press)",
         "tokenIds": [
           "duration.press"
@@ -3830,7 +3869,7 @@
       "tokenId": "component.checkbox.pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-motion-press-scale)",
         "tokenIds": [
           "motion.press-scale"
@@ -3932,7 +3971,7 @@
       "tokenId": "component.checkbox.release-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "160ms",
         "cssExpression": "var(--en-duration-release)",
         "tokenIds": [
           "duration.release"
@@ -4784,6 +4823,58 @@
       }
     },
     {
+      "cssName": "--en-color-caret",
+      "tokenId": "color.caret",
+      "tokenType": "color",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "paint"
+      ],
+      "syntax": "<color>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [
+          "color.action"
+        ],
+        "cssNames": [],
+        "description": "Text input insertion caret color; inherits action accent unless independently customized."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "color.caret",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<color>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "rgb(36 87 214 / 1)",
+        "cssExpression": "var(--en-color-action)",
+        "tokenIds": [
+          "color.action"
+        ],
+        "provenance": "alias",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
       "cssName": "--en-color-danger-text",
       "tokenId": "color.danger-text",
       "tokenType": "color",
@@ -5479,7 +5570,7 @@
       "tokenId": "component.color-plane-thumb.press-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "120ms",
         "cssExpression": "var(--en-duration-press)",
         "tokenIds": [
           "duration.press"
@@ -5530,7 +5621,7 @@
       "tokenId": "component.color-plane-thumb.pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-motion-press-scale)",
         "tokenIds": [
           "motion.press-scale"
@@ -5581,7 +5672,7 @@
       "tokenId": "component.color-plane-thumb.release-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "160ms",
         "cssExpression": "var(--en-duration-release)",
         "tokenIds": [
           "duration.release"
@@ -5722,6 +5813,58 @@
         "cssExpression": "var(--en-palette-selected)",
         "tokenIds": [
           "palette.selected"
+        ],
+        "provenance": "alias",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-color-selection-background",
+      "tokenId": "color.selection-background",
+      "tokenType": "color",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "paint"
+      ],
+      "syntax": "<color>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [
+          "color.selected"
+        ],
+        "cssNames": [],
+        "description": "Text selection highlight background; inherits selected tint unless independently customized."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "color.selection-background",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<color>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "rgb(231 238 255 / 1)",
+        "cssExpression": "var(--en-color-selected)",
+        "tokenIds": [
+          "color.selected"
         ],
         "provenance": "alias",
         "fullThemeValue": "expression"
@@ -6545,7 +6688,7 @@
       "tokenId": "component.combobox-trigger.press-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "120ms",
         "cssExpression": "var(--en-duration-press)",
         "tokenIds": [
           "duration.press"
@@ -6749,7 +6892,7 @@
       "tokenId": "component.combobox-trigger.pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-motion-press-scale)",
         "tokenIds": [
           "motion.press-scale"
@@ -6851,7 +6994,7 @@
       "tokenId": "component.combobox-trigger.release-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "160ms",
         "cssExpression": "var(--en-duration-release)",
         "tokenIds": [
           "duration.release"
@@ -7900,8 +8043,8 @@
       ],
       "consumerStatus": "source-token",
       "tokenDefault": {
-        "cssValue": "80ms",
-        "cssExpression": "80ms",
+        "cssValue": "120ms",
+        "cssExpression": "120ms",
         "tokenIds": [],
         "provenance": "literal",
         "fullThemeValue": "expression"
@@ -7996,8 +8139,8 @@
       ],
       "consumerStatus": "source-token",
       "tokenDefault": {
-        "cssValue": "80ms",
-        "cssExpression": "80ms",
+        "cssValue": "160ms",
+        "cssExpression": "160ms",
         "tokenIds": [],
         "provenance": "literal",
         "fullThemeValue": "expression"
@@ -8831,7 +8974,7 @@
       "tokenId": "component.editor-token.press-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "120ms",
         "cssExpression": "var(--en-duration-press)",
         "tokenIds": [
           "duration.press"
@@ -9089,7 +9232,7 @@
       "tokenId": "component.editor-token.pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-motion-press-scale)",
         "tokenIds": [
           "motion.press-scale"
@@ -9243,7 +9386,7 @@
       "tokenId": "component.editor-token.release-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "160ms",
         "cssExpression": "var(--en-duration-release)",
         "tokenIds": [
           "duration.release"
@@ -11210,9 +11353,9 @@
         "syntax": "*",
         "inherits": true,
         "typed": {
-          "eligible": true,
+          "eligible": false,
           "syntax": "<length>",
-          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          "reason": "The resolved length uses relative units. A typed registration needs a separate computationally independent initial value and an explicit author decision."
         }
       },
       "consumers": [
@@ -11220,8 +11363,8 @@
       ],
       "consumerStatus": "source-token",
       "tokenDefault": {
-        "cssValue": "0px",
-        "cssExpression": "0px",
+        "cssValue": "-0.025em",
+        "cssExpression": "-0.025em",
         "tokenIds": [],
         "provenance": "literal",
         "fullThemeValue": "expression"
@@ -11658,9 +11801,9 @@
         "syntax": "*",
         "inherits": true,
         "typed": {
-          "eligible": true,
+          "eligible": false,
           "syntax": "<length>",
-          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          "reason": "The resolved length uses relative units. A typed registration needs a separate computationally independent initial value and an explicit author decision."
         }
       },
       "consumers": [
@@ -11668,8 +11811,8 @@
       ],
       "consumerStatus": "source-token",
       "tokenDefault": {
-        "cssValue": "0px",
-        "cssExpression": "0px",
+        "cssValue": "-0.015em",
+        "cssExpression": "-0.015em",
         "tokenIds": [],
         "provenance": "literal",
         "fullThemeValue": "expression"
@@ -15877,8 +16020,8 @@
       ],
       "consumerStatus": "source-token",
       "tokenDefault": {
-        "cssValue": "1",
-        "cssExpression": "1",
+        "cssValue": "0.97",
+        "cssExpression": "0.97",
         "tokenIds": [],
         "provenance": "literal",
         "fullThemeValue": "expression"
@@ -16760,7 +16903,7 @@
       "tokenId": "component.navigation.press-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "120ms",
         "cssExpression": "var(--en-duration-press)",
         "tokenIds": [
           "duration.press"
@@ -16965,7 +17108,7 @@
       "tokenId": "component.navigation.pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-motion-press-scale)",
         "tokenIds": [
           "motion.press-scale"
@@ -17067,7 +17210,7 @@
       "tokenId": "component.navigation.release-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "160ms",
         "cssExpression": "var(--en-duration-release)",
         "tokenIds": [
           "duration.release"
@@ -17155,7 +17298,7 @@
       "tokenId": "component.number-step.press-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "120ms",
         "cssExpression": "var(--en-duration-press)",
         "tokenIds": [
           "duration.press"
@@ -17308,7 +17451,7 @@
       "tokenId": "component.number-step.pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-motion-press-scale)",
         "tokenIds": [
           "motion.press-scale"
@@ -17410,7 +17553,7 @@
       "tokenId": "component.number-step.release-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "160ms",
         "cssExpression": "var(--en-duration-release)",
         "tokenIds": [
           "duration.release"
@@ -18762,7 +18905,7 @@
       "tokenId": "component.option.press-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "120ms",
         "cssExpression": "var(--en-duration-press)",
         "tokenIds": [
           "duration.press"
@@ -18972,7 +19115,7 @@
       "tokenId": "component.option.pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-motion-press-scale)",
         "tokenIds": [
           "motion.press-scale"
@@ -19137,7 +19280,7 @@
       "tokenId": "component.option.release-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "160ms",
         "cssExpression": "var(--en-duration-release)",
         "tokenIds": [
           "duration.release"
@@ -20032,6 +20175,43 @@
         "packages/styles/src/controls.ts",
         "packages/styles/src/overlays.ts",
         "packages/styles/src/token-editor.ts"
+      ],
+      "consumerStatus": "connected"
+    },
+    {
+      "cssName": "--en-overlay-transform-origin",
+      "kind": "override",
+      "family": "overlays",
+      "concepts": [
+        "geometry"
+      ],
+      "syntax": "<transform-origin>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "Opt-in transform-origin override for anchored popovers and tooltips; defaults to placement-computed trigger origin."
+      },
+      "reset": "theme",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": false,
+        "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": false,
+          "reason": "Optional hook: typed registration requires an initial value that would suppress contextual var() fallbacks and selected-size behavior."
+        }
+      },
+      "consumers": [
+        "packages/styles/src/overlays.ts"
       ],
       "consumerStatus": "connected"
     },
@@ -22150,7 +22330,7 @@
       "tokenId": "component.radio.press-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "120ms",
         "cssExpression": "var(--en-duration-press)",
         "tokenIds": [
           "duration.press"
@@ -22303,7 +22483,7 @@
       "tokenId": "component.radio.pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-motion-press-scale)",
         "tokenIds": [
           "motion.press-scale"
@@ -22405,7 +22585,7 @@
       "tokenId": "component.radio.release-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "160ms",
         "cssExpression": "var(--en-duration-release)",
         "tokenIds": [
           "duration.release"
@@ -23414,7 +23594,7 @@
       "tokenId": "component.rating.press-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "120ms",
         "cssExpression": "var(--en-duration-press)",
         "tokenIds": [
           "duration.press"
@@ -23618,7 +23798,7 @@
       "tokenId": "component.rating.pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-motion-press-scale)",
         "tokenIds": [
           "motion.press-scale"
@@ -23720,7 +23900,7 @@
       "tokenId": "component.rating.release-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "160ms",
         "cssExpression": "var(--en-duration-release)",
         "tokenIds": [
           "duration.release"
@@ -23923,7 +24103,7 @@
       "tokenId": "component.segmented.press-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "120ms",
         "cssExpression": "var(--en-duration-press)",
         "tokenIds": [
           "duration.press"
@@ -24178,7 +24358,7 @@
       "tokenId": "component.segmented.pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-motion-press-scale)",
         "tokenIds": [
           "motion.press-scale"
@@ -24280,7 +24460,7 @@
       "tokenId": "component.segmented.release-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "160ms",
         "cssExpression": "var(--en-duration-release)",
         "tokenIds": [
           "duration.release"
@@ -24368,7 +24548,7 @@
       "tokenId": "component.select.press-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "120ms",
         "cssExpression": "var(--en-duration-press)",
         "tokenIds": [
           "duration.press"
@@ -24572,7 +24752,7 @@
       "tokenId": "component.select.pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-motion-press-scale)",
         "tokenIds": [
           "motion.press-scale"
@@ -24674,7 +24854,7 @@
       "tokenId": "component.select.release-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "160ms",
         "cssExpression": "var(--en-duration-release)",
         "tokenIds": [
           "duration.release"
@@ -29993,7 +30173,7 @@
       "tokenId": "component.slider-thumb.press-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "120ms",
         "cssExpression": "var(--en-duration-press)",
         "tokenIds": [
           "duration.press"
@@ -30045,7 +30225,7 @@
       "tokenId": "component.slider-thumb.pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-motion-press-scale)",
         "tokenIds": [
           "motion.press-scale"
@@ -30138,7 +30318,7 @@
       "tokenId": "component.slider-thumb.release-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "160ms",
         "cssExpression": "var(--en-duration-release)",
         "tokenIds": [
           "duration.release"
@@ -34513,7 +34693,7 @@
       "tokenId": "component.switch.press-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "120ms",
         "cssExpression": "var(--en-duration-press)",
         "tokenIds": [
           "duration.press"
@@ -34666,7 +34846,7 @@
       "tokenId": "component.switch.pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-motion-press-scale)",
         "tokenIds": [
           "motion.press-scale"
@@ -34768,7 +34948,7 @@
       "tokenId": "component.switch.release-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "160ms",
         "cssExpression": "var(--en-duration-release)",
         "tokenIds": [
           "duration.release"
@@ -35160,7 +35340,7 @@
       "tokenId": "component.tab.press-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "120ms",
         "cssExpression": "var(--en-duration-press)",
         "tokenIds": [
           "duration.press"
@@ -35365,7 +35545,7 @@
       "tokenId": "component.tab.pressed-scale",
       "tokenType": "number",
       "tokenDefault": {
-        "cssValue": "1",
+        "cssValue": "0.97",
         "cssExpression": "var(--en-motion-press-scale)",
         "tokenIds": [
           "motion.press-scale"
@@ -35467,7 +35647,7 @@
       "tokenId": "component.tab.release-duration",
       "tokenType": "duration",
       "tokenDefault": {
-        "cssValue": "80ms",
+        "cssValue": "160ms",
         "cssExpression": "var(--en-duration-release)",
         "tokenIds": [
           "duration.release"
@@ -38370,6 +38550,13 @@
         "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
       },
       {
+        "name": "--en-canvas-background",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
         "name": "--en-card-background",
         "syntax": "*",
         "inherits": true,
@@ -38622,6 +38809,13 @@
         "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
       },
       {
+        "name": "--en-color-caret",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
         "name": "--en-color-danger-text",
         "syntax": "*",
         "inherits": true,
@@ -38749,6 +38943,13 @@
       },
       {
         "name": "--en-color-selected",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-color-selection-background",
         "syntax": "*",
         "inherits": true,
         "policy": "compatible",
@@ -40765,6 +40966,13 @@
       },
       {
         "name": "--en-overlay-radius",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-overlay-transform-origin",
         "syntax": "*",
         "inherits": true,
         "policy": "compatible",

@@ -1,0 +1,1 @@
+import{t as e}from"./tab-DEB0Splw.js";e();
