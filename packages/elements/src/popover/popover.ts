@@ -31,6 +31,7 @@ import { typographyStyles } from '@en-reve/styles/foundations.js';
  * @csspart arrow-shape - SVG path styling; use arrow-path for portable shape customization.
  * @csspart content - Scrollable content inside the arrow surface.
  * @cssprop --en-overlay-arrow-size - Pointer projection length; base is twice this size.
+ * @cssprop --en-overlay-transform-origin - Opt-in transform-origin override; defaults to placement-computed trigger origin.
  * @csspart surface - Nonmodal dialog surface.
  * @csspart body - Content container.
  * @csspart heading - Visible title and accessible name.

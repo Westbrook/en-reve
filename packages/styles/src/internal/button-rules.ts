@@ -29,6 +29,8 @@ export const buttonAppearanceStyles = css`
     white-space: normal;
     overflow-wrap: break-word;
     cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     transition: background-color ${t('--en-duration-fast')} ${t('--en-ease-standard')},
       border-color ${t('--en-duration-fast')} ${t('--en-ease-standard')}, ${buttonMotionTransitions};
   }

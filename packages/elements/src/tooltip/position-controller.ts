@@ -161,6 +161,9 @@ export class TooltipPositionController {
     } else {
       surface.style.left = `${x.point}px`; surface.style.top = `${y.point}px`;
     }
+    const ox = x.point + bounds.width <= anchor.left ? '100%' : x.point >= anchor.right ? '0%' : `${Math.round(Math.max(0, Math.min(bounds.width, anchor.left + anchor.width / 2 - x.point)))}px`;
+    const oy = y.point + bounds.height <= anchor.top ? '100%' : y.point >= anchor.bottom ? '0%' : `${Math.round(Math.max(0, Math.min(bounds.height, anchor.top + anchor.height / 2 - y.point)))}px`;
+    surface.style.setProperty('--_en-overlay-transform-origin', `${ox} ${oy}`);
     positionOverlayArrow(surface, trigger);
   }
 }

@@ -1,3 +1,7 @@
+.en-canvas {
+  background: var(--en-canvas-background, --token(--en-color-canvas));
+  color: --token(--en-color-text);
+}
 .en-panel, .en-card {
   min-inline-size: 0;
   padding: var(--en-surface-padding, --token(--en-space-panel));

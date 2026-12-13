@@ -126,6 +126,7 @@ export class MenuPositionController implements ReactiveController {
       '--_en-menu-y': `${replacement ? rect.top : submenu ? Math.max(top, Math.min(rect.top, top + height - Math.min(popupHeight, available))) : useAbove ? rect.top - gap - Math.min(popupHeight, available) : rect.bottom + gap}px`,
       '--_en-menu-viewport-width': popupWidth,
       '--_en-menu-max-height': `${available}px`,
+      '--_en-overlay-transform-origin': `${rtl ? '100%' : '0%'} ${useAbove ? '100%' : '0%'}`,
       '--_en-menu-visibility': closing ? style.visibility : presented || forced || measuringVisible ? 'visible' : 'hidden',
     };
     for (const [name, value] of Object.entries(values)) if (popup.style.getPropertyValue(name) !== value) popup.style.setProperty(name, value);
