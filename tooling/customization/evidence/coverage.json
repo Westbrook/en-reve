@@ -419,7 +419,7 @@
     "packages/elements/src/radio-group/navigation.ts": "a94c16e407d65ae1aec29308de7a052acc3ab51cad9ec84bb46b87ad7f7c41f3",
     "packages/elements/src/radio-group/template.ts": "074fc5c5aa402b26620a0737dabb2493e6abc94645b21d614f43e954dadb596f",
     "packages/elements/src/radio.ts": "06c78699cbb988ed332e58ad85115ca3588cee15e20593d7694ef3b3bd11c024",
-    "packages/elements/src/radio/index.ts": "030223a82c064e7d9bd05a28effca6815135f9b4ddffc2fc5e0d188e1b34a913",
+    "packages/elements/src/radio/index.ts": "b0e51947194993748e0d3ea76f93df255affa9b37c79c47ebfe8a092677cef55",
     "packages/elements/src/range-slider.ts": "dacf98a01eb15c9944c819dcc2d38c8f3283c3780d34edfe7d9c14866441ae79",
     "packages/elements/src/rating.ts": "9317764ed23dc3be4422e5ca1fe22978ecfc09d029628dcdcdb4441ecbb6aff3",
     "packages/elements/src/rating/index.ts": "92e04a9110756c9334c9b69a6d331ae72a33672c3d26ee49827bdf55e16558f8",
@@ -13413,7 +13413,7 @@
         {
           "cssName": "--en-choice-label-color",
           "file": "packages/elements/src/radio/index.ts",
-          "line": 28,
+          "line": 31,
           "description": "Optional visible label text color and fallback for label state hooks; descriptions and errors keep their own paint."
         },
         {
@@ -13562,7 +13562,7 @@
         {
           "cssName": "--en-choice-label-disabled-color",
           "file": "packages/elements/src/radio/index.ts",
-          "line": 32,
+          "line": 35,
           "description": "Optional disabled label color; native fieldset and group disabling take precedence over enabled states."
         },
         {
@@ -13711,7 +13711,7 @@
         {
           "cssName": "--en-choice-label-focus-color",
           "file": "packages/elements/src/radio/index.ts",
-          "line": 30,
+          "line": 33,
           "description": "Optional label color while the native input is focus-visible; ordinary focus does not activate it."
         },
         {
@@ -13860,7 +13860,7 @@
         {
           "cssName": "--en-choice-label-hover-color",
           "file": "packages/elements/src/radio/index.ts",
-          "line": 29,
+          "line": 32,
           "description": "Optional enabled label hover color."
         },
         {
@@ -14009,7 +14009,7 @@
         {
           "cssName": "--en-choice-label-pressed-color",
           "file": "packages/elements/src/radio/index.ts",
-          "line": 31,
+          "line": 34,
           "description": "Optional enabled control or associated label held color."
         },
         {
@@ -14177,7 +14177,7 @@
         {
           "cssName": "--en-choice-size",
           "file": "packages/elements/src/radio/index.ts",
-          "line": 35,
+          "line": 38,
           "description": "Optional family presentation; see the customization registry."
         }
       ],
@@ -15076,7 +15076,7 @@
         {
           "cssName": "--en-color-action",
           "file": "packages/elements/src/radio/index.ts",
-          "line": 36,
+          "line": 39,
           "description": "Default selected radio color when no radio-specific override is set."
         },
         {
@@ -67870,7 +67870,7 @@
         {
           "cssName": "--en-radio-press-duration",
           "file": "packages/elements/src/radio/index.ts",
-          "line": 15,
+          "line": 18,
           "description": "radio held-state refinement; geometry is bounded and reduced motion wins."
         }
       ],
@@ -67965,7 +67965,7 @@
         {
           "cssName": "--en-radio-pressed-border-color",
           "file": "packages/elements/src/radio/index.ts",
-          "line": 18,
+          "line": 21,
           "description": "radio held-state refinement; geometry is bounded and reduced motion wins."
         }
       ],
@@ -68060,7 +68060,7 @@
         {
           "cssName": "--en-radio-pressed-offset",
           "file": "packages/elements/src/radio/index.ts",
-          "line": 14,
+          "line": 17,
           "description": "radio held-state refinement; geometry is bounded and reduced motion wins."
         }
       ],
@@ -68155,7 +68155,7 @@
         {
           "cssName": "--en-radio-pressed-scale",
           "file": "packages/elements/src/radio/index.ts",
-          "line": 13,
+          "line": 16,
           "description": "radio held-state refinement; geometry is bounded and reduced motion wins."
         }
       ],
@@ -68250,7 +68250,7 @@
         {
           "cssName": "--en-radio-pressed-shadow",
           "file": "packages/elements/src/radio/index.ts",
-          "line": 17,
+          "line": 20,
           "description": "radio held-state refinement; geometry is bounded and reduced motion wins."
         }
       ],
@@ -68345,7 +68345,7 @@
         {
           "cssName": "--en-radio-release-duration",
           "file": "packages/elements/src/radio/index.ts",
-          "line": 16,
+          "line": 19,
           "description": "radio held-state refinement; geometry is bounded and reduced motion wins."
         }
       ],
@@ -68450,7 +68450,7 @@
         {
           "cssName": "--en-radio-selected-color",
           "file": "packages/elements/src/radio/index.ts",
-          "line": 37,
+          "line": 40,
           "description": "Optional checked rim and dot color. Disabled, focus and forced-color states retain their own roles."
         }
       ],

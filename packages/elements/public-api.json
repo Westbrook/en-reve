@@ -32,7 +32,7 @@
   },
   "generatorDigest": "sha256:653b8ea8844aaf62e27fe630941e20e7ce70fa8c6d6ea8e783dacc04cb29dcaa:sha256:fb7c7a872e975328c4f45a302225cd8ecd5cc63e848347d1277ebbbe2807315f",
   "manifestDigest": "sha256:cd5e2fb0d0edce05bebb1a2e05cc05d68db73197e3ff3828be1fd34dfdb57789",
-  "typeDigest": "sha256:fd3082a498c52e322a8979294a8cfc33f3ceab5c62413fd00f3ae6b0d0269d3f",
+  "typeDigest": "sha256:2bdff836c7365a2ee9ac92fa53c27a2bbc073b359914665301478733f3cb1d60",
   "entrypoints": {
     "@en-reve/elements": {
       "source": "src/index.ts",
@@ -70653,9 +70653,10 @@
         "name": "EnRadio",
         "source": "src/radio/index.ts",
         "kind": "ClassDeclaration",
-        "declaration": "export declare class EnRadio extends ChoiceBase {\n    protected get kind(): 'radio';\n    protected get effectiveDisabled(): boolean;\n    protected get controlTabIndex(): number;\n    get radioValidationAnchor(): HTMLInputElement | undefined;\n    setRadioOwner(owner: RadioOwner | undefined, checked: boolean, disabled: boolean, tabIndex: number): void;\n    protected handleChange(event: Event): void;\n    protected get formValue(): string | null;\n    protected formValidation(): FormValidation;\n    formResetCallback(): void;\n    formStateRestoreCallback(state: string | File | FormData, mode?: 'restore' | 'autocomplete'): void;\n    protected updated(changes: PropertyValues): void;\n}",
+        "declaration": "export declare class EnRadio extends ChoiceBase {\n    static styles: import(\"lit\").CSSResult[];\n    protected get kind(): 'radio';\n    protected get effectiveDisabled(): boolean;\n    protected get controlTabIndex(): number;\n    get radioValidationAnchor(): HTMLInputElement | undefined;\n    setRadioOwner(owner: RadioOwner | undefined, checked: boolean, disabled: boolean, tabIndex: number): void;\n    protected handleChange(event: Event): void;\n    protected get formValue(): string | null;\n    protected formValidation(): FormValidation;\n    formResetCallback(): void;\n    formStateRestoreCallback(state: string | File | FormData, mode?: 'restore' | 'autocomplete'): void;\n    protected updated(changes: PropertyValues): void;\n}",
         "references": [
           "external:../primitives/dist/interactions/form-controller.d.ts#FormValidation",
+          "external:@lit/reactive-element/development/css-tag.d.ts#CSSResult",
           "external:@lit/reactive-element/development/reactive-element.d.ts#PropertyValues",
           "external:@typescript/old/lib/lib.dom.d.ts#Event",
           "external:@typescript/old/lib/lib.dom.d.ts#File",
