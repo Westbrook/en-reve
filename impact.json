@@ -21,7 +21,7 @@
   },
   "inputs": {
     "packages/tokens/dist/manifest.json": "sha256:8c9b5978bde08b0aae09a64c17ef8e3763cb6d5b7b05eb63d8e07ec49eeedbd9",
-    "packages/elements/public-api.json": "sha256:f6da5b1417bea72937e2e19354bac504b3b3840a5992e3ba2f65216d529f80ee",
+    "packages/elements/public-api.json": "sha256:7bf2e815385de3ac2374cfdff487ae52411c8a020e0b4666bf6a72b5babdb2d2",
     "packages/styles/css-authoring.json": "sha256:74705b57a2b8884996e3f4df005d9812f52fa95a775d0819838c412b975e3c58",
     "package-lock.json": "sha256:47c8163f076511e6271b6f1216f93143c4881c979d76592ae8196a94c79ab889",
     "tsconfig.base.json": "sha256:40adb4a43233b72907a9ca070deac2370dbb64f585c139dd914d60d52d5c5aed",
@@ -33,12 +33,12 @@
     "apps/docs/scripts/authored-specimen-sources.mjs": "sha256:5fbdffab1e99042798c86b8370323a6663e2c049c36ade295686eadf8896880f",
     "apps/docs/scripts/specimen-sources.mjs": "sha256:4451d782d66d6f554f65640bfe1503ad58ecb9b5427684835bc94f27f190ae29",
     "packages/tokens/package.json": "sha256:d7e3551b32fb4737026240de1893f83532d27d452c21bfe2417391d32fde66f3",
-    "packages/styles/package.json": "sha256:d0b5c4b99eae3fd8b82ca996f77fbb021d6b830a1136f98420ba63af562d2442",
+    "packages/styles/package.json": "sha256:9754db268f0dfdb1dd228aa36a0284dfbe9bce1fa1fd6cc29ec97b1edbc2ad78",
     "packages/primitives/package.json": "sha256:2503fdf1b3a9ff87d2bf63b7423b5a9da9407376b940012ee4ea2037a350cb15",
     "packages/elements/package.json": "sha256:fcd69e2f821124bd71b4b754e02255228f4a2ea8d741db3d701984be7bad7afc",
     "apps/docs/public/apple-touch-icon.png": "sha256:fba2da148bd7e1f4f9038dc11cbd3de5bbafd2cbb5003a500f1754caa2b1b804",
-    "apps/docs/public/custom-elements.json": "sha256:8796af958bc98a33e0b6b05f57825c73e2ac6ef2508eaaa9fffaf97e4da18600",
-    "apps/docs/public/custom-elements.json.receipt.json": "sha256:6e59da0a29317323328e5c0cc9f2d8782550484489bf8649972306179d710188",
+    "apps/docs/public/custom-elements.json": "sha256:3bd6e8682083ee8f59242abc3ee7d1dbba7a1de687de771be36d790de2ddece0",
+    "apps/docs/public/custom-elements.json.receipt.json": "sha256:5432e0259c638720a27e23a189e1f1472385afc09b4ed25e2553d76890bcf57e",
     "apps/docs/public/favicon.png": "sha256:4e021419305abc8c74d49dc65632c5e5be77057033fa0cc398ec06277806b210",
     "apps/docs/public/favicon.svg": "sha256:2deb297924ff0beb27ccd62b1023dc73e4ebef95e3fe4ae87023a6a7b7a1abfc",
     "apps/docs/public/fonts/theme-references/Figtree-OFL.txt": "sha256:140d37233e7f3ce7313798befa9600893bcceaf41a55fa0fa5ad52f7f657a268",
@@ -48,7 +48,7 @@
     "apps/docs/public/fonts/theme-references/GeistMono-Variable.woff2": "sha256:afaacc4c5fbba89d2ebf7a02dc4070208540874592a5504d57175782fe893101",
     "apps/docs/public/fonts/theme-references/README.md": "sha256:12d4b0f7ca0e095c9de3ba6e6342c9ed750de63fc26e9dec7d51eaf9bfc44d2a",
     "apps/docs/public/fonts/theme-references/sources.json": "sha256:1287359f3dee877f83bce9a640cf54de55c9c9df96a6085684e738909c4fd233",
-    "apps/docs/public/guides/contract-index.json": "sha256:95a468665d85181fc62796ad9b5de7f8e59c3d9649e3568b532d66b4db664b0f",
+    "apps/docs/public/guides/contract-index.json": "sha256:9987f3ff29b166fe560839882b59c4e2051884160eeb52c8da5ab8303bc3ae0a",
     "apps/docs/public/guides/skills/en-reve-accessibility/SKILL.md": "sha256:69ff2a732bb03fa819cb450cc3c27938032319f9ad79967e02d1406e6652e1c2",
     "apps/docs/public/guides/skills/en-reve-app/SKILL.md": "sha256:86691d3677daa83eb2adcb511b396fb7d1a2a53b56622beb770c3a48d567615f",
     "apps/docs/public/guides/skills/en-reve-component/SKILL.md": "sha256:9497ecff61317b5731b274b434b80f58a7c95125118d96117db838c09b134bf0",
@@ -61,8 +61,8 @@
     "apps/docs/public/icons/app-maskable-512.png": "sha256:7a46d9eaee525bcd2ff7350dcbda878dfda2e89ddbcda279f64fea0e915ffccb",
     "apps/docs/public/installed-app.css": "sha256:e957bde8edfddfad7a847f099c8149542c439eb2f210c54537e0a38f42986a5a",
     "apps/docs/public/manifest.json": "sha256:35213a6766cd3fdd79a3a633f9c9d6b8bd04dbc2122ae735b713c4b90018d42a",
-    "apps/docs/public/public-api.json": "sha256:f6da5b1417bea72937e2e19354bac504b3b3840a5992e3ba2f65216d529f80ee",
-    "apps/docs/public/public-types.json": "sha256:5a5159da5811adcafe4b0dbf4d7d42a1808a6c982584446e55a035bc5e0935ed",
+    "apps/docs/public/public-api.json": "sha256:7bf2e815385de3ac2374cfdff487ae52411c8a020e0b4666bf6a72b5babdb2d2",
+    "apps/docs/public/public-types.json": "sha256:a1a54d9b9bc49d442087d8bd1121d25bd57598517d2307f4eca2292480c0912a",
     "apps/docs/public/reviews/api-normalization/README.md": "sha256:a292050e297ee41a260c80e3ed76d4949b32d395851d3c18c9c81cee920aa788",
     "apps/docs/public/reviews/api-normalization/api-01-events.md": "sha256:a77d38a2c7e64913ce377a219f773a174fa05bcda94980d3df665947305676ba",
     "apps/docs/public/reviews/api-normalization/api-02-transactions.md": "sha256:8346257bfd61bc5871f279d6b8f2e3281392c65c8f701b48c3cfa1499e800935",
@@ -103,8 +103,8 @@
     "apps/docs/public/reviews/theme-customization/component-gap-closure.md": "sha256:50d6b456ee6edb5b6ae1fda501876801aada7073e03337195fd2c44459a8db5b",
     "apps/docs/public/reviews/theme-customization/component-gap-implementation.md": "sha256:869c3c94b56da2956b8d6b57a985ff5ad6e1269d2012da92d6a647846eeb4a8c",
     "apps/docs/public/reviews/theme-customization/contract-guide.md": "sha256:a117b6d7355694abbfdd711b6beb9896a1c6d61fc5be626da88bcd4c7630c4ad",
-    "apps/docs/public/reviews/theme-customization/coverage.json": "sha256:a59251ff50c082d4c10457aa2dfdf70cae5e13beeecad115ce63025d3e94b61e",
-    "apps/docs/public/reviews/theme-customization/coverage.md": "sha256:a98f56449da678831f4f2dbe98a24e4625fe78e3d1361c6487c21c3bcb04486d",
+    "apps/docs/public/reviews/theme-customization/coverage.json": "sha256:d9862b22faa74382738c3f46b93299a6f82133d419f718fe2443ac2f3f501eda",
+    "apps/docs/public/reviews/theme-customization/coverage.md": "sha256:faf9b4d19ee39b32c27cd8bf765c34ff389f6e87617fa985202c8e5dee37dc0d",
     "apps/docs/public/reviews/theme-customization/customization.json": "sha256:824fe44d603fbed8cab73c5cd5d847df6765dee8c7c7dd11b984f2f23b3b224d",
     "apps/docs/public/reviews/theme-customization/spectrum-wc-gen2-migration.md": "sha256:19bd4f720e2ce9218f6286562b6f43b815a35bd8672c578b4b8a3929124e0b79",
     "apps/docs/public/reviews/theme-customization/theme-02-cascade-migration.md": "sha256:7ac6256837be7cd5d613446237b8a2407d8d1cfbe3685f582234542187ca38a0",
@@ -275,6 +275,7 @@
     "packages/elements/src/tree-item/element.ts": "sha256:57602f0bb8c3f02f6e2725daf5adc85c155db3fcacd83ae5b5823b075d0fa1db",
     "packages/elements/src/swatch/element.ts": "sha256:e72942bd518e9b53f937c331e7b1af5c18af19cb11f23ce3ed8cbd2d42ee95e6",
     "packages/elements/src/button/element.ts": "sha256:ae2262617d0dd3d767aa1fe0faa06a952ddb114c919fc0dae1dec1bdc211244d",
+    "packages/elements/src/button-group/element.ts": "sha256:d5a2337016a115a27f9dc3d26377ffe1d90baf26b29d70756c47f4c8f5540484",
     "packages/elements/src/toolbar/element.ts": "sha256:56fdfc74cce01b14dca7884c6a65b369f770dcac3c12d404d2a7284bb2b770be",
     "packages/elements/src/menu/element.ts": "sha256:4035214eedca8571fd59cee7a22c45f7f78bc7dcaec1dd023a898cb16dddca47",
     "packages/elements/src/menu-item/element.ts": "sha256:28d10102e5cd322eac1520628fa41896cf93352bc95dbddcd830e88ec2ff6a14",
@@ -449,6 +450,8 @@
     "packages/elements/src/internal/host-descriptions.ts": "sha256:cdaf923f0a78e79bf3fd3754d38e6b737fad5945504086e32a0448c86f64abb3",
     "packages/elements/src/button/template.ts": "sha256:39c95208a5461bc7a5aef7769351df101fb988f9badcb8cd3036d3af1190990f",
     "packages/styles/src/activity.ts": "sha256:687b872b99ffe5f7f32991539e2899ac9875effeb31f53b7ddcc40f33dff0097",
+    "packages/elements/src/button-group/template.ts": "sha256:da564f5bf78c38c8d7fa18e36dc411fc426f7c58a7f187bdc3575b708d1dc695",
+    "packages/styles/src/button-group.ts": "sha256:07dbf6833355a78656b4c830be662310e51641ecf03cae55d31c3c930030fe38",
     "packages/elements/src/toolbar/template.ts": "sha256:6ecbd15ac0dd03d690e17226eef7dbffd41ac3bc10605716559e667e1b253a1d",
     "packages/primitives/src/interactions/roving-focus.ts": "sha256:21f00efea317ff251eec8098bc116d456bfe5f965c33280c71b2c451a79311fd",
     "packages/styles/src/commands.ts": "sha256:0b5d014f5b7db3377a642ad09d2c86e60dab875a7f241d381f8229ae725dffe3",
@@ -593,11 +596,11 @@
     "packages/elements/src/define/table.ts": "sha256:3862eee471c135663f139302d12a35132cca2e60bcbf28155f287d8b7517f350",
     "packages/elements/src/internal/registry-scope.ts": "sha256:e914d2550e0015f039a7ad180e5859efe2041271bb1394f7d923c18e013033a6",
     "packages/primitives/src/interactions/static-styles.ts": "sha256:0819ff6511737aa4f9056fe32ad33a9268a2595171200ab78ab870d514186ed8",
-    "packages/styles/src/internal/button-rules.ts": "sha256:1962a51b1659569ff9af9da5d9a3727f287ab195823c1e18180d14287c651891",
+    "packages/styles/src/internal/button-rules.ts": "sha256:9cb7f573e5a0b9ab399fadbd27c03bf6a43dd44db63549ff580fa3e0a17514b4",
     "packages/styles/src/internal/control-shared.ts": "sha256:843ed96f1ffd822f46c377da4946564218a9b22410141cc0f2a3d616f25b7176",
-    "packages/styles/src/internal/inset-action.ts": "sha256:99b09bbd93c00ebbc03817ab7177e35ab469ed4d65fc5418f88e72ad12dc64d2",
+    "packages/styles/src/internal/inset-action.ts": "sha256:8a28fdbe04da461208a34fbd70ce948200a0a63b2914889e851b149033b154f0",
     "packages/styles/src/internal/focus-core.ts": "sha256:a8a504108cb359e2ab6e5f4ce6cbfd9a3d7a4a5674588124d5b19ce489d66b2c",
-    "packages/styles/src/internal/joined-buttons.ts": "sha256:2dc5ece07c3e57454ae150bfa22f8e51e7d3915cb02db925ed91d2a31592cab9",
+    "packages/styles/src/internal/joined-buttons.ts": "sha256:f62104b8ea07093218fe0165387f313264b6c17970318ab2876e3afb47c06318",
     "packages/elements/src/definitions/carousel-slide.ts": "sha256:c438c2ceb8ef9a204790a8ab4e0f6ff9dab1aecb27ed75684aef599651c3b22f",
     "packages/elements/src/element-scope.ts": "sha256:ba1a775633cedb6812cd08bb06b94197e41bcce5a030b357e7342ac672f179b8",
     "packages/styles/src/internal/choice-label.ts": "sha256:e3ac3a16acc7080732f3cbd8f938647d986807f9ad7ee7d59b17379faaac83af",
@@ -1844,6 +1847,14 @@
         "kind": "component",
         "dependencies": [
           "source:packages/elements/src/button/element.ts"
+        ],
+        "complete": true
+      },
+      {
+        "id": "component:en-button-group",
+        "kind": "component",
+        "dependencies": [
+          "source:packages/elements/src/button-group/element.ts"
         ],
         "complete": true
       },
@@ -12629,6 +12640,26 @@
         "complete": true
       },
       {
+        "id": "source:packages/elements/src/button-group/element.ts",
+        "kind": "module",
+        "dependencies": [
+          "property:--en-border-width",
+          "source:packages/elements/src/button-group/template.ts",
+          "source:packages/elements/src/internal/en-element.ts",
+          "source:packages/styles/src/button-group.ts",
+          "source:packages/styles/src/foundations.ts"
+        ],
+        "complete": true
+      },
+      {
+        "id": "source:packages/elements/src/button-group/template.ts",
+        "kind": "module",
+        "dependencies": [
+          "external:lit"
+        ],
+        "complete": true
+      },
+      {
         "id": "source:packages/elements/src/button.ts",
         "kind": "module",
         "dependencies": [
@@ -17534,6 +17565,29 @@
         "complete": true
       },
       {
+        "id": "source:packages/styles/src/button-group.ts",
+        "kind": "module",
+        "dependencies": [
+          "external:lit",
+          "property:--en-border-width",
+          "property:--en-color-boundary",
+          "property:--en-color-line",
+          "property:--en-color-surface-subtle",
+          "property:--en-color-text-muted",
+          "property:--en-control-radius",
+          "property:--en-font-ui-weight",
+          "property:--en-radius-control",
+          "property:--en-size-control-min",
+          "property:--en-space-2",
+          "property:--en-space-control-inline",
+          "property:--en-space-icon-label",
+          "source:packages/styles/src/internal/joined-buttons.ts",
+          "source:packages/styles/src/internal/sizing.ts",
+          "source:packages/styles/src/internal/values.ts"
+        ],
+        "complete": true
+      },
+      {
         "id": "source:packages/styles/src/buttons.ts",
         "kind": "module",
         "dependencies": [
@@ -18654,10 +18708,18 @@
         "dependencies": [
           "external:lit",
           "property:--en-border-width",
-          "property:--en-button-radius",
+          "property:--en-color-boundary",
+          "property:--en-color-line",
+          "property:--en-color-surface-subtle",
+          "property:--en-color-text-muted",
           "property:--en-control-radius",
+          "property:--en-font-ui-weight",
           "property:--en-radius-control",
-          "property:--en-space-2"
+          "property:--en-size-control-min",
+          "property:--en-space-2",
+          "property:--en-space-control-inline",
+          "property:--en-space-icon-label",
+          "source:packages/styles/src/internal/values.ts"
         ],
         "complete": true
       },
@@ -24831,6 +24893,10 @@
       "source": "src/button/element.ts"
     },
     {
+      "tagName": "en-button-group",
+      "source": "src/button-group/element.ts"
+    },
+    {
       "tagName": "en-toolbar",
       "source": "src/toolbar/element.ts"
     },
@@ -26730,6 +26796,24 @@
     "packages/elements/src/tree-item/element.ts": [],
     "packages/elements/src/swatch/element.ts": [],
     "packages/elements/src/button/element.ts": [],
+    "packages/elements/src/button-group/element.ts": [
+      {
+        "cssName": "--en-border-width",
+        "file": "packages/elements/src/button-group/element.ts",
+        "line": 147,
+        "form": "var",
+        "expression": "var(--en-border-width)",
+        "fallback": null
+      },
+      {
+        "cssName": "--en-border-width",
+        "file": "packages/elements/src/button-group/element.ts",
+        "line": 157,
+        "form": "var",
+        "expression": "var(--en-border-width)",
+        "fallback": null
+      }
+    ],
     "packages/elements/src/toolbar/element.ts": [],
     "packages/elements/src/menu/element.ts": [],
     "packages/elements/src/menu-item/element.ts": [],
@@ -37348,6 +37432,121 @@
         "fallback": "defaultCSSValue(\"--en-border-width\")"
       }
     ],
+    "packages/elements/src/button-group/template.ts": [],
+    "packages/styles/src/button-group.ts": [
+      {
+        "cssName": "--en-control-radius",
+        "file": "packages/styles/src/button-group.ts",
+        "line": 50,
+        "form": "var",
+        "expression": "var(--en-control-radius, ${t('--en-radius-control')})",
+        "fallback": "${t('--en-radius-control')}"
+      },
+      {
+        "cssName": "--en-border-width",
+        "file": "packages/styles/src/button-group.ts",
+        "line": 28,
+        "form": "token",
+        "expression": "t('--en-border-width')",
+        "fallback": "defaultCSSValue(\"--en-border-width\")"
+      },
+      {
+        "cssName": "--en-color-line",
+        "file": "packages/styles/src/button-group.ts",
+        "line": 29,
+        "form": "token",
+        "expression": "t('--en-color-line')",
+        "fallback": "defaultCSSValue(\"--en-color-line\")"
+      },
+      {
+        "cssName": "--en-border-width",
+        "file": "packages/styles/src/button-group.ts",
+        "line": 35,
+        "form": "token",
+        "expression": "t('--en-border-width')",
+        "fallback": "defaultCSSValue(\"--en-border-width\")"
+      },
+      {
+        "cssName": "--en-space-icon-label",
+        "file": "packages/styles/src/button-group.ts",
+        "line": 41,
+        "form": "token",
+        "expression": "t('--en-space-icon-label')",
+        "fallback": "defaultCSSValue(\"--en-space-icon-label\")"
+      },
+      {
+        "cssName": "--en-size-control-min",
+        "file": "packages/styles/src/button-group.ts",
+        "line": 42,
+        "form": "token",
+        "expression": "t('--en-size-control-min')",
+        "fallback": "defaultCSSValue(\"--en-size-control-min\")"
+      },
+      {
+        "cssName": "--en-space-control-inline",
+        "file": "packages/styles/src/button-group.ts",
+        "line": 43,
+        "form": "token",
+        "expression": "t('--en-space-control-inline')",
+        "fallback": "defaultCSSValue(\"--en-space-control-inline\")"
+      },
+      {
+        "cssName": "--en-color-surface-subtle",
+        "file": "packages/styles/src/button-group.ts",
+        "line": 44,
+        "form": "token",
+        "expression": "t('--en-color-surface-subtle')",
+        "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
+      },
+      {
+        "cssName": "--en-color-text-muted",
+        "file": "packages/styles/src/button-group.ts",
+        "line": 45,
+        "form": "token",
+        "expression": "t('--en-color-text-muted')",
+        "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
+      },
+      {
+        "cssName": "--en-border-width",
+        "file": "packages/styles/src/button-group.ts",
+        "line": 46,
+        "form": "token",
+        "expression": "t('--en-border-width')",
+        "fallback": "defaultCSSValue(\"--en-border-width\")"
+      },
+      {
+        "cssName": "--en-color-boundary",
+        "file": "packages/styles/src/button-group.ts",
+        "line": 46,
+        "form": "token",
+        "expression": "t('--en-color-boundary')",
+        "fallback": "defaultCSSValue(\"--en-color-boundary\")"
+      },
+      {
+        "cssName": "--en-font-ui-weight",
+        "file": "packages/styles/src/button-group.ts",
+        "line": 49,
+        "form": "token",
+        "expression": "t('--en-font-ui-weight')",
+        "fallback": "defaultCSSValue(\"--en-font-ui-weight\")"
+      },
+      {
+        "cssName": "--en-radius-control",
+        "file": "packages/styles/src/button-group.ts",
+        "line": 50,
+        "form": "token",
+        "expression": "t('--en-radius-control')",
+        "fallback": "defaultCSSValue(\"--en-radius-control\")"
+      },
+      {
+        "cssName": "--en-space-2",
+        "file": "packages/styles/src/button-group.ts",
+        "line": 57,
+        "form": "token",
+        "expression": "t('--en-space-2')",
+        "fallback": "defaultCSSValue(\"--en-space-2\")"
+      }
+    ],
     "packages/elements/src/toolbar/template.ts": [],
     "packages/primitives/src/interactions/roving-focus.ts": [],
     "packages/styles/src/commands.ts": [
@@ -43637,7 +43836,7 @@
       {
         "cssName": "--en-button-hover-background",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 64,
+        "line": 69,
         "form": "var",
         "expression": "var(--en-button-hover-background)",
         "fallback": null
@@ -43645,7 +43844,7 @@
       {
         "cssName": "--en-button-hover-color",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 65,
+        "line": 70,
         "form": "var",
         "expression": "var(--en-button-hover-color)",
         "fallback": null
@@ -43653,7 +43852,7 @@
       {
         "cssName": "--en-button-pressed-background",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 69,
+        "line": 74,
         "form": "var",
         "expression": "var(--en-button-pressed-background)",
         "fallback": null
@@ -43661,7 +43860,7 @@
       {
         "cssName": "--en-button-pressed-color",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 70,
+        "line": 75,
         "form": "var",
         "expression": "var(--en-button-pressed-color)",
         "fallback": null
@@ -43669,7 +43868,7 @@
       {
         "cssName": "--en-button-pressed-background",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 74,
+        "line": 79,
         "form": "var",
         "expression": "var(--en-button-pressed-background, var(--en-button-background, color-mix(in srgb, ${t('--en-color-surface')} 82%, currentColor)))",
         "fallback": "var(--en-button-background, color-mix(in srgb, ${t('--en-color-surface')} 82%, currentColor))"
@@ -43677,7 +43876,7 @@
       {
         "cssName": "--en-button-background",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 74,
+        "line": 79,
         "form": "var",
         "expression": "var(--en-button-background, color-mix(in srgb, ${t('--en-color-surface')} 82%, currentColor))",
         "fallback": "color-mix(in srgb, ${t('--en-color-surface')} 82%, currentColor)"
@@ -43685,7 +43884,7 @@
       {
         "cssName": "--en-button-pressed-background",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 77,
+        "line": 82,
         "form": "var",
         "expression": "var(--en-button-pressed-background, var(--en-button-background, ${t('--en-color-danger-text')}))",
         "fallback": "var(--en-button-background, ${t('--en-color-danger-text')})"
@@ -43693,7 +43892,7 @@
       {
         "cssName": "--en-button-background",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 77,
+        "line": 82,
         "form": "var",
         "expression": "var(--en-button-background, ${t('--en-color-danger-text')})",
         "fallback": "${t('--en-color-danger-text')}"
@@ -43701,7 +43900,7 @@
       {
         "cssName": "--en-button-pressed-color",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 78,
+        "line": 83,
         "form": "var",
         "expression": "var(--en-button-pressed-color, var(--en-button-color, ${t('--en-color-surface')}))",
         "fallback": "var(--en-button-color, ${t('--en-color-surface')})"
@@ -43709,7 +43908,7 @@
       {
         "cssName": "--en-button-color",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 78,
+        "line": 83,
         "form": "var",
         "expression": "var(--en-button-color, ${t('--en-color-surface')})",
         "fallback": "${t('--en-color-surface')}"
@@ -43717,7 +43916,7 @@
       {
         "cssName": "--en-button-pressed-shadow",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 81,
+        "line": 86,
         "form": "var",
         "expression": "var(--en-button-pressed-shadow, var(--en-button-shadow, 0 0 0 0 transparent))",
         "fallback": "var(--en-button-shadow, 0 0 0 0 transparent)"
@@ -43725,7 +43924,7 @@
       {
         "cssName": "--en-button-shadow",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 81,
+        "line": 86,
         "form": "var",
         "expression": "var(--en-button-shadow, 0 0 0 0 transparent)",
         "fallback": "0 0 0 0 transparent"
@@ -43733,15 +43932,15 @@
       {
         "cssName": "--en-button-pressed-scale",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 87,
+        "line": 92,
         "form": "var",
-        "expression": "var(--en-button-pressed-scale, ${t('--en-motion-press-scale')})",
-        "fallback": "${t('--en-motion-press-scale')}"
+        "expression": "var(--en-button-pressed-scale, var(--_en-group-pressed-scale, ${t('--en-motion-press-scale')}))",
+        "fallback": "var(--_en-group-pressed-scale, ${t('--en-motion-press-scale')})"
       },
       {
         "cssName": "--en-button-pressed-offset",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 88,
+        "line": 93,
         "form": "var",
         "expression": "var(--en-button-pressed-offset, ${t('--en-motion-press-offset')})",
         "fallback": "${t('--en-motion-press-offset')}"
@@ -43749,7 +43948,7 @@
       {
         "cssName": "--en-button-press-duration",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 89,
+        "line": 94,
         "form": "var",
         "expression": "var(--en-button-press-duration, ${t('--en-duration-press')})",
         "fallback": "${t('--en-duration-press')}"
@@ -43757,7 +43956,7 @@
       {
         "cssName": "--en-button-release-duration",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 90,
+        "line": 95,
         "form": "var",
         "expression": "var(--en-button-release-duration, ${t('--en-duration-release')})",
         "fallback": "${t('--en-duration-release')}"
@@ -43765,23 +43964,23 @@
       {
         "cssName": "--en-button-popup-pressed-scale",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 93,
+        "line": 98,
         "form": "var",
-        "expression": "var(--en-button-popup-pressed-scale, var(--en-button-pressed-scale, ${t('--en-motion-press-scale')}))",
-        "fallback": "var(--en-button-pressed-scale, ${t('--en-motion-press-scale')})"
+        "expression": "var(--en-button-popup-pressed-scale, var(--en-button-pressed-scale, var(--_en-group-pressed-scale, ${t('--en-motion-press-scale')})))",
+        "fallback": "var(--en-button-pressed-scale, var(--_en-group-pressed-scale, ${t('--en-motion-press-scale')}))"
       },
       {
         "cssName": "--en-button-pressed-scale",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 93,
+        "line": 98,
         "form": "var",
-        "expression": "var(--en-button-pressed-scale, ${t('--en-motion-press-scale')})",
-        "fallback": "${t('--en-motion-press-scale')}"
+        "expression": "var(--en-button-pressed-scale, var(--_en-group-pressed-scale, ${t('--en-motion-press-scale')}))",
+        "fallback": "var(--_en-group-pressed-scale, ${t('--en-motion-press-scale')})"
       },
       {
         "cssName": "--en-button-popup-pressed-offset",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 94,
+        "line": 99,
         "form": "var",
         "expression": "var(--en-button-popup-pressed-offset, var(--en-button-pressed-offset, ${t('--en-motion-press-offset')}))",
         "fallback": "var(--en-button-pressed-offset, ${t('--en-motion-press-offset')})"
@@ -43789,7 +43988,7 @@
       {
         "cssName": "--en-button-pressed-offset",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 94,
+        "line": 99,
         "form": "var",
         "expression": "var(--en-button-pressed-offset, ${t('--en-motion-press-offset')})",
         "fallback": "${t('--en-motion-press-offset')}"
@@ -43797,7 +43996,7 @@
       {
         "cssName": "--en-size-target-min",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 18,
+        "line": 19,
         "form": "token",
         "expression": "t('--en-size-target-min')",
         "fallback": "defaultCSSValue(\"--en-size-target-min\")"
@@ -43805,7 +44004,7 @@
       {
         "cssName": "--en-space-icon-label",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 21,
+        "line": 22,
         "form": "token",
         "expression": "t('--en-space-icon-label')",
         "fallback": "defaultCSSValue(\"--en-space-icon-label\")"
@@ -43813,7 +44012,7 @@
       {
         "cssName": "--en-button-border-color",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 22,
+        "line": 23,
         "form": "override",
         "expression": "o('--en-button-border-color', t('--en-color-action'))",
         "fallback": "t('--en-color-action')"
@@ -43821,7 +44020,7 @@
       {
         "cssName": "--en-color-action",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 22,
+        "line": 23,
         "form": "token",
         "expression": "t('--en-color-action')",
         "fallback": "defaultCSSValue(\"--en-color-action\")"
@@ -43829,7 +44028,7 @@
       {
         "cssName": "--en-button-radius",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 23,
+        "line": 24,
         "form": "override",
         "expression": "o('--en-button-radius', o('--en-control-radius', t('--en-radius-control')))",
         "fallback": "o('--en-control-radius', t('--en-radius-control'))"
@@ -43837,7 +44036,7 @@
       {
         "cssName": "--en-control-radius",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 23,
+        "line": 24,
         "form": "override",
         "expression": "o('--en-control-radius', t('--en-radius-control'))",
         "fallback": "t('--en-radius-control')"
@@ -43845,7 +44044,7 @@
       {
         "cssName": "--en-radius-control",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 23,
+        "line": 24,
         "form": "token",
         "expression": "t('--en-radius-control')",
         "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -43853,7 +44052,7 @@
       {
         "cssName": "--en-button-background",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 24,
+        "line": 29,
         "form": "override",
         "expression": "o('--en-button-background', t('--en-color-action'))",
         "fallback": "t('--en-color-action')"
@@ -43861,7 +44060,7 @@
       {
         "cssName": "--en-color-action",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 24,
+        "line": 29,
         "form": "token",
         "expression": "t('--en-color-action')",
         "fallback": "defaultCSSValue(\"--en-color-action\")"
@@ -43869,7 +44068,7 @@
       {
         "cssName": "--en-button-color",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 25,
+        "line": 30,
         "form": "override",
         "expression": "o('--en-button-color', t('--en-color-on-action'))",
         "fallback": "t('--en-color-on-action')"
@@ -43877,7 +44076,7 @@
       {
         "cssName": "--en-color-on-action",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 25,
+        "line": 30,
         "form": "token",
         "expression": "t('--en-color-on-action')",
         "fallback": "defaultCSSValue(\"--en-color-on-action\")"
@@ -43885,7 +44084,7 @@
       {
         "cssName": "--en-font-label-strong-weight",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 26,
+        "line": 31,
         "form": "token",
         "expression": "t('--en-font-label-strong-weight')",
         "fallback": "defaultCSSValue(\"--en-font-label-strong-weight\")"
@@ -43893,7 +44092,7 @@
       {
         "cssName": "--en-duration-fast",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 34,
+        "line": 39,
         "form": "token",
         "expression": "t('--en-duration-fast')",
         "fallback": "defaultCSSValue(\"--en-duration-fast\")"
@@ -43901,7 +44100,7 @@
       {
         "cssName": "--en-ease-standard",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 34,
+        "line": 39,
         "form": "token",
         "expression": "t('--en-ease-standard')",
         "fallback": "defaultCSSValue(\"--en-ease-standard\")"
@@ -43909,7 +44108,7 @@
       {
         "cssName": "--en-duration-fast",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 35,
+        "line": 40,
         "form": "token",
         "expression": "t('--en-duration-fast')",
         "fallback": "defaultCSSValue(\"--en-duration-fast\")"
@@ -43917,7 +44116,7 @@
       {
         "cssName": "--en-ease-standard",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 35,
+        "line": 40,
         "form": "token",
         "expression": "t('--en-ease-standard')",
         "fallback": "defaultCSSValue(\"--en-ease-standard\")"
@@ -43925,7 +44124,7 @@
       {
         "cssName": "--en-button-background",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 37,
+        "line": 42,
         "form": "override",
         "expression": "o('--en-button-background', t('--en-color-action-hover'))",
         "fallback": "t('--en-color-action-hover')"
@@ -43933,7 +44132,7 @@
       {
         "cssName": "--en-color-action-hover",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 37,
+        "line": 42,
         "form": "token",
         "expression": "t('--en-color-action-hover')",
         "fallback": "defaultCSSValue(\"--en-color-action-hover\")"
@@ -43941,7 +44140,7 @@
       {
         "cssName": "--en-button-background",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 38,
+        "line": 43,
         "form": "override",
         "expression": "o('--en-button-background', t('--en-color-action-pressed'))",
         "fallback": "t('--en-color-action-pressed')"
@@ -43949,7 +44148,7 @@
       {
         "cssName": "--en-color-action-pressed",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 38,
+        "line": 43,
         "form": "token",
         "expression": "t('--en-color-action-pressed')",
         "fallback": "defaultCSSValue(\"--en-color-action-pressed\")"
@@ -43957,7 +44156,7 @@
       {
         "cssName": "--en-button-background",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 40,
+        "line": 45,
         "form": "override",
         "expression": "o('--en-button-background', t('--en-color-surface-subtle'))",
         "fallback": "t('--en-color-surface-subtle')"
@@ -43965,7 +44164,7 @@
       {
         "cssName": "--en-color-surface-subtle",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 40,
+        "line": 45,
         "form": "token",
         "expression": "t('--en-color-surface-subtle')",
         "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
@@ -43973,7 +44172,7 @@
       {
         "cssName": "--en-button-color",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 41,
+        "line": 46,
         "form": "override",
         "expression": "o('--en-button-color', t('--en-color-text'))",
         "fallback": "t('--en-color-text')"
@@ -43981,7 +44180,7 @@
       {
         "cssName": "--en-color-text",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 41,
+        "line": 46,
         "form": "token",
         "expression": "t('--en-color-text')",
         "fallback": "defaultCSSValue(\"--en-color-text\")"
@@ -43989,7 +44188,7 @@
       {
         "cssName": "--en-button-border-color",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 42,
+        "line": 47,
         "form": "override",
         "expression": "o('--en-button-border-color', t('--en-color-boundary'))",
         "fallback": "t('--en-color-boundary')"
@@ -43997,7 +44196,7 @@
       {
         "cssName": "--en-color-boundary",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 42,
+        "line": 47,
         "form": "token",
         "expression": "t('--en-color-boundary')",
         "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -44005,7 +44204,7 @@
       {
         "cssName": "--en-button-color",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 46,
+        "line": 51,
         "form": "override",
         "expression": "o('--en-button-color', t('--en-color-action-text'))",
         "fallback": "t('--en-color-action-text')"
@@ -44013,7 +44212,7 @@
       {
         "cssName": "--en-color-action-text",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 46,
+        "line": 51,
         "form": "token",
         "expression": "t('--en-color-action-text')",
         "fallback": "defaultCSSValue(\"--en-color-action-text\")"
@@ -44021,7 +44220,7 @@
       {
         "cssName": "--en-button-border-color",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 47,
+        "line": 52,
         "form": "override",
         "expression": "o('--en-button-border-color', t('--en-color-line'))",
         "fallback": "t('--en-color-line')"
@@ -44029,7 +44228,7 @@
       {
         "cssName": "--en-color-line",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 47,
+        "line": 52,
         "form": "token",
         "expression": "t('--en-color-line')",
         "fallback": "defaultCSSValue(\"--en-color-line\")"
@@ -44037,7 +44236,7 @@
       {
         "cssName": "--en-button-background",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 50,
+        "line": 55,
         "form": "override",
         "expression": "o('--en-button-background', t('--en-color-selected'))",
         "fallback": "t('--en-color-selected')"
@@ -44045,7 +44244,7 @@
       {
         "cssName": "--en-color-selected",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 50,
+        "line": 55,
         "form": "token",
         "expression": "t('--en-color-selected')",
         "fallback": "defaultCSSValue(\"--en-color-selected\")"
@@ -44053,7 +44252,7 @@
       {
         "cssName": "--en-button-background",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 53,
+        "line": 58,
         "form": "override",
         "expression": "o('--en-button-background', t('--en-color-surface'))",
         "fallback": "t('--en-color-surface')"
@@ -44061,7 +44260,7 @@
       {
         "cssName": "--en-color-surface",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 53,
+        "line": 58,
         "form": "token",
         "expression": "t('--en-color-surface')",
         "fallback": "defaultCSSValue(\"--en-color-surface\")"
@@ -44069,7 +44268,7 @@
       {
         "cssName": "--en-button-color",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 54,
+        "line": 59,
         "form": "override",
         "expression": "o('--en-button-color', t('--en-color-danger-text'))",
         "fallback": "t('--en-color-danger-text')"
@@ -44077,7 +44276,7 @@
       {
         "cssName": "--en-color-danger-text",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 54,
+        "line": 59,
         "form": "token",
         "expression": "t('--en-color-danger-text')",
         "fallback": "defaultCSSValue(\"--en-color-danger-text\")"
@@ -44085,7 +44284,7 @@
       {
         "cssName": "--en-button-border-color",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 55,
+        "line": 60,
         "form": "override",
         "expression": "o('--en-button-border-color', t('--en-color-danger-text'))",
         "fallback": "t('--en-color-danger-text')"
@@ -44093,7 +44292,7 @@
       {
         "cssName": "--en-color-danger-text",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 55,
+        "line": 60,
         "form": "token",
         "expression": "t('--en-color-danger-text')",
         "fallback": "defaultCSSValue(\"--en-color-danger-text\")"
@@ -44101,7 +44300,7 @@
       {
         "cssName": "--en-button-background",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 58,
+        "line": 63,
         "form": "override",
         "expression": "o('--en-button-background', t('--en-color-surface-subtle'))",
         "fallback": "t('--en-color-surface-subtle')"
@@ -44109,7 +44308,7 @@
       {
         "cssName": "--en-color-surface-subtle",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 58,
+        "line": 63,
         "form": "token",
         "expression": "t('--en-color-surface-subtle')",
         "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
@@ -44117,7 +44316,7 @@
       {
         "cssName": "--en-color-surface",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 74,
+        "line": 79,
         "form": "token",
         "expression": "t('--en-color-surface')",
         "fallback": "defaultCSSValue(\"--en-color-surface\")"
@@ -44125,7 +44324,7 @@
       {
         "cssName": "--en-color-danger-text",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 77,
+        "line": 82,
         "form": "token",
         "expression": "t('--en-color-danger-text')",
         "fallback": "defaultCSSValue(\"--en-color-danger-text\")"
@@ -44133,7 +44332,7 @@
       {
         "cssName": "--en-color-surface",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 78,
+        "line": 83,
         "form": "token",
         "expression": "t('--en-color-surface')",
         "fallback": "defaultCSSValue(\"--en-color-surface\")"
@@ -44141,7 +44340,7 @@
       {
         "cssName": "--en-motion-press-scale",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 87,
+        "line": 92,
         "form": "token",
         "expression": "t('--en-motion-press-scale')",
         "fallback": "defaultCSSValue(\"--en-motion-press-scale\")"
@@ -44149,7 +44348,7 @@
       {
         "cssName": "--en-motion-press-offset",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 88,
+        "line": 93,
         "form": "token",
         "expression": "t('--en-motion-press-offset')",
         "fallback": "defaultCSSValue(\"--en-motion-press-offset\")"
@@ -44157,7 +44356,7 @@
       {
         "cssName": "--en-duration-press",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 89,
+        "line": 94,
         "form": "token",
         "expression": "t('--en-duration-press')",
         "fallback": "defaultCSSValue(\"--en-duration-press\")"
@@ -44165,7 +44364,7 @@
       {
         "cssName": "--en-duration-release",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 90,
+        "line": 95,
         "form": "token",
         "expression": "t('--en-duration-release')",
         "fallback": "defaultCSSValue(\"--en-duration-release\")"
@@ -44173,7 +44372,7 @@
       {
         "cssName": "--en-motion-press-scale",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 93,
+        "line": 98,
         "form": "token",
         "expression": "t('--en-motion-press-scale')",
         "fallback": "defaultCSSValue(\"--en-motion-press-scale\")"
@@ -44181,7 +44380,7 @@
       {
         "cssName": "--en-motion-press-offset",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 94,
+        "line": 99,
         "form": "token",
         "expression": "t('--en-motion-press-offset')",
         "fallback": "defaultCSSValue(\"--en-motion-press-offset\")"
@@ -44189,7 +44388,7 @@
       {
         "cssName": "--en-space-2",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 107,
+        "line": 112,
         "form": "token",
         "expression": "t('--en-space-2')",
         "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -44197,7 +44396,7 @@
       {
         "cssName": "--en-control-min-size",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 107,
+        "line": 112,
         "form": "override",
         "expression": "o('--en-control-min-size', t('--en-size-control-min'))",
         "fallback": "t('--en-size-control-min')"
@@ -44205,7 +44404,7 @@
       {
         "cssName": "--en-size-control-min",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 107,
+        "line": 112,
         "form": "token",
         "expression": "t('--en-size-control-min')",
         "fallback": "defaultCSSValue(\"--en-size-control-min\")"
@@ -44213,7 +44412,7 @@
       {
         "cssName": "--en-size-target-min",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 107,
+        "line": 112,
         "form": "token",
         "expression": "t('--en-size-target-min')",
         "fallback": "defaultCSSValue(\"--en-size-target-min\")"
@@ -44221,7 +44420,7 @@
       {
         "cssName": "--en-icon-size",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 110,
+        "line": 115,
         "form": "override",
         "expression": "o('--en-icon-size', t('--en-size-icon'))",
         "fallback": "t('--en-size-icon')"
@@ -44229,7 +44428,7 @@
       {
         "cssName": "--en-size-icon",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 110,
+        "line": 115,
         "form": "token",
         "expression": "t('--en-size-icon')",
         "fallback": "defaultCSSValue(\"--en-size-icon\")"
@@ -44237,26 +44436,10 @@
       {
         "cssName": "--en-size-spinner",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 110,
+        "line": 115,
         "form": "token",
         "expression": "t('--en-size-spinner')",
         "fallback": "defaultCSSValue(\"--en-size-spinner\")"
-      },
-      {
-        "cssName": "--en-space-control-block",
-        "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 110,
-        "form": "token",
-        "expression": "t('--en-space-control-block')",
-        "fallback": "defaultCSSValue(\"--en-space-control-block\")"
-      },
-      {
-        "cssName": "--en-border-width",
-        "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 110,
-        "form": "token",
-        "expression": "t('--en-border-width')",
-        "fallback": "defaultCSSValue(\"--en-border-width\")"
       },
       {
         "cssName": "--en-space-control-block",
@@ -44267,9 +44450,25 @@
         "fallback": "defaultCSSValue(\"--en-space-control-block\")"
       },
       {
+        "cssName": "--en-border-width",
+        "file": "packages/styles/src/internal/button-rules.ts",
+        "line": 115,
+        "form": "token",
+        "expression": "t('--en-border-width')",
+        "fallback": "defaultCSSValue(\"--en-border-width\")"
+      },
+      {
+        "cssName": "--en-space-control-block",
+        "file": "packages/styles/src/internal/button-rules.ts",
+        "line": 120,
+        "form": "token",
+        "expression": "t('--en-space-control-block')",
+        "fallback": "defaultCSSValue(\"--en-space-control-block\")"
+      },
+      {
         "cssName": "--en-duration-fast",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 134,
+        "line": 139,
         "form": "token",
         "expression": "t('--en-duration-fast')",
         "fallback": "defaultCSSValue(\"--en-duration-fast\")"
@@ -44277,7 +44476,7 @@
       {
         "cssName": "--en-ease-standard",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 134,
+        "line": 139,
         "form": "token",
         "expression": "t('--en-ease-standard')",
         "fallback": "defaultCSSValue(\"--en-ease-standard\")"
@@ -44707,76 +44906,140 @@
     ],
     "packages/styles/src/internal/joined-buttons.ts": [
       {
+        "cssName": "--en-control-radius",
+        "file": "packages/styles/src/internal/joined-buttons.ts",
+        "line": 34,
+        "form": "var",
+        "expression": "var(--en-control-radius, ${t('--en-radius-control')})",
+        "fallback": "${t('--en-radius-control')}"
+      },
+      {
         "cssName": "--en-space-2",
         "file": "packages/styles/src/internal/joined-buttons.ts",
-        "line": 4,
-        "form": "var",
-        "expression": "var(--en-space-2)",
-        "fallback": null
+        "line": 5,
+        "form": "token",
+        "expression": "t('--en-space-2')",
+        "fallback": "defaultCSSValue(\"--en-space-2\")"
       },
       {
         "cssName": "--en-border-width",
         "file": "packages/styles/src/internal/joined-buttons.ts",
-        "line": 13,
-        "form": "var",
-        "expression": "var(--en-border-width)",
-        "fallback": null
+        "line": 17,
+        "form": "token",
+        "expression": "t('--en-border-width')",
+        "fallback": "defaultCSSValue(\"--en-border-width\")"
       },
       {
         "cssName": "--en-border-width",
         "file": "packages/styles/src/internal/joined-buttons.ts",
-        "line": 19,
-        "form": "var",
-        "expression": "var(--en-border-width)",
-        "fallback": null
+        "line": 21,
+        "form": "token",
+        "expression": "t('--en-border-width')",
+        "fallback": "defaultCSSValue(\"--en-border-width\")"
       },
       {
-        "cssName": "--en-button-radius",
+        "cssName": "--en-space-2",
         "file": "packages/styles/src/internal/joined-buttons.ts",
-        "line": 20,
-        "form": "var",
-        "expression": "var(--en-button-radius,var(--en-control-radius,var(--en-radius-control)))",
-        "fallback": "var(--en-control-radius,var(--en-radius-control))"
+        "line": 24,
+        "form": "token",
+        "expression": "t('--en-space-2')",
+        "fallback": "defaultCSSValue(\"--en-space-2\")"
       },
       {
-        "cssName": "--en-control-radius",
+        "cssName": "--en-border-width",
         "file": "packages/styles/src/internal/joined-buttons.ts",
-        "line": 20,
-        "form": "var",
-        "expression": "var(--en-control-radius,var(--en-radius-control))",
-        "fallback": "var(--en-radius-control)"
+        "line": 26,
+        "form": "token",
+        "expression": "t('--en-border-width')",
+        "fallback": "defaultCSSValue(\"--en-border-width\")"
+      },
+      {
+        "cssName": "--en-color-line",
+        "file": "packages/styles/src/internal/joined-buttons.ts",
+        "line": 26,
+        "form": "token",
+        "expression": "t('--en-color-line')",
+        "fallback": "defaultCSSValue(\"--en-color-line\")"
+      },
+      {
+        "cssName": "--en-border-width",
+        "file": "packages/styles/src/internal/joined-buttons.ts",
+        "line": 27,
+        "form": "token",
+        "expression": "t('--en-border-width')",
+        "fallback": "defaultCSSValue(\"--en-border-width\")"
+      },
+      {
+        "cssName": "--en-space-icon-label",
+        "file": "packages/styles/src/internal/joined-buttons.ts",
+        "line": 29,
+        "form": "token",
+        "expression": "t('--en-space-icon-label')",
+        "fallback": "defaultCSSValue(\"--en-space-icon-label\")"
+      },
+      {
+        "cssName": "--en-size-control-min",
+        "file": "packages/styles/src/internal/joined-buttons.ts",
+        "line": 30,
+        "form": "token",
+        "expression": "t('--en-size-control-min')",
+        "fallback": "defaultCSSValue(\"--en-size-control-min\")"
+      },
+      {
+        "cssName": "--en-space-control-inline",
+        "file": "packages/styles/src/internal/joined-buttons.ts",
+        "line": 30,
+        "form": "token",
+        "expression": "t('--en-space-control-inline')",
+        "fallback": "defaultCSSValue(\"--en-space-control-inline\")"
+      },
+      {
+        "cssName": "--en-color-surface-subtle",
+        "file": "packages/styles/src/internal/joined-buttons.ts",
+        "line": 31,
+        "form": "token",
+        "expression": "t('--en-color-surface-subtle')",
+        "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
+      },
+      {
+        "cssName": "--en-color-text-muted",
+        "file": "packages/styles/src/internal/joined-buttons.ts",
+        "line": 31,
+        "form": "token",
+        "expression": "t('--en-color-text-muted')",
+        "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
+      },
+      {
+        "cssName": "--en-border-width",
+        "file": "packages/styles/src/internal/joined-buttons.ts",
+        "line": 32,
+        "form": "token",
+        "expression": "t('--en-border-width')",
+        "fallback": "defaultCSSValue(\"--en-border-width\")"
+      },
+      {
+        "cssName": "--en-color-boundary",
+        "file": "packages/styles/src/internal/joined-buttons.ts",
+        "line": 32,
+        "form": "token",
+        "expression": "t('--en-color-boundary')",
+        "fallback": "defaultCSSValue(\"--en-color-boundary\")"
+      },
+      {
+        "cssName": "--en-font-ui-weight",
+        "file": "packages/styles/src/internal/joined-buttons.ts",
+        "line": 33,
+        "form": "token",
+        "expression": "t('--en-font-ui-weight')",
+        "fallback": "defaultCSSValue(\"--en-font-ui-weight\")"
       },
       {
         "cssName": "--en-radius-control",
         "file": "packages/styles/src/internal/joined-buttons.ts",
-        "line": 20,
-        "form": "var",
-        "expression": "var(--en-radius-control)",
-        "fallback": null
-      },
-      {
-        "cssName": "--en-button-radius",
-        "file": "packages/styles/src/internal/joined-buttons.ts",
-        "line": 23,
-        "form": "var",
-        "expression": "var(--en-button-radius,var(--en-control-radius,var(--en-radius-control)))",
-        "fallback": "var(--en-control-radius,var(--en-radius-control))"
-      },
-      {
-        "cssName": "--en-control-radius",
-        "file": "packages/styles/src/internal/joined-buttons.ts",
-        "line": 23,
-        "form": "var",
-        "expression": "var(--en-control-radius,var(--en-radius-control))",
-        "fallback": "var(--en-radius-control)"
-      },
-      {
-        "cssName": "--en-radius-control",
-        "file": "packages/styles/src/internal/joined-buttons.ts",
-        "line": 23,
-        "form": "var",
-        "expression": "var(--en-radius-control)",
-        "fallback": null
+        "line": 34,
+        "form": "token",
+        "expression": "t('--en-radius-control')",
+        "fallback": "defaultCSSValue(\"--en-radius-control\")"
       }
     ],
     "packages/elements/src/definitions/carousel-slide.ts": [],
@@ -51835,5 +52098,5 @@
     "packages/elements/src/select-option/index.ts": [],
     "packages/elements/src/avatar/index.ts": []
   },
-  "digest": "sha256:d83c1aef0fc0f9920b77dc17b2350895fc849c05cd0f8022efc44a0cbfd99705"
+  "digest": "sha256:e63664d47eea23e65c9ed016eb6c5dbe3c55c04d3c3a6bd35de4ebcaba8cdf7c"
 }
