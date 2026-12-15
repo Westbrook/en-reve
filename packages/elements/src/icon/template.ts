@@ -19,6 +19,7 @@ export const icons = {
   calendar: svg`<rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4m10-4v4M3 11h18"></path>`,
   check: svg`<path d="m5 12 4 4L19 6" />`,
   plus: svg`<path d="M12 5v14M5 12h14" />`,
+  minus: svg`<path d="M5 12h14" />`,
   close: svg`<path d="m6 6 12 12M18 6 6 18" />`,
   'chevron-left': svg`<path d="m15 6-6 6 6 6" />`,
   'chevron-right': svg`<path d="m9 6 6 6-6 6" />`,

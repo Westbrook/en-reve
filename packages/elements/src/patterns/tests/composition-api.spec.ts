@@ -32,7 +32,7 @@ test('en-button-group joins horizontal, vertical, justified, tooltip-wrapped, se
    </en-button-group>
    <en-button-group id="vert" orientation="vertical" label="Zoom controls">
     <en-button variant="secondary" icon-only><en-icon slot="prefix" name="plus"></en-icon><span slot="label">Zoom in</span></en-button>
-    <en-button variant="secondary" icon-only><span aria-hidden="true">−</span><span slot="label">Zoom out</span></en-button>
+    <en-button variant="secondary" icon-only><en-icon slot="prefix" name="minus"></en-icon><span slot="label">Zoom out</span></en-button>
    </en-button-group>
    <en-button-group id="split" label="Publish actions">
     <span class="en-button-group-text">v1</span>

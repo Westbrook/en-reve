@@ -32,20 +32,24 @@ import '@en-reve/elements/define/button.js';
     <span slot="label">Zoom in</span>
   </en-button>
   <en-button variant="secondary" icon-only>
-    <span aria-hidden="true">−</span>
+    <en-icon slot="prefix" name="minus"></en-icon>
     <span slot="label">Zoom out</span>
   </en-button>
 </en-button-group>
 
-<!-- Split button with static text segment and hairline separator -->
+<!-- Split button with static text segment, hairline separator, and attached menu -->
 <en-button-group label="Publish actions">
   <span class="en-button-group-text">v1</span>
   <en-button>Publish</en-button>
   <hr class="en-button-group-separator">
-  <en-button icon-only>
+  <en-button id="publish-more" icon-only>
     <en-icon slot="prefix" name="chevron-down"></en-icon>
     <span slot="label">More publish options</span>
   </en-button>
+  <en-menu for="publish-more" label="Publish options">
+    <en-menu-item action="publish.schedule">Schedule publish</en-menu-item>
+    <en-menu-item action="publish.draft">Save as draft</en-menu-item>
+  </en-menu>
 </en-button-group>
 ```
 

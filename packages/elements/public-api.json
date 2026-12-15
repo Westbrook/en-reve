@@ -31,8 +31,8 @@
     "otherDeepImports": "Importable for staging compatibility; unsupported implementation details. No package export is removed by this policy."
   },
   "generatorDigest": "sha256:653b8ea8844aaf62e27fe630941e20e7ce70fa8c6d6ea8e783dacc04cb29dcaa:sha256:fb7c7a872e975328c4f45a302225cd8ecd5cc63e848347d1277ebbbe2807315f",
-  "manifestDigest": "sha256:8b7b02df99c0419e23aabc4f2bdfe0eb7e696876f33fc428a87271d4434a8878",
-  "typeDigest": "sha256:af05b1c647e9886f0c2023654cc200ca7eab4c6f24a4be3221f9544fe9f26164",
+  "manifestDigest": "sha256:e35db49dd892e2c19ef50e76e295dac9c4bf73155573ed2154e1d8e8253866d2",
+  "typeDigest": "sha256:e12a15bd3f74ebbdb3578dea69cb70019c79f750e86b538934295c4ecbb1fb2f",
   "entrypoints": {
     "@en-reve/elements": {
       "source": "src/index.ts",
@@ -32276,7 +32276,7 @@
             "text": "IconName"
           },
           "parsedType": {
-            "text": "\"link\" | \"search\" | \"info\" | \"warning\" | \"bold\" | \"italic\" | \"underline\" | \"align-start\" | \"align-center\" | \"align-end\" | \"heading\" | \"paragraph\" | \"bullet-list\" | \"ordered-list\" | \"unlink\" | \"undo\" | \"redo\" | \"file\" | \"calendar\" | \"check\" | \"plus\" | \"close\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"arrow-right\" | \"sparkles\""
+            "text": "\"link\" | \"search\" | \"info\" | \"warning\" | \"bold\" | \"italic\" | \"underline\" | \"align-start\" | \"align-center\" | \"align-end\" | \"heading\" | \"paragraph\" | \"bullet-list\" | \"ordered-list\" | \"unlink\" | \"undo\" | \"redo\" | \"file\" | \"calendar\" | \"check\" | \"plus\" | \"minus\" | \"close\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"arrow-right\" | \"sparkles\""
           }
         },
         {
@@ -32316,7 +32316,7 @@
             "text": "IconName"
           },
           "parsedType": {
-            "text": "\"link\" | \"search\" | \"info\" | \"warning\" | \"bold\" | \"italic\" | \"underline\" | \"align-start\" | \"align-center\" | \"align-end\" | \"heading\" | \"paragraph\" | \"bullet-list\" | \"ordered-list\" | \"unlink\" | \"undo\" | \"redo\" | \"file\" | \"calendar\" | \"check\" | \"plus\" | \"close\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"arrow-right\" | \"sparkles\""
+            "text": "\"link\" | \"search\" | \"info\" | \"warning\" | \"bold\" | \"italic\" | \"underline\" | \"align-start\" | \"align-center\" | \"align-end\" | \"heading\" | \"paragraph\" | \"bullet-list\" | \"ordered-list\" | \"unlink\" | \"undo\" | \"redo\" | \"file\" | \"calendar\" | \"check\" | \"plus\" | \"minus\" | \"close\" | \"chevron-left\" | \"chevron-right\" | \"chevron-down\" | \"arrow-right\" | \"sparkles\""
           },
           "default": "'info'",
           "fieldName": "name"
@@ -69023,7 +69023,7 @@
         "name": "icons",
         "source": "src/icon/template.ts",
         "kind": "FirstStatement",
-        "declaration": "export declare const icons: {\n    bold: import(\"lit-html\").TemplateResult<2>;\n    italic: import(\"lit-html\").TemplateResult<2>;\n    underline: import(\"lit-html\").TemplateResult<2>;\n    'align-start': import(\"lit-html\").TemplateResult<2>;\n    'align-center': import(\"lit-html\").TemplateResult<2>;\n    'align-end': import(\"lit-html\").TemplateResult<2>;\n    heading: import(\"lit-html\").TemplateResult<2>;\n    paragraph: import(\"lit-html\").TemplateResult<2>;\n    'bullet-list': import(\"lit-html\").TemplateResult<2>;\n    'ordered-list': import(\"lit-html\").TemplateResult<2>;\n    link: import(\"lit-html\").TemplateResult<2>;\n    unlink: import(\"lit-html\").TemplateResult<2>;\n    undo: import(\"lit-html\").TemplateResult<2>;\n    redo: import(\"lit-html\").TemplateResult<2>;\n    file: import(\"lit-html\").TemplateResult<2>;\n    calendar: import(\"lit-html\").TemplateResult<2>;\n    check: import(\"lit-html\").TemplateResult<2>;\n    plus: import(\"lit-html\").TemplateResult<2>;\n    close: import(\"lit-html\").TemplateResult<2>;\n    'chevron-left': import(\"lit-html\").TemplateResult<2>;\n    'chevron-right': import(\"lit-html\").TemplateResult<2>;\n    'chevron-down': import(\"lit-html\").TemplateResult<2>;\n    'arrow-right': import(\"lit-html\").TemplateResult<2>;\n    search: import(\"lit-html\").TemplateResult<2>;\n    info: import(\"lit-html\").TemplateResult<2>;\n    warning: import(\"lit-html\").TemplateResult<2>;\n    sparkles: import(\"lit-html\").TemplateResult<2>;\n};",
+        "declaration": "export declare const icons: {\n    bold: import(\"lit-html\").TemplateResult<2>;\n    italic: import(\"lit-html\").TemplateResult<2>;\n    underline: import(\"lit-html\").TemplateResult<2>;\n    'align-start': import(\"lit-html\").TemplateResult<2>;\n    'align-center': import(\"lit-html\").TemplateResult<2>;\n    'align-end': import(\"lit-html\").TemplateResult<2>;\n    heading: import(\"lit-html\").TemplateResult<2>;\n    paragraph: import(\"lit-html\").TemplateResult<2>;\n    'bullet-list': import(\"lit-html\").TemplateResult<2>;\n    'ordered-list': import(\"lit-html\").TemplateResult<2>;\n    link: import(\"lit-html\").TemplateResult<2>;\n    unlink: import(\"lit-html\").TemplateResult<2>;\n    undo: import(\"lit-html\").TemplateResult<2>;\n    redo: import(\"lit-html\").TemplateResult<2>;\n    file: import(\"lit-html\").TemplateResult<2>;\n    calendar: import(\"lit-html\").TemplateResult<2>;\n    check: import(\"lit-html\").TemplateResult<2>;\n    plus: import(\"lit-html\").TemplateResult<2>;\n    minus: import(\"lit-html\").TemplateResult<2>;\n    close: import(\"lit-html\").TemplateResult<2>;\n    'chevron-left': import(\"lit-html\").TemplateResult<2>;\n    'chevron-right': import(\"lit-html\").TemplateResult<2>;\n    'chevron-down': import(\"lit-html\").TemplateResult<2>;\n    'arrow-right': import(\"lit-html\").TemplateResult<2>;\n    search: import(\"lit-html\").TemplateResult<2>;\n    info: import(\"lit-html\").TemplateResult<2>;\n    warning: import(\"lit-html\").TemplateResult<2>;\n    sparkles: import(\"lit-html\").TemplateResult<2>;\n};",
         "references": [
           "external:lit-html/development/lit-html.d.ts#TemplateResult"
         ]

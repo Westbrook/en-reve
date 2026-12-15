@@ -305,7 +305,7 @@ export function buttonGroupExample() {
 					<span slot="label">Zoom in</span>
 				</en-button>
 				<en-button variant="secondary" icon-only>
-					<span aria-hidden="true">−</span>
+					<en-icon slot="prefix" name="minus"></en-icon>
 					<span slot="label">Zoom out</span>
 				</en-button>
 			</en-button-group>
@@ -315,10 +315,15 @@ export function buttonGroupExample() {
 				<span class="en-button-group-text">v1</span>
 				<en-button>Publish</en-button>
 				<hr class="en-button-group-separator">
-				<en-button icon-only>
+				<en-button id="button-group-publish-more" icon-only>
 					<en-icon slot="prefix" name="chevron-down"></en-icon>
 					<span slot="label">More publish options</span>
 				</en-button>
+				<en-menu for="button-group-publish-more" label="Publish options">
+					<en-menu-item action="publish.schedule">Schedule publish</en-menu-item>
+					<en-menu-item action="publish.draft">Save as draft</en-menu-item>
+					<en-menu-item action="publish.copy-link">Copy release link</en-menu-item>
+				</en-menu>
 			</en-button-group>
 			<en-button-group label="Clustered actions">
 				<en-button-group label="Step navigation">
