@@ -463,7 +463,7 @@
             }
           ],
           "codeDelivery": "canonical static imports; no feature-level async code split in inspected source",
-          "dataDelivery": "Complete questions array and retained answer map; persistence/submission belong to app (source lines 23\u201324).",
+          "dataDelivery": "Complete questions array and retained answer map; persistence/submission belong to app (source lines 23–24).",
           "construction": "already conditional current-step editor construction",
           "virtualization": "none in inspected feature",
           "consumer": "Consumers of this tag under its existing contract; no measured adoption/unused-frequency claim is made by this source audit.",
@@ -480,7 +480,7 @@
             "construction": "already conditional current-step editor construction",
             "optionalCode": "canonical static imports; no feature-level async code split in inspected source",
             "hydration": "Separate SSR/client owner; not ordinary feature materialization.",
-            "data": "Complete questions array and retained answer map; persistence/submission belong to app (source lines 23\u201324).",
+            "data": "Complete questions array and retained answer map; persistence/submission belong to app (source lines 23–24).",
             "virtualization": "none in inspected feature"
           }
         },
@@ -829,7 +829,7 @@
           "trigger": "No new opt-in is delivered. Existing eager rendering and synchronous opening behavior remain in effect.",
           "fallback": "Retain the current eager component behavior for this consumer; no new failure or asynchronous fallback is introduced.",
           "prerequisites": [],
-          "rationale": "The generated inactive menus provide an optimistic 94-node bound (69.630% of the component), but only 3.455\u20133.467% of the actual route, below the frozen 5% route gate. Even removing the entire host would save only 4.961\u20134.980%. This rejects rollout for the current consumer despite a material component subtree; it does not reject future menubar construction capability for other workloads.",
+          "rationale": "The generated inactive menus provide an optimistic 94-node bound (69.630% of the component), but only 3.455–3.467% of the actual route, below the frozen 5% route gate. Even removing the entire host would save only 4.961–4.980%. This rejects rollout for the current consumer despite a material component subtree; it does not reject future menubar construction capability for other workloads.",
           "qualification": "Deterministic eligibility rejection for the unchanged named consumer only: all six Chromium/Firefox/WebKit desktop and 390px viewport observations agree. No new runtime implementation, timing, retention, package saving or manual acceptance is claimed. The original aborted readiness run contributes no pooled results.",
           "evidence": [
             {
@@ -954,7 +954,7 @@
           "trigger": "No new opt-in is delivered. Existing eager rendering and synchronous opening behavior remain in effect.",
           "fallback": "Retain the current eager component behavior for this consumer; no new failure or asynchronous fallback is introduced.",
           "prerequisites": [],
-          "rationale": "The settled closed extra area contains 0 desktop or 16 phone-width nodes (0\u20130.588% of route nodes). More decisively, deleting the entire host could remove only 2.249\u20132.574%, below the frozen 5% route gate. That whole-host bound rejects current-route adoption for either proposed construction variant. Variant B initial constructor savings remain unmeasured; count=Infinity alone does not reject its distinct algorithm or future larger consumers.",
+          "rationale": "The settled closed extra area contains 0 desktop or 16 phone-width nodes (0–0.588% of route nodes). More decisively, deleting the entire host could remove only 2.249–2.574%, below the frozen 5% route gate. That whole-host bound rejects current-route adoption for either proposed construction variant. Variant B initial constructor savings remain unmeasured; count=Infinity alone does not reject its distinct algorithm or future larger consumers.",
           "qualification": "Deterministic eligibility rejection for the unchanged named consumer only: all six Chromium/Firefox/WebKit desktop and 390px viewport observations agree. No new runtime implementation, timing, retention, package saving or manual acceptance is claimed. The original aborted readiness run contributes no pooled results.",
           "evidence": [
             {
@@ -5726,6 +5726,69 @@
             "componentLoading": "Canonical tag loader is supported; see componentDelivery.",
             "registration": "Explicit canonical dependency graph, separate from loading and readiness.",
             "construction": "Existing conditional branches only.",
+            "optionalCode": "No new internal optional-code boundary established by this row.",
+            "hydration": "Separate SSR/client owner; not ordinary feature materialization.",
+            "data": "No new data-delivery policy is established; application data ownership remains unchanged.",
+            "virtualization": "No new virtualization policy; existing explicit component modes, when present, remain distinct from lazy code delivery."
+          }
+        }
+      ]
+    },
+    {
+      "tag": "en-button-group",
+      "componentDelivery": {
+        "disposition": "implemented",
+        "entry": "@en-reve/elements/definitions/button-group.js",
+        "loader": "Canonical elementLoaders + DefinitionLoader load/ensure",
+        "registration": "Explicit dependencies-first ensure; load-only never registers.",
+        "evidence": [
+          {
+            "path": "packages/elements/src/definitions/button-group.ts",
+            "startLine": 1,
+            "endLine": 8,
+            "sha256": "bea9757c1faac76554b55af1b47318323230528669d4fbbe5614163fd450c68f"
+          }
+        ]
+      },
+      "publicEntries": {
+        "class": "@en-reve/elements/button-group.js",
+        "definition": "@en-reve/elements/definitions/button-group.js",
+        "define": "@en-reve/elements/define/button-group.js"
+      },
+      "canonicalDependencies": [],
+      "features": [
+        {
+          "id": "en-reve/en-button-group/internal-surface",
+          "version": 1,
+          "disposition": "not-applicable",
+          "support": "not-applicable",
+          "deferredCosts": [],
+          "owner": "application",
+          "trigger": "current component rendering",
+          "fallback": "Existing eager behavior retained.",
+          "prerequisites": [],
+          "rationale": "One role=group layout wrapper plus authored slot; no owned optional generated body.",
+          "qualification": "source-verified",
+          "evidence": [
+            {
+              "path": "packages/elements/src/button-group/template.ts",
+              "startLine": 1,
+              "endLine": 19,
+              "sha256": "da564f5bf78c38c8d7fa18e36dc411fc426f7c58a7f187bdc3575b708d1dc695"
+            }
+          ],
+          "consumer": "Consumers of this tag under its existing contract; no measured adoption/unused-frequency claim is made by this source audit.",
+          "semanticDependencies": [],
+          "synchronousConstraints": [
+            "Preserve the existing component transaction, focus and native-gesture contracts; no asynchronous semantic API is added by this disposition."
+          ],
+          "ssr": "Existing rendering/hydration contract remains unchanged. These source anchors do not establish new SSR, no-JavaScript or pre-hydration editing qualification.",
+          "retention": "Existing instance lifetime remains unchanged. This disposition adds no detach/recreate/eviction policy and makes no new heap or listener-retention claim.",
+          "reopeningTrigger": "Reassess only for a named independently useful generated feature with material unused cost, a usable fallback, and qualified ownership/discovery behavior.",
+          "deliveryAxes": {
+            "componentLoading": "Canonical tag loader is supported; see componentDelivery.",
+            "registration": "Explicit canonical dependency graph, separate from loading and readiness.",
+            "construction": "Current rendered semantics retained.",
             "optionalCode": "No new internal optional-code boundary established by this row.",
             "hydration": "Separate SSR/client owner; not ordinary feature materialization.",
             "data": "No new data-delivery policy is established; application data ownership remains unchanged.",
@@ -10522,7 +10585,7 @@
               "startLine": 36,
               "endLine": 61,
               "sha256": "cf1114b0d5c0b2e04fb64cf9bbd2ac160bcc31e153e2a1d111aa0532f79b733e",
-              "claim": "Max bounded 1\u201310, selected-control focus and render."
+              "claim": "Max bounded 1–10, selected-control focus and render."
             },
             {
               "path": "packages/elements/src/rating/template.ts",

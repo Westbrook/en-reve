@@ -20,6 +20,71 @@ test('joined action recipe reaches custom button surfaces and ignores hidden edg
  await first.click();await expect(first).toHaveAttribute('aria-pressed','true');
  await page.locator('.en-button-group').evaluate(el=>el.setAttribute('data-orientation','vertical'));expect(await first.evaluate(el=>getComputedStyle(el).borderStartEndRadius)).not.toBe('0px');expect(await first.evaluate(el=>getComputedStyle(el).borderEndStartRadius)).toBe('0px');const a=await first.boundingBox(),b=await last.boundingBox();expect(a!.width).toBeCloseTo(b!.width,0);expect(b!.y).toBeCloseTo(a!.y+a!.height-1,0);
 });
+test('en-button-group joins horizontal, vertical, justified, tooltip-wrapped, separator and nested actions',async({page})=>{
+ await mount(page,`
+  <div style="width:480px">
+   <en-button-group id="horiz" size="small" label="Small group">
+    <en-button hidden size="inherit" variant="secondary">Hidden</en-button>
+    <en-button size="inherit" variant="secondary">Small</en-button>
+    <span style="display:inline-flex"><en-button size="inherit" variant="secondary">Button</en-button></span>
+    <en-button id="add-btn" size="inherit" variant="secondary" icon-only><en-icon slot="prefix" name="plus"></en-icon><span slot="label">Add</span></en-button>
+    <en-tooltip for="add-btn"><span slot="content">Add item</span></en-tooltip>
+   </en-button-group>
+   <en-button-group id="vert" orientation="vertical" label="Zoom controls">
+    <en-button variant="secondary" icon-only><en-icon slot="prefix" name="plus"></en-icon><span slot="label">Zoom in</span></en-button>
+    <en-button variant="secondary" icon-only><span aria-hidden="true">−</span><span slot="label">Zoom out</span></en-button>
+   </en-button-group>
+   <en-button-group id="split" label="Publish actions">
+    <span class="en-button-group-text">v1</span>
+    <en-button>Publish</en-button>
+    <hr class="en-button-group-separator">
+    <en-button icon-only><en-icon slot="prefix" name="chevron-down"></en-icon><span slot="label">More options</span></en-button>
+   </en-button-group>
+   <en-button-group id="nested" label="Clustered actions">
+    <en-button-group label="Step"><en-button variant="secondary">Prev</en-button><en-button variant="secondary">Next</en-button></en-button-group>
+    <en-button-group label="Extra"><en-button variant="secondary">Save</en-button></en-button-group>
+   </en-button-group>
+  </div>
+ `);
+ const hBtns=page.locator('#horiz en-button:not([hidden]) button');
+ expect(await hBtns.nth(0).evaluate(el=>getComputedStyle(el).borderStartStartRadius)).not.toBe('0px');
+ expect(await hBtns.nth(0).evaluate(el=>getComputedStyle(el).borderStartEndRadius)).toBe('0px');
+ expect(await hBtns.nth(1).evaluate(el=>getComputedStyle(el).borderStartStartRadius)).toBe('0px');
+ expect(await hBtns.nth(1).evaluate(el=>getComputedStyle(el).borderStartEndRadius)).toBe('0px');
+ // Tooltip-wrapped trailing button inherits inner-start=0 and outer-end radius
+ expect(await hBtns.nth(2).evaluate(el=>getComputedStyle(el).borderStartStartRadius)).toBe('0px');
+ expect(await hBtns.nth(2).evaluate(el=>getComputedStyle(el).borderStartEndRadius)).not.toBe('0px');
+ // Vertical group hugs its content rather than stretching to 480px
+ const vertBox=await page.locator('#vert').boundingBox();
+ expect(vertBox!.width).toBeLessThan(120);
+ const vBtns=page.locator('#vert en-button button');
+ expect(await vBtns.nth(0).evaluate(el=>getComputedStyle(el).borderStartEndRadius)).not.toBe('0px');
+ expect(await vBtns.nth(0).evaluate(el=>getComputedStyle(el).borderEndStartRadius)).toBe('0px');
+ expect(await vBtns.nth(1).evaluate(el=>getComputedStyle(el).borderStartStartRadius)).toBe('0px');
+ expect(await vBtns.nth(1).evaluate(el=>getComputedStyle(el).borderEndEndRadius)).not.toBe('0px');
+ const va=await vBtns.nth(0).boundingBox(),vb=await vBtns.nth(1).boundingBox();
+ expect(va!.width).toBeCloseTo(vb!.width,0);
+ expect(vb!.y).toBeCloseTo(va!.y+va!.height-1,0);
+ // Split button with static text + separator keeps outer corners and does not overlap separator
+ const splitText=page.locator('#split .en-button-group-text');
+ expect(await splitText.evaluate(el=>getComputedStyle(el).borderStartStartRadius)).not.toBe('0px');
+ expect(await splitText.evaluate(el=>getComputedStyle(el).borderStartEndRadius)).toBe('0px');
+ const splitLast=page.locator('#split en-button').last().locator('button');
+ expect(await splitLast.evaluate(el=>getComputedStyle(el).borderStartStartRadius)).toBe('0px');
+ expect(await splitLast.evaluate(el=>getComputedStyle(el).borderStartEndRadius)).not.toBe('0px');
+ // Nested groups space apart and preserve outer corners on each inner group
+ const innerGroups=page.locator('#nested > en-button-group');
+ const ga=await innerGroups.nth(0).boundingBox(),gb=await innerGroups.nth(1).boundingBox();
+ expect(gb!.x).toBeGreaterThan(ga!.x+ga!.width);
+ expect(await innerGroups.nth(1).locator('en-button button').evaluate(el=>getComputedStyle(el).borderStartStartRadius)).not.toBe('0px');
+ // joined="false" restores all corners
+ await page.locator('#horiz').evaluate((el:any)=>{el.joined=false;});
+ await expect.poll(()=>hBtns.nth(1).evaluate(el=>getComputedStyle(el).borderStartStartRadius)).not.toBe('0px');
+ // justified stretches to container width
+ await page.locator('#horiz').evaluate((el:any)=>{el.joined=true;el.justified=true;});
+ const jBox=await page.locator('#horiz').boundingBox();
+ expect(jBox!.width).toBeCloseTo(480,0);
+});
 test('query selects inherit appearance and retain a single draft/apply boundary',async({page})=>{
  await mount(page,'<form><en-query-builder style="--en-control-radius:17px"></en-query-builder></form>');const host=page.locator('en-query-builder');
  await host.evaluate((el:any)=>{el.fields=[{value:'name',label:'Name'},{value:'price',label:'Price',type:'number'}];(window as any).changes=[];el.addEventListener('en-change',(e:CustomEvent)=>(window as any).changes.push(e.detail));});

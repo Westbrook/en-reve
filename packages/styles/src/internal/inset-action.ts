@@ -32,7 +32,11 @@ export function insetActionContext(frame: CSSResult, action: CSSResult, radius: 
 export const insetButtonStyles = css`
   .en-button {
     padding-block: var(--_en-inset-action-padding, ${t('--en-space-control-block')});
-    border-radius: var(--_en-inset-action-radius, ${o('--en-button-radius', o('--en-control-radius', t('--en-radius-control')))});
+    --_en-button-resolved-radius: var(--_en-inset-action-radius, ${o('--en-button-radius', o('--en-control-radius', t('--en-radius-control')))});
+    border-start-start-radius: var(--_en-group-radius-ss, var(--_en-button-resolved-radius));
+    border-start-end-radius: var(--_en-group-radius-se, var(--_en-button-resolved-radius));
+    border-end-start-radius: var(--_en-group-radius-es, var(--_en-button-resolved-radius));
+    border-end-end-radius: var(--_en-group-radius-ee, var(--_en-button-resolved-radius));
   }
   .en-button:not(.en-icon-button) { min-block-size: var(--_en-inset-action-size, var(--_en-text-control-block-size)); }
   .en-button.en-icon-button:not([data-icon-only]) {

@@ -44,6 +44,7 @@ export const elementLoaders = Object.freeze({
   'en-tree-item': () => import('./definitions/tree-item.js').then(module => module.treeItemDefinition),
   'en-swatch': () => import('./definitions/swatch.js').then(module => module.swatchDefinition),
   'en-button': () => import('./definitions/button.js').then(module => module.buttonDefinition),
+  'en-button-group': () => import('./definitions/button-group.js').then(module => module.buttonGroupDefinition),
   'en-toolbar': () => import('./definitions/toolbar.js').then(module => module.toolbarDefinition),
   'en-menu': () => import('./definitions/menu.js').then(module => module.menuDefinition),
   'en-menu-item': () => import('./definitions/menu-item.js').then(module => module.menuItemDefinition),

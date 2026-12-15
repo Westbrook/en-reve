@@ -41,6 +41,7 @@ import {treeDefinition} from './definitions/tree.js';
 import {treeItemDefinition} from './definitions/tree-item.js';
 import {swatchDefinition} from './definitions/swatch.js';
 import {buttonDefinition} from './definitions/button.js';
+import {buttonGroupDefinition} from './definitions/button-group.js';
 import {toolbarDefinition} from './definitions/toolbar.js';
 import {menuDefinition} from './definitions/menu.js';
 import {menuItemDefinition} from './definitions/menu-item.js';
@@ -141,6 +142,7 @@ export const definitions = [
   treeItemDefinition,
   swatchDefinition,
   buttonDefinition,
+  buttonGroupDefinition,
   toolbarDefinition,
   menuDefinition,
   menuItemDefinition,

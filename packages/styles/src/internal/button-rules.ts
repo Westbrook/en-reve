@@ -15,12 +15,17 @@ export const buttonAppearanceStyles = css`
     --_en-button-state-color: var(--en-button-rest-color);
     padding-inline: ${buttonInlinePadding};
     display: inline-flex;
+    inline-size: var(--_en-group-item-inline-size, auto);
     min-inline-size: ${t('--en-size-target-min')};
     align-items: center;
     justify-content: center;
     gap: ${t('--en-space-icon-label')};
     border-color: ${o('--en-button-border-color', t('--en-color-action'))};
-    border-radius: ${o('--en-button-radius', o('--en-control-radius', t('--en-radius-control')))};
+    --_en-button-radius: ${o('--en-button-radius', o('--en-control-radius', t('--en-radius-control')))};
+    border-start-start-radius: var(--_en-group-radius-ss, var(--_en-button-radius));
+    border-start-end-radius: var(--_en-group-radius-se, var(--_en-button-radius));
+    border-end-start-radius: var(--_en-group-radius-es, var(--_en-button-radius));
+    border-end-end-radius: var(--_en-group-radius-ee, var(--_en-button-radius));
     background: var(--_en-button-state-background, ${o('--en-button-background', t('--en-color-action'))});
     color: var(--_en-button-state-color, ${o('--en-button-color', t('--en-color-on-action'))});
     font-weight: ${t('--en-font-label-strong-weight')};
@@ -84,13 +89,13 @@ export const buttonAppearanceStyles = css`
      Popup semantics do not imply a universal motion policy: a theme may refine
      their held geometry independently. Layout allocation remains unchanged. */
   ${pressMotion(css`.en-button`, css`.en-button:not(:disabled):not([aria-disabled='true']):not([data-press='none']):active`, {
-    scale: css`var(--en-button-pressed-scale, ${t('--en-motion-press-scale')})`,
+    scale: css`var(--en-button-pressed-scale, var(--_en-group-pressed-scale, ${t('--en-motion-press-scale')}))`,
     offset: css`var(--en-button-pressed-offset, ${t('--en-motion-press-offset')})`,
     press: css`var(--en-button-press-duration, ${t('--en-duration-press')})`,
     release: css`var(--en-button-release-duration, ${t('--en-duration-release')})`,
   })}
   .en-button[aria-haspopup]:not([aria-haspopup='false']):not(:disabled):not([aria-disabled='true']):not([data-press='none']):active {
-    scale: clamp(.9, var(--en-button-popup-pressed-scale, var(--en-button-pressed-scale, ${t('--en-motion-press-scale')})), 1);
+    scale: clamp(.9, var(--en-button-popup-pressed-scale, var(--en-button-pressed-scale, var(--_en-group-pressed-scale, ${t('--en-motion-press-scale')}))), 1);
     translate: 0 clamp(-2px, var(--en-button-popup-pressed-offset, var(--en-button-pressed-offset, ${t('--en-motion-press-offset')})), 2px);
   }
   :host([data-press='none']) .en-button { scale: none !important; translate: none !important; }

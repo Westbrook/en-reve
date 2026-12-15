@@ -1399,6 +1399,28 @@ export const deliveryCatalog: DeliveryCatalog = freezeDeliveryData<DeliveryCatal
       ]
     },
     {
+      "tag": "en-button-group",
+      "entry": "@en-reve/elements/definitions/button-group.js",
+      "dependencies": [],
+      "profiles": [
+        "en-reve/eager",
+        "en-reve/date-picker-single-deferred"
+      ],
+      "features": [
+        {
+          "id": "en-reve/en-button-group/internal-surface",
+          "version": "1",
+          "disposition": "not-applicable",
+          "support": "not-applicable",
+          "owner": "application",
+          "deferredCosts": [],
+          "trigger": "current component rendering",
+          "fallback": "Existing eager behavior retained.",
+          "prerequisites": []
+        }
+      ]
+    },
+    {
       "tag": "en-toolbar",
       "entry": "@en-reve/elements/definitions/toolbar.js",
       "dependencies": [],

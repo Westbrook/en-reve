@@ -5,6 +5,7 @@ export { EnToast } from './toast.js';
 export { EnElement } from './element.js';
 export type { ElementSize } from './element.js';
 export { EnButton } from './button.js';
+export { EnButtonGroup } from './button-group.js';
 export { EnToolbar } from './toolbar.js';
 export { EnMenu } from './menu.js';
 export { EnMenuItem } from './menu-item.js';
