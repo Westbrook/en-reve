@@ -1,0 +1,1 @@
+import{n as e,t}from"./pagination-BIZYNsu1.js";t();export{e as paginationDefinition};
