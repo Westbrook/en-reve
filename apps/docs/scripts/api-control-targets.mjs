@@ -48,6 +48,7 @@ export const apiControlTargets = {
 	'en-badge': target('split-view-vertical', 'en-badge', 'Canvas preview badge'),
 	'en-breadcrumbs': target('breadcrumbs', 'en-breadcrumbs', 'Pattern location breadcrumb'),
 	'en-button': target('buttons', '#api-save-changes', 'Save changes button'),
+	'en-button-group': target('button-group', '#api-button-group', 'Compact actions button group'),
 	'en-card': target('card', 'en-card', 'Material exploration card'),
 	'en-checkbox': target('checkboxes-switches', 'en-checkbox[checked]', 'Include source files checkbox', { label: slotLabel, description: slotDescription }),
 	'en-color-slider': target('color-slider', 'en-color-slider', 'Gradient alpha slider'),

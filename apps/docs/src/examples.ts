@@ -286,6 +286,54 @@ export function buttonsExample() {
 }
 // example-end:buttons
 
+// example-start:button-group
+export function buttonGroupExample() {
+	return html`
+		<div class="specimen-row">
+			<en-button-group id="api-button-group" size="small" label="Compact actions">
+				<en-button size="inherit" variant="secondary">Small</en-button>
+				<en-button size="inherit" variant="secondary">Button</en-button>
+				<en-button size="inherit" variant="secondary">Group</en-button>
+				<en-button size="inherit" variant="secondary" icon-only>
+					<en-icon slot="prefix" name="plus"></en-icon>
+					<span slot="label">Add item</span>
+				</en-button>
+			</en-button-group>
+			<en-button-group orientation="vertical" label="Zoom controls">
+				<en-button variant="secondary" icon-only>
+					<en-icon slot="prefix" name="plus"></en-icon>
+					<span slot="label">Zoom in</span>
+				</en-button>
+				<en-button variant="secondary" icon-only>
+					<span aria-hidden="true">−</span>
+					<span slot="label">Zoom out</span>
+				</en-button>
+			</en-button-group>
+		</div>
+		<div class="specimen-row">
+			<en-button-group label="Publish actions">
+				<span class="en-button-group-text">v1</span>
+				<en-button>Publish</en-button>
+				<hr class="en-button-group-separator">
+				<en-button icon-only>
+					<en-icon slot="prefix" name="chevron-down"></en-icon>
+					<span slot="label">More publish options</span>
+				</en-button>
+			</en-button-group>
+			<en-button-group label="Clustered actions">
+				<en-button-group label="Step navigation">
+					<en-button variant="secondary">Prev</en-button>
+					<en-button variant="secondary">Next</en-button>
+				</en-button-group>
+				<en-button-group label="Document action">
+					<en-button variant="secondary">Save</en-button>
+				</en-button-group>
+			</en-button-group>
+		</div>
+	`;
+}
+// example-end:button-group
+
 // example-start:command-surfaces
 export function commandSurfacesExample() {
 	const commands = [
@@ -2163,6 +2211,7 @@ export const specimens: readonly Specimen[] = [
 	{ id: "typography", title: "Typography", tags: "font.*", render: typographyExample, interactive: false, wide: false },
 	{ id: "rhythm", title: "Rhythm & nested corners", tags: "space.* / radius.*", render: rhythmExample, interactive: false, wide: false },
 	{ id: "buttons", title: "Buttons", tags: "en-button", render: buttonsExample, interactive: true, wide: false },
+	{ id: "button-group", title: "Button groups", tags: "en-button-group / en-button", render: buttonGroupExample, interactive: true, wide: false },
 	{ id: "menu-choices", title: "Menu choices and submenus", tags: "en-menu / en-menu-item", render: menuChoicesExample, interactive: true, wide: true },
 	{ id: "mixed-toolbar", title: "Mixed editing controls", tags: "en-toolbar / en-text-field / en-select / en-checkbox", render: mixedToolbarExample, interactive: true, wide: true },
 	{ id: "command-surfaces", title: "Command surfaces", tags: "en-toolbar / en-menu / en-menu-item / en-command-palette", render: commandSurfacesExample, interactive: true, wide: true },

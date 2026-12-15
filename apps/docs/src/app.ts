@@ -246,6 +246,7 @@ ${['carousel', 'menu-choices', 'focus-motion', 'child-authored-choices', 'conten
           <div class="section-heading"><div><h2 id="actions-title">Clear next steps</h2></div><p>Consistent shape and focus treatment across intent and state.</p></div>
           <div class="specimen-grid">
             ${this.specimen("buttons")}
+            ${this.specimen("button-group")}
             ${this.specimen("button-scale")}
             ${this.specimen("command-surfaces")}
             ${this.specimen("mixed-toolbar")}
