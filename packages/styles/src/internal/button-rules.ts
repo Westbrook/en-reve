@@ -15,7 +15,7 @@ export const buttonAppearanceStyles = css`
     --_en-button-state-color: var(--en-button-rest-color);
     padding-inline: ${buttonInlinePadding};
     display: inline-flex;
-    inline-size: var(--_en-group-item-inline-size, auto);
+    inline-size: var(--_en-group-item-inline-size, var(--en-button-inline-size, auto));
     min-inline-size: ${t('--en-size-target-min')};
     align-items: center;
     justify-content: center;

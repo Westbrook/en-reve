@@ -309,10 +309,15 @@ export class FloatingSurface extends EnElement<OverlayEventMap> {
   };
 
   private reconcileNativeHide(): void {
+    const active = this.activeElement;
+    const focusInside = (!!this.surface && composedContains(this.surface, active)) || active === this.ownerDocument.body;
+    const opener = this.#opener;
+    const closeReason = this.#closeReason;
     this.#nativeShown = false;
     if (this.movesFocus && this.surface) setNativeSurfaceOpen(this.surface, false);
     this.open = false;
     this.stopListening();
+    if (this.movesFocus && focusInside && this.returnsFocus(closeReason)) restoreFocus(opener);
     this.#opener = null;
     this.#closeReason = 'programmatic';
   }

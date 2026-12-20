@@ -8,7 +8,7 @@
     "packages/elements/src/accordion-item/index.ts": "5465046aa9109e0ce0a2748f04046cf6f969398ab2dd9361970959a50fc622fa",
     "packages/elements/src/accordion-item/template.ts": "01f2533c059398c7991baadd4dcffaff111f1332cf615ec350b6169c4b1ddd4d",
     "packages/elements/src/accordion.ts": "9859b4dd00a6463c5037bc2805a23b4c82a1ed27e51cb6c46b29f73915acee68",
-    "packages/elements/src/accordion/accordion.ts": "af3d28f25c81e8769c8d251735db05d0bd0e0838baf923d95465e3407988889b",
+    "packages/elements/src/accordion/accordion.ts": "b91392a96bf80e32761e4471fa847eded05b2caac0eb828ecdda27174756681f",
     "packages/elements/src/accordion/index.ts": "7c46162ac1b7628014618bcac880103d40f52a198b9663682961bf5f62e45167",
     "packages/elements/src/accordion/template.ts": "18968b96b833869092f5f54afe2cd141c6e7002b5afe299f02caf4986e73ac79",
     "packages/elements/src/action-overflow.ts": "a7487aa1250e859548ed8a769b7b6bbcfbf063ca7f321df37007fedfe7ba5998",
@@ -35,9 +35,9 @@
     "packages/elements/src/button-group/index.ts": "42de21e8a0eec0f6c194b4f47171e3c51f7ce6eced2dc9abb1edec20d67bf936",
     "packages/elements/src/button-group/template.ts": "70284a397ef289d8bda2c9ae62a8f3d842a1e152fece2def056dd629576c1878",
     "packages/elements/src/button.ts": "f9f2a5a0501b223785884a219f34e29e470b709abf1137c35cbbd076af16c690",
-    "packages/elements/src/button/element.ts": "66d78b7be2d4c012207bc77cba70bb7dcbe7ad5b7c7bc1e6ebb0043046242cbf",
+    "packages/elements/src/button/element.ts": "93c12a06b808a19548803b8b0b26879ac31fc2f712bc70b874cab763785cc120",
     "packages/elements/src/button/index.ts": "c962894608762e4339464cce5fbda130d13efb00f53ab346977dc02b35935b57",
-    "packages/elements/src/button/template.ts": "0c24f11193299cdcd094777cdaabebfd3d25ce91315a8b88a800e25207d9773d",
+    "packages/elements/src/button/template.ts": "fd214dce15f5e4d24e80676aae5d68d97bf33620ca9868142f9f8ac141993aaa",
     "packages/elements/src/calendar.ts": "d8f1814ae4545d5dcbf5e35ca193ee7fad001ddd06fde650415d025d4b1be86d",
     "packages/elements/src/calendar/element.ts": "d73cd7c6420cbee0843d1efc7727ee0eb8853393615c30576274f3b9cb26af86",
     "packages/elements/src/calendar/index.ts": "5ec276b564851a5bb84e37c1d3592a6fad66729575ca943373516f1b3e094df7",
@@ -403,7 +403,7 @@
     "packages/elements/src/pagination/state.ts": "59246ba960ee9f30ccec8bd01d7280500e504e6c9ee01c358de55d755560040b",
     "packages/elements/src/pagination/template.ts": "bcb04390cc55e9cb5a9b5f815b5bc7dde9bad1ab4fdd398fb48567cba05c198b",
     "packages/elements/src/popover.ts": "2f95109a6cab285937323fea736d51ba5aae3a15db728c53bd262e75a015c081",
-    "packages/elements/src/popover/floating-surface.ts": "3a26001774218ba33f8c62715b6d90de516c95ef06d1c4d496c13b1d3b8c2068",
+    "packages/elements/src/popover/floating-surface.ts": "73dbead8b3d8b23c09a81e41d8b104b561065d1158102bbb35c9060565a61a80",
     "packages/elements/src/popover/index.ts": "ad552954d7bfecb4ccfb4af85a532a094fe57e4dd0d83170db3e86159c0e979d",
     "packages/elements/src/popover/popover.ts": "8e4b96c14816310f55f34792ab38faee53ca021ff166fbe739879488fa1add2f",
     "packages/elements/src/popover/template.ts": "b9c888b5aa8c00a315fa897f7072fd5280d26073ef05132189fe454701a046fa",
@@ -575,7 +575,7 @@
     "packages/styles/src/foundations.ts": "45bb6892af4c252b55b9bb0634bc6d8d91c0d6977330ae377e1ac371e63bb7f6",
     "packages/styles/src/index.ts": "a02223724b10ea589cbdf0c9a046d87530fcdc2a362dce8870d09fa5ced7c9c7",
     "packages/styles/src/internal/breadcrumbs.ts": "00ce62ea0e2abfdfd452ab18ce341c7596a8b4aabc4f2c295a7c29039e1e73bc",
-    "packages/styles/src/internal/button-rules.ts": "3cc676bc9d63555e11e3a7ebf58bbb769ef4f8777a1c31dc3100ee86afd0c0d0",
+    "packages/styles/src/internal/button-rules.ts": "2512b3c52e1190f8b10407f855513ed4b03d2fa48f7e07916898875daf93464d",
     "packages/styles/src/internal/choice-label.ts": "822c19fe1fd88ad8629679bd91f4ee924857f513df33434ca2650175942cee1a",
     "packages/styles/src/internal/control-shared.ts": "1f546e56ef7ff6f109b1cf3590bd98adf14480fae7d1c11ba8e5c6ca3fffd4d2",
     "packages/styles/src/internal/control-size.ts": "b2665b36eaa31afe98fc8870e0ed49c079189272f57f11660697fd4c3bec59f2",
@@ -623,14 +623,32 @@
   "summary": {
     "productionFiles": 610,
     "registryContracts": 764,
-    "discoveredNames": 718,
-    "sourceReferences": 2623,
-    "authoredAnnotations": 1014,
-    "cemAssociations": 1255,
+    "discoveredNames": 719,
+    "sourceReferences": 2624,
+    "authoredAnnotations": 1015,
+    "cemAssociations": 1257,
     "reviewedFindings": 16,
-    "failures": 0
+    "failures": 2
   },
   "findings": [
+    {
+      "code": "unclassified-reference",
+      "cssName": "--en-button-inline-size",
+      "sources": [
+        "packages/styles/src/internal/button-rules.ts"
+      ],
+      "detail": "",
+      "reviewed": false
+    },
+    {
+      "code": "unclassified-annotation",
+      "cssName": "--en-button-inline-size",
+      "sources": [
+        "packages/elements/src/button/element.ts"
+      ],
+      "detail": "",
+      "reviewed": false
+    },
     {
       "code": "missing-element-annotation",
       "cssName": "--en-cluster-gap",
@@ -8408,6 +8426,67 @@
         }
       ],
       "findings": []
+    },
+    {
+      "cssName": "--en-button-inline-size",
+      "contract": null,
+      "references": [
+        {
+          "cssName": "--en-button-inline-size",
+          "file": "packages/styles/src/internal/button-rules.ts",
+          "line": 18,
+          "form": "var",
+          "expression": "var(--en-button-inline-size, auto)",
+          "fallback": "auto"
+        }
+      ],
+      "declarations": [],
+      "annotations": [
+        {
+          "cssName": "--en-button-inline-size",
+          "file": "packages/elements/src/button/element.ts",
+          "line": 58,
+          "description": "Inline size of the button outside an en-button-group (defaults to auto)."
+        }
+      ],
+      "components": [
+        {
+          "cssName": "--en-button-inline-size",
+          "tagName": "en-button",
+          "source": "packages/elements/src/button/element.ts",
+          "description": "Inline size of the button outside an en-button-group (defaults to auto).",
+          "contract": null,
+          "partRelationship": "co-declared-only; no hook-to-Part mapping inferred"
+        },
+        {
+          "cssName": "--en-button-inline-size",
+          "tagName": "en-toggle-button",
+          "source": "packages/elements/src/toggle-button.ts",
+          "description": "Inline size of the button outside an en-button-group (defaults to auto).",
+          "contract": null,
+          "partRelationship": "co-declared-only; no hook-to-Part mapping inferred"
+        }
+      ],
+      "findings": [
+        {
+          "code": "unclassified-reference",
+          "cssName": "--en-button-inline-size",
+          "sources": [
+            "packages/styles/src/internal/button-rules.ts"
+          ],
+          "detail": "",
+          "reviewed": false
+        },
+        {
+          "code": "unclassified-annotation",
+          "cssName": "--en-button-inline-size",
+          "sources": [
+            "packages/elements/src/button/element.ts"
+          ],
+          "detail": "",
+          "reviewed": false
+        }
+      ]
     },
     {
       "cssName": "--en-button-popup-pressed-offset",

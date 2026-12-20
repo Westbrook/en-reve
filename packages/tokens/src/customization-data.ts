@@ -598,6 +598,7 @@ export const directHookConsumers: Readonly<Record<string,readonly string[]>> = {
   "--en-button-hover-background": ["packages/styles/src/internal/button-rules.ts"],
   "--en-button-hover-color": ["packages/styles/src/internal/button-rules.ts"],
   "--en-button-inline-padding": ["packages/styles/src/internal/button-rules.ts"],
+  "--en-button-inline-size": ["packages/styles/src/internal/button-rules.ts"],
   "--en-button-press-duration": ["packages/styles/src/internal/button-rules.ts"],
   "--en-button-pressed-background": ["packages/styles/src/internal/button-rules.ts"],
   "--en-button-pressed-color": ["packages/styles/src/internal/button-rules.ts"],

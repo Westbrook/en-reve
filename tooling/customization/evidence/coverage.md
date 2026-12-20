@@ -1,6 +1,6 @@
 # Customization contract coverage
 
-764 registry contracts; 610 production source files; 2623 lexical references; 1014 authored annotations.
+764 registry contracts; 610 production source files; 2624 lexical references; 1015 authored annotations.
 
 - References are lexical production-source evidence, not proof of runtime behavior, cascade reach, visual state coverage or accessibility.
 - Source locations include raw var(), imported token()/rawToken()/override() aliases and explicitly bounded focus, sizing and toast expansions.
@@ -11,6 +11,8 @@
 
 | Status | Hook | Finding | Reason |
 | --- | --- | --- | --- |
+| FAIL | `--en-button-inline-size` | unclassified-reference |  |
+| FAIL | `--en-button-inline-size` | unclassified-annotation |  |
 | Reviewed exception | `--en-cluster-gap` | missing-element-annotation | Cluster and grid are CSS layout recipes with no corresponding custom element in the catalog. Element annotations would imply an unsupported component. |
 | Reviewed exception | `--en-divider-color` | missing-element-annotation | Divider is a CSS recipe without a corresponding custom element. Its source consumers and registry documentation are the supported contract. |
 | Reviewed exception | `--en-file-list-gap` | missing-element-annotation | File-list recipe hooks are consumed by CSS recipes, with no dedicated element annotation. The registry documents these CSS-only surfaces. |
@@ -66,6 +68,7 @@
 | `--en-button-hover-background` | override / theme | yes | `packages/styles/src/internal/button-rules.ts:69` | en-button, en-toggle-button |
 | `--en-button-hover-color` | override / theme | yes | `packages/styles/src/internal/button-rules.ts:70` | en-button, en-toggle-button |
 | `--en-button-inline-padding` | override / theme | yes | `packages/styles/src/internal/button-rules.ts:8` | en-button, en-toggle-button |
+| `--en-button-inline-size` | unclassified known issue | no | `packages/styles/src/internal/button-rules.ts:18` | en-button, en-toggle-button |
 | `--en-button-popup-pressed-offset` | override / theme | yes | `packages/styles/src/internal/button-rules.ts:99` | en-button, en-toggle-button |
 | `--en-button-popup-pressed-scale` | override / theme | yes | `packages/styles/src/internal/button-rules.ts:98` | en-button, en-toggle-button |
 | `--en-button-press-duration` | override / theme | yes | `packages/styles/src/internal/button-rules.ts:94` | en-button, en-toggle-button |

@@ -5773,6 +5773,16 @@
             },
             {
               "kind": "field",
+              "name": "labelSemantics",
+              "privacy": "private",
+              "default": "null",
+              "attribute": "aria-label",
+              "type": {
+                "text": "string | null"
+              }
+            },
+            {
+              "kind": "field",
               "name": "loading",
               "description": "Marks the action busy and prevents repeated activation.",
               "privacy": "public",
@@ -5911,6 +5921,15 @@
               },
               "default": "null",
               "fieldName": "invalidSemantics"
+            },
+            {
+              "name": "aria-label",
+              "description": "Accessible label forwarded to the native button.",
+              "type": {
+                "text": "string"
+              },
+              "default": "null",
+              "fieldName": "labelSemantics"
             },
             {
               "name": "aria-pressed",
@@ -6168,6 +6187,10 @@
                 },
                 "consumerStatus": "connected"
               }
+            },
+            {
+              "name": "--en-button-inline-size",
+              "description": "Inline size of the button outside an en-button-group (defaults to auto)."
             },
             {
               "name": "--en-button-popup-pressed-offset",
@@ -114257,6 +114280,20 @@
             },
             {
               "kind": "field",
+              "name": "labelSemantics",
+              "privacy": "private",
+              "default": "null",
+              "attribute": "aria-label",
+              "inheritedFrom": {
+                "name": "EnButton",
+                "module": "src/button/element.ts"
+              },
+              "type": {
+                "text": "string | null"
+              }
+            },
+            {
+              "kind": "field",
               "name": "loading",
               "description": "Marks the action busy and prevents repeated activation.",
               "privacy": "public",
@@ -114464,6 +114501,19 @@
               },
               "default": "null",
               "fieldName": "invalidSemantics",
+              "inheritedFrom": {
+                "name": "EnButton",
+                "module": "src/button/element.ts"
+              }
+            },
+            {
+              "name": "aria-label",
+              "description": "Accessible label forwarded to the native button.",
+              "type": {
+                "text": "string"
+              },
+              "default": "null",
+              "fieldName": "labelSemantics",
               "inheritedFrom": {
                 "name": "EnButton",
                 "module": "src/button/element.ts"
@@ -114821,6 +114871,14 @@
                   "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
                 },
                 "consumerStatus": "connected"
+              }
+            },
+            {
+              "name": "--en-button-inline-size",
+              "description": "Inline size of the button outside an en-button-group (defaults to auto).",
+              "inheritedFrom": {
+                "name": "EnButton",
+                "module": "src/button/element.ts"
               }
             },
             {

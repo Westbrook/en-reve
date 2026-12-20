@@ -50,10 +50,12 @@ import { HostDescriptions } from '../internal/host-descriptions.js';
  * @attr {string} aria-expanded - Expanded state forwarded to the native button.
  * @attr {string} aria-disabled - True prevents activation while retaining keyboard focusability; forwarded to the native button.
  * @attr {string} aria-invalid - Validation state forwarded to the native button, including SSR.
+ * @attr {string} aria-label - Accessible label forwarded to the native button.
  * @attr {string} aria-describedby - IDs resolved in the host's tree and forwarded as element references.
  * @csspart control - The button surface.
  * @csspart label - The label container.
  * @csspart indicator - Decorative busy indicator, shown while loading.
+ * @cssprop --en-button-inline-size - Inline size of the button outside an en-button-group (defaults to auto).
  */
 export class EnButton<Events extends { [K in keyof Events]: Event } = {}> extends EnElement<Events> {
   static override properties = {
@@ -66,6 +68,7 @@ export class EnButton<Events extends { [K in keyof Events]: Event } = {}> extend
     popupExpanded: { attribute: 'aria-expanded' },
     disabledSemantics: { attribute: 'aria-disabled' },
     invalidSemantics: { attribute: 'aria-invalid' },
+    labelSemantics: { attribute: 'aria-label' },
     descriptionIds: { attribute: 'aria-describedby', hasChanged: () => true },
   };
   static override styles = [foundationStyles, inlineHostStyles, buttonStyles, activityStyles];
@@ -85,6 +88,7 @@ export class EnButton<Events extends { [K in keyof Events]: Event } = {}> extend
   private declare popupExpanded: string | null;
   private declare disabledSemantics: string | null;
   private declare invalidSemantics: string | null;
+  private declare labelSemantics: string | null;
   private declare descriptionIds: string | null;
   private tabStop = 0;
   private readonly descriptions = new HostDescriptions(this, () => this.renderRoot?.querySelector('button') ?? null);
@@ -100,6 +104,7 @@ export class EnButton<Events extends { [K in keyof Events]: Event } = {}> extend
     this.popupExpanded = null;
     this.disabledSemantics = null;
     this.invalidSemantics = null;
+    this.labelSemantics = null;
     this.addEventListener('click', event => {
       if (this.getAttribute('aria-disabled') !== 'true') return;
       event.preventDefault();
@@ -134,6 +139,7 @@ export class EnButton<Events extends { [K in keyof Events]: Event } = {}> extend
       popupExpanded: this.popupExpanded,
       ariaDisabled: this.disabledSemantics,
       ariaInvalid: this.invalidSemantics,
+      ariaLabel: this.labelSemantics,
       tabIndex: this.tabStop,
       pressed: this.buttonPressed,
     });
@@ -151,7 +157,7 @@ export class EnButton<Events extends { [K in keyof Events]: Event } = {}> extend
     // A menu can attach popup semantics before this button hydrates. Hydration
     // may treat that new property as committed while retaining the SSR attribute.
     // Reconcile the native control without replacing it or dispatching a change.
-    for (const [attribute, value] of [['aria-pressed', this.buttonPressed], ['aria-haspopup', this.popupRole], ['aria-expanded', this.popupExpanded], ['aria-disabled', this.disabledSemantics], ['aria-invalid', this.invalidSemantics]] as const) {
+    for (const [attribute, value] of [['aria-pressed', this.buttonPressed], ['aria-haspopup', this.popupRole], ['aria-expanded', this.popupExpanded], ['aria-disabled', this.disabledSemantics], ['aria-invalid', this.invalidSemantics], ['aria-label', this.labelSemantics]] as const) {
       if (value === null) {
         if (control.hasAttribute(attribute)) control.removeAttribute(attribute);
       } else if (control.getAttribute(attribute) !== value) {

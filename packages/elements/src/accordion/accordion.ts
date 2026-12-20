@@ -99,7 +99,17 @@ export class EnAccordion extends EnElement implements AccordionOwner {
     const assigned = slot?.assignedElements({ flatten: true }) ?? [];
     this.upgrades.watch(assigned);
     this.items = assigned.filter((item): item is EnAccordionItem => item.localName === 'en-accordion-item' && item.matches(':defined') && typeof (item as EnAccordionItem).setOwner === 'function' && 'open' in item);
-    for (const item of this.items) item.setOwner(this);
+    const seen = new Set<string>();
+    for (const item of this.items) {
+      item.setOwner(this);
+      if (!item.value) {
+        console.warn('<en-accordion-item> requires a non-empty `value` attribute to toggle.', item);
+      } else if (seen.has(item.value)) {
+        console.warn(`<en-accordion-item> has a duplicate \`value\` ("${item.value}").`, item);
+      } else {
+        seen.add(item.value);
+      }
+    }
     this.syncItems();
   }
 

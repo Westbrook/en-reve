@@ -50,7 +50,7 @@ export function emitThemePairCSS(pair: ResolvedThemePair, options: ThemeCSSOptio
   const { boundary, auto, light: explicitLight, dark: explicitDark } = themeScopeSelectors(pair.name, options);
   const light = collectThemeCSSDeclarations(pair.light, options);
   const dark = collectThemeCSSDeclarations(pair.dark, options);
-  const darkChanges = new Map([...dark].filter(([name,value]) => value !== light.get(name)));
+  const darkChanges = new Map([...dark].filter(([name,value]) => value !== light.get(name) || /\bvar\s*\(/i.test(value)));
   const joined = new Map<string,string>();
   const tokensByCSSName = new Map(Object.values(pair.light.tokens).map(token => [token.cssName,token]));
   for (const [name,darkValue] of darkChanges) {

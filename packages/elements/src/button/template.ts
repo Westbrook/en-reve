@@ -11,6 +11,7 @@ export interface ButtonView {
   popupExpanded: string | null;
   ariaInvalid?: string | null;
   ariaDisabled?: string | null;
+  ariaLabel?: string | null;
   tabIndex?: number;
   pressed?: string | null;
 }
@@ -31,6 +32,7 @@ export const buttonTemplate = (view: ButtonView) => html`
     aria-expanded=${ifDefined(view.popupExpanded ?? undefined)}
     aria-disabled=${ifDefined(view.ariaDisabled ?? undefined)}
     aria-invalid=${ifDefined(view.ariaInvalid ?? undefined)}
+    aria-label=${ifDefined(view.ariaLabel ?? undefined)}
   >
     ${view.loading ? html`<span class="en-spinner" part="indicator" aria-hidden="true"></span>` : null}
     <slot class="en-button__prefix" name="prefix"></slot>

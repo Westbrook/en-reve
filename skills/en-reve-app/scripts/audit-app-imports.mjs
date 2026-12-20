@@ -149,7 +149,7 @@ const dynamicImportRe = /\bimport\s*\(\s*['"](@en-reve\/[^'"]+)['"]\s*\)/g;
 const defineImportRe = /@en-reve\/elements\/define\/([a-z0-9-]+)\.js\b/g;
 const registryHelperRe = /\bimport\s*\{[^;}]*\b(?:registerAll|registerDefinitions|registerDefinition)\b[^;}]*\}\s*from\s*['"]@en-reve\//;
 const usedTagRe = /<(en-[a-z0-9-]+)(?=[\s>/])/g;
-const themeSetupRe = /@en-reve\/tokens\/default\.css|\bemitThemeCSS\b|\bresolveTheme\b/;
+const themeSetupRe = /@en-reve\/tokens\/default\.css|\bemitThemeCSS\b|\bemitThemePairCSS\b|\bresolveTheme\b|['"]\.\/[^'"]*theme[^'"]*\.css['"]/;
 
 const targetBaseForRel = fs.statSync(targetAbs).isDirectory() ? targetAbs : path.dirname(targetAbs);
 
