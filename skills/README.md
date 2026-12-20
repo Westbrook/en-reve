@@ -2,7 +2,9 @@
 
 These portable skills help an agent write, test, document and consume the library. They
 are versioned with the source; they do not replace package contracts or authorize
-publication. Each folder contains a self-contained `SKILL.md`.
+publication. Each folder contains a lean `SKILL.md` paired with deterministic Node ESM
+helpers (`scripts/`), progressive-disclosure guides (`references/`), and automated
+`node:test` suites (`tests/`). Run all skill tests with `node --test skills/*/tests/*.test.mjs`.
 
 Install them into the skill directory supported by your agent with the Vercel skills
 CLI (the same `npx` mechanism used for other published skill packs):

@@ -11,69 +11,32 @@ Own: User/developer/designer guidance, runnable example presentation, migrations
 
 Do not redesign public APIs, implement runtime features, certify accessibility or publish a release as a side effect of documenting them. Route an exposed defect to its owning skill.
 
-Load another skill only when that separate responsibility is needed for the user's
-request. References provide contracts; they are not an instruction to execute
-another entire workflow.
+Load another skill only when that separate responsibility is needed for the user's request. References provide contracts; they are not an instruction to execute another entire workflow.
 
+Read the affected component's README, public declaration/definition and example, then `apps/docs/src/api-reference/README.md`, `apps/docs/src/api-example/README.md` and `plans/experience.md`. For cross-cutting guidance use `apps/docs/guides.html`; do not create a competing catalog or overwrite historical checkpoints.
 
-Read the affected component's README, public declaration/definition and example,
-then `apps/docs/src/api-reference/README.md`, `apps/docs/src/api-example/README.md`
-and `plans/experience.md`. For a cross-cutting guide use the maintained handbook
-at `apps/docs/guides.html`; do not create a competing catalog or overwrite
-historical implementation checkpoints with current claims.
+## Verify documentation coverage first
+
+Run the deterministic documentation surface check to validate `skills/catalog.json` and check whether a target `en-*` tag is wired across the sticker sheet (`examples.ts`, `app.ts`) and API reference controls (`api-control-targets.mjs`):
+
+```sh
+node ./scripts/verify-doc-surface.mjs [--tag <en-tag>] [--root <path>] [--json]
+```
 
 ## Explain what consumers need to know
 
-Document purpose and when a native recipe is simpler; the actual semantic owner;
-attributes versus properties; types/defaults and output-only attributes; events
-with detail types, cancellation and timing; authored slots and restrictions;
-documented Parts/custom properties; explicit imports and generated/authored child
-registration. Omit artificial API categories that do not apply.
+- Document purpose, when a native recipe is simpler, the semantic owner, attributes vs properties, defaults, events (detail types, cancellation, timing), slots, CSS Parts, `--en-*` hooks, and explicit imports (including authored child registration).
+- Explain draft/proposal/result ownership, async failure/recovery, focus/keyboard behavior, RTL/localization, and evidence limits. Include migration notes for removed or changed contracts even when package versions stay at `0.1.0`.
+- Keep all four audiences served without persona gates: ordinary usage first, developer contracts, designer customization/scope, and machine retrieval. Keep simulation controls behind clear review affordances.
 
-Explain draft/proposal/result ownership, async failure/recovery, focus and keyboard
-behavior, localization/direction and the limits of evidence. A displayed loading
-state is not a completed request; a candidate preview is not adoption. Include
-migration guidance for removed or changed contracts even when package versions
-have not advanced. Link the owning family and a real workflow to teach transfer.
+## Keep examples, metadata, and skills executable
 
-Keep the four audiences useful without a persona gate: ordinary usage and
-recovery first, developer composition and contracts, designer customization and
-scope effects, then precise machine retrieval. User-facing examples should not
-expose test-harness or implementation details as product controls unless they
-help the actual example task. Put simulation controls and source behind clear
-review affordances.
-
-## Keep examples and facts executable
-
-Prefer the existing authored example module and generator so the displayed source
-is the running example. Show selective public imports, native stylesheet URLs or
-bundler CSS setup, and actual event handlers. State which callbacks/services the
-application supplies. Do not present undefined application symbols as a complete
-standalone program. Do not teach private deep imports or shadow-class styling.
-
-Generate API facts through the maintained metadata pipeline; read
-`tooling/metadata/README.md` and check existing artifact freshness before
-regenerating. Keep CEM, receipt, public type snapshot and graph together. Review
-semantic changes rather than accepting generated churn. CEM cannot infer intent,
-manual accessibility, CSS consequences or transport success.
-
-Portable skills live under `skills/`. Their explicit catalog is in
-`apps/docs/scripts/prepare-guides.mjs`; the preparation pipeline copies exact
-bytes and generates `/guides/contract-index.json` digests. Add a new skill to the
-catalog and handbook together. Do not hand-edit the generated public copies or
-claim installation into a reader's personal environment.
+- Author examples in `apps/docs/src/examples.ts` (`// example-start:<id>` ... `// example-end:<id>`), mount them in `apps/docs/src/app.ts`, and wire live API controls in `apps/docs/scripts/api-control-targets.mjs` so displayed source is the running example. Show selective public imports; never teach private deep imports or shadow-class styling.
+- Check metadata freshness before regenerating (`tooling/metadata/README.md`), then run `npm run metadata` and commit `custom-elements.json`, `custom-elements.json.receipt.json`, `public-api.json`, and `public-types.json` together.
+- Portable skills live under `skills/` and are indexed in `skills/catalog.json`; `apps/docs/scripts/prepare-guides.mjs` copies exact `SKILL.md` bytes and records SHA-256 digests in `/guides/contract-index.json`. Do not hand-edit generated public copies.
 
 ## Verify and hand off
 
-Use `apps/docs/tests/README.md` and the existing production-page runner. Verify
-changed internal links, fragments, rendered example behavior, copied source,
-no-JavaScript readability where supplied, and narrow/keyboard delivery as relevant.
-Preserve `?progress-report` only on the existing Developer UI links; the target is
-trusted configuration, never arbitrary query data. Report state stays outside
-the product runtime.
+Run `verify-doc-surface.mjs` (exit `0`), build `@en-reve/docs`, and verify links, rendered examples, no-JS readability, and narrow/keyboard delivery (`apps/docs/tests/README.md`). Preserve `?progress-report` only on existing Developer UI links.
 
-Version evidence and retain exact limitations. Source links to GitHub main are
-mutable; freeze a commit for a release decision. Updating text does not rerun
-historical browser/manual checks. Publish only within the user's existing scope,
-using the established source/export/site workflow, and report whether source,
-build and deployment actually match.
+For expected output and troubleshooting (including stale CEM receipts and `producer.lock`), read [doc workflows and troubleshooting](./references/doc-workflows-and-troubleshooting.md).
