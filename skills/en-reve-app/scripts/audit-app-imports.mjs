@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const SCANNED_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.mjs', '.html']);
+const SCANNED_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.mjs', '.html', '.css']);
 const IGNORED_DIRS = new Set(['node_modules', 'dist', '.git']);
 
 function printHelp() {
@@ -156,6 +156,11 @@ const targetBaseForRel = fs.statSync(targetAbs).isDirectory() ? targetAbs : path
 for (const fileAbs of files) {
   const content = fs.readFileSync(fileAbs, 'utf8');
   const relFile = path.relative(targetBaseForRel, fileAbs).replaceAll('\\', '/') || path.basename(fileAbs);
+
+  if (themeSetupRe.test(content)) {
+    hasThemeSetup = true;
+  }
+  if (path.extname(fileAbs) === '.css') continue;
 
   const specifiers = new Set();
   for (const m of content.matchAll(sideEffectImportRe)) specifiers.add(m[1]);

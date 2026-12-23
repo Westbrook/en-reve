@@ -2,7 +2,7 @@ import { joinedButtonStyles } from './internal/joined-buttons.js';
 import { insetActionContext } from './internal/inset-action.js';
 import { css } from 'lit';
 import { sizedStyles } from './internal/sizing.js';
-import { token as t } from './internal/values.js';
+import { token as t, override as o } from './internal/values.js';
 /** Shared compositions built from existing semantic controls and theme families. */
 export const patternStyles = sizedStyles(css`
   [hidden] { display: none !important; }
@@ -38,10 +38,12 @@ export const patternStyles = sizedStyles(css`
   .en-picker { position: relative; display: grid; gap: ${t('--en-space-2')}; }
   .en-picker-options { position: absolute; inset-inline: 0; inset-block-start: 100%; z-index: 10; background: ${t('--en-color-surface')}; max-block-size: 16rem; overflow: auto; border: ${t('--en-border-width')} solid ${t('--en-color-boundary')}; border-radius: ${t('--en-radius-control')}; padding: ${t('--en-space-1')}; }
   @media (hover: hover) {
-    .en-option[aria-selected=true]:is(:disabled, [aria-disabled=true], :not(:hover):not(:active)), .en-button[aria-pressed=true]:is(:disabled, [aria-disabled=true], :not(:hover):not(:active)), .en-button[aria-pressed=mixed]:is(:disabled, [aria-disabled=true], :not(:hover):not(:active)) { background: ${t('--en-color-selected')}; color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action')}; }
+    .en-option[aria-selected=true]:is(:disabled, [aria-disabled=true], :not(:hover):not(:active)) { background: ${t('--en-color-selected')}; color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action')}; }
+    .en-button[aria-pressed=true]:is(:disabled, [aria-disabled=true], :not(:hover):not(:active)), .en-button[aria-pressed=mixed]:is(:disabled, [aria-disabled=true], :not(:hover):not(:active)) { background: ${o('--en-button-rest-background', o('--en-button-background', t('--en-color-selected')))}; color: ${o('--en-button-rest-color', o('--en-button-color', t('--en-color-action-text')))}; border-color: ${o('--en-button-border-color', t('--en-color-action'))}; }
   }
   @media (hover: none) {
-    .en-option[aria-selected=true]:is(:disabled, [aria-disabled=true], :not(:active)), .en-button[aria-pressed=true]:is(:disabled, [aria-disabled=true], :not(:active)), .en-button[aria-pressed=mixed]:is(:disabled, [aria-disabled=true], :not(:active)) { background: ${t('--en-color-selected')}; color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action')}; }
+    .en-option[aria-selected=true]:is(:disabled, [aria-disabled=true], :not(:active)) { background: ${t('--en-color-selected')}; color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action')}; }
+    .en-button[aria-pressed=true]:is(:disabled, [aria-disabled=true], :not(:active)), .en-button[aria-pressed=mixed]:is(:disabled, [aria-disabled=true], :not(:active)) { background: ${o('--en-button-rest-background', o('--en-button-background', t('--en-color-selected')))}; color: ${o('--en-button-rest-color', o('--en-button-color', t('--en-color-action-text')))}; border-color: ${o('--en-button-border-color', t('--en-color-action'))}; }
   }
   ${joinedButtonStyles}
   .en-meter-label { display:grid; gap:${t('--en-space-2')}; }

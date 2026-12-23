@@ -114,6 +114,35 @@ describe('audit-app-imports CLI', () => {
     }
   });
 
+  it('detects theme setup from @import in .css files without scanning CSS for tags or JS imports', () => {
+    const appDir = mkdtempSync(join(tmpdir(), 'en-reve-app-css-'));
+    try {
+      mkdirSync(join(appDir, 'src'), { recursive: true });
+      writeFileSync(
+        join(appDir, 'src/style.css'),
+        "@import '@en-reve/tokens/default.css';\n/* <en-not-a-tag> */\n",
+      );
+      writeFileSync(
+        join(appDir, 'src/main.ts'),
+        [
+          "import '@en-reve/elements/define/button.js';",
+          'export const markup = `<en-button>Save</en-button>`;',
+        ].join('\n'),
+      );
+
+      const res = runScript([appDir, '--json'], SKILL_DIR);
+      assert.equal(res.status, 0, res.stderr);
+      const data = parseJsonOutput(res);
+
+      assert.equal(data.ok, true);
+      assert.equal(data.hasThemeSetup, true);
+      assert.deepEqual(data.unregisteredTags, []);
+      assert.ok(!data.usedTags.includes('en-not-a-tag'));
+    } finally {
+      rmSync(appDir, { recursive: true, force: true });
+    }
+  });
+
   it('exits non-zero for a missing target path', () => {
     const missingPath = join(tmpdir(), 'en-reve-app-does-not-exist-xyz');
     const res = runScript([missingPath, '--json'], SKILL_DIR);

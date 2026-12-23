@@ -3,6 +3,7 @@ import {token as t} from './values.js';
 /** Joined geometry is shared by native actions and custom-element controls. */
 export const joinedButtonStyles = css`
 .en-button-group { display:inline-flex; align-items:stretch; gap:${t('--en-space-2')}; flex-wrap:wrap; }
+.en-button-group:not([data-orientation="vertical"]) > :not([hidden]):not(.en-button-group-separator):not(hr) { --_en-group-item-block-size:100%; }
 .en-button-group[data-orientation="vertical"] { flex-direction:column; align-items:stretch; }
 .en-button-group[data-justified="true"] { display:flex; inline-size:100%; }
 .en-button-group[data-justified="true"] > :not([hidden]):not(.en-button-group-separator):not(hr) { flex:1 1 0; --_en-group-item-inline-size:100%; }

@@ -13,6 +13,7 @@ const GROUP_PROPS = [
   '--_en-group-margin-bs',
   '--_en-group-flex',
   '--_en-group-item-inline-size',
+  '--_en-group-item-block-size',
   '--_en-group-pressed-scale',
 ] as const;
 
@@ -129,6 +130,9 @@ export class EnButtonGroup extends EnElement {
     for (let index = 0; index < visible.length; index++) {
       const el = visible[index];
       const separator = isSeparator(el);
+      if (!vertical && !separator) {
+        el.style.setProperty('--_en-group-item-block-size', '100%');
+      }
       if (this.justified && !separator) {
         el.style.setProperty('--_en-group-flex', '1 1 0');
         el.style.setProperty('--_en-group-item-inline-size', '100%');
