@@ -5,23 +5,23 @@
   "artifacts": [
     {
       "href": "/en-reve/custom-elements.json",
-      "sha256": "a463886895f81ec88c07e5d8f4512f73e35af703fa85ec1037e97af79a8c58fa",
-      "bytes": 4535596
+      "sha256": "693facd68abe3d9524965463be4eb346effa57a2f13986be3da88ec953860f81",
+      "bytes": 4538428
     },
     {
       "href": "/en-reve/custom-elements.json.receipt.json",
-      "sha256": "46d6b85bbfa5d9f800891f7586dfb913d25025f3e6d41dd8f7a9437fcde7fd58",
-      "bytes": 1179789
+      "sha256": "517586c6f42a4a211a24b7a3105e2f40bb15be7ca0a8aead949179875d216b49",
+      "bytes": 1180972
     },
     {
       "href": "/en-reve/public-api.json",
-      "sha256": "f1319b9c334bfafa98cc595689af0ec73ebe220c9ea25a78483b62ffb91754a0",
-      "bytes": 2958034
+      "sha256": "161700d1dda0e55859a4c54f7b1c79662474ee1a4e7cc5e749fc32c5d3bda182",
+      "bytes": 2960100
     },
     {
       "href": "/en-reve/public-types.json",
-      "sha256": "ca65411f9a48740d29d382de9500a713495bffba6d40aeb20152e1316987e0b5",
-      "bytes": 870660
+      "sha256": "ba690e007dbb556b8c2ceba923394cdce2e4095916edbdc7382cf259a7ff7757",
+      "bytes": 870834
     }
   ],
   "skills": [
@@ -32,8 +32,8 @@
       "boundary": "Application integration belongs to en-reve-consume; workflow orchestration to en-reve-app; theme design to en-reve-theme. Use testing/documentation skills only for the corresponding requested work.",
       "source": "skills/en-reve-component/SKILL.md",
       "href": "/en-reve/guides/skills/en-reve-component/SKILL.md",
-      "sha256": "9497ecff61317b5731b274b434b80f58a7c95125118d96117db838c09b134bf0",
-      "bytes": 4927
+      "sha256": "f83c01571b0bcd772eaaa5faad4b8be74a2e033e7882c1069edb3eb3250400da",
+      "bytes": 3951
     },
     {
       "name": "en-reve-test",
@@ -42,8 +42,8 @@
       "boundary": "Accessibility semantics, WCAG and AT review belong to en-reve-accessibility; performance campaigns retain their own protocol. Report product defects; use en-reve-component when implementing an authorized fix.",
       "source": "skills/en-reve-test/SKILL.md",
       "href": "/en-reve/guides/skills/en-reve-test/SKILL.md",
-      "sha256": "a1e63a7f8f097d4fbda8061f7c59b13836d8de8f4470c6dc627f82632db4f275",
-      "bytes": 4416
+      "sha256": "f87e059cfb0527c30112e3ac43db3179d2312f831d11c0ffd7748db6a321a1d4",
+      "bytes": 3643
     },
     {
       "name": "en-reve-accessibility",
@@ -52,8 +52,8 @@
       "boundary": "General state-machine and transport tests belong to en-reve-test; component implementation and theme fixes retain their own owners. Accessibility findings do not authorize changes to platform settings or acceptance scope.",
       "source": "skills/en-reve-accessibility/SKILL.md",
       "href": "/en-reve/guides/skills/en-reve-accessibility/SKILL.md",
-      "sha256": "69ff2a732bb03fa819cb450cc3c27938032319f9ad79967e02d1406e6652e1c2",
-      "bytes": 4726
+      "sha256": "0bda9545bf5f26ff639777abbb2663e5d34c08aa6860a1de64805247abc5dd18",
+      "bytes": 3496
     },
     {
       "name": "en-reve-document",
@@ -62,8 +62,8 @@
       "boundary": "Do not redesign public APIs, implement runtime features, certify accessibility or publish a release as a side effect of documenting them. Route an exposed defect to its owning skill.",
       "source": "skills/en-reve-document/SKILL.md",
       "href": "/en-reve/guides/skills/en-reve-document/SKILL.md",
-      "sha256": "9daaef758e8a404d30c447744414dfa696a3b7cb979a1b03b2d0ec8f37f9c948",
-      "bytes": 4404
+      "sha256": "b64c6de0d8a0cb208f44b9c3eb3d93a17fb17ff92243676e0ff7e2f621391e14",
+      "bytes": 3572
     },
     {
       "name": "en-reve-consume",
@@ -72,8 +72,8 @@
       "boundary": "Whole-application routing, service adapters and workflow state belong to en-reve-app. New library components belong to en-reve-component. Theme design belongs to en-reve-theme. Keep a one-control integration a one-control task.",
       "source": "skills/en-reve-consume/SKILL.md",
       "href": "/en-reve/guides/skills/en-reve-consume/SKILL.md",
-      "sha256": "e69f0709c84e436e5a3cff06b2b49a26271b61dc9ea364b9ad9ad4d8927f0017",
-      "bytes": 9022
+      "sha256": "70b8a344e081caace30b1e8e473f1fe2d9c5c2b11cc04e7d48031e8213a79750",
+      "bytes": 4360
     },
     {
       "name": "en-reve-app",
@@ -82,8 +82,8 @@
       "boundary": "Delegate individual component contracts to en-reve-consume and visual theme rules to en-reve-theme. Do not alter library internals or create a new component merely to deliver an app.",
       "source": "skills/en-reve-app/SKILL.md",
       "href": "/en-reve/guides/skills/en-reve-app/SKILL.md",
-      "sha256": "86691d3677daa83eb2adcb511b396fb7d1a2a53b56622beb770c3a48d567615f",
-      "bytes": 4662
+      "sha256": "f96515990e595c827ebcf06ad1511bcfa83203bc33b8c20d8b2bace63363dcd5",
+      "bytes": 3493
     },
     {
       "name": "en-reve-theme",
@@ -92,8 +92,8 @@
       "boundary": "Runtime behavior belongs to en-reve-component, application architecture to en-reve-app, and acceptance testing to the relevant test skill. A theme edit does not authorize adoption or baseline promotion.",
       "source": "skills/en-reve-theme/SKILL.md",
       "href": "/en-reve/guides/skills/en-reve-theme/SKILL.md",
-      "sha256": "93b91f1753c178d4a250084201f6efe5ffa288200d37ae8c29b06ebb66796066",
-      "bytes": 4734
+      "sha256": "73c6c3d8983f13cf3b227cf18b7667942b78a0b21efe927db4b25a616238a287",
+      "bytes": 4010
     }
   ],
   "examples": "/api-examples",

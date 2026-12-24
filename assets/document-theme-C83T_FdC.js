@@ -1,0 +1,1 @@
+import{n as e,t}from"./document-theme-C_VllM5o.js";e();export{t as attachDocumentTheme};

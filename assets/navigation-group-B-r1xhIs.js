@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{a as t,o as n}from"./registration-DO-xSYBj.js";import{n as r,t as i}from"./navigation-group-BDSk659D.js";function a(){return(a=e((()=>{t(),i(),n(customElements,r)})))()}a();
+//# sourceMappingURL=navigation-group-B-r1xhIs.js.map

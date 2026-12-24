@@ -1,0 +1,1 @@
+import{t as e}from"./tab-BGBf_JsG.js";e();

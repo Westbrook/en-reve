@@ -1,1 +1,0 @@
-import{t as e}from"./pagination-CJVtw7H5.js";e();

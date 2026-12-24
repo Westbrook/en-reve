@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{a as t,o as n}from"./registration-DO-xSYBj.js";import{n as r,t as i}from"./color-picker-DOPwa-Sp.js";function a(){return(a=e((()=>{t(),r(),n(customElements,i)})))()}export{a as t};
+//# sourceMappingURL=color-picker-Phs2WEUv.js.map

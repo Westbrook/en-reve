@@ -1,2 +1,0 @@
-import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{a as t,o as n}from"./registration-DO-xSYBj.js";import{n as r,t as i}from"./drawer-DI_wz7vJ.js";function a(){return(a=e((()=>{t(),r(),n(customElements,i)})))()}a();
-//# sourceMappingURL=drawer-C3JTO0vf.js.map

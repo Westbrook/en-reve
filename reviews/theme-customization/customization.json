@@ -1680,6 +1680,43 @@
       }
     },
     {
+      "cssName": "--en-button-inline-size",
+      "kind": "override",
+      "family": "buttons",
+      "concepts": [
+        "geometry"
+      ],
+      "syntax": "<length-percentage>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "Inline size of a standalone button outside an en-button-group (defaults to auto)."
+      },
+      "reset": "theme",
+      "states": [],
+      "size": {
+        "behavior": "fixed",
+        "description": "An explicit hook value bypasses contextual selected-size fallbacks; it does not scale automatically."
+      },
+      "managed": {
+        "supported": false,
+        "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": false,
+          "reason": "Optional hook: typed registration requires an initial value that would suppress contextual var() fallbacks and selected-size behavior."
+        }
+      },
+      "consumers": [
+        "packages/styles/src/internal/button-rules.ts"
+      ],
+      "consumerStatus": "connected"
+    },
+    {
       "cssName": "--en-button-popup-pressed-offset",
       "kind": "override",
       "family": "buttons",
@@ -6484,6 +6521,246 @@
       }
     },
     {
+      "cssName": "--en-color-tint-hover",
+      "tokenId": "color.tint-hover",
+      "tokenType": "color",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "paint"
+      ],
+      "syntax": "<color>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "Theme-aware translucent neutral fill for hover states over any surface."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "color.tint-hover",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<color>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "rgb(0 0 0 / 0.08)",
+        "cssExpression": "rgb(0 0 0 / 0.08)",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-color-tint-inverse-hover",
+      "tokenId": "color.tint-inverse-hover",
+      "tokenType": "color",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "paint"
+      ],
+      "syntax": "<color>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "Inverse theme-aware translucent neutral hover fill."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "color.tint-inverse-hover",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<color>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "rgb(255 255 255 / 0.16)",
+        "cssExpression": "rgb(255 255 255 / 0.16)",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-color-tint-inverse-subtle",
+      "tokenId": "color.tint-inverse-subtle",
+      "tokenType": "color",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "paint"
+      ],
+      "syntax": "<color>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "Inverse theme-aware translucent neutral fill for overlays on strong surfaces."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "color.tint-inverse-subtle",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<color>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "rgb(255 255 255 / 0.08)",
+        "cssExpression": "rgb(255 255 255 / 0.08)",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-color-tint-pressed",
+      "tokenId": "color.tint-pressed",
+      "tokenType": "color",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "paint"
+      ],
+      "syntax": "<color>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "Theme-aware translucent neutral fill for pressed/active states over any surface."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "color.tint-pressed",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<color>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "rgb(0 0 0 / 0.12)",
+        "cssExpression": "rgb(0 0 0 / 0.12)",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-color-tint-subtle",
+      "tokenId": "color.tint-subtle",
+      "tokenType": "color",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "paint"
+      ],
+      "syntax": "<color>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "Theme-aware translucent neutral fill for subtle hover/resting overlays."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "color.tint-subtle",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<color>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "rgb(0 0 0 / 0.04)",
+        "cssExpression": "rgb(0 0 0 / 0.04)",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
       "cssName": "--en-color-warning-text",
       "tokenId": "color.warning-text",
       "tokenType": "color",
@@ -7699,6 +7976,54 @@
       "consumerStatus": "connected"
     },
     {
+      "cssName": "--en-duration-collapse",
+      "tokenId": "duration.collapse",
+      "tokenType": "duration",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<time>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "collapse duration; reduced motion has a behavioral alternative."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "duration.collapse",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<time>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "250ms",
+        "cssExpression": "250ms",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
       "cssName": "--en-duration-enter",
       "tokenId": "duration.enter",
       "tokenType": "duration",
@@ -7851,6 +8176,102 @@
       }
     },
     {
+      "cssName": "--en-duration-feedback-delay",
+      "tokenId": "duration.feedback-delay",
+      "tokenType": "duration",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<time>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "feedback-delay duration; reduced motion has a behavioral alternative."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "duration.feedback-delay",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<time>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "300ms",
+        "cssExpression": "300ms",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-duration-feedback-min",
+      "tokenId": "duration.feedback-min",
+      "tokenType": "duration",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<time>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "feedback-min duration; reduced motion has a behavioral alternative."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "duration.feedback-min",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<time>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "500ms",
+        "cssExpression": "500ms",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
       "cssName": "--en-duration-focus-enter",
       "tokenId": "duration.focus-enter",
       "tokenType": "duration",
@@ -7955,6 +8376,102 @@
       }
     },
     {
+      "cssName": "--en-duration-hover-in",
+      "tokenId": "duration.hover-in",
+      "tokenType": "duration",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<time>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "hover-in duration; reduced motion has a behavioral alternative."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "duration.hover-in",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<time>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "120ms",
+        "cssExpression": "120ms",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-duration-hover-out",
+      "tokenId": "duration.hover-out",
+      "tokenType": "duration",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<time>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "hover-out duration; reduced motion has a behavioral alternative."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "duration.hover-out",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<time>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "200ms",
+        "cssExpression": "200ms",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
       "cssName": "--en-duration-immediate",
       "tokenId": "duration.immediate",
       "tokenType": "duration",
@@ -7997,6 +8514,102 @@
       "tokenDefault": {
         "cssValue": "0ms",
         "cssExpression": "0ms",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-duration-overlay-enter",
+      "tokenId": "duration.overlay-enter",
+      "tokenType": "duration",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<time>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "overlay-enter duration; reduced motion has a behavioral alternative."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "duration.overlay-enter",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<time>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "250ms",
+        "cssExpression": "250ms",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-duration-overlay-exit",
+      "tokenId": "duration.overlay-exit",
+      "tokenType": "duration",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<time>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "overlay-exit duration; reduced motion has a behavioral alternative."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "duration.overlay-exit",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<time>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "150ms",
+        "cssExpression": "150ms",
         "tokenIds": [],
         "provenance": "literal",
         "fullThemeValue": "expression"
@@ -8147,6 +8760,150 @@
       }
     },
     {
+      "cssName": "--en-duration-sheet-enter",
+      "tokenId": "duration.sheet-enter",
+      "tokenType": "duration",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<time>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "sheet-enter duration; reduced motion has a behavioral alternative."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "duration.sheet-enter",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<time>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "400ms",
+        "cssExpression": "400ms",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-duration-sheet-exit",
+      "tokenId": "duration.sheet-exit",
+      "tokenType": "duration",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<time>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "sheet-exit duration; reduced motion has a behavioral alternative."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "duration.sheet-exit",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<time>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "250ms",
+        "cssExpression": "250ms",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-duration-slide",
+      "tokenId": "duration.slide",
+      "tokenType": "duration",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<time>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "slide duration; reduced motion has a behavioral alternative."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "duration.slide",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<time>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "250ms",
+        "cssExpression": "250ms",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
       "cssName": "--en-duration-slow",
       "tokenId": "duration.slow",
       "tokenType": "duration",
@@ -8237,6 +8994,245 @@
       "tokenDefault": {
         "cssValue": "800ms",
         "cssExpression": "800ms",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-duration-stagger",
+      "tokenId": "duration.stagger",
+      "tokenType": "duration",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<time>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "stagger duration; reduced motion has a behavioral alternative."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "duration.stagger",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<time>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "40ms",
+        "cssExpression": "40ms",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-duration-swap",
+      "tokenId": "duration.swap",
+      "tokenType": "duration",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<time>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "swap duration; reduced motion has a behavioral alternative."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "duration.swap",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<time>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "150ms",
+        "cssExpression": "150ms",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-duration-toast-enter",
+      "tokenId": "duration.toast-enter",
+      "tokenType": "duration",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<time>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "toast-enter duration; reduced motion has a behavioral alternative."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "duration.toast-enter",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<time>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "350ms",
+        "cssExpression": "350ms",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-duration-toast-exit",
+      "tokenId": "duration.toast-exit",
+      "tokenType": "duration",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<time>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "toast-exit duration; reduced motion has a behavioral alternative."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "duration.toast-exit",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<time>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "250ms",
+        "cssExpression": "250ms",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-ease-drawer",
+      "tokenId": "ease.drawer",
+      "tokenType": "cubicBezier",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<easing-function>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "Drag release easing for drawers and sheets."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "ease.drawer",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": false,
+          "reason": "This compound CSS grammar has no equivalent supported typed @property syntax; keep the compatibility registration."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "cssExpression": "cubic-bezier(0.32, 0.72, 0, 1)",
         "tokenIds": [],
         "provenance": "literal",
         "fullThemeValue": "expression"
@@ -8443,6 +9439,100 @@
           "ease.standard"
         ],
         "provenance": "alias",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-ease-pop",
+      "tokenId": "ease.pop",
+      "tokenType": "cubicBezier",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<easing-function>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "Entrance-only overshoot curve; neutralized under reduced motion."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "ease.pop",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": false,
+          "reason": "This compound CSS grammar has no equivalent supported typed @property syntax; keep the compatibility registration."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "cubic-bezier(0.34, 1.36, 0.64, 1)",
+        "cssExpression": "cubic-bezier(0.34, 1.36, 0.64, 1)",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-ease-smooth-out",
+      "tokenId": "ease.smooth-out",
+      "tokenType": "cubicBezier",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<easing-function>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "Smooth deceleration for surfaces, slides, and resizes."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "ease.smooth-out",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": false,
+          "reason": "This compound CSS grammar has no equivalent supported typed @property syntax; keep the compatibility registration."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "cssExpression": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "tokenIds": [],
+        "provenance": "literal",
         "fullThemeValue": "expression"
       }
     },
@@ -15932,6 +17022,150 @@
       }
     },
     {
+      "cssName": "--en-motion-blur-swap",
+      "tokenId": "motion.blur-swap",
+      "tokenType": "dimension",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<length>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "Optional cross-blur for swap transitions; neutralized under reduced motion."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "size-input",
+        "description": "A semantic size or scale input; resolve a full theme to recompute graph dependants."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "motion.blur-swap",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<length>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "2px",
+        "cssExpression": "2px",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-motion-dialog-scale",
+      "tokenId": "motion.dialog-scale",
+      "tokenType": "number",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<number>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "Centered dialog pre-scale floor; neutralized under reduced motion."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "motion.dialog-scale",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<number>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "0.96",
+        "cssExpression": "0.96",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-motion-popover-scale",
+      "tokenId": "motion.popover-scale",
+      "tokenType": "number",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<number>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "Anchored popover/menu pre-scale; neutralized under reduced motion."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "motion.popover-scale",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<number>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "0.97",
+        "cssExpression": "0.97",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
       "cssName": "--en-motion-press-offset",
       "tokenId": "motion.press-offset",
       "tokenType": "dimension",
@@ -16028,6 +17262,54 @@
       }
     },
     {
+      "cssName": "--en-motion-press-scale-icon",
+      "tokenId": "motion.press-scale-icon",
+      "tokenType": "number",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<number>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "Pressed scale for compact icon-only buttons; clamped >= 0.95."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "motion.press-scale-icon",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<number>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "0.95",
+        "cssExpression": "0.95",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
       "cssName": "--en-motion-surface-offset",
       "tokenId": "motion.surface-offset",
       "tokenType": "dimension",
@@ -16118,6 +17400,54 @@
       "tokenDefault": {
         "cssValue": "1",
         "cssExpression": "1",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-motion-tooltip-scale",
+      "tokenId": "motion.tooltip-scale",
+      "tokenType": "number",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "motion"
+      ],
+      "syntax": "<number>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "Tooltip pre-scale; neutralized under reduced motion."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "none",
+        "description": "No geometry contract."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "motion.tooltip-scale",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<number>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "0.98",
+        "cssExpression": "0.98",
         "tokenIds": [],
         "provenance": "literal",
         "fullThemeValue": "expression"
@@ -26381,6 +27711,55 @@
       "tokenDefault": {
         "cssValue": "1.5px",
         "cssExpression": "1.5px",
+        "tokenIds": [],
+        "provenance": "literal",
+        "fullThemeValue": "expression"
+      }
+    },
+    {
+      "cssName": "--en-size-mobile-scale",
+      "tokenId": "size.mobile-scale",
+      "tokenType": "number",
+      "kind": "semantic",
+      "family": "foundations",
+      "concepts": [
+        "size",
+        "geometry"
+      ],
+      "syntax": "<number>",
+      "inherits": true,
+      "fallback": {
+        "tokenIds": [],
+        "cssNames": [],
+        "description": "Multiplier for coarse-pointer / mobile visual control proportions, matching SDD 15.8.0."
+      },
+      "reset": "semantic",
+      "states": [],
+      "size": {
+        "behavior": "size-input",
+        "description": "A semantic size or scale input; resolve a full theme to recompute graph dependants."
+      },
+      "managed": {
+        "supported": true,
+        "tokenId": "size.mobile-scale",
+        "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+      },
+      "registration": {
+        "syntax": "*",
+        "inherits": true,
+        "typed": {
+          "eligible": true,
+          "syntax": "<number>",
+          "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+        }
+      },
+      "consumers": [
+        "packages/tokens/src/source.ts"
+      ],
+      "consumerStatus": "source-token",
+      "tokenDefault": {
+        "cssValue": "1.25",
+        "cssExpression": "1.25",
         "tokenIds": [],
         "provenance": "literal",
         "fullThemeValue": "expression"
@@ -38361,6 +39740,13 @@
         "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
       },
       {
+        "name": "--en-button-inline-size",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
         "name": "--en-button-popup-pressed-offset",
         "syntax": "*",
         "inherits": true,
@@ -39040,6 +40426,41 @@
         "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
       },
       {
+        "name": "--en-color-tint-hover",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-color-tint-inverse-hover",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-color-tint-inverse-subtle",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-color-tint-pressed",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-color-tint-subtle",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
         "name": "--en-color-warning-text",
         "syntax": "*",
         "inherits": true,
@@ -39215,6 +40636,13 @@
         "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
       },
       {
+        "name": "--en-duration-collapse",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
         "name": "--en-duration-enter",
         "syntax": "*",
         "inherits": true,
@@ -39236,6 +40664,20 @@
         "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
       },
       {
+        "name": "--en-duration-feedback-delay",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-duration-feedback-min",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
         "name": "--en-duration-focus-enter",
         "syntax": "*",
         "inherits": true,
@@ -39250,7 +40692,35 @@
         "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
       },
       {
+        "name": "--en-duration-hover-in",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-duration-hover-out",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
         "name": "--en-duration-immediate",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-duration-overlay-enter",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-duration-overlay-exit",
         "syntax": "*",
         "inherits": true,
         "policy": "compatible",
@@ -39278,6 +40748,27 @@
         "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
       },
       {
+        "name": "--en-duration-sheet-enter",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-duration-sheet-exit",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-duration-slide",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
         "name": "--en-duration-slow",
         "syntax": "*",
         "inherits": true,
@@ -39286,6 +40777,41 @@
       },
       {
         "name": "--en-duration-spin",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-duration-stagger",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-duration-swap",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-duration-toast-enter",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-duration-toast-exit",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-ease-drawer",
         "syntax": "*",
         "inherits": true,
         "policy": "compatible",
@@ -39314,6 +40840,20 @@
       },
       {
         "name": "--en-ease-focus-exit",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-ease-pop",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-ease-smooth-out",
         "syntax": "*",
         "inherits": true,
         "policy": "compatible",
@@ -40377,6 +41917,27 @@
         "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
       },
       {
+        "name": "--en-motion-blur-swap",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-motion-dialog-scale",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-motion-popover-scale",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
         "name": "--en-motion-press-offset",
         "syntax": "*",
         "inherits": true,
@@ -40391,6 +41952,13 @@
         "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
       },
       {
+        "name": "--en-motion-press-scale-icon",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
         "name": "--en-motion-surface-offset",
         "syntax": "*",
         "inherits": true,
@@ -40399,6 +41967,13 @@
       },
       {
         "name": "--en-motion-surface-scale",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-motion-tooltip-scale",
         "syntax": "*",
         "inherits": true,
         "policy": "compatible",
@@ -41827,6 +43402,13 @@
       },
       {
         "name": "--en-size-icon-stroke",
+        "syntax": "*",
+        "inherits": true,
+        "policy": "compatible",
+        "reason": "Preserves inherited token streams and guaranteed-invalid initial values, including var() fallbacks."
+      },
+      {
+        "name": "--en-size-mobile-scale",
         "syntax": "*",
         "inherits": true,
         "policy": "compatible",

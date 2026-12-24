@@ -5773,6 +5773,16 @@
             },
             {
               "kind": "field",
+              "name": "labelSemantics",
+              "privacy": "private",
+              "default": "null",
+              "attribute": "aria-label",
+              "type": {
+                "text": "string | null"
+              }
+            },
+            {
+              "kind": "field",
               "name": "loading",
               "description": "Marks the action busy and prevents repeated activation.",
               "privacy": "public",
@@ -5911,6 +5921,15 @@
               },
               "default": "null",
               "fieldName": "invalidSemantics"
+            },
+            {
+              "name": "aria-label",
+              "description": "Accessible label forwarded to the native button.",
+              "type": {
+                "text": "string"
+              },
+              "default": "null",
+              "fieldName": "labelSemantics"
             },
             {
               "name": "aria-pressed",
@@ -6165,6 +6184,21 @@
                   "supported": true,
                   "tokenId": "component.button.inline-padding",
                   "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+                },
+                "consumerStatus": "connected"
+              }
+            },
+            {
+              "name": "--en-button-inline-size",
+              "description": "Inline size of the button outside an en-button-group (defaults to auto).",
+              "x-en-reve-customization": {
+                "kind": "override",
+                "family": "buttons",
+                "reset": "theme",
+                "tokenId": null,
+                "managed": {
+                  "supported": false,
+                  "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
                 },
                 "consumerStatus": "connected"
               }
@@ -114257,6 +114291,20 @@
             },
             {
               "kind": "field",
+              "name": "labelSemantics",
+              "privacy": "private",
+              "default": "null",
+              "attribute": "aria-label",
+              "inheritedFrom": {
+                "name": "EnButton",
+                "module": "src/button/element.ts"
+              },
+              "type": {
+                "text": "string | null"
+              }
+            },
+            {
+              "kind": "field",
               "name": "loading",
               "description": "Marks the action busy and prevents repeated activation.",
               "privacy": "public",
@@ -114464,6 +114512,19 @@
               },
               "default": "null",
               "fieldName": "invalidSemantics",
+              "inheritedFrom": {
+                "name": "EnButton",
+                "module": "src/button/element.ts"
+              }
+            },
+            {
+              "name": "aria-label",
+              "description": "Accessible label forwarded to the native button.",
+              "type": {
+                "text": "string"
+              },
+              "default": "null",
+              "fieldName": "labelSemantics",
               "inheritedFrom": {
                 "name": "EnButton",
                 "module": "src/button/element.ts"
@@ -114819,6 +114880,25 @@
                   "supported": true,
                   "tokenId": "component.button.inline-padding",
                   "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+                },
+                "consumerStatus": "connected"
+              }
+            },
+            {
+              "name": "--en-button-inline-size",
+              "description": "Inline size of the button outside an en-button-group (defaults to auto).",
+              "inheritedFrom": {
+                "name": "EnButton",
+                "module": "src/button/element.ts"
+              },
+              "x-en-reve-customization": {
+                "kind": "override",
+                "family": "buttons",
+                "reset": "theme",
+                "tokenId": null,
+                "managed": {
+                  "supported": false,
+                  "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
                 },
                 "consumerStatus": "connected"
               }

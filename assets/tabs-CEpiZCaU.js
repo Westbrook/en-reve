@@ -1,1 +1,0 @@
-import{t as e}from"./tabs-BqM68jMn.js";e();

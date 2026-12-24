@@ -31,8 +31,8 @@
     "otherDeepImports": "Importable for staging compatibility; unsupported implementation details. No package export is removed by this policy."
   },
   "generatorDigest": "sha256:653b8ea8844aaf62e27fe630941e20e7ce70fa8c6d6ea8e783dacc04cb29dcaa:sha256:fb7c7a872e975328c4f45a302225cd8ecd5cc63e848347d1277ebbbe2807315f",
-  "manifestDigest": "sha256:e35db49dd892e2c19ef50e76e295dac9c4bf73155573ed2154e1d8e8253866d2",
-  "typeDigest": "sha256:e12a15bd3f74ebbdb3578dea69cb70019c79f750e86b538934295c4ecbb1fb2f",
+  "manifestDigest": "sha256:19d8658b1acea9b775caecf908a2923552618b37e65fbe9a882ac433d29c24f7",
+  "typeDigest": "sha256:e5db1c546e297163f630937680292e266ef0d29cb78e321772606c209da6d639",
   "entrypoints": {
     "@en-reve/elements": {
       "source": "src/index.ts",
@@ -13273,6 +13273,19 @@
           }
         },
         {
+          "name": "aria-label",
+          "description": "Accessible label forwarded to the native button.",
+          "type": {
+            "text": "string"
+          },
+          "default": "null",
+          "fieldName": "labelSemantics",
+          "inheritedFrom": {
+            "name": "EnButton",
+            "module": "src/button/element.ts"
+          }
+        },
+        {
           "name": "aria-pressed",
           "description": "Controlled persistent toggle semantics forwarded to the native button; does not enable automatic toggling.",
           "type": {
@@ -13654,6 +13667,25 @@
               "supported": true,
               "tokenId": "component.button.inline-padding",
               "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+            },
+            "consumerStatus": "connected"
+          }
+        },
+        {
+          "name": "--en-button-inline-size",
+          "description": "Inline size of the button outside an en-button-group (defaults to auto).",
+          "inheritedFrom": {
+            "name": "EnButton",
+            "module": "src/button/element.ts"
+          },
+          "x-en-reve-customization": {
+            "kind": "override",
+            "family": "buttons",
+            "reset": "theme",
+            "tokenId": null,
+            "managed": {
+              "supported": false,
+              "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
             },
             "consumerStatus": "connected"
           }
@@ -25490,6 +25522,15 @@
           "fieldName": "invalidSemantics"
         },
         {
+          "name": "aria-label",
+          "description": "Accessible label forwarded to the native button.",
+          "type": {
+            "text": "string"
+          },
+          "default": "null",
+          "fieldName": "labelSemantics"
+        },
+        {
           "name": "aria-pressed",
           "description": "Controlled persistent toggle semantics forwarded to the native button; does not enable automatic toggling.",
           "type": {
@@ -25757,6 +25798,21 @@
               "supported": true,
               "tokenId": "component.button.inline-padding",
               "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+            },
+            "consumerStatus": "connected"
+          }
+        },
+        {
+          "name": "--en-button-inline-size",
+          "description": "Inline size of the button outside an en-button-group (defaults to auto).",
+          "x-en-reve-customization": {
+            "kind": "override",
+            "family": "buttons",
+            "reset": "theme",
+            "tokenId": null,
+            "managed": {
+              "supported": false,
+              "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
             },
             "consumerStatus": "connected"
           }
@@ -66066,7 +66122,7 @@
         "name": "EnButton",
         "source": "src/button/element.ts",
         "kind": "ClassDeclaration",
-        "declaration": "export declare class EnButton<Events extends {\n    [K in keyof Events]: Event;\n} = {}> extends EnElement<Events> {\n    static properties: {\n        variant: {\n            reflect: boolean;\n        };\n        disabled: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        loading: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        iconOnly: {\n            type: BooleanConstructor;\n            attribute: string;\n            reflect: boolean;\n        };\n        popupRole: {\n            attribute: string;\n        };\n        pressedSemantics: {\n            attribute: string;\n        };\n        popupExpanded: {\n            attribute: string;\n        };\n        disabledSemantics: {\n            attribute: string;\n        };\n        invalidSemantics: {\n            attribute: string;\n        };\n        descriptionIds: {\n            attribute: string;\n            hasChanged: () => boolean;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    variant: 'primary' | 'secondary' | 'ghost' | 'danger';\n    disabled: boolean;\n    loading: boolean;\n    iconOnly: boolean;\n    constructor();\n    focus(options?: FocusOptions): void;\n    protected get buttonPressed(): string | null;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n    protected updated(): void;\n}",
+        "declaration": "export declare class EnButton<Events extends {\n    [K in keyof Events]: Event;\n} = {}> extends EnElement<Events> {\n    static properties: {\n        variant: {\n            reflect: boolean;\n        };\n        disabled: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        loading: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        iconOnly: {\n            type: BooleanConstructor;\n            attribute: string;\n            reflect: boolean;\n        };\n        popupRole: {\n            attribute: string;\n        };\n        pressedSemantics: {\n            attribute: string;\n        };\n        popupExpanded: {\n            attribute: string;\n        };\n        disabledSemantics: {\n            attribute: string;\n        };\n        invalidSemantics: {\n            attribute: string;\n        };\n        labelSemantics: {\n            attribute: string;\n        };\n        descriptionIds: {\n            attribute: string;\n            hasChanged: () => boolean;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    variant: 'primary' | 'secondary' | 'ghost' | 'danger';\n    disabled: boolean;\n    loading: boolean;\n    iconOnly: boolean;\n    constructor();\n    focus(options?: FocusOptions): void;\n    protected get buttonPressed(): string | null;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n    protected updated(): void;\n}",
         "references": [
           "external:@lit/reactive-element/development/css-tag.d.ts#CSSResult",
           "external:@typescript/old/lib/lib.dom.d.ts#Event",
@@ -66090,7 +66146,7 @@
         "name": "ButtonView",
         "source": "src/button/template.ts",
         "kind": "InterfaceDeclaration",
-        "declaration": "export interface ButtonView {\n    variant: string;\n    size: string;\n    disabled: boolean;\n    loading: boolean;\n    iconOnly: boolean;\n    popupRole: string | null;\n    popupExpanded: string | null;\n    ariaInvalid?: string | null;\n    ariaDisabled?: string | null;\n    tabIndex?: number;\n    pressed?: string | null;\n}",
+        "declaration": "export interface ButtonView {\n    variant: string;\n    size: string;\n    disabled: boolean;\n    loading: boolean;\n    iconOnly: boolean;\n    popupRole: string | null;\n    popupExpanded: string | null;\n    ariaInvalid?: string | null;\n    ariaDisabled?: string | null;\n    ariaLabel?: string | null;\n    tabIndex?: number;\n    pressed?: string | null;\n}",
         "references": []
       },
       "src/calendar/element.ts#EnCalendar": {
@@ -71991,7 +72047,7 @@
         "name": "EnToggleButton",
         "source": "src/toggle-button.ts",
         "kind": "ClassDeclaration",
-        "declaration": "export declare class EnToggleButton extends EnButton<{\n    'en-change': import('@en-reve/primitives/interactions/events.js').ChangeEvent<boolean | 'mixed'>;\n}> {\n    static properties: {\n        pressed: {\n            noAccessor: boolean;\n            reflect: boolean;\n            converter: {\n                fromAttribute: (value: string | null) => boolean | \"mixed\";\n                toAttribute: (value: boolean | \"mixed\") => string;\n            };\n        };\n        variant: {\n            reflect: boolean;\n        };\n        disabled: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        loading: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        iconOnly: {\n            type: BooleanConstructor;\n            attribute: string;\n            reflect: boolean;\n        };\n        popupRole: {\n            attribute: string;\n        };\n        pressedSemantics: {\n            attribute: string;\n        };\n        popupExpanded: {\n            attribute: string;\n        };\n        disabledSemantics: {\n            attribute: string;\n        };\n        invalidSemantics: {\n            attribute: string;\n        };\n        descriptionIds: {\n            attribute: string;\n            hasChanged: () => boolean;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    get pressed(): boolean | 'mixed';\n    set pressed(value: boolean | 'mixed');\n    constructor();\n    protected get buttonPressed(): string;\n}",
+        "declaration": "export declare class EnToggleButton extends EnButton<{\n    'en-change': import('@en-reve/primitives/interactions/events.js').ChangeEvent<boolean | 'mixed'>;\n}> {\n    static properties: {\n        pressed: {\n            noAccessor: boolean;\n            reflect: boolean;\n            converter: {\n                fromAttribute: (value: string | null) => boolean | \"mixed\";\n                toAttribute: (value: boolean | \"mixed\") => string;\n            };\n        };\n        variant: {\n            reflect: boolean;\n        };\n        disabled: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        loading: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        iconOnly: {\n            type: BooleanConstructor;\n            attribute: string;\n            reflect: boolean;\n        };\n        popupRole: {\n            attribute: string;\n        };\n        pressedSemantics: {\n            attribute: string;\n        };\n        popupExpanded: {\n            attribute: string;\n        };\n        disabledSemantics: {\n            attribute: string;\n        };\n        invalidSemantics: {\n            attribute: string;\n        };\n        labelSemantics: {\n            attribute: string;\n        };\n        descriptionIds: {\n            attribute: string;\n            hasChanged: () => boolean;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    get pressed(): boolean | 'mixed';\n    set pressed(value: boolean | 'mixed');\n    constructor();\n    protected get buttonPressed(): string;\n}",
         "references": [
           "external:../primitives/dist/interactions/events.d.ts#ChangeEvent",
           "external:@lit/reactive-element/development/css-tag.d.ts#CSSResult",

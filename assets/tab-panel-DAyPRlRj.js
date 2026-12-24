@@ -1,0 +1,1 @@
+import{t as e}from"./tab-panel-D0E4cJWI.js";e();

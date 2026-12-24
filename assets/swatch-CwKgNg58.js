@@ -1,1 +1,0 @@
-import{t as e}from"./swatch-CgMP_D36.js";e();
