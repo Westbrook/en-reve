@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "source-backed-customization-coverage",
-  "registryDigest": "5577e432b35e6920b3a0fdba946fa7e3066005e11b7c3f400967aeb0ef0268d2",
+  "registryDigest": "7329ffad9e495de4b494ba30a7771fb7ed79ecc3902ca251e937c4944ebe8384",
   "sourceDigests": {
     "packages/elements/src/accordion-item.ts": "1cd0f3f1e14dfafd1419a9c163d4b76b47673efb5d59df331f3a6ece78c7e5e7",
     "packages/elements/src/accordion-item/accordion-item.ts": "1425d5f53382705a3e9899fb6f5b5e2c25a4ebea46f6f52e50ca2802c1b667b1",
@@ -31,7 +31,7 @@
     "packages/elements/src/breadcrumbs/element.ts": "ab55eaa3d9ef161113f765ac9d06a2b6488657eda55cc150e5525d5d35b5ff4a",
     "packages/elements/src/breadcrumbs/index.ts": "6b7158fd411b1f069b46bcb24f11aee0475a1c210cabad916e9d7eb072be8260",
     "packages/elements/src/button-group.ts": "cbb926864615124c56b551ae63b08133a642d39f071be350fb6e56bc835c322b",
-    "packages/elements/src/button-group/element.ts": "26daddd45906ed3dc9a998633d56bca8cd0b9a6b38e7578728fe901cf55ff9b9",
+    "packages/elements/src/button-group/element.ts": "c4b6c0d58cd6f99fa7c5f525717dac999e5d2dd81d83f6b1112f2bfa96e1b021",
     "packages/elements/src/button-group/index.ts": "42de21e8a0eec0f6c194b4f47171e3c51f7ce6eced2dc9abb1edec20d67bf936",
     "packages/elements/src/button-group/template.ts": "70284a397ef289d8bda2c9ae62a8f3d842a1e152fece2def056dd629576c1878",
     "packages/elements/src/button.ts": "f9f2a5a0501b223785884a219f34e29e470b709abf1137c35cbbd076af16c690",
@@ -403,7 +403,7 @@
     "packages/elements/src/pagination/state.ts": "59246ba960ee9f30ccec8bd01d7280500e504e6c9ee01c358de55d755560040b",
     "packages/elements/src/pagination/template.ts": "bcb04390cc55e9cb5a9b5f815b5bc7dde9bad1ab4fdd398fb48567cba05c198b",
     "packages/elements/src/popover.ts": "2f95109a6cab285937323fea736d51ba5aae3a15db728c53bd262e75a015c081",
-    "packages/elements/src/popover/floating-surface.ts": "73dbead8b3d8b23c09a81e41d8b104b561065d1158102bbb35c9060565a61a80",
+    "packages/elements/src/popover/floating-surface.ts": "7eb67cd77f8322ebb729b98cfbd99cc7cd2b12f270483078f302a336b28b5e63",
     "packages/elements/src/popover/index.ts": "ad552954d7bfecb4ccfb4af85a532a094fe57e4dd0d83170db3e86159c0e979d",
     "packages/elements/src/popover/popover.ts": "8e4b96c14816310f55f34792ab38faee53ca021ff166fbe739879488fa1add2f",
     "packages/elements/src/popover/template.ts": "b9c888b5aa8c00a315fa897f7072fd5280d26073ef05132189fe454701a046fa",
@@ -575,16 +575,16 @@
     "packages/styles/src/foundations.ts": "45bb6892af4c252b55b9bb0634bc6d8d91c0d6977330ae377e1ac371e63bb7f6",
     "packages/styles/src/index.ts": "a02223724b10ea589cbdf0c9a046d87530fcdc2a362dce8870d09fa5ced7c9c7",
     "packages/styles/src/internal/breadcrumbs.ts": "00ce62ea0e2abfdfd452ab18ce341c7596a8b4aabc4f2c295a7c29039e1e73bc",
-    "packages/styles/src/internal/button-rules.ts": "2512b3c52e1190f8b10407f855513ed4b03d2fa48f7e07916898875daf93464d",
+    "packages/styles/src/internal/button-rules.ts": "3276932eb58dd8546aa1981c81785b287b7f79a525437afe576a991b54cdc98b",
     "packages/styles/src/internal/choice-label.ts": "822c19fe1fd88ad8629679bd91f4ee924857f513df33434ca2650175942cee1a",
     "packages/styles/src/internal/control-shared.ts": "1f546e56ef7ff6f109b1cf3590bd98adf14480fae7d1c11ba8e5c6ca3fffd4d2",
     "packages/styles/src/internal/control-size.ts": "b2665b36eaa31afe98fc8870e0ed49c079189272f57f11660697fd4c3bec59f2",
     "packages/styles/src/internal/description.ts": "bd4248646d3ae16ab485fd9fc535ecc03f6fdf40a58cae6c5f2d58e4a8cc526c",
     "packages/styles/src/internal/field-presentation.ts": "994bffe5500a95778cfb1a33b9902388034a82a73cd6e1a6eab2d037d63b616d",
-    "packages/styles/src/internal/focus-core.ts": "be76c8a9ff72ff86d45cb4adb9beb213b1a3e617df0e256837018c00094103b8",
+    "packages/styles/src/internal/focus-core.ts": "e3c6973f0a0549ff3fe4c7e6fc0b7d8bbc237582cad0f1799f42d07db61bbef1",
     "packages/styles/src/internal/focus.ts": "2661ea2e19b05b3ff67f2a46faf7790dc52c1e5a9572a5b04abefd43e714713d",
     "packages/styles/src/internal/inset-action.ts": "bd7c0ddd98b7b744b5e967b30a4ab9b26485a28a19ec72d086757390a7023776",
-    "packages/styles/src/internal/joined-buttons.ts": "8d958ae08b58c473607a1234f7d6827ac8f68bf884f2e4d09bff6697ce7d9970",
+    "packages/styles/src/internal/joined-buttons.ts": "87a4736c0cb167489c79afed363bf2828f1a92b1c071ac00cd67b73812e0c2c3",
     "packages/styles/src/internal/link-rules.ts": "2c5fb4eab47894ac186eda66b34e44246f3bb9a66548a531a81704285ea53c83",
     "packages/styles/src/internal/option-paint.ts": "7cea57f0c68c5d4f9d7d0f33d121b6839f4a76c3691c105898db31b497b7506f",
     "packages/styles/src/internal/press-recipes.ts": "e8d2a100ebac9e5522dc7da2460e3c8361a499f1d337ffcba1047978ee9366e0",
@@ -593,7 +593,7 @@
     "packages/styles/src/internal/range.ts": "8a7cea195ac36a71eef0fb6ac074b7e45df8b041195bfd03715bc6231e90cf37",
     "packages/styles/src/internal/select-chevron.ts": "4f0cef26a4f3e631936e9a1d579b7c3e0beac78577628471cf6f0747ff58a4db",
     "packages/styles/src/internal/sizing.ts": "366fdd2da75ad19df7baf992a6f61e575c74b2209a1fe93026d31639fca9ce9b",
-    "packages/styles/src/internal/surface-motion.ts": "2e9b9132ab4faf51d671b3a958e47ec0d3a0b75ce076834d2596d9c114b47853",
+    "packages/styles/src/internal/surface-motion.ts": "afba5c98aa34fb5791a2970302cec7f320ba430b1e3a034ed7ffb70a41ea2d63",
     "packages/styles/src/internal/target-size.ts": "5c2767e6511385f9fa4a466e435601a336b67d5b2d026221bbd6c2927611f8f0",
     "packages/styles/src/internal/token-values.ts": "633914eb97f7c12b7ad14eeaf284fb1edfeda24f88e5503d20f2f0d4b490d160",
     "packages/styles/src/internal/values.ts": "d60928b51764665a4ca78d95cf36ec751440ae7f29d10bc85b45720792811ff8",
@@ -602,7 +602,7 @@
     "packages/styles/src/navigation.ts": "e9a3a491d75a3aadd6a76407a998855e763859a8325ac71ec0078e854215bb5e",
     "packages/styles/src/overlays.ts": "5a314849ec0a8b8fd40ddfc3f31d7644bea8cee3778c1295f081ce940f3e0c04",
     "packages/styles/src/pagination.ts": "becd01190a4f95878fa7a28526a994276cf3528465bb9f3dc29913154dfa8d01",
-    "packages/styles/src/patterns.ts": "411b822b4218ff856df93ccdebbd814f032cd875c72ab0931b89edb75241135c",
+    "packages/styles/src/patterns.ts": "fcda5ddfc16368da5c1fa847524791e3325ac7a9526ced61ddcdcbcbe499e172",
     "packages/styles/src/radio.ts": "95d073cca188f45cbc5e163527b4efaac19fc5fb26d23b1ceba7d9fad46dbd57",
     "packages/styles/src/recipes.ts": "012c4dc23dcdc8824b90648c68438d1173fa57511ccbb4a95fbcb7cbd3c51e84",
     "packages/styles/src/rich-text-editor.ts": "e5694bb11b7fa4392a71e7d9cf54ab2cc9a96730c64b7bc6d0638ecca07afd3c",
@@ -622,33 +622,15 @@
   ],
   "summary": {
     "productionFiles": 610,
-    "registryContracts": 764,
-    "discoveredNames": 719,
-    "sourceReferences": 2624,
+    "registryContracts": 793,
+    "discoveredNames": 722,
+    "sourceReferences": 2645,
     "authoredAnnotations": 1015,
     "cemAssociations": 1257,
     "reviewedFindings": 16,
-    "failures": 2
+    "failures": 0
   },
   "findings": [
-    {
-      "code": "unclassified-reference",
-      "cssName": "--en-button-inline-size",
-      "sources": [
-        "packages/styles/src/internal/button-rules.ts"
-      ],
-      "detail": "",
-      "reviewed": false
-    },
-    {
-      "code": "unclassified-annotation",
-      "cssName": "--en-button-inline-size",
-      "sources": [
-        "packages/elements/src/button/element.ts"
-      ],
-      "detail": "",
-      "reviewed": false
-    },
     {
       "code": "missing-element-annotation",
       "cssName": "--en-cluster-gap",
@@ -5867,7 +5849,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/elements/src/button-group/element.ts",
-          "line": 147,
+          "line": 151,
           "form": "var",
           "expression": "var(--en-border-width)",
           "fallback": null
@@ -5875,7 +5857,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/elements/src/button-group/element.ts",
-          "line": 157,
+          "line": 161,
           "form": "var",
           "expression": "var(--en-border-width)",
           "fallback": null
@@ -6251,7 +6233,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 115,
+          "line": 119,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6291,7 +6273,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/internal/joined-buttons.ts",
-          "line": 17,
+          "line": 18,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6299,15 +6281,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/internal/joined-buttons.ts",
-          "line": 21,
-          "form": "token",
-          "expression": "t('--en-border-width')",
-          "fallback": "defaultCSSValue(\"--en-border-width\")"
-        },
-        {
-          "cssName": "--en-border-width",
-          "file": "packages/styles/src/internal/joined-buttons.ts",
-          "line": 26,
+          "line": 22,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6323,7 +6297,15 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/internal/joined-buttons.ts",
-          "line": 32,
+          "line": 28,
+          "form": "token",
+          "expression": "t('--en-border-width')",
+          "fallback": "defaultCSSValue(\"--en-border-width\")"
+        },
+        {
+          "cssName": "--en-border-width",
+          "file": "packages/styles/src/internal/joined-buttons.ts",
+          "line": 33,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6507,15 +6489,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/patterns.ts",
-          "line": 49,
-          "form": "token",
-          "expression": "t('--en-border-width')",
-          "fallback": "defaultCSSValue(\"--en-border-width\")"
-        },
-        {
-          "cssName": "--en-border-width",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 54,
+          "line": 51,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6531,7 +6505,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/patterns.ts",
-          "line": 66,
+          "line": 58,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6539,7 +6513,15 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/patterns.ts",
-          "line": 71,
+          "line": 68,
+          "form": "token",
+          "expression": "t('--en-border-width')",
+          "fallback": "defaultCSSValue(\"--en-border-width\")"
+        },
+        {
+          "cssName": "--en-border-width",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 73,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6814,7 +6796,7 @@
         {
           "cssName": "--en-button-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 79,
+          "line": 80,
           "form": "var",
           "expression": "var(--en-button-background, color-mix(in srgb, ${t('--en-color-surface')} 82%, currentColor))",
           "fallback": "color-mix(in srgb, ${t('--en-color-surface')} 82%, currentColor)"
@@ -6822,7 +6804,7 @@
         {
           "cssName": "--en-button-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 82,
+          "line": 83,
           "form": "var",
           "expression": "var(--en-button-background, ${t('--en-color-danger-text')})",
           "fallback": "${t('--en-color-danger-text')}"
@@ -6830,7 +6812,7 @@
         {
           "cssName": "--en-button-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 29,
+          "line": 30,
           "form": "override",
           "expression": "o('--en-button-background', t('--en-color-action'))",
           "fallback": "t('--en-color-action')"
@@ -6838,7 +6820,7 @@
         {
           "cssName": "--en-button-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 42,
+          "line": 43,
           "form": "override",
           "expression": "o('--en-button-background', t('--en-color-action-hover'))",
           "fallback": "t('--en-color-action-hover')"
@@ -6846,7 +6828,7 @@
         {
           "cssName": "--en-button-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 43,
+          "line": 44,
           "form": "override",
           "expression": "o('--en-button-background', t('--en-color-action-pressed'))",
           "fallback": "t('--en-color-action-pressed')"
@@ -6854,7 +6836,7 @@
         {
           "cssName": "--en-button-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 45,
+          "line": 46,
           "form": "override",
           "expression": "o('--en-button-background', t('--en-color-surface-subtle'))",
           "fallback": "t('--en-color-surface-subtle')"
@@ -6862,7 +6844,7 @@
         {
           "cssName": "--en-button-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 55,
+          "line": 56,
           "form": "override",
           "expression": "o('--en-button-background', t('--en-color-selected'))",
           "fallback": "t('--en-color-selected')"
@@ -6870,7 +6852,7 @@
         {
           "cssName": "--en-button-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 58,
+          "line": 59,
           "form": "override",
           "expression": "o('--en-button-background', t('--en-color-surface'))",
           "fallback": "t('--en-color-surface')"
@@ -6878,10 +6860,26 @@
         {
           "cssName": "--en-button-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 63,
+          "line": 64,
           "form": "override",
           "expression": "o('--en-button-background', t('--en-color-surface-subtle'))",
           "fallback": "t('--en-color-surface-subtle')"
+        },
+        {
+          "cssName": "--en-button-background",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 42,
+          "form": "override",
+          "expression": "o('--en-button-background', t('--en-color-selected'))",
+          "fallback": "t('--en-color-selected')"
+        },
+        {
+          "cssName": "--en-button-background",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 46,
+          "form": "override",
+          "expression": "o('--en-button-background', t('--en-color-selected'))",
+          "fallback": "t('--en-color-selected')"
         }
       ],
       "declarations": [
@@ -7052,7 +7050,7 @@
         {
           "cssName": "--en-button-border-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 23,
+          "line": 24,
           "form": "override",
           "expression": "o('--en-button-border-color', t('--en-color-action'))",
           "fallback": "t('--en-color-action')"
@@ -7060,7 +7058,7 @@
         {
           "cssName": "--en-button-border-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 47,
+          "line": 48,
           "form": "override",
           "expression": "o('--en-button-border-color', t('--en-color-boundary'))",
           "fallback": "t('--en-color-boundary')"
@@ -7068,7 +7066,7 @@
         {
           "cssName": "--en-button-border-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 52,
+          "line": 53,
           "form": "override",
           "expression": "o('--en-button-border-color', t('--en-color-line'))",
           "fallback": "t('--en-color-line')"
@@ -7076,10 +7074,26 @@
         {
           "cssName": "--en-button-border-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 60,
+          "line": 61,
           "form": "override",
           "expression": "o('--en-button-border-color', t('--en-color-danger-text'))",
           "fallback": "t('--en-color-danger-text')"
+        },
+        {
+          "cssName": "--en-button-border-color",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 42,
+          "form": "override",
+          "expression": "o('--en-button-border-color', t('--en-color-action'))",
+          "fallback": "t('--en-color-action')"
+        },
+        {
+          "cssName": "--en-button-border-color",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 46,
+          "form": "override",
+          "expression": "o('--en-button-border-color', t('--en-color-action'))",
+          "fallback": "t('--en-color-action')"
         }
       ],
       "declarations": [
@@ -7225,7 +7239,7 @@
         {
           "cssName": "--en-button-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 83,
+          "line": 84,
           "form": "var",
           "expression": "var(--en-button-color, ${t('--en-color-surface')})",
           "fallback": "${t('--en-color-surface')}"
@@ -7233,7 +7247,7 @@
         {
           "cssName": "--en-button-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 30,
+          "line": 31,
           "form": "override",
           "expression": "o('--en-button-color', t('--en-color-on-action'))",
           "fallback": "t('--en-color-on-action')"
@@ -7241,7 +7255,7 @@
         {
           "cssName": "--en-button-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 46,
+          "line": 47,
           "form": "override",
           "expression": "o('--en-button-color', t('--en-color-text'))",
           "fallback": "t('--en-color-text')"
@@ -7249,7 +7263,7 @@
         {
           "cssName": "--en-button-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 51,
+          "line": 52,
           "form": "override",
           "expression": "o('--en-button-color', t('--en-color-action-text'))",
           "fallback": "t('--en-color-action-text')"
@@ -7257,10 +7271,26 @@
         {
           "cssName": "--en-button-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 59,
+          "line": 60,
           "form": "override",
           "expression": "o('--en-button-color', t('--en-color-danger-text'))",
           "fallback": "t('--en-color-danger-text')"
+        },
+        {
+          "cssName": "--en-button-color",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 42,
+          "form": "override",
+          "expression": "o('--en-button-color', t('--en-color-action-text'))",
+          "fallback": "t('--en-color-action-text')"
+        },
+        {
+          "cssName": "--en-button-color",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 46,
+          "form": "override",
+          "expression": "o('--en-button-color', t('--en-color-action-text'))",
+          "fallback": "t('--en-color-action-text')"
         }
       ],
       "declarations": [
@@ -8133,7 +8163,7 @@
         {
           "cssName": "--en-button-hover-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 69,
+          "line": 70,
           "form": "var",
           "expression": "var(--en-button-hover-background)",
           "fallback": null
@@ -8254,7 +8284,7 @@
         {
           "cssName": "--en-button-hover-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 70,
+          "line": 71,
           "form": "var",
           "expression": "var(--en-button-hover-color)",
           "fallback": null
@@ -8429,7 +8459,43 @@
     },
     {
       "cssName": "--en-button-inline-size",
-      "contract": null,
+      "contract": {
+        "cssName": "--en-button-inline-size",
+        "kind": "override",
+        "family": "buttons",
+        "concepts": [
+          "geometry"
+        ],
+        "syntax": "<length-percentage>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "Inline size of a standalone button outside an en-button-group (defaults to auto)."
+        },
+        "reset": "theme",
+        "states": [],
+        "size": {
+          "behavior": "fixed",
+          "description": "An explicit hook value bypasses contextual selected-size fallbacks; it does not scale automatically."
+        },
+        "managed": {
+          "supported": false,
+          "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": false,
+            "reason": "Optional hook: typed registration requires an initial value that would suppress contextual var() fallbacks and selected-size behavior."
+          }
+        },
+        "consumers": [
+          "packages/styles/src/internal/button-rules.ts"
+        ],
+        "consumerStatus": "connected"
+      },
       "references": [
         {
           "cssName": "--en-button-inline-size",
@@ -8455,7 +8521,17 @@
           "tagName": "en-button",
           "source": "packages/elements/src/button/element.ts",
           "description": "Inline size of the button outside an en-button-group (defaults to auto).",
-          "contract": null,
+          "contract": {
+            "kind": "override",
+            "family": "buttons",
+            "reset": "theme",
+            "tokenId": null,
+            "managed": {
+              "supported": false,
+              "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
+            },
+            "consumerStatus": "connected"
+          },
           "partRelationship": "co-declared-only; no hook-to-Part mapping inferred"
         },
         {
@@ -8463,30 +8539,21 @@
           "tagName": "en-toggle-button",
           "source": "packages/elements/src/toggle-button.ts",
           "description": "Inline size of the button outside an en-button-group (defaults to auto).",
-          "contract": null,
+          "contract": {
+            "kind": "override",
+            "family": "buttons",
+            "reset": "theme",
+            "tokenId": null,
+            "managed": {
+              "supported": false,
+              "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
+            },
+            "consumerStatus": "connected"
+          },
           "partRelationship": "co-declared-only; no hook-to-Part mapping inferred"
         }
       ],
-      "findings": [
-        {
-          "code": "unclassified-reference",
-          "cssName": "--en-button-inline-size",
-          "sources": [
-            "packages/styles/src/internal/button-rules.ts"
-          ],
-          "detail": "",
-          "reviewed": false
-        },
-        {
-          "code": "unclassified-annotation",
-          "cssName": "--en-button-inline-size",
-          "sources": [
-            "packages/elements/src/button/element.ts"
-          ],
-          "detail": "",
-          "reviewed": false
-        }
-      ]
+      "findings": []
     },
     {
       "cssName": "--en-button-popup-pressed-offset",
@@ -8545,7 +8612,7 @@
         {
           "cssName": "--en-button-popup-pressed-offset",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 99,
+          "line": 103,
           "form": "var",
           "expression": "var(--en-button-popup-pressed-offset, var(--en-button-pressed-offset, ${t('--en-motion-press-offset')}))",
           "fallback": "var(--en-button-pressed-offset, ${t('--en-motion-press-offset')})"
@@ -8659,7 +8726,7 @@
         {
           "cssName": "--en-button-popup-pressed-scale",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 98,
+          "line": 102,
           "form": "var",
           "expression": "var(--en-button-popup-pressed-scale, var(--en-button-pressed-scale, var(--_en-group-pressed-scale, ${t('--en-motion-press-scale')})))",
           "fallback": "var(--en-button-pressed-scale, var(--_en-group-pressed-scale, ${t('--en-motion-press-scale')}))"
@@ -8773,7 +8840,7 @@
         {
           "cssName": "--en-button-press-duration",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 94,
+          "line": 95,
           "form": "var",
           "expression": "var(--en-button-press-duration, ${t('--en-duration-press')})",
           "fallback": "${t('--en-duration-press')}"
@@ -8902,7 +8969,7 @@
         {
           "cssName": "--en-button-pressed-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 74,
+          "line": 75,
           "form": "var",
           "expression": "var(--en-button-pressed-background)",
           "fallback": null
@@ -8910,7 +8977,7 @@
         {
           "cssName": "--en-button-pressed-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 79,
+          "line": 80,
           "form": "var",
           "expression": "var(--en-button-pressed-background, var(--en-button-background, color-mix(in srgb, ${t('--en-color-surface')} 82%, currentColor)))",
           "fallback": "var(--en-button-background, color-mix(in srgb, ${t('--en-color-surface')} 82%, currentColor))"
@@ -8918,7 +8985,7 @@
         {
           "cssName": "--en-button-pressed-background",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 82,
+          "line": 83,
           "form": "var",
           "expression": "var(--en-button-pressed-background, var(--en-button-background, ${t('--en-color-danger-text')}))",
           "fallback": "var(--en-button-background, ${t('--en-color-danger-text')})"
@@ -9047,7 +9114,7 @@
         {
           "cssName": "--en-button-pressed-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 75,
+          "line": 76,
           "form": "var",
           "expression": "var(--en-button-pressed-color)",
           "fallback": null
@@ -9055,7 +9122,7 @@
         {
           "cssName": "--en-button-pressed-color",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 83,
+          "line": 84,
           "form": "var",
           "expression": "var(--en-button-pressed-color, var(--en-button-color, ${t('--en-color-surface')}))",
           "fallback": "var(--en-button-color, ${t('--en-color-surface')})"
@@ -9170,7 +9237,7 @@
         {
           "cssName": "--en-button-pressed-offset",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 93,
+          "line": 94,
           "form": "var",
           "expression": "var(--en-button-pressed-offset, ${t('--en-motion-press-offset')})",
           "fallback": "${t('--en-motion-press-offset')}"
@@ -9178,7 +9245,7 @@
         {
           "cssName": "--en-button-pressed-offset",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 99,
+          "line": 103,
           "form": "var",
           "expression": "var(--en-button-pressed-offset, ${t('--en-motion-press-offset')})",
           "fallback": "${t('--en-motion-press-offset')}"
@@ -9301,7 +9368,7 @@
         {
           "cssName": "--en-button-pressed-scale",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 92,
+          "line": 93,
           "form": "var",
           "expression": "var(--en-button-pressed-scale, var(--_en-group-pressed-scale, ${t('--en-motion-press-scale')}))",
           "fallback": "var(--_en-group-pressed-scale, ${t('--en-motion-press-scale')})"
@@ -9309,7 +9376,15 @@
         {
           "cssName": "--en-button-pressed-scale",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 98,
+          "line": 99,
+          "form": "var",
+          "expression": "var(--en-button-pressed-scale, var(--_en-group-pressed-scale, ${t('--en-motion-press-scale-icon')}))",
+          "fallback": "var(--_en-group-pressed-scale, ${t('--en-motion-press-scale-icon')})"
+        },
+        {
+          "cssName": "--en-button-pressed-scale",
+          "file": "packages/styles/src/internal/button-rules.ts",
+          "line": 102,
           "form": "var",
           "expression": "var(--en-button-pressed-scale, var(--_en-group-pressed-scale, ${t('--en-motion-press-scale')}))",
           "fallback": "var(--_en-group-pressed-scale, ${t('--en-motion-press-scale')})"
@@ -9431,7 +9506,7 @@
         {
           "cssName": "--en-button-pressed-shadow",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 86,
+          "line": 87,
           "form": "var",
           "expression": "var(--en-button-pressed-shadow, var(--en-button-shadow, 0 0 0 0 transparent))",
           "fallback": "var(--en-button-shadow, 0 0 0 0 transparent)"
@@ -9548,7 +9623,7 @@
         {
           "cssName": "--en-button-radius",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 24,
+          "line": 25,
           "form": "override",
           "expression": "o('--en-button-radius', o('--en-control-radius', t('--en-radius-control')))",
           "fallback": "o('--en-control-radius', t('--en-radius-control'))"
@@ -9720,7 +9795,7 @@
         {
           "cssName": "--en-button-release-duration",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 95,
+          "line": 96,
           "form": "var",
           "expression": "var(--en-button-release-duration, ${t('--en-duration-release')})",
           "fallback": "${t('--en-duration-release')}"
@@ -9844,6 +9919,22 @@
           "form": "var",
           "expression": "var(--en-button-rest-background)",
           "fallback": null
+        },
+        {
+          "cssName": "--en-button-rest-background",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 42,
+          "form": "override",
+          "expression": "o('--en-button-rest-background', o('--en-button-background', t('--en-color-selected')))",
+          "fallback": "o('--en-button-background', t('--en-color-selected'))"
+        },
+        {
+          "cssName": "--en-button-rest-background",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 46,
+          "form": "override",
+          "expression": "o('--en-button-rest-background', o('--en-button-background', t('--en-color-selected')))",
+          "fallback": "o('--en-button-background', t('--en-color-selected'))"
         }
       ],
       "declarations": [],
@@ -9965,6 +10056,22 @@
           "form": "var",
           "expression": "var(--en-button-rest-color)",
           "fallback": null
+        },
+        {
+          "cssName": "--en-button-rest-color",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 42,
+          "form": "override",
+          "expression": "o('--en-button-rest-color', o('--en-button-color', t('--en-color-action-text')))",
+          "fallback": "o('--en-button-color', t('--en-color-action-text'))"
+        },
+        {
+          "cssName": "--en-button-rest-color",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 46,
+          "form": "override",
+          "expression": "o('--en-button-rest-color', o('--en-button-color', t('--en-color-action-text')))",
+          "fallback": "o('--en-button-color', t('--en-color-action-text'))"
         }
       ],
       "declarations": [],
@@ -10083,7 +10190,7 @@
         {
           "cssName": "--en-button-shadow",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 86,
+          "line": 87,
           "form": "var",
           "expression": "var(--en-button-shadow, 0 0 0 0 transparent)",
           "fallback": "0 0 0 0 transparent"
@@ -15017,7 +15124,7 @@
         {
           "cssName": "--en-color-action",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 23,
+          "line": 24,
           "form": "token",
           "expression": "t('--en-color-action')",
           "fallback": "defaultCSSValue(\"--en-color-action\")"
@@ -15025,7 +15132,7 @@
         {
           "cssName": "--en-color-action",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 29,
+          "line": 30,
           "form": "token",
           "expression": "t('--en-color-action')",
           "fallback": "defaultCSSValue(\"--en-color-action\")"
@@ -15145,7 +15252,7 @@
         {
           "cssName": "--en-color-action",
           "file": "packages/styles/src/patterns.ts",
-          "line": 44,
+          "line": 42,
           "form": "token",
           "expression": "t('--en-color-action')",
           "fallback": "defaultCSSValue(\"--en-color-action\")"
@@ -15153,7 +15260,23 @@
         {
           "cssName": "--en-color-action",
           "file": "packages/styles/src/patterns.ts",
-          "line": 48,
+          "line": 45,
+          "form": "token",
+          "expression": "t('--en-color-action')",
+          "fallback": "defaultCSSValue(\"--en-color-action\")"
+        },
+        {
+          "cssName": "--en-color-action",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 46,
+          "form": "token",
+          "expression": "t('--en-color-action')",
+          "fallback": "defaultCSSValue(\"--en-color-action\")"
+        },
+        {
+          "cssName": "--en-color-action",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 50,
           "form": "token",
           "expression": "t('--en-color-action')",
           "fallback": "defaultCSSValue(\"--en-color-action\")"
@@ -15387,7 +15510,7 @@
         {
           "cssName": "--en-color-action-hover",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 42,
+          "line": 43,
           "form": "token",
           "expression": "t('--en-color-action-hover')",
           "fallback": "defaultCSSValue(\"--en-color-action-hover\")"
@@ -15492,7 +15615,7 @@
         {
           "cssName": "--en-color-action-pressed",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 43,
+          "line": 44,
           "form": "token",
           "expression": "t('--en-color-action-pressed')",
           "fallback": "defaultCSSValue(\"--en-color-action-pressed\")"
@@ -15649,7 +15772,7 @@
         {
           "cssName": "--en-color-action-text",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 51,
+          "line": 52,
           "form": "token",
           "expression": "t('--en-color-action-text')",
           "fallback": "defaultCSSValue(\"--en-color-action-text\")"
@@ -15681,7 +15804,23 @@
         {
           "cssName": "--en-color-action-text",
           "file": "packages/styles/src/patterns.ts",
-          "line": 44,
+          "line": 42,
+          "form": "token",
+          "expression": "t('--en-color-action-text')",
+          "fallback": "defaultCSSValue(\"--en-color-action-text\")"
+        },
+        {
+          "cssName": "--en-color-action-text",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 45,
+          "form": "token",
+          "expression": "t('--en-color-action-text')",
+          "fallback": "defaultCSSValue(\"--en-color-action-text\")"
+        },
+        {
+          "cssName": "--en-color-action-text",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 46,
           "form": "token",
           "expression": "t('--en-color-action-text')",
           "fallback": "defaultCSSValue(\"--en-color-action-text\")"
@@ -16034,7 +16173,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 47,
+          "line": 48,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -16066,7 +16205,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/internal/joined-buttons.ts",
-          "line": 32,
+          "line": 33,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -16210,7 +16349,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/patterns.ts",
-          "line": 49,
+          "line": 51,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -16218,7 +16357,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/patterns.ts",
-          "line": 54,
+          "line": 56,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -16226,7 +16365,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/patterns.ts",
-          "line": 66,
+          "line": 68,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -16234,7 +16373,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/patterns.ts",
-          "line": 71,
+          "line": 73,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -16728,14 +16867,6 @@
         {
           "cssName": "--en-color-danger-text",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 59,
-          "form": "token",
-          "expression": "t('--en-color-danger-text')",
-          "fallback": "defaultCSSValue(\"--en-color-danger-text\")"
-        },
-        {
-          "cssName": "--en-color-danger-text",
-          "file": "packages/styles/src/internal/button-rules.ts",
           "line": 60,
           "form": "token",
           "expression": "t('--en-color-danger-text')",
@@ -16744,7 +16875,15 @@
         {
           "cssName": "--en-color-danger-text",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 82,
+          "line": 61,
+          "form": "token",
+          "expression": "t('--en-color-danger-text')",
+          "fallback": "defaultCSSValue(\"--en-color-danger-text\")"
+        },
+        {
+          "cssName": "--en-color-danger-text",
+          "file": "packages/styles/src/internal/button-rules.ts",
+          "line": 83,
           "form": "token",
           "expression": "t('--en-color-danger-text')",
           "fallback": "defaultCSSValue(\"--en-color-danger-text\")"
@@ -17245,7 +17384,7 @@
         {
           "cssName": "--en-color-line",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 52,
+          "line": 53,
           "form": "token",
           "expression": "t('--en-color-line')",
           "fallback": "defaultCSSValue(\"--en-color-line\")"
@@ -17253,7 +17392,7 @@
         {
           "cssName": "--en-color-line",
           "file": "packages/styles/src/internal/joined-buttons.ts",
-          "line": 26,
+          "line": 27,
           "form": "token",
           "expression": "t('--en-color-line')",
           "fallback": "defaultCSSValue(\"--en-color-line\")"
@@ -17293,7 +17432,7 @@
         {
           "cssName": "--en-color-line",
           "file": "packages/styles/src/patterns.ts",
-          "line": 56,
+          "line": 58,
           "form": "token",
           "expression": "t('--en-color-line')",
           "fallback": "defaultCSSValue(\"--en-color-line\")"
@@ -17623,7 +17762,7 @@
         {
           "cssName": "--en-color-on-action",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 30,
+          "line": 31,
           "form": "token",
           "expression": "t('--en-color-on-action')",
           "fallback": "defaultCSSValue(\"--en-color-on-action\")"
@@ -18796,7 +18935,7 @@
         {
           "cssName": "--en-color-selected",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 55,
+          "line": 56,
           "form": "token",
           "expression": "t('--en-color-selected')",
           "fallback": "defaultCSSValue(\"--en-color-selected\")"
@@ -18828,7 +18967,23 @@
         {
           "cssName": "--en-color-selected",
           "file": "packages/styles/src/patterns.ts",
-          "line": 44,
+          "line": 42,
+          "form": "token",
+          "expression": "t('--en-color-selected')",
+          "fallback": "defaultCSSValue(\"--en-color-selected\")"
+        },
+        {
+          "cssName": "--en-color-selected",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 45,
+          "form": "token",
+          "expression": "t('--en-color-selected')",
+          "fallback": "defaultCSSValue(\"--en-color-selected\")"
+        },
+        {
+          "cssName": "--en-color-selected",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 46,
           "form": "token",
           "expression": "t('--en-color-selected')",
           "fallback": "defaultCSSValue(\"--en-color-selected\")"
@@ -19851,7 +20006,7 @@
         {
           "cssName": "--en-color-surface",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 58,
+          "line": 59,
           "form": "token",
           "expression": "t('--en-color-surface')",
           "fallback": "defaultCSSValue(\"--en-color-surface\")"
@@ -19859,7 +20014,7 @@
         {
           "cssName": "--en-color-surface",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 79,
+          "line": 80,
           "form": "token",
           "expression": "t('--en-color-surface')",
           "fallback": "defaultCSSValue(\"--en-color-surface\")"
@@ -19867,7 +20022,7 @@
         {
           "cssName": "--en-color-surface",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 83,
+          "line": 84,
           "form": "token",
           "expression": "t('--en-color-surface')",
           "fallback": "defaultCSSValue(\"--en-color-surface\")"
@@ -19923,7 +20078,7 @@
         {
           "cssName": "--en-color-surface",
           "file": "packages/styles/src/patterns.ts",
-          "line": 71,
+          "line": 73,
           "form": "token",
           "expression": "t('--en-color-surface')",
           "fallback": "defaultCSSValue(\"--en-color-surface\")"
@@ -20408,7 +20563,7 @@
         {
           "cssName": "--en-color-surface-subtle",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 45,
+          "line": 46,
           "form": "token",
           "expression": "t('--en-color-surface-subtle')",
           "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
@@ -20416,7 +20571,7 @@
         {
           "cssName": "--en-color-surface-subtle",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 63,
+          "line": 64,
           "form": "token",
           "expression": "t('--en-color-surface-subtle')",
           "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
@@ -20432,7 +20587,7 @@
         {
           "cssName": "--en-color-surface-subtle",
           "file": "packages/styles/src/internal/joined-buttons.ts",
-          "line": 31,
+          "line": 32,
           "form": "token",
           "expression": "t('--en-color-surface-subtle')",
           "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
@@ -20512,7 +20667,7 @@
         {
           "cssName": "--en-color-surface-subtle",
           "file": "packages/styles/src/patterns.ts",
-          "line": 53,
+          "line": 55,
           "form": "token",
           "expression": "t('--en-color-surface-subtle')",
           "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
@@ -20520,7 +20675,7 @@
         {
           "cssName": "--en-color-surface-subtle",
           "file": "packages/styles/src/patterns.ts",
-          "line": 60,
+          "line": 62,
           "form": "token",
           "expression": "t('--en-color-surface-subtle')",
           "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
@@ -20941,7 +21096,7 @@
         {
           "cssName": "--en-color-text",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 46,
+          "line": 47,
           "form": "token",
           "expression": "t('--en-color-text')",
           "fallback": "defaultCSSValue(\"--en-color-text\")"
@@ -21680,7 +21835,7 @@
         {
           "cssName": "--en-color-text-muted",
           "file": "packages/styles/src/internal/joined-buttons.ts",
-          "line": 31,
+          "line": 32,
           "form": "token",
           "expression": "t('--en-color-text-muted')",
           "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
@@ -21832,7 +21987,7 @@
         {
           "cssName": "--en-color-text-muted",
           "file": "packages/styles/src/patterns.ts",
-          "line": 58,
+          "line": 60,
           "form": "token",
           "expression": "t('--en-color-text-muted')",
           "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
@@ -21840,7 +21995,7 @@
         {
           "cssName": "--en-color-text-muted",
           "file": "packages/styles/src/patterns.ts",
-          "line": 60,
+          "line": 62,
           "form": "token",
           "expression": "t('--en-color-text-muted')",
           "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
@@ -21958,6 +22113,286 @@
           "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
         }
       ],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-color-tint-hover",
+      "contract": {
+        "cssName": "--en-color-tint-hover",
+        "tokenId": "color.tint-hover",
+        "tokenType": "color",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "paint"
+        ],
+        "syntax": "<color>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "Theme-aware translucent neutral fill for hover states over any surface."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "color.tint-hover",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<color>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "rgb(0 0 0 / 0.08)",
+          "cssExpression": "rgb(0 0 0 / 0.08)",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-color-tint-inverse-hover",
+      "contract": {
+        "cssName": "--en-color-tint-inverse-hover",
+        "tokenId": "color.tint-inverse-hover",
+        "tokenType": "color",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "paint"
+        ],
+        "syntax": "<color>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "Inverse theme-aware translucent neutral hover fill."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "color.tint-inverse-hover",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<color>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "rgb(255 255 255 / 0.16)",
+          "cssExpression": "rgb(255 255 255 / 0.16)",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-color-tint-inverse-subtle",
+      "contract": {
+        "cssName": "--en-color-tint-inverse-subtle",
+        "tokenId": "color.tint-inverse-subtle",
+        "tokenType": "color",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "paint"
+        ],
+        "syntax": "<color>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "Inverse theme-aware translucent neutral fill for overlays on strong surfaces."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "color.tint-inverse-subtle",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<color>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "rgb(255 255 255 / 0.08)",
+          "cssExpression": "rgb(255 255 255 / 0.08)",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-color-tint-pressed",
+      "contract": {
+        "cssName": "--en-color-tint-pressed",
+        "tokenId": "color.tint-pressed",
+        "tokenType": "color",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "paint"
+        ],
+        "syntax": "<color>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "Theme-aware translucent neutral fill for pressed/active states over any surface."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "color.tint-pressed",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<color>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "rgb(0 0 0 / 0.12)",
+          "cssExpression": "rgb(0 0 0 / 0.12)",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-color-tint-subtle",
+      "contract": {
+        "cssName": "--en-color-tint-subtle",
+        "tokenId": "color.tint-subtle",
+        "tokenType": "color",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "paint"
+        ],
+        "syntax": "<color>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "Theme-aware translucent neutral fill for subtle hover/resting overlays."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "color.tint-subtle",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<color>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "rgb(0 0 0 / 0.04)",
+          "cssExpression": "rgb(0 0 0 / 0.04)",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
       "declarations": [],
       "annotations": [],
       "components": [],
@@ -23947,7 +24382,7 @@
         {
           "cssName": "--en-control-min-size",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 112,
+          "line": 116,
           "form": "override",
           "expression": "o('--en-control-min-size', t('--en-size-control-min'))",
           "fallback": "t('--en-size-control-min')"
@@ -24387,7 +24822,7 @@
         {
           "cssName": "--en-control-radius",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 24,
+          "line": 25,
           "form": "override",
           "expression": "o('--en-control-radius', t('--en-radius-control'))",
           "fallback": "t('--en-radius-control')"
@@ -24443,7 +24878,7 @@
         {
           "cssName": "--en-control-radius",
           "file": "packages/styles/src/internal/joined-buttons.ts",
-          "line": 34,
+          "line": 35,
           "form": "var",
           "expression": "var(--en-control-radius, ${t('--en-radius-control')})",
           "fallback": "${t('--en-radius-control')}"
@@ -25367,7 +25802,7 @@
         {
           "cssName": "--en-dialog-enter-ease",
           "file": "packages/styles/src/internal/surface-motion.ts",
-          "line": 93,
+          "line": 100,
           "form": "var",
           "expression": "var(--en-dialog-enter-ease, ${t('--en-ease-enter')})",
           "fallback": "${t('--en-ease-enter')}"
@@ -25741,7 +26176,7 @@
         {
           "cssName": "--en-dialog-exit-ease",
           "file": "packages/styles/src/internal/surface-motion.ts",
-          "line": 89,
+          "line": 96,
           "form": "var",
           "expression": "var(--en-dialog-exit-ease, ${t('--en-ease-exit')})",
           "fallback": "${t('--en-ease-exit')}"
@@ -25936,6 +26371,62 @@
           "reviewedSource": "packages/styles/src/css/surface.css"
         }
       ]
+    },
+    {
+      "cssName": "--en-duration-collapse",
+      "contract": {
+        "cssName": "--en-duration-collapse",
+        "tokenId": "duration.collapse",
+        "tokenType": "duration",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<time>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "collapse duration; reduced motion has a behavioral alternative."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "duration.collapse",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<time>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "250ms",
+          "cssExpression": "250ms",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
     },
     {
       "cssName": "--en-duration-enter",
@@ -26675,14 +27166,6 @@
         {
           "cssName": "--en-duration-fast",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 39,
-          "form": "token",
-          "expression": "t('--en-duration-fast')",
-          "fallback": "defaultCSSValue(\"--en-duration-fast\")"
-        },
-        {
-          "cssName": "--en-duration-fast",
-          "file": "packages/styles/src/internal/button-rules.ts",
           "line": 40,
           "form": "token",
           "expression": "t('--en-duration-fast')",
@@ -26691,12 +27174,124 @@
         {
           "cssName": "--en-duration-fast",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 139,
+          "line": 41,
           "form": "token",
           "expression": "t('--en-duration-fast')",
           "fallback": "defaultCSSValue(\"--en-duration-fast\")"
         }
       ],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-duration-feedback-delay",
+      "contract": {
+        "cssName": "--en-duration-feedback-delay",
+        "tokenId": "duration.feedback-delay",
+        "tokenType": "duration",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<time>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "feedback-delay duration; reduced motion has a behavioral alternative."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "duration.feedback-delay",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<time>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "300ms",
+          "cssExpression": "300ms",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-duration-feedback-min",
+      "contract": {
+        "cssName": "--en-duration-feedback-min",
+        "tokenId": "duration.feedback-min",
+        "tokenType": "duration",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<time>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "feedback-min duration; reduced motion has a behavioral alternative."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "duration.feedback-min",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<time>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "500ms",
+          "cssExpression": "500ms",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
       "declarations": [],
       "annotations": [],
       "components": [],
@@ -27943,6 +28538,127 @@
       "findings": []
     },
     {
+      "cssName": "--en-duration-hover-in",
+      "contract": {
+        "cssName": "--en-duration-hover-in",
+        "tokenId": "duration.hover-in",
+        "tokenType": "duration",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<time>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "hover-in duration; reduced motion has a behavioral alternative."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "duration.hover-in",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<time>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "120ms",
+          "cssExpression": "120ms",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-duration-hover-out",
+      "contract": {
+        "cssName": "--en-duration-hover-out",
+        "tokenId": "duration.hover-out",
+        "tokenType": "duration",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<time>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "hover-out duration; reduced motion has a behavioral alternative."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "duration.hover-out",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<time>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "200ms",
+          "cssExpression": "200ms",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [
+        {
+          "cssName": "--en-duration-hover-out",
+          "file": "packages/styles/src/internal/button-rules.ts",
+          "line": 143,
+          "form": "token",
+          "expression": "t('--en-duration-hover-out')",
+          "fallback": "defaultCSSValue(\"--en-duration-hover-out\")"
+        }
+      ],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
       "cssName": "--en-duration-immediate",
       "contract": {
         "cssName": "--en-duration-immediate",
@@ -27987,6 +28703,118 @@
         "tokenDefault": {
           "cssValue": "0ms",
           "cssExpression": "0ms",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-duration-overlay-enter",
+      "contract": {
+        "cssName": "--en-duration-overlay-enter",
+        "tokenId": "duration.overlay-enter",
+        "tokenType": "duration",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<time>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "overlay-enter duration; reduced motion has a behavioral alternative."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "duration.overlay-enter",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<time>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "250ms",
+          "cssExpression": "250ms",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-duration-overlay-exit",
+      "contract": {
+        "cssName": "--en-duration-overlay-exit",
+        "tokenId": "duration.overlay-exit",
+        "tokenType": "duration",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<time>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "overlay-exit duration; reduced motion has a behavioral alternative."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "duration.overlay-exit",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<time>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "150ms",
+          "cssExpression": "150ms",
           "tokenIds": [],
           "provenance": "literal",
           "fullThemeValue": "expression"
@@ -28052,7 +28880,7 @@
         {
           "cssName": "--en-duration-press",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 94,
+          "line": 95,
           "form": "token",
           "expression": "t('--en-duration-press')",
           "fallback": "defaultCSSValue(\"--en-duration-press\")"
@@ -28285,7 +29113,7 @@
         {
           "cssName": "--en-duration-release",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 95,
+          "line": 96,
           "form": "token",
           "expression": "t('--en-duration-release')",
           "fallback": "defaultCSSValue(\"--en-duration-release\")"
@@ -28403,6 +29231,174 @@
           "fallback": "defaultCSSValue(\"--en-duration-release\")"
         }
       ],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-duration-sheet-enter",
+      "contract": {
+        "cssName": "--en-duration-sheet-enter",
+        "tokenId": "duration.sheet-enter",
+        "tokenType": "duration",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<time>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "sheet-enter duration; reduced motion has a behavioral alternative."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "duration.sheet-enter",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<time>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "400ms",
+          "cssExpression": "400ms",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-duration-sheet-exit",
+      "contract": {
+        "cssName": "--en-duration-sheet-exit",
+        "tokenId": "duration.sheet-exit",
+        "tokenType": "duration",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<time>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "sheet-exit duration; reduced motion has a behavioral alternative."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "duration.sheet-exit",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<time>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "250ms",
+          "cssExpression": "250ms",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-duration-slide",
+      "contract": {
+        "cssName": "--en-duration-slide",
+        "tokenId": "duration.slide",
+        "tokenType": "duration",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<time>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "slide duration; reduced motion has a behavioral alternative."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "duration.slide",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<time>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "250ms",
+          "cssExpression": "250ms",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
       "declarations": [],
       "annotations": [],
       "components": [],
@@ -28530,6 +29526,285 @@
       "findings": []
     },
     {
+      "cssName": "--en-duration-stagger",
+      "contract": {
+        "cssName": "--en-duration-stagger",
+        "tokenId": "duration.stagger",
+        "tokenType": "duration",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<time>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "stagger duration; reduced motion has a behavioral alternative."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "duration.stagger",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<time>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "40ms",
+          "cssExpression": "40ms",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-duration-swap",
+      "contract": {
+        "cssName": "--en-duration-swap",
+        "tokenId": "duration.swap",
+        "tokenType": "duration",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<time>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "swap duration; reduced motion has a behavioral alternative."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "duration.swap",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<time>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "150ms",
+          "cssExpression": "150ms",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-duration-toast-enter",
+      "contract": {
+        "cssName": "--en-duration-toast-enter",
+        "tokenId": "duration.toast-enter",
+        "tokenType": "duration",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<time>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "toast-enter duration; reduced motion has a behavioral alternative."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "duration.toast-enter",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<time>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "350ms",
+          "cssExpression": "350ms",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-duration-toast-exit",
+      "contract": {
+        "cssName": "--en-duration-toast-exit",
+        "tokenId": "duration.toast-exit",
+        "tokenType": "duration",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<time>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "toast-exit duration; reduced motion has a behavioral alternative."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "duration.toast-exit",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<time>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "250ms",
+          "cssExpression": "250ms",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-ease-drawer",
+      "contract": {
+        "cssName": "--en-ease-drawer",
+        "tokenId": "ease.drawer",
+        "tokenType": "cubicBezier",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<easing-function>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "Drag release easing for drawers and sheets."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "ease.drawer",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": false,
+            "reason": "This compound CSS grammar has no equivalent supported typed @property syntax; keep the compatibility registration."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "cubic-bezier(0.32, 0.72, 0, 1)",
+          "cssExpression": "cubic-bezier(0.32, 0.72, 0, 1)",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
       "cssName": "--en-ease-enter",
       "contract": {
         "cssName": "--en-ease-enter",
@@ -28594,7 +29869,7 @@
         {
           "cssName": "--en-ease-enter",
           "file": "packages/styles/src/internal/surface-motion.ts",
-          "line": 93,
+          "line": 100,
           "form": "token",
           "expression": "t('--en-ease-enter')",
           "fallback": "defaultCSSValue(\"--en-ease-enter\")"
@@ -28931,7 +30206,7 @@
         {
           "cssName": "--en-ease-exit",
           "file": "packages/styles/src/internal/surface-motion.ts",
-          "line": 89,
+          "line": 96,
           "form": "token",
           "expression": "t('--en-ease-exit')",
           "fallback": "defaultCSSValue(\"--en-ease-exit\")"
@@ -30442,6 +31717,116 @@
       "findings": []
     },
     {
+      "cssName": "--en-ease-pop",
+      "contract": {
+        "cssName": "--en-ease-pop",
+        "tokenId": "ease.pop",
+        "tokenType": "cubicBezier",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<easing-function>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "Entrance-only overshoot curve; neutralized under reduced motion."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "ease.pop",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": false,
+            "reason": "This compound CSS grammar has no equivalent supported typed @property syntax; keep the compatibility registration."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "cubic-bezier(0.34, 1.36, 0.64, 1)",
+          "cssExpression": "cubic-bezier(0.34, 1.36, 0.64, 1)",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-ease-smooth-out",
+      "contract": {
+        "cssName": "--en-ease-smooth-out",
+        "tokenId": "ease.smooth-out",
+        "tokenType": "cubicBezier",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<easing-function>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "Smooth deceleration for surfaces, slides, and resizes."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "ease.smooth-out",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": false,
+            "reason": "This compound CSS grammar has no equivalent supported typed @property syntax; keep the compatibility registration."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "cssExpression": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
       "cssName": "--en-ease-standard",
       "contract": {
         "cssName": "--en-ease-standard",
@@ -30518,14 +31903,6 @@
         {
           "cssName": "--en-ease-standard",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 39,
-          "form": "token",
-          "expression": "t('--en-ease-standard')",
-          "fallback": "defaultCSSValue(\"--en-ease-standard\")"
-        },
-        {
-          "cssName": "--en-ease-standard",
-          "file": "packages/styles/src/internal/button-rules.ts",
           "line": 40,
           "form": "token",
           "expression": "t('--en-ease-standard')",
@@ -30534,7 +31911,15 @@
         {
           "cssName": "--en-ease-standard",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 139,
+          "line": 41,
+          "form": "token",
+          "expression": "t('--en-ease-standard')",
+          "fallback": "defaultCSSValue(\"--en-ease-standard\")"
+        },
+        {
+          "cssName": "--en-ease-standard",
+          "file": "packages/styles/src/internal/button-rules.ts",
+          "line": 143,
           "form": "token",
           "expression": "t('--en-ease-standard')",
           "fallback": "defaultCSSValue(\"--en-ease-standard\")"
@@ -34985,7 +36370,7 @@
         {
           "cssName": "--en-font-code-family",
           "file": "packages/styles/src/patterns.ts",
-          "line": 53,
+          "line": 55,
           "form": "token",
           "expression": "t('--en-font-code-family')",
           "fallback": "defaultCSSValue(\"--en-font-code-family\")"
@@ -38893,7 +40278,7 @@
         {
           "cssName": "--en-font-label-strong-weight",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 31,
+          "line": 32,
           "form": "token",
           "expression": "t('--en-font-label-strong-weight')",
           "fallback": "defaultCSSValue(\"--en-font-label-strong-weight\")"
@@ -40554,7 +41939,7 @@
         {
           "cssName": "--en-font-ui-weight",
           "file": "packages/styles/src/internal/joined-buttons.ts",
-          "line": 33,
+          "line": 34,
           "form": "token",
           "expression": "t('--en-font-ui-weight')",
           "fallback": "defaultCSSValue(\"--en-font-ui-weight\")"
@@ -40801,7 +42186,7 @@
         {
           "cssName": "--en-icon-size",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 115,
+          "line": 119,
           "form": "override",
           "expression": "o('--en-icon-size', t('--en-size-icon'))",
           "fallback": "t('--en-size-icon')"
@@ -48824,6 +50209,191 @@
       "findings": []
     },
     {
+      "cssName": "--en-motion-blur-swap",
+      "contract": {
+        "cssName": "--en-motion-blur-swap",
+        "tokenId": "motion.blur-swap",
+        "tokenType": "dimension",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<length>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "Optional cross-blur for swap transitions; neutralized under reduced motion."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "size-input",
+          "description": "A semantic size or scale input; resolve a full theme to recompute graph dependants."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "motion.blur-swap",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<length>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "2px",
+          "cssExpression": "2px",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-motion-dialog-scale",
+      "contract": {
+        "cssName": "--en-motion-dialog-scale",
+        "tokenId": "motion.dialog-scale",
+        "tokenType": "number",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<number>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "Centered dialog pre-scale floor; neutralized under reduced motion."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "motion.dialog-scale",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<number>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "0.96",
+          "cssExpression": "0.96",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-motion-popover-scale",
+      "contract": {
+        "cssName": "--en-motion-popover-scale",
+        "tokenId": "motion.popover-scale",
+        "tokenType": "number",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<number>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "Anchored popover/menu pre-scale; neutralized under reduced motion."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "motion.popover-scale",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<number>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "0.97",
+          "cssExpression": "0.97",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [
+        {
+          "cssName": "--en-motion-popover-scale",
+          "file": "packages/styles/src/internal/surface-motion.ts",
+          "line": 53,
+          "form": "token",
+          "expression": "t('--en-motion-popover-scale')",
+          "fallback": "defaultCSSValue(\"--en-motion-popover-scale\")"
+        },
+        {
+          "cssName": "--en-motion-popover-scale",
+          "file": "packages/styles/src/internal/surface-motion.ts",
+          "line": 57,
+          "form": "token",
+          "expression": "t('--en-motion-popover-scale')",
+          "fallback": "defaultCSSValue(\"--en-motion-popover-scale\")"
+        }
+      ],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
       "cssName": "--en-motion-press-offset",
       "contract": {
         "cssName": "--en-motion-press-offset",
@@ -48877,7 +50447,7 @@
         {
           "cssName": "--en-motion-press-offset",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 93,
+          "line": 94,
           "form": "token",
           "expression": "t('--en-motion-press-offset')",
           "fallback": "defaultCSSValue(\"--en-motion-press-offset\")"
@@ -48885,7 +50455,7 @@
         {
           "cssName": "--en-motion-press-offset",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 99,
+          "line": 103,
           "form": "token",
           "expression": "t('--en-motion-press-offset')",
           "fallback": "defaultCSSValue(\"--en-motion-press-offset\")"
@@ -48958,7 +50528,7 @@
         {
           "cssName": "--en-motion-press-scale",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 92,
+          "line": 93,
           "form": "token",
           "expression": "t('--en-motion-press-scale')",
           "fallback": "defaultCSSValue(\"--en-motion-press-scale\")"
@@ -48966,7 +50536,7 @@
         {
           "cssName": "--en-motion-press-scale",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 98,
+          "line": 102,
           "form": "token",
           "expression": "t('--en-motion-press-scale')",
           "fallback": "defaultCSSValue(\"--en-motion-press-scale\")"
@@ -49026,6 +50596,71 @@
           "form": "token",
           "expression": "t('--en-motion-press-scale')",
           "fallback": "defaultCSSValue(\"--en-motion-press-scale\")"
+        }
+      ],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
+      "findings": []
+    },
+    {
+      "cssName": "--en-motion-press-scale-icon",
+      "contract": {
+        "cssName": "--en-motion-press-scale-icon",
+        "tokenId": "motion.press-scale-icon",
+        "tokenType": "number",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<number>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "Pressed scale for compact icon-only buttons; clamped >= 0.95."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "motion.press-scale-icon",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<number>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "0.95",
+          "cssExpression": "0.95",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [
+        {
+          "cssName": "--en-motion-press-scale-icon",
+          "file": "packages/styles/src/internal/button-rules.ts",
+          "line": 99,
+          "form": "token",
+          "expression": "t('--en-motion-press-scale-icon')",
+          "fallback": "defaultCSSValue(\"--en-motion-press-scale-icon\")"
         }
       ],
       "declarations": [],
@@ -49393,6 +51028,62 @@
           "partRelationship": "co-declared-only; no hook-to-Part mapping inferred"
         }
       ],
+      "findings": []
+    },
+    {
+      "cssName": "--en-motion-tooltip-scale",
+      "contract": {
+        "cssName": "--en-motion-tooltip-scale",
+        "tokenId": "motion.tooltip-scale",
+        "tokenType": "number",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "motion"
+        ],
+        "syntax": "<number>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "Tooltip pre-scale; neutralized under reduced motion."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "none",
+          "description": "No geometry contract."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "motion.tooltip-scale",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<number>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "0.98",
+          "cssExpression": "0.98",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
       "findings": []
     },
     {
@@ -64406,6 +66097,14 @@
       "references": [
         {
           "cssName": "--en-overlay-transform-origin",
+          "file": "packages/styles/src/internal/surface-motion.ts",
+          "line": 52,
+          "form": "var",
+          "expression": "var(--en-overlay-transform-origin, top center)",
+          "fallback": "top center"
+        },
+        {
+          "cssName": "--en-overlay-transform-origin",
           "file": "packages/styles/src/overlays.ts",
           "line": 62,
           "form": "var",
@@ -69654,7 +71353,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 24,
+          "line": 25,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -69710,7 +71409,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/internal/joined-buttons.ts",
-          "line": 34,
+          "line": 35,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -69790,7 +71489,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/patterns.ts",
-          "line": 49,
+          "line": 51,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -69798,7 +71497,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/patterns.ts",
-          "line": 53,
+          "line": 55,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -69806,7 +71505,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/patterns.ts",
-          "line": 60,
+          "line": 62,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -69814,7 +71513,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/patterns.ts",
-          "line": 66,
+          "line": 68,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -69822,7 +71521,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/patterns.ts",
-          "line": 71,
+          "line": 73,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -74807,7 +76506,7 @@
         {
           "cssName": "--en-size-control-min",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 112,
+          "line": 116,
           "form": "token",
           "expression": "t('--en-size-control-min')",
           "fallback": "defaultCSSValue(\"--en-size-control-min\")"
@@ -74823,7 +76522,7 @@
         {
           "cssName": "--en-size-control-min",
           "file": "packages/styles/src/internal/joined-buttons.ts",
-          "line": 30,
+          "line": 31,
           "form": "token",
           "expression": "t('--en-size-control-min')",
           "fallback": "defaultCSSValue(\"--en-size-control-min\")"
@@ -75073,7 +76772,7 @@
         {
           "cssName": "--en-size-icon",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 115,
+          "line": 119,
           "form": "token",
           "expression": "t('--en-size-icon')",
           "fallback": "defaultCSSValue(\"--en-size-icon\")"
@@ -75471,6 +77170,63 @@
           "partRelationship": "co-declared-only; no hook-to-Part mapping inferred"
         }
       ],
+      "findings": []
+    },
+    {
+      "cssName": "--en-size-mobile-scale",
+      "contract": {
+        "cssName": "--en-size-mobile-scale",
+        "tokenId": "size.mobile-scale",
+        "tokenType": "number",
+        "kind": "semantic",
+        "family": "foundations",
+        "concepts": [
+          "size",
+          "geometry"
+        ],
+        "syntax": "<number>",
+        "inherits": true,
+        "fallback": {
+          "tokenIds": [],
+          "cssNames": [],
+          "description": "Multiplier for coarse-pointer / mobile visual control proportions, matching SDD 15.8.0."
+        },
+        "reset": "semantic",
+        "states": [],
+        "size": {
+          "behavior": "size-input",
+          "description": "A semantic size or scale input; resolve a full theme to recompute graph dependants."
+        },
+        "managed": {
+          "supported": true,
+          "tokenId": "size.mobile-scale",
+          "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+        },
+        "registration": {
+          "syntax": "*",
+          "inherits": true,
+          "typed": {
+            "eligible": true,
+            "syntax": "<number>",
+            "reason": "A typed registration is possible only as explicit document-wide opt-in with a stable initial value; it changes invalid-value and inheritance semantics."
+          }
+        },
+        "consumers": [
+          "packages/tokens/src/source.ts"
+        ],
+        "consumerStatus": "source-token",
+        "tokenDefault": {
+          "cssValue": "1.25",
+          "cssExpression": "1.25",
+          "tokenIds": [],
+          "provenance": "literal",
+          "fullThemeValue": "expression"
+        }
+      },
+      "references": [],
+      "declarations": [],
+      "annotations": [],
+      "components": [],
       "findings": []
     },
     {
@@ -76804,7 +78560,7 @@
         {
           "cssName": "--en-size-spinner",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 115,
+          "line": 119,
           "form": "token",
           "expression": "t('--en-size-spinner')",
           "fallback": "defaultCSSValue(\"--en-size-spinner\")"
@@ -78840,7 +80596,7 @@
         {
           "cssName": "--en-size-target-min",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 19,
+          "line": 20,
           "form": "token",
           "expression": "t('--en-size-target-min')",
           "fallback": "defaultCSSValue(\"--en-size-target-min\")"
@@ -78848,7 +80604,7 @@
         {
           "cssName": "--en-size-target-min",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 112,
+          "line": 116,
           "form": "token",
           "expression": "t('--en-size-target-min')",
           "fallback": "defaultCSSValue(\"--en-size-target-min\")"
@@ -85553,7 +87309,7 @@
         {
           "cssName": "--en-space-1",
           "file": "packages/styles/src/patterns.ts",
-          "line": 75,
+          "line": 77,
           "form": "token",
           "expression": "t('--en-space-1')",
           "fallback": "defaultCSSValue(\"--en-space-1\")"
@@ -86199,7 +87955,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 112,
+          "line": 116,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -86215,7 +87971,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/internal/joined-buttons.ts",
-          "line": 24,
+          "line": 25,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -86407,7 +88163,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/patterns.ts",
-          "line": 47,
+          "line": 49,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -86415,7 +88171,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/patterns.ts",
-          "line": 57,
+          "line": 59,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -86423,23 +88179,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/patterns.ts",
-          "line": 64,
-          "form": "token",
-          "expression": "t('--en-space-2')",
-          "fallback": "defaultCSSValue(\"--en-space-2\")"
-        },
-        {
-          "cssName": "--en-space-2",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 72,
-          "form": "token",
-          "expression": "t('--en-space-2')",
-          "fallback": "defaultCSSValue(\"--en-space-2\")"
-        },
-        {
-          "cssName": "--en-space-2",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 73,
+          "line": 66,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -86448,6 +88188,22 @@
           "cssName": "--en-space-2",
           "file": "packages/styles/src/patterns.ts",
           "line": 74,
+          "form": "token",
+          "expression": "t('--en-space-2')",
+          "fallback": "defaultCSSValue(\"--en-space-2\")"
+        },
+        {
+          "cssName": "--en-space-2",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 75,
+          "form": "token",
+          "expression": "t('--en-space-2')",
+          "fallback": "defaultCSSValue(\"--en-space-2\")"
+        },
+        {
+          "cssName": "--en-space-2",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 76,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -86986,15 +88742,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/patterns.ts",
-          "line": 49,
-          "form": "token",
-          "expression": "t('--en-space-3')",
-          "fallback": "defaultCSSValue(\"--en-space-3\")"
-        },
-        {
-          "cssName": "--en-space-3",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 58,
+          "line": 51,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -87010,7 +88758,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/patterns.ts",
-          "line": 63,
+          "line": 62,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -87018,7 +88766,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/patterns.ts",
-          "line": 66,
+          "line": 65,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -87026,7 +88774,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/patterns.ts",
-          "line": 69,
+          "line": 68,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -87035,6 +88783,14 @@
           "cssName": "--en-space-3",
           "file": "packages/styles/src/patterns.ts",
           "line": 71,
+          "form": "token",
+          "expression": "t('--en-space-3')",
+          "fallback": "defaultCSSValue(\"--en-space-3\")"
+        },
+        {
+          "cssName": "--en-space-3",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 73,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -87344,7 +89100,7 @@
         {
           "cssName": "--en-space-4",
           "file": "packages/styles/src/patterns.ts",
-          "line": 52,
+          "line": 54,
           "form": "token",
           "expression": "t('--en-space-4')",
           "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -87352,7 +89108,7 @@
         {
           "cssName": "--en-space-4",
           "file": "packages/styles/src/patterns.ts",
-          "line": 55,
+          "line": 57,
           "form": "token",
           "expression": "t('--en-space-4')",
           "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -87679,7 +89435,7 @@
         {
           "cssName": "--en-space-6",
           "file": "packages/styles/src/patterns.ts",
-          "line": 50,
+          "line": 52,
           "form": "token",
           "expression": "t('--en-space-6')",
           "fallback": "defaultCSSValue(\"--en-space-6\")"
@@ -89113,7 +90869,7 @@
         {
           "cssName": "--en-space-control-block",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 115,
+          "line": 119,
           "form": "token",
           "expression": "t('--en-space-control-block')",
           "fallback": "defaultCSSValue(\"--en-space-control-block\")"
@@ -89121,7 +90877,7 @@
         {
           "cssName": "--en-space-control-block",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 120,
+          "line": 124,
           "form": "token",
           "expression": "t('--en-space-control-block')",
           "fallback": "defaultCSSValue(\"--en-space-control-block\")"
@@ -89861,7 +91617,7 @@
         {
           "cssName": "--en-space-control-inline",
           "file": "packages/styles/src/internal/joined-buttons.ts",
-          "line": 30,
+          "line": 31,
           "form": "token",
           "expression": "t('--en-space-control-inline')",
           "fallback": "defaultCSSValue(\"--en-space-control-inline\")"
@@ -90625,7 +92381,7 @@
         {
           "cssName": "--en-space-icon-label",
           "file": "packages/styles/src/internal/button-rules.ts",
-          "line": 22,
+          "line": 23,
           "form": "token",
           "expression": "t('--en-space-icon-label')",
           "fallback": "defaultCSSValue(\"--en-space-icon-label\")"
@@ -90633,7 +92389,7 @@
         {
           "cssName": "--en-space-icon-label",
           "file": "packages/styles/src/internal/joined-buttons.ts",
-          "line": 29,
+          "line": 30,
           "form": "token",
           "expression": "t('--en-space-icon-label')",
           "fallback": "defaultCSSValue(\"--en-space-icon-label\")"

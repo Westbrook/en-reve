@@ -95,3 +95,10 @@ test('CSS source inventory follows token calls and mixin arguments without gener
   assert.equal(source.references.find(item => item.cssName === '--en-font-body-weight').line,4);
   assert.deepEqual(source.unresolved,[]);
 });
+
+test('directHookConsumers keys all correspond to declared hooks', async () => {
+  const { hookDeclarations, directHookConsumers } = await import('../../packages/tokens/dist/customization-data.js');
+  const declared = new Set(hookDeclarations.map(item => item.cssName));
+  const orphaned = Object.keys(directHookConsumers).filter(name => !declared.has(name));
+  assert.deepEqual(orphaned, [], `Orphaned directHookConsumers without hookDeclarations entries: ${orphaned.join(', ')}`);
+});

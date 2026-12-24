@@ -31,7 +31,7 @@
     "otherDeepImports": "Importable for staging compatibility; unsupported implementation details. No package export is removed by this policy."
   },
   "generatorDigest": "sha256:653b8ea8844aaf62e27fe630941e20e7ce70fa8c6d6ea8e783dacc04cb29dcaa:sha256:fb7c7a872e975328c4f45a302225cd8ecd5cc63e848347d1277ebbbe2807315f",
-  "manifestDigest": "sha256:25a2c11c56dfb6c5de594711e8199ef21b4f8aae9d83c2e914ac2d9acff0b03e",
+  "manifestDigest": "sha256:19d8658b1acea9b775caecf908a2923552618b37e65fbe9a882ac433d29c24f7",
   "typeDigest": "sha256:e5db1c546e297163f630937680292e266ef0d29cb78e321772606c209da6d639",
   "entrypoints": {
     "@en-reve/elements": {
@@ -13677,6 +13677,17 @@
           "inheritedFrom": {
             "name": "EnButton",
             "module": "src/button/element.ts"
+          },
+          "x-en-reve-customization": {
+            "kind": "override",
+            "family": "buttons",
+            "reset": "theme",
+            "tokenId": null,
+            "managed": {
+              "supported": false,
+              "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
+            },
+            "consumerStatus": "connected"
           }
         },
         {
@@ -25793,7 +25804,18 @@
         },
         {
           "name": "--en-button-inline-size",
-          "description": "Inline size of the button outside an en-button-group (defaults to auto)."
+          "description": "Inline size of the button outside an en-button-group (defaults to auto).",
+          "x-en-reve-customization": {
+            "kind": "override",
+            "family": "buttons",
+            "reset": "theme",
+            "tokenId": null,
+            "managed": {
+              "supported": false,
+              "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
+            },
+            "consumerStatus": "connected"
+          }
         },
         {
           "name": "--en-button-popup-pressed-offset",

@@ -300,6 +300,7 @@ export const hookDeclarations = [
   hook('--en-button-border-color','buttons',color,['color.action','color.boundary','color.line','color.danger-text']),
   hook('--en-button-radius','buttons',radius,['radius.control'],{css:['--en-control-radius'],note:'Button family radius refines shared control radius; with both hooks unset, selected-size control radius applies.'}),
   hook('--en-button-inline-padding','buttons',length,['space.control-inline'],{css:['--en-control-inline-padding'],note:'Button family inline padding refines shared control padding before selected-size semantic spacing.'}),
+  hook('--en-button-inline-size','buttons',length,[],{note:'Inline size of a standalone button outside an en-button-group (defaults to auto).'}),
   hook('--en-input-inline-padding','controls',length,['space.control-inline'],{css:['--en-control-inline-padding'],note:'Input family inline padding refines shared control padding in fields, comboboxes and file drop before selected-size semantic spacing.'}),
   hook('--en-segmented-control-frame-inset','selection',length,['space.1'],{size:'relative',note:'Nonnegative frame padding and target reserve apply only to segmented controls. Ordinary text controls retain the semantic baseline reserve and do not grow from this family pin.'}),
   hook('--en-control-background','controls',paint,['color.surface'],{note:'Shared control paint supplies the fallback beneath input family background in fields, comboboxes and file drop.'}),

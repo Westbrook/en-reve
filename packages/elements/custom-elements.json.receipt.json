@@ -222,7 +222,7 @@
     "src/breadcrumbs/element.ts": "sha256:7f89949de4f6ed1328401c418832a550cecb49c7c25c212e10a4dad42e4fed2f",
     "src/breadcrumbs/index.ts": "sha256:817e850bad6dbb8a8d1e7fbc7039c7578de9b93fef686fd4fc195d5182452af4",
     "src/button-group.ts": "sha256:17cb0e2266026135328b3a8b29e2b637b312f06859a3da261a18f9c459047384",
-    "src/button-group/element.ts": "sha256:d5a2337016a115a27f9dc3d26377ffe1d90baf26b29d70756c47f4c8f5540484",
+    "src/button-group/element.ts": "sha256:7df3aff991a06eed8ae11c60e47cd3565807136819ec4c48476cbc80f8cbdbb1",
     "src/button-group/index.ts": "sha256:727d2fbd4d9a2d6309c5234361329d5afa7d234f4f766fc2d1638dc7808d8b8f",
     "src/button-group/template.ts": "sha256:da564f5bf78c38c8d7fa18e36dc411fc426f7c58a7f187bdc3575b708d1dc695",
     "src/button.ts": "sha256:fdd9b9d0dbe0ee664f3ef30c08a28c264ddc60bd0602b37eb56007e48117acf2",
@@ -594,7 +594,7 @@
     "src/pagination/state.ts": "sha256:dc4c58e11a3d5be41a3096e8fbd91468475ae76ba268c5b81e9ac534d564d292",
     "src/pagination/template.ts": "sha256:0df4db6fdf86d35d692fc7d6a27add18c543639b22c5d50052481ef184e853e1",
     "src/popover.ts": "sha256:fdf58145a9ce46e861665beb586cf219afd07b548ba37abb8416b71de0c0702c",
-    "src/popover/floating-surface.ts": "sha256:244f75738e68cc03ff3f58d15b824fe4fa52a6e1e2ac94189e4c8eb69a85e3f8",
+    "src/popover/floating-surface.ts": "sha256:e9457a4cc5254fe4e6811a503e05156781ec8829f8a3cb36aba08cacce456435",
     "src/popover/index.ts": "sha256:2c69fb55c654a288bcb198dca23c18d32b6f896941e5f24d4104a44621aab979",
     "src/popover/popover.ts": "sha256:6c165fbf1a6c92df104d6027aa594580e4abcd4de380a093414e7956fa8cbcfb",
     "src/popover/template.ts": "sha256:1e12c2be492ccaccac3643df2600aeade82da6bd8523dd937157c06a86c38775",
@@ -744,7 +744,7 @@
     "src/validation-summary/element.ts": "sha256:edcab0fbc154011adf9e37d4cfca2cac8029b83b19dbf5cb8dafde1e2bd79bfc",
     "src/validation-summary/index.ts": "sha256:af7123f5972a6bdb21adf6684c4541dbb7569faad289316ab962ef111637523b"
   },
-  "manifestDigest": "sha256:25a2c11c56dfb6c5de594711e8199ef21b4f8aae9d83c2e914ac2d9acff0b03e",
+  "manifestDigest": "sha256:19d8658b1acea9b775caecf908a2923552618b37e65fbe9a882ac433d29c24f7",
   "corrections": [
     {
       "module": "src/file-upload/element.ts",
@@ -6039,11 +6039,11 @@
   ],
   "catalogDigest": "sha256:f340242b6b659ea7c1f6c12b4f1787237b150ff4e9dcb4109e255d8b987a3f3d",
   "customization": {
-    "registryDigest": "sha256:06f492b1bebc6a1b2441215625fc827b466518ea1958857e33eaf75cde750c30",
+    "registryDigest": "sha256:1b15dc148512848821df6f46c12d1b25d0bab403afe2611b7d1cac9c5255ddc6",
     "sources": {
       "packages/tokens/src/customization.ts": "sha256:ec4d4e140112c0a4dd711ff983d8c97576c50303fa7d50a8bb378995275e5da2",
-      "packages/tokens/src/customization-data.ts": "sha256:dd36e29a5b9f9259e1049368a6d580adfa5cb0058a7383ce04d456b815ed029d",
-      "packages/tokens/src/source.ts": "sha256:0fa4a39399b9d8f803f74136b77f02a19963d6cabcfae20cc9e83494505e5eec",
+      "packages/tokens/src/customization-data.ts": "sha256:3aa6f44c9d121f2d6c05bcdb8587482ee93a4f376dbc18b43dcdbac0632c2d5f",
+      "packages/tokens/src/source.ts": "sha256:dead96e2bae3e2a1b1e302e569d7b395615c2d84725af03fd822edeb3c085881",
       "packages/tokens/src/sizing.ts": "sha256:09719f52655f2c8dc2a9e1194281fb80d6ad382fbf47c8a98139b25a36bf5e6f"
     },
     "policy": "enrich-authored-css-properties-only",
@@ -6051,8 +6051,8 @@
       "version": 1,
       "policy": "authored-css-property-customization-only",
       "inputManifestDigest": "sha256:79aa2fe1c384dd1786ee151e36d0a5e402e2bd574b37b96e4c9dca16f8657e67",
-      "contractsDigest": "sha256:06f492b1bebc6a1b2441215625fc827b466518ea1958857e33eaf75cde750c30",
-      "manifestDigest": "sha256:25a2c11c56dfb6c5de594711e8199ef21b4f8aae9d83c2e914ac2d9acff0b03e",
+      "contractsDigest": "sha256:1b15dc148512848821df6f46c12d1b25d0bab403afe2611b7d1cac9c5255ddc6",
+      "manifestDigest": "sha256:19d8658b1acea9b775caecf908a2923552618b37e65fbe9a882ac433d29c24f7",
       "changes": [
         {
           "module": "src/accordion-item/accordion-item.ts",
@@ -6874,6 +6874,24 @@
               "supported": true,
               "tokenId": "component.button.inline-padding",
               "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+            },
+            "consumerStatus": "connected"
+          }
+        },
+        {
+          "module": "src/button/element.ts",
+          "declaration": "EnButton",
+          "property": "--en-button-inline-size",
+          "propertyIndex": 11,
+          "before": null,
+          "after": {
+            "kind": "override",
+            "family": "buttons",
+            "reset": "theme",
+            "tokenId": null,
+            "managed": {
+              "supported": false,
+              "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
             },
             "consumerStatus": "connected"
           }
@@ -27997,6 +28015,24 @@
               "supported": true,
               "tokenId": "component.button.inline-padding",
               "reason": "Present in this resolved theme; typed editor/pin authoring follows the source token."
+            },
+            "consumerStatus": "connected"
+          }
+        },
+        {
+          "module": "src/toggle-button.ts",
+          "declaration": "EnToggleButton",
+          "property": "--en-button-inline-size",
+          "propertyIndex": 11,
+          "before": null,
+          "after": {
+            "kind": "override",
+            "family": "buttons",
+            "reset": "theme",
+            "tokenId": null,
+            "managed": {
+              "supported": false,
+              "reason": "CSS-only unless this resolved theme contains a corresponding typed source token."
             },
             "consumerStatus": "connected"
           }
