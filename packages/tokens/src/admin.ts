@@ -69,6 +69,7 @@ export function editorDescriptor(theme: ResolvedTheme, id: string): EditorDescri
       else if (id.endsWith('.tracking')) choices = [-1,-0.5,0,0.25,0.5,1,2].map(value => ({value,unit:'px'})).concat([-0.03,-0.025,-0.02,-0.015,-0.01,0.02,0.04,0.06,0.08].map(value => ({value,unit:'em'})));
       else if (id.includes('font.') && id.endsWith('.size')) choices = Object.values(theme.tokens).filter(t => t.id.startsWith('font.') && t.id.endsWith('.size')).map(t => t.value);
       else if (['border.width','border.invalid-width','focus.width','focus.offset','size.spinner-stroke','size.choice-mark-stroke','size.tab-indicator','size.quote-border','component.input.border-width','component.input.invalid-border-width','size.navigation-indicator','component.navigation.current-indicator-width'].includes(id)) choices = (id === 'focus.offset' || id.endsWith('indicator-width') || id === 'size.navigation-indicator' ? [0,1,2,3,4] : [1,2,3,4]).map(value => ({value,unit:'px'}));
+      else if (id === 'motion.blur-swap') choices = [0,2,3,4,8].map(value => ({value,unit:'px'}));
       else {
         const current = token.value as {value:number;unit:string};
         choices = [0.75,1,1.25,1.5].map(scale => ({value:current.value*scale,unit:current.unit}));
@@ -76,7 +77,7 @@ export function editorDescriptor(theme: ResolvedTheme, id: string): EditorDescri
       }
       return {...base,kind:'dimension',units:id.endsWith('.tracking') ? ['px','rem','em'] : ['px','rem'],choices:unique(choices)};
     }
-    case 'number': return {...base,kind:'number',choices:['calendar.hover-opacity','calendar.pressed-opacity'].includes(id) ? [0,0.06,0.08,0.10,0.12,0.16,0.20,0.24] : (id === 'component.slider-thumb.pressed-scale' || id === 'component.color-plane-thumb.pressed-scale') ? [0.9,0.98,1,1.1,1.25] : (id === 'motion.press-scale' || id.endsWith('.pressed-scale') || id.endsWith('.popup-pressed-scale')) ? [0.9,0.95,0.96,0.97,0.98,1] : id === 'motion.surface-scale' ? [0.95,0.98,1] : id.startsWith('size.scale-') ? [0.75,0.875,1,1.125,1.25,1.5] : id.startsWith('size.type-scale-') ? [0.9375,1,1.0625,1.125,1.25] : id.endsWith('.line-height') ? [1.2,1.25,1.3,4/3,11/8,1.4,10/7,1.5,1.6,1.75,2] : id === 'layout.prose-max' ? [45,55,66,75] : [token.value]};
+    case 'number': return {...base,kind:'number',choices:['calendar.hover-opacity','calendar.pressed-opacity'].includes(id) ? [0,0.06,0.08,0.10,0.12,0.16,0.20,0.24] : (id === 'component.slider-thumb.pressed-scale' || id === 'component.color-plane-thumb.pressed-scale') ? [0.9,0.98,1,1.1,1.25] : (id === 'motion.press-scale' || id.endsWith('.pressed-scale') || id.endsWith('.popup-pressed-scale')) ? [0.9,0.95,0.96,0.97,0.98,1] : id === 'motion.surface-scale' ? [0.95,0.96,0.97,0.98,1] : id.startsWith('size.scale-') ? [0.75,0.875,1,1.125,1.25,1.5] : id.startsWith('size.type-scale-') ? [0.9375,1,1.0625,1.125,1.25] : id.endsWith('.line-height') ? [1.2,1.25,1.3,4/3,11/8,1.4,10/7,1.5,1.6,1.75,2] : id === 'layout.prose-max' ? [45,55,66,75] : [token.value]};
     case 'fontFamily': return {...base,kind:'font-family',choices:unique(Object.values(theme.tokens).filter(t => t.type === 'fontFamily').map(t => t.value))};
     case 'fontStyle': return {...base,kind:'font-style',choices:['normal','italic','oblique']};
     case 'fontWeight': return {...base,kind:'font-weight',choices:[400,500,600,700]};
