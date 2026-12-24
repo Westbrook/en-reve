@@ -51,8 +51,8 @@ export function focusScrollStylesFor(selector: CSSResult, options: FocusStyleOpt
 export function focusStylesFor(selector: CSSResult, options: FocusStyleOptions = {}): CSSResult {
   return focusVisibleStylesFor(css`${selector}:focus-visible`,{...options,restSelector:options.restSelector ?? selector});
 }
-/** The primary contour appears immediately. Only supplementary halo paint may
- * transition, with explicit rest selectors and preserved owned transitions. */
+/** Primary focus contours (`outline`) appear and leave instantaneously (0ms).
+ * Optional halo transitions use `--en-duration-focus-*` (0ms by default). */
 export function focusVisibleStylesFor(selector: CSSResult, options: FocusStyleOptions = {}): CSSResult {
   const v=focusValues(options);
   const rest=options.restSelector;

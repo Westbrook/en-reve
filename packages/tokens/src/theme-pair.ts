@@ -85,6 +85,21 @@ export function emitThemePairCSS(pair: ResolvedThemePair, options: ThemeCSSOptio
     '    }',
     '  }',
   );
+  if (kind === 'full') lines.push(
+    '  @media (prefers-reduced-motion: reduce) {',
+    `    ${boundary} {`,
+    '      --en-motion-press-scale: 1;',
+    '      --en-motion-press-scale-icon: 1;',
+    '      --en-motion-surface-offset: 0px;',
+    '      --en-motion-surface-scale: 1;',
+    '      --en-motion-dialog-scale: 1;',
+    '      --en-motion-popover-scale: 1;',
+    '      --en-motion-tooltip-scale: 1;',
+    '      --en-motion-blur-swap: 0px;',
+    '      --en-ease-pop: var(--en-ease-standard);',
+    '    }',
+    '  }',
+  );
   lines.push('}', '');
   return lines.join('\n');
 }

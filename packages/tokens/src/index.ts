@@ -28,5 +28,7 @@ export type { ThemePatchOptions, ThemePatchPlan } from './patch.js';
 
 export { unknownComponentHooks, validateRoleProvenance, createThemeCompanion } from './authoring.js';
 export type { ThemeRoleProvenance, ThemeCompanionRecipe, ThemeCompanionRule } from './authoring.js';
-export { validateRenderedRelationships, renderedRelationshipRoles } from './relationships.js';
-export type { RenderedRelationship, RelationshipResult } from './relationships.js';
+export { validateRenderedRelationships, renderedRelationshipRoles, validateTokenRelationships } from './relationships.js';
+export type { RenderedRelationship, RelationshipResult, TokenRelationship, TokenRelationshipIssue } from './relationships.js';
+export { VOCABULARY_STATES, VOCABULARY_TOKEN_OBJECTS, VOCABULARY_PROPERTY_TERMS, validateTokenVocabulary } from './vocabulary.js';
+export type { VocabularyIssue } from './vocabulary.js';

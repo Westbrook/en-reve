@@ -89,13 +89,16 @@ export const buttonAppearanceStyles = css`
   /* Transform the complete control, including its surface, border and glyphs.
      Popup semantics do not imply a universal motion policy: a theme may refine
      their held geometry independently. Layout allocation remains unchanged. */
-  ${pressMotion(css`.en-button`, css`.en-button:not(:disabled):not([aria-disabled='true']):not([data-press='none']):active`, {
+  ${pressMotion(css`.en-button`, css`.en-button:not(:disabled):not([aria-disabled='true']):not([data-press='none']):is(:active, [data-pressed='true'])`, {
     scale: css`var(--en-button-pressed-scale, var(--_en-group-pressed-scale, ${t('--en-motion-press-scale')}))`,
     offset: css`var(--en-button-pressed-offset, ${t('--en-motion-press-offset')})`,
     press: css`var(--en-button-press-duration, ${t('--en-duration-press')})`,
     release: css`var(--en-button-release-duration, ${t('--en-duration-release')})`,
   })}
-  .en-button[aria-haspopup]:not([aria-haspopup='false']):not(:disabled):not([aria-disabled='true']):not([data-press='none']):active {
+  .en-button[data-icon-only]:not(:disabled):not([aria-disabled='true']):not([data-press='none']):is(:active, [data-pressed='true']) {
+    scale: clamp(.95, var(--en-button-pressed-scale, var(--_en-group-pressed-scale, ${t('--en-motion-press-scale-icon')})), 1);
+  }
+  .en-button[aria-haspopup]:not([aria-haspopup='false']):not(:disabled):not([aria-disabled='true']):not([data-press='none']):is(:active, [data-pressed='true']) {
     scale: clamp(.9, var(--en-button-popup-pressed-scale, var(--en-button-pressed-scale, var(--_en-group-pressed-scale, ${t('--en-motion-press-scale')}))), 1);
     translate: 0 clamp(-2px, var(--en-button-popup-pressed-offset, var(--en-button-pressed-offset, ${t('--en-motion-press-offset')})), 2px);
   }
@@ -137,6 +140,6 @@ export const buttonAppearanceStyles = css`
   .en-button[data-icon-only][aria-busy='true'] > :is(.en-button__prefix, .en-button__suffix) { display: none; }
 
 `;
-const buttonTransitions = css`background-color ${t('--en-duration-fast')} ${t('--en-ease-standard')}, border-color ${t('--en-duration-fast')} ${t('--en-ease-standard')}, ${buttonMotionTransitions}`;
+const buttonTransitions = css`background-color ${t('--en-duration-hover-out')} ${t('--en-ease-standard')}, border-color ${t('--en-duration-hover-out')} ${t('--en-ease-standard')}, ${buttonMotionTransitions}`;
 export const buttonFocusStyles = focusStylesFor(css`.en-button`, {family:'button',baseTransitions:buttonTransitions,baseShadow:css`var(--_en-button-shadow, 0 0 0 0 transparent)`});
 export const buttonForcedHoverStyles = css`@media (hover: hover) { .en-button:not(:disabled):not([aria-disabled='true']):hover { background: Highlight !important; color: HighlightText !important; } }`;

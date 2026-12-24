@@ -42,5 +42,8 @@ export function emitThemeCSS(theme: ResolvedTheme, options: ThemeCSSOptions = {}
   if (options.colorScheme && kind !== 'full') throw new TokenError('partial-color-scheme','A partial single-theme override must inherit its color scheme.');
   const declarations = collectThemeCSSDeclarations(theme, options);
   const scheme = options.colorScheme ? `    color-scheme: ${theme.mode};\n` : '';
-  return `/* @en-reve/tokens ${theme.compilerVersion}; ${theme.sourceHash}; ${kind} */\n@layer en.tokens {\n  ${selector} {\n${scheme}${[...declarations].sort(([a],[b]) => a.localeCompare(b,'en')).map(([name,value]) => `    ${name}: ${value};`).join('\n')}\n  }\n}\n`;
+  const reducedMotion = kind === 'full'
+    ? `\n@media (prefers-reduced-motion: reduce) {\n  ${selector} {\n    --en-motion-press-scale: 1;\n    --en-motion-press-scale-icon: 1;\n    --en-motion-surface-offset: 0px;\n    --en-motion-surface-scale: 1;\n    --en-motion-dialog-scale: 1;\n    --en-motion-popover-scale: 1;\n    --en-motion-tooltip-scale: 1;\n    --en-motion-blur-swap: 0px;\n    --en-ease-pop: var(--en-ease-standard);\n  }\n}\n`
+    : '';
+  return `/* @en-reve/tokens ${theme.compilerVersion}; ${theme.sourceHash}; ${kind} */\n@layer en.tokens {\n  ${selector} {\n${scheme}${[...declarations].sort(([a],[b]) => a.localeCompare(b,'en')).map(([name,value]) => `    ${name}: ${value};`).join('\n')}\n  }${reducedMotion}}\n`;
 }

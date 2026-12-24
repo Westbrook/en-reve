@@ -49,3 +49,35 @@ export const renderedRelationshipRoles = deepFreeze([
   {id:'toast',states:['info','success','warning','danger'],minimum:4.5},
   {id:'focus',states:['adjacent-inner','adjacent-outer'],minimum:3},
 ]);
+
+/** Declarative component-to-token binding inspired by SDD relationships/*.json. */
+export interface TokenRelationship {
+  readonly component: string;
+  readonly tokenId: string;
+  readonly part?: string;
+  readonly state?: string;
+  readonly property?: string;
+}
+
+export interface TokenRelationshipIssue {
+  readonly component: string;
+  readonly tokenId: string;
+  readonly message: string;
+}
+
+export function validateTokenRelationships(
+  relationships: readonly TokenRelationship[],
+  knownTokenIds: ReadonlySet<string>,
+): readonly TokenRelationshipIssue[] {
+  const issues: TokenRelationshipIssue[] = [];
+  for (const rel of relationships) {
+    if (!knownTokenIds.has(rel.tokenId)) {
+      issues.push({
+        component: rel.component,
+        tokenId: rel.tokenId,
+        message: `Relationship for "${rel.component}" references unknown token "${rel.tokenId}".`,
+      });
+    }
+  }
+  return deepFreeze(issues);
+}

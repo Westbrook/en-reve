@@ -47,7 +47,14 @@ export function nativeSurfaceMotion(base: CSSResult, open: CSSResult, closed: CS
         @keyframes en-surface-elevation { from { box-shadow: none; } }
         ${openSelector} { animation: en-surface-elevation ${enter} ${enterEase}; }
       ` : css``}
-      @starting-style { ${openSelector} { opacity: ${entry === 'fade' ? 0 : 1}; } }
+      ${family === 'popup' ? css`
+        ${restSelector} {
+          transform-origin: var(--en-overlay-transform-origin, top center);
+          scale: clamp(.96, ${t('--en-motion-popover-scale')}, 1);
+        }
+        ${openSelector} { scale: 1; }
+      ` : css``}
+      @starting-style { ${openSelector} { opacity: ${entry === 'fade' ? 0 : 1}; ${family === 'popup' ? css`scale: clamp(.96, ${t('--en-motion-popover-scale')}, 1);` : css``} } }
     }
     @media (prefers-reduced-motion: reduce) {
       ${restSelector} { transition: none !important; animation: none !important; }

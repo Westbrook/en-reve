@@ -11,6 +11,8 @@ export interface TokenDefinition {
   $description?: string;
   $extensions?: Record<string, unknown>;
   $deprecated?: boolean | string;
+  $replacedBy?: string;
+  $deprecatedComment?: string;
 }
 export interface FlatToken extends TokenDefinition { id: string; }
 export interface Recipe {
@@ -33,6 +35,8 @@ export interface ResolvedToken {
   readonly provenance: 'literal' | 'alias' | 'recipe' | 'pin';
   readonly recipeVersion?: string;
   readonly deprecated?: boolean | string;
+  readonly replacedBy?: string;
+  readonly deprecatedComment?: string;
 }
 export interface ResolvedGraph {
   readonly tokens: Readonly<Record<string, ResolvedToken>>;

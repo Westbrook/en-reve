@@ -3,7 +3,7 @@ import { aliasTarget, clone, cssName, deepFreeze, isRecord, TokenError, validate
 import { canonicalDerivedValue } from './derived.js';
 
 const types = new Set<TokenType>(['color','dimension','number','fontFamily','fontWeight','fontStyle','duration','cubicBezier','shadow']);
-const tokenFields = new Set(['$type','$value','$description','$extensions','$deprecated']);
+const tokenFields = new Set(['$type','$value','$description','$extensions','$deprecated','$replacedBy','$deprecatedComment']);
 const groupFields = new Set(['$type','$description','$extensions']);
 export function flattenTokens(document: TokenDocument): Record<string, FlatToken> {
   const flat: Record<string, FlatToken> = Object.create(null);
@@ -22,6 +22,8 @@ export function flattenTokens(document: TokenDocument): Record<string, FlatToken
         if (value.$description !== undefined && typeof value.$description !== 'string') throw new TokenError('invalid-metadata', `${id}: description must be a string.`, id);
         if (value.$extensions !== undefined && !isRecord(value.$extensions)) throw new TokenError('invalid-metadata', `${id}: extensions must be an object.`, id);
         if (value.$deprecated !== undefined && typeof value.$deprecated !== 'boolean' && typeof value.$deprecated !== 'string') throw new TokenError('invalid-metadata', `${id}: deprecated must be boolean or string.`, id);
+        if (value.$replacedBy !== undefined && typeof value.$replacedBy !== 'string') throw new TokenError('invalid-metadata', `${id}: replacedBy must be a string.`, id);
+        if (value.$deprecatedComment !== undefined && typeof value.$deprecatedComment !== 'string') throw new TokenError('invalid-metadata', `${id}: deprecatedComment must be a string.`, id);
         flat[id] = {...clone(value), ...(type ? {$type: type} : {}), id} as FlatToken;
       } else visit(value, id, ownType as TokenType | undefined);
     }
@@ -102,7 +104,7 @@ export function resolveTokens(document: TokenDocument, options: {pins?: Readonly
       return `var(${cssName(dependency)})`;
     };
     const cssExpression = recipe ? (recipe.css ? recipe.css(reference) : cssValue) : alias ? `var(${cssName(alias)})` : cssValue;
-    resolved[id] = deepFreeze({id,type,value,description: source.$description ?? '',cssName: cssName(id),cssValue,cssExpression,dependencies,potentialDependencies:potential,provenance, ...(recipe ? {recipeVersion: recipe.version} : {}), ...(source.$deprecated !== undefined ? {deprecated:source.$deprecated} : {})});
+    resolved[id] = deepFreeze({id,type,value,description: source.$description ?? '',cssName: cssName(id),cssValue,cssExpression,dependencies,potentialDependencies:potential,provenance, ...(recipe ? {recipeVersion: recipe.version} : {}), ...(source.$deprecated !== undefined ? {deprecated:source.$deprecated} : {}), ...(source.$replacedBy !== undefined ? {replacedBy:source.$replacedBy} : {}), ...(source.$deprecatedComment !== undefined ? {deprecatedComment:source.$deprecatedComment} : {})});
     visiting.pop();
     return resolved[id];
   }

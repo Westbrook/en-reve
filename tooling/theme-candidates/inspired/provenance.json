@@ -24,7 +24,22 @@
       "registry": "https://registry.npmjs.org/@react-spectrum%2Fs2",
       "integrity": "sha512-MMuEtebNabzzglLiGGSyXkg/yEig1cLqmq/JSKlYS+9cKzQoxwUIWtbdZLFFE9Ju0MPH9zNfpHXma1q9+hC+Yg=="
     },
-    "latestReconfirmed": "15.4.0"
+    "latestReconfirmed": "15.4.0",
+    "reviewedAgainst": {
+      "package": "@adobe/spectrum-tokens",
+      "version": "15.9.1",
+      "commit": "c4256ad",
+      "reviewedDate": "2026-12-23",
+      "notes": [
+        "Zero non-transparent color-palette.json changes between 15.4.0 and 15.9.1.",
+        "15.4.1 stack-item-selected-background-color-down matches existing gray-200 hover/active parity.",
+        "15.6.0 transparent-neutral-* scale reflected in En Reve semantic color.tint-* alpha ramp.",
+        "15.7.0 workflow-icon-medium (18px = 1.125rem) pinned via size.icon.",
+        "15.8.0 mobile 1.25x scale reflected in En Reve size.mobile-scale token.",
+        "15.9.0 corner-radius-button-small/large/extra-large (12/20/24px) noted for multi-line wrapping buttons.",
+        "15.9.1 status-light dot sizes noted (ui-icon-extra-small 8px, ui-icon-2x-large 16px)."
+      ]
+    }
   },
   "fluent": {
     "publishedSources": {
@@ -121,7 +136,7 @@
             "components": [
               0.33725490196078434,
               0.5058823529411764,
-              1.0
+              1
             ]
           }
         },

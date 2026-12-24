@@ -183,5 +183,52 @@
 				0.2627450980392157
 			]
 		}
+	},
+	{
+		"type": "token",
+		"id": "duration.enter",
+		"value": {
+			"value": 150,
+			"unit": "ms"
+		}
+	},
+	{
+		"type": "token",
+		"id": "duration.exit",
+		"value": {
+			"value": 100,
+			"unit": "ms"
+		}
+	},
+	{
+		"type": "token",
+		"id": "ease.standard",
+		"value": [
+			0.22,
+			1,
+			0.36,
+			1
+		]
+	},
+	{
+		"type": "token",
+		"id": "motion.surface-offset",
+		"value": {
+			"value": 2,
+			"unit": "px"
+		}
+	},
+	{
+		"type": "token",
+		"id": "motion.surface-scale",
+		"value": 0.98
+	},
+	{
+		"type": "token",
+		"id": "motion.blur-swap",
+		"value": {
+			"value": 0,
+			"unit": "px"
+		}
 	}
 ]

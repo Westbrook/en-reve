@@ -36,6 +36,13 @@ export function createSourceTokens(mode: ThemeMode = 'light', density: ThemeDens
   add('color.on-brand','color',mode === 'light' ? '{palette.foreground-light}' : '{palette.foreground-dark}','Foreground on the effective brand background; independently derived by brand/v1.');
   for (const role of ['action-hover','action-pressed','accent-subtle','accent-border']) add(`color.${role}`,'color','{palette.action}',`Coordinated ${role} color; derived by accent/v1.`);
   add('color.scrim','color',{...colorFromHex('#000000'),alpha:0.45},'Modal background scrim.');
+  const tintInk = colorFromHex(mode === 'light' ? '#000000' : '#FFFFFF');
+  const tintInverse = colorFromHex(mode === 'light' ? '#FFFFFF' : '#000000');
+  add('color.tint-subtle','color',{...tintInk,alpha:mode === 'light' ? 0.04 : 0.06},'Theme-aware translucent neutral fill for subtle hover/resting overlays.');
+  add('color.tint-hover','color',{...tintInk,alpha:mode === 'light' ? 0.08 : 0.10},'Theme-aware translucent neutral fill for hover states over any surface.');
+  add('color.tint-pressed','color',{...tintInk,alpha:mode === 'light' ? 0.12 : 0.16},'Theme-aware translucent neutral fill for pressed/active states over any surface.');
+  add('color.tint-inverse-subtle','color',{...tintInverse,alpha:mode === 'light' ? 0.08 : 0.12},'Inverse theme-aware translucent neutral fill for overlays on strong surfaces.');
+  add('color.tint-inverse-hover','color',{...tintInverse,alpha:mode === 'light' ? 0.16 : 0.20},'Inverse theme-aware translucent neutral hover fill.');
   dimension('rhythm.base',0.25,'rem','Base layout rhythm.');
   for (const [step,factor] of Object.entries(spacingSteps)) dimension(`space.${step}`,0.25*factor,'rem',`${factor} times the base rhythm.`);
   const densitySteps = {
@@ -95,14 +102,23 @@ export function createSourceTokens(mode: ThemeMode = 'light', density: ThemeDens
     add(`font.${role}.style`,'fontStyle',['input','label-strong'].includes(role) ? '{font.ui.style}' : 'normal','Role font style; assets and synthetic-style policy belong to the application.');
   }
   add('font.code.family','fontFamily',['ui-monospace','monospace'],'Monospaced code stack.');
-  for (const [role,value] of Object.entries({immediate:0,fast:120,regular:180,slow:240,spin:800})) add(`duration.${role}`,'duration',{value,unit:'ms'},`${role} duration; reduced motion has a behavioral alternative.`);
+  for (const [role,value] of Object.entries({immediate:0,fast:120,regular:180,slow:240,spin:800,'hover-in':120,'hover-out':200,'overlay-enter':250,'overlay-exit':150,'sheet-enter':400,'sheet-exit':250,'toast-enter':350,'toast-exit':250,collapse:250,slide:250,swap:150,'feedback-delay':300,'feedback-min':500,stagger:40})) add(`duration.${role}`,'duration',{value,unit:'ms'},`${role} duration; reduced motion has a behavioral alternative.`);
   add('ease.standard','cubicBezier',[0.2,0,0,1],'Standard deceleration.');
+  add('ease.smooth-out','cubicBezier',[0.22,1,0.36,1],'Smooth deceleration for surfaces, slides, and resizes.');
+  add('ease.pop','cubicBezier',[0.34,1.36,0.64,1],'Entrance-only overshoot curve; neutralized under reduced motion.');
+  add('ease.drawer','cubicBezier',[0.32,0.72,0,1],'Drag release easing for drawers and sheets.');
   for (const phase of ['enter','exit']) {
     add(`duration.${phase}`,'duration','{duration.immediate}',`Optional native surface ${phase} paint duration; never delays state, focus or modality.`);
     add(`ease.${phase}`,'cubicBezier','{ease.standard}',`Native surface ${phase} easing; reduced motion removes the effect.`);
   }
   dimension('motion.surface-offset',0,'px','Shared dialog and drawer travel; drawer attachment sets direction and anchored surfaces retain stable coordinates.');
   add('motion.surface-scale','number',1,'Optional centered modal scale; drawers remain unscaled and anchored surfaces retain stable coordinates.');
+  add('motion.press-scale-icon','number',0.95,'Pressed scale for compact icon-only buttons; clamped >= 0.95.');
+  add('motion.dialog-scale','number',0.96,'Centered dialog pre-scale floor; neutralized under reduced motion.');
+  add('motion.popover-scale','number',0.97,'Anchored popover/menu pre-scale; neutralized under reduced motion.');
+  add('motion.tooltip-scale','number',0.98,'Tooltip pre-scale; neutralized under reduced motion.');
+  dimension('motion.blur-swap',2,'px','Optional cross-blur for swap transitions; neutralized under reduced motion.');
+  add('size.mobile-scale','number',1.25,'Multiplier for coarse-pointer / mobile visual control proportions, matching SDD 15.8.0.');
   for (const phase of ['enter','exit']) {
     add(`duration.focus-${phase}`,'duration','{duration.immediate}',`Optional halo and field-accent ${phase} duration. Never delays the primary focus contour.`);
     add(`ease.focus-${phase}`,'cubicBezier','{ease.standard}',`Optional halo and field-accent ${phase} easing. Reduced motion removes this transition.`);
