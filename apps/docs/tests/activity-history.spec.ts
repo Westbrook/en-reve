@@ -1,6 +1,6 @@
 import {test,expect,type Page} from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
-const url='/api-examples/presence-activity.html';
+const url='/legacy/api-examples/presence-activity.html';
 const demo=(page:Page)=>page.locator('[data-activity-history-demo]');
 const feed=(page:Page)=>page.locator('#large-activity-history');
 const viewport=(page:Page)=>feed(page).locator('[part="viewport"]');

@@ -14,11 +14,11 @@ test('deployment paths are explicit and root delivery remains unchanged',()=>{
   assert.equal(deploymentDocument('<head></head>','guides.html','/'),'<head></head>');
 });
 test('runtime fetch, route templates and native markup use the same subpath without changing editor triggers',()=>{
- const source="const trigger='/'; const chip=`/${tool}`; fetch('/review-build.json'); const path=`/api-examples/${id}`; href('/'); const page={path:'/'}; html`<a href=\"/guides\">Guide</a>`;";
+ const source="const trigger='/'; const chip=`/${tool}`; fetch('/review-build.json'); const path=`/api-examples/${id}`; href('/'); const page={path:'/',href:'/'}; html`<a href=\"/guides\">Guide</a>`;";
  const result=deploymentSource(source,'app.ts',base).code;
  assert.match(result,/trigger='\/'/);assert.match(result,/chip=`\/\$\{tool\}`/);
  assert.match(result,/fetch\("\/en-reve\/review-build.json"\)/);assert.match(result,/`\/en-reve\/api-examples\/\$\{id\}`/);
- assert.match(result,/href\("\/en-reve\/"\)/);assert.match(result,/path:"\/en-reve\/"/);
+ assert.match(result,/href\("\/en-reve\/"\)/);assert.match(result,/path:"\/en-reve\/"/);assert.match(result,/href:"\/en-reve\/"/);
  assert.match(result,/href="\/en-reve\/guides"/);
  assert.equal(deploymentSource(result,'app.ts',base),null);
 });

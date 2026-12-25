@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const path = '/api-examples/virtual-collection.html?progress-report';
+const path = '/legacy/api-examples/virtual-collection.html?progress-report';
 
 for (const width of [1440, 390]) {
 	for (const presentation of ['list', 'table'] as const) {

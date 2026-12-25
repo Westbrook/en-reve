@@ -4,7 +4,7 @@ import { digestJson } from '../../../tooling/evidence/identity.ts';
 import { AxeBuilder } from '@axe-core/playwright';
 
 test('application-owned API search accepts only its cancelable change and retains rejected drafts', async ({ page }) => {
-	await page.goto('/api-reference?component=en-combobox');
+	await page.goto('/legacy/api-reference?component=en-combobox');
 	await expect(page.getByRole('heading', { name: 'en-combobox', exact: true })).toBeVisible();
 	const host = page.locator('en-search-input');
 	const input = host.getByRole('searchbox');
@@ -28,7 +28,7 @@ test('application-owned API search accepts only its cancelable change and retain
 });
 
 
-const route = '/api-reference';
+const route = '/legacy/api-reference';
 test('fields, editors and containers teach the same supporting-description API', async ({page}) => {
  for (const tag of ['en-text-field','en-textarea','en-token-editor','en-rich-text-editor','en-checkbox-group','en-dialog','en-validation-summary']) {
   await page.goto(`${route}?component=${tag}&progress-report`);
@@ -78,7 +78,7 @@ test('filtering retains selection and search focus; choosing exposes the actual 
 	await expect(page.locator('#api-cssParts th code').filter({ hasText: /^base$/ })).toHaveCount(1);
 	await expect(page.locator('[data-api-code="registration"]')).toHaveText("import '@en-reve/elements/define/navigation.js';");
 	await expect(page.locator('[data-api-code="class"]')).toHaveText("import { EnNavigation } from '@en-reve/elements/navigation.js';");
-	await expect(page.locator('.api-demo-frame')).toHaveAttribute('src', '/api-examples/navigation-sidebar.html');
+	await expect(page.locator('.api-demo-frame')).toHaveAttribute('src', '/legacy/api-examples/navigation-sidebar.html');
 	await expect(page.locator('.api-demo-frame')).toHaveAttribute('title', 'Nested navigation and responsive sidebar live example');
 	await search.fill('nothing-matches-this-component');
 	await expect(page.locator('.api-results')).toHaveText('0 matching components. en-navigation remains selected.');
@@ -169,7 +169,7 @@ test('reference tables keep native semantics and contain long API tokens at narr
 });
 
 test('pagination guidance links its public surfaces to interactive responsive examples', async ({ page }) => {
-	await page.goto('/api-reference?component=en-pagination&progress-report');
+	await page.goto('/legacy/api-reference?component=en-pagination&progress-report');
 	await expect(page.getByRole('heading', { name: 'en-pagination', exact: true })).toBeVisible();
 	const jumps = page.getByRole('navigation', { name: 'Component API sections' });
 	await jumps.getByRole('link', { name: 'Layout and consumption', exact: true }).click();
@@ -177,7 +177,7 @@ test('pagination guidance links its public surfaces to interactive responsive ex
 	const guidance = page.getByRole('region', { name: 'Pagination layout and consumption' });
 	await expect(guidance.getByRole('heading', { name: 'Three container layouts' })).toBeVisible();
 	await expect(guidance.getByRole('link', { name: 'Compare all pagination layouts in the isolated example' }))
-		.toHaveAttribute('href', '/api-examples/pagination.html?progress-report');
+		.toHaveAttribute('href', '/legacy/api-examples/pagination.html?progress-report');
 	await guidance.getByRole('link', { name: 'CSS Parts reference', exact: true }).click();
 	const parts = page.getByRole('table', { name: 'en-pagination css parts', exact: true });
 	for (const name of ['base', 'actions', 'pages', 'middle', 'previous', 'next', 'direct-summary', 'compact-status', 'expanded-status', 'cancel']) {
@@ -209,9 +209,9 @@ test('pagination guidance links its public surfaces to interactive responsive ex
 });
 
 test('toolbar reference keeps its command demo and links explicit mixed keyboard delivery', async ({ page }) => {
-	await page.goto('/api-reference?component=en-toolbar&progress-report');
+	await page.goto('/legacy/api-reference?component=en-toolbar&progress-report');
 	await expect(page.getByRole('heading', { name: 'en-toolbar', exact: true })).toBeVisible();
-	await expect(page.locator('.api-demo-frame')).toHaveAttribute('src', '/api-examples/command-surfaces.html');
+	await expect(page.locator('.api-demo-frame')).toHaveAttribute('src', '/legacy/api-examples/command-surfaces.html');
 	await page.getByRole('navigation', { name: 'Component API sections' })
 		.getByRole('link', { name: 'Keyboard ownership', exact: true }).click();
 	await expect(page).toHaveURL(url => url.hash === '#api-toolbar-guide');
@@ -222,6 +222,6 @@ test('toolbar reference keeps its command demo and links explicit mixed keyboard
 	await page.getByRole('navigation', { name: 'Component API sections' })
 		.getByRole('link', { name: 'Keyboard ownership', exact: true }).click();
 	await guidance.getByRole('link', { name: 'Try the mixed-control toolbar', exact: true }).click();
-	await expect(page).toHaveURL(url => url.pathname === '/api-examples/mixed-toolbar' && url.searchParams.has('progress-report'));
+	await expect(page).toHaveURL(url => url.pathname === '/legacy/api-examples/mixed-toolbar' && url.searchParams.has('progress-report'));
 	await expect(page.locator('en-toolbar[keyboard-navigation="tab"]').first()).toBeVisible();
 });

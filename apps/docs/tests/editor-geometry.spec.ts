@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 
 for(const id of ['rich-brief','plain-reply'])test(`${id} suggestions track their trigger in long scrolled drafts`,async({page})=>{
- await page.goto('/api-examples/rich-text.html?progress-report');
+ await page.goto('/legacy/api-examples/rich-text.html?progress-report');
  await page.waitForFunction(()=>!!customElements.get('en-rich-text-editor')&&!!customElements.get('en-token-editor'));
  const host=page.locator('#'+id),input=host.getByRole('textbox');await expect(input).toHaveAttribute('contenteditable','true');
  await host.evaluate(async(el:any)=>{await el.updateComplete;el.value=Array.from({length:40},(_,i)=>`Line ${i+1} project notes for the draft.`).join('\n');el.style.setProperty('--en-editor-max-size','18rem');el.focus();});
@@ -33,7 +33,7 @@ for(const id of ['rich-brief','plain-reply'])test(`${id} suggestions track their
 
 for(const tag of ['en-rich-text-editor','en-token-editor'])for(const trigger of ['@','/'])test(`${tag} ${trigger} anchors at the glyph through typing, wrapping and scrolling`,async({page})=>{
  await page.setViewportSize({width:1280,height:900});
- await page.goto('/api-examples/rich-text.html?progress-report');
+ await page.goto('/legacy/api-examples/rich-text.html?progress-report');
  await page.waitForFunction(tag=>!!customElements.get(tag),tag);
  await page.evaluate(async({tag,trigger})=>{
   const fixture=document.createElement('div');fixture.style.cssText='position:fixed;inset:120px auto auto 200px;width:480px;z-index:1000;background:Canvas';
@@ -85,7 +85,7 @@ for(const tag of ['en-rich-text-editor','en-token-editor'])for(const trigger of 
 });
 
 test('long draft controls expose a reviewable comparison without submitting',async({page})=>{
- await page.goto('/api-examples/rich-text.html?progress-report');
+ await page.goto('/legacy/api-examples/rich-text.html?progress-report');
  await page.getByRole('button',{name:'Load long drafts',exact:true}).click();
  for(const id of ['rich-brief','rich-reply','plain-reply'])expect(await page.locator('#'+id).evaluate((el:any)=>el.value)).toContain('Paragraph 40:');
  await expect(page.getByRole('status',{name:'Editor result'})).toHaveText('Nothing is sent outside this page.');
@@ -93,7 +93,7 @@ test('long draft controls expose a reviewable comparison without submitting',asy
 
 test('rich editor suggestions and contextual toolbar coordinate inside an open modal en-dialog',async({page})=>{
  await page.setViewportSize({width:1280,height:900});
- await page.goto('/api-examples/rich-text.html?progress-report');
+ await page.goto('/legacy/api-examples/rich-text.html?progress-report');
  await page.waitForFunction(()=>!!customElements.get('en-rich-text-editor')&&!!customElements.get('en-editor-toolbar'));
  await page.evaluate(async()=>{
   await import('/node_modules/@en-reve/elements/dist/define/dialog.js').catch(()=>{});

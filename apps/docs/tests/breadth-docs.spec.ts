@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 
 async function openExample(page: Page, id: string) {
-	await page.goto(`/api-examples/${id}.html?progress-report`);
+	await page.goto(`/legacy/api-examples/${id}.html?progress-report`);
 	await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
 	await expect(page.getByRole('button', { name: 'Reset example', exact: true })).toBeVisible();
 }
@@ -63,7 +63,7 @@ test('content recipes retain selected controls across layout and provide direct 
 });
 
 test('settings menu choices share application state with visible fields', async ({ page }) => {
-	await page.goto('/workflows/settings/commands.html?progress-report');
+	await page.goto('/legacy/workflows/settings/commands.html?progress-report');
 	await expect(page.locator('en-workflows-app')).not.toHaveAttribute('data-ssr');
 	await page.getByRole('button', { name: 'More settings actions', exact: true }).click();
 	await page.getByRole('menuitemcheckbox', { name: 'Include background' }).click();

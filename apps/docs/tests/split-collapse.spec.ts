@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-const route='/api-examples/split-view.html?progress-report';
+const route='/legacy/api-examples/split-view.html?progress-report';
 const outer='#workspace-split', inner='#inspector-split';
 async function start(page:Page,width=1280){
   await page.setViewportSize({width,height:960});await page.goto(route);
@@ -147,7 +147,7 @@ test('localization and forced colors retain discoverable named controls and expo
 });
 
 test('API property controls target the authored split view and documentation explains separate state',async({page})=>{
-  await page.goto('/api-reference?component=en-split-view&progress-report');
+  await page.goto('/legacy/api-reference?component=en-split-view&progress-report');
   const frame=page.locator('.api-demo-frame');await frame.scrollIntoViewIfNeeded();
   await expect(frame).toHaveAttribute('data-example-ready','true');
   await expect(page.locator('.api-element-controls').getByRole('button',{name:'Refresh values',exact:true})).toBeEnabled();
@@ -172,7 +172,7 @@ test('inspired themes preserve collapse controls and layout without resetting co
 });
 
 test('existing vertical split without collapse controls retains its extent and resize keys',async({page})=>{
-  await page.goto('/api-examples/split-view-vertical.html');
+  await page.goto('/legacy/api-examples/split-view-vertical.html');
   const split=page.locator('en-split-view');await split.evaluate(async(el:any)=>{await el.updateComplete;});
   await expect(split.locator('[part=controls]')).toBeHidden();
   const separator=split.getByRole('separator');await separator.focus();await page.keyboard.press('ArrowDown');

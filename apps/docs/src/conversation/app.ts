@@ -170,7 +170,7 @@ export class ConversationApp extends LitElement {
         </form><p class="conversation-disclaimer">Local demo with sample responses. Nothing is sent to an AI service.</p></div>
         <p class="conversation-sr-only" role="status" aria-live="polite">${this.status}</p>
       </main>
-      <footer class="conversation-footer"><span>Built with en-reve</span><a href=${this.href('/showcase.html')}>Explore the design system<en-icon name="arrow-right"></en-icon></a></footer>
+      <footer class="conversation-footer"><span>Built with en-reve</span><a href=${this.href('/legacy/showcase.html')}>Explore the design system<en-icon name="arrow-right"></en-icon></a></footer>
       ${this.flagged ? html`<a class="progress-return" href="http://127.0.0.1:4177">Progress Report</a>` : nothing}
     </div>`;
   }

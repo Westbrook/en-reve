@@ -2,7 +2,7 @@ import { html } from 'lit';
 export function navigationReference(href: (path: string) => string) {
   return html`<section class="api-section" id="api-navigation-guide" tabindex="-1">
     <h3>Nested navigation and responsive sidebars</h3>
-    <p>Try the <a href=${href('/api-examples/navigation-sidebar')}>responsive workspace and complete source</a>. Native anchors own destinations, current state and modified activation. Disclosure headings only expand groups; navigation is not an ARIA menu and uses ordinary Tab order.</p>
+    <p>Try the <a href=${href('/legacy/api-examples/navigation-sidebar')}>responsive workspace and complete source</a>. Native anchors own destinations, current state and modified activation. Disclosure headings only expand groups; navigation is not an ARIA menu and uses ordinary Tab order.</p>
     <p>Use native <code>&lt;a&gt;</code> items in navigation, sidebar groups and breadcrumbs. <code>en-link</code> wraps a private shadow anchor and does not participate in their light-DOM current-link and focus contract. Breadcrumbs accepts direct native <code>a</code> or <code>span</code> entries. Keep routing listeners and <code>aria-current</code> on the native anchor.</p>
     <pre><code>${`<en-navigation label="Project navigation" layout="sidebar" collapse-at="48rem">
   <a href="/overview">Overview</a>

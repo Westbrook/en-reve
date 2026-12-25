@@ -41,7 +41,7 @@ for (let offset = 0; offset < copiedGalleryScenarios.length; offset += 7) {
 async function prepareCopiedExamples(page: Page, testInfo: TestInfo): Promise<string> {
 	const errors: string[] = [];
 	page.on('pageerror', error => errors.push(error.message));
-	await page.goto('/?progress-report#navigation');
+	await page.goto('/legacy/?progress-report#navigation');
 	await expect(page.locator('en-sticker-app')).not.toHaveAttribute('data-ssr');
 	for (const id of ['native-navigation', 'breadcrumbs', 'rhythm', 'split-view-vertical', 'command-surfaces']) {
 		const disclosure = page.locator(`[data-specimen="${id}"] details`);
@@ -76,7 +76,7 @@ async function prepareCopiedExamples(page: Page, testInfo: TestInfo): Promise<st
 		['composable-chat', 'tooltip-warmup', ...copiedAPIScenarios.map(item => item.id.slice('api-'.length))].sort());
 	for (const file of copiedModules) {
 		const id = file.slice(0, -'-source.js'.length);
-		await page.goto(`/api-examples/${id}.html?progress-report`);
+		await page.goto(`/legacy/api-examples/${id}.html?progress-report`);
 		const code = page.locator('.api-example-source pre > code');
 		await expect(code).toHaveCount(1);
 		const source = (await code.textContent())!;
@@ -311,7 +311,7 @@ async function verifyNativeConsumption(page: Page, output: string, testInfo: Tes
 	const server = createServer(async (request, response) => {
 		try {
 			const pathname = decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname);
-			const path = resolve(publicRoot, `.${pathname === '/' ? '/index.html' : pathname}`);
+			const path = resolve(publicRoot, `.${pathname === '/' ? '/legacy/index.html' : pathname}`);
 			if (!path.startsWith(publicRoot + sep)) throw new Error('Outside fixture');
 			const body = await readFile(path);
 			const types: Record<string, string> = {

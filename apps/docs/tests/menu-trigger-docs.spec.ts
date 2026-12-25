@@ -3,11 +3,11 @@ import { AxeBuilder } from '@axe-core/playwright';
 
 test('authored menu buttons retain decorative carets and exact accessible names', async ({ page }) => {
 	const cases = [
-		['/api-examples/menu-choices.html', 'menu-choices-trigger', 'Preview options'],
-		['/api-examples/command-surfaces.html', 'specimen-menu-trigger', 'More layout actions'],
-		['/api-examples/popup-motion.html', 'motion-motion-menu', 'Menu'],
-		['/workflows/settings/commands.html', 'settings-menu-trigger', 'More settings actions'],
-		['/showcase.html', 'showcase-menu-trigger', 'Actions'],
+		['/legacy/api-examples/menu-choices.html', 'menu-choices-trigger', 'Preview options'],
+		['/legacy/api-examples/command-surfaces.html', 'specimen-menu-trigger', 'More layout actions'],
+		['/legacy/api-examples/popup-motion.html', 'motion-motion-menu', 'Menu'],
+		['/legacy/workflows/settings/commands.html', 'settings-menu-trigger', 'More settings actions'],
+		['/legacy/showcase.html', 'showcase-menu-trigger', 'Actions'],
 	];
 	for (const [url, id, label] of cases) {
 		await page.goto(url);
@@ -24,7 +24,7 @@ test('authored menu buttons retain decorative carets and exact accessible names'
 });
 
 test('menu sections expose separators around the radio set without adding keyboard stops', async ({ page }) => {
-	await page.goto('/api-examples/menu-choices.html');
+	await page.goto('/legacy/api-examples/menu-choices.html');
 	const trigger = page.getByRole('button', { name: 'Preview options', exact: true });
 	await trigger.click();
 	const menu = page.locator('#menu-choices');
@@ -57,7 +57,7 @@ test('the menu caret exists in the initial server-rendered button with scripting
 	const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
 	try {
 		const page = await context.newPage();
-		await page.goto('/api-examples/menu-choices.html');
+		await page.goto('/legacy/api-examples/menu-choices.html');
 		const trigger = page.locator('#menu-choices-trigger');
 		await expect(trigger.getByRole('button', { name: 'Preview options', exact: true })).toBeVisible();
 		await expect(trigger.locator('en-icon[slot="suffix"] svg')).toBeVisible();
@@ -67,9 +67,9 @@ test('the menu caret exists in the initial server-rendered button with scripting
 
 test('cached page navigation keeps popup semantics on the existing hydrated native button', async ({ page }) => {
 	for (let visit = 0; visit < 3; visit++) {
-		await page.goto('/api-examples/menu-choices.html');
+		await page.goto('/legacy/api-examples/menu-choices.html');
 		await expect(page.locator('#menu-choices-trigger button')).toHaveAttribute('aria-haspopup', 'menu');
-		await page.goto('/api-examples/command-surfaces.html');
+		await page.goto('/legacy/api-examples/command-surfaces.html');
 		const host = page.locator('#specimen-menu-trigger');
 		const button = host.getByRole('button', { name: 'More layout actions', exact: true });
 		await expect(button).toBeVisible();

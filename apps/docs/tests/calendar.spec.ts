@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-const path='/api-examples/calendar.html';
+const path='/legacy/api-examples/calendar.html';
 const calendar=(page:Page)=>page.locator('#specimen-calendar');
 const picker=(page:Page)=>page.locator('#specimen-date-picker');
 const day=(host:ReturnType<typeof calendar>,value:string)=>host.locator(`button[data-date="${value}"]`);
@@ -97,7 +97,7 @@ test('demo preferences and application veto are usable controls',async({page})=>
 });
 test('API pages expose calendar and picker controls and date guidance',async({page})=>{
  for(const component of ['en-calendar','en-date-picker']) {
-  await page.goto(`/api-reference.html?component=${component}`);
+  await page.goto(`/legacy/api-reference.html?component=${component}`);
   await expect(page.locator('#api-calendar-guide')).toContainText('One cancelable selection event');
   await expect(page.locator('#api-calendar-guide')).toContainText('YYYY-MM-DD');
   await expect(page.locator('#api-cssParts')).toContainText(component==='en-calendar'?'weekday':'picker-layout');
@@ -108,7 +108,7 @@ test('choosing an adjacent-month day keeps focus on that date after redraw',asyn
  await expect(c).toHaveJSProperty('value','2026-10-01');await expect(c.locator('[part=heading]')).toHaveText('October 2026');await expect(day(c,'2026-10-01')).toBeFocused();
 });
 test('Showcase review date uses the picker without widening a phone layout',async({page})=>{
- await page.setViewportSize({width:390,height:844});await page.goto('/showcase.html');const p=page.locator('#project-date');
+ await page.setViewportSize({width:390,height:844});await page.goto('/legacy/showcase.html');const p=page.locator('#project-date');
  await expect(p).toHaveJSProperty('value','2026-09-18');await p.locator('#picker-trigger').click();await day(p,'2026-09-24').click();await expect(p).toHaveJSProperty('value','2026-09-24');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });

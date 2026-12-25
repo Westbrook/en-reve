@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 
-const exampleURL = '/api-examples/command-surfaces.html';
+const exampleURL = '/legacy/api-examples/command-surfaces.html';
 const tags = ['en-toolbar', 'en-menu', 'en-menu-item', 'en-command-palette'] as const;
 const scene = (page: Page) => page.locator('[data-specimen="command-surfaces"]');
 const settings = (page: Page) => page.locator('#settings');
@@ -29,7 +29,7 @@ async function openExample(page: Page) {
 	});
 }
 async function openSettings(page: Page) {
-	await page.goto('/workflows/settings');
+	await page.goto('/legacy/workflows/settings');
 	await expect(page.locator('en-workflows-app')).not.toHaveAttribute('data-ssr');
 	await expect(settings(page).locator('#settings-command-toolbar').getByRole('toolbar')).toBeVisible();
 	await expect.poll(() => settings(page).locator('en-toolbar, en-menu, en-menu-item').evaluateAll(elements => elements.every(element => {
@@ -159,7 +159,7 @@ const targets = [
 ] as const;
 for (const target of targets) {
 	test(`API ${target.tag} binds its exact authored target and edits public ${target.property} inside the isolated document`, async ({ page }) => {
-		await page.goto(`/api-reference?component=${target.tag}`);
+		await page.goto(`/legacy/api-reference?component=${target.tag}`);
 		await expect(page.getByRole('heading', { name: target.tag, exact: true })).toBeVisible();
 		const iframe = page.locator('.api-demo-frame');
 		await expect(iframe).toHaveAttribute('data-example-id', 'command-surfaces');

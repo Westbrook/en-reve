@@ -2,7 +2,7 @@ import {test,expect,type Locator} from '@playwright/test';
 
 async function typeTime(input:Locator,text:string){await input.focus();await input.press('ControlOrMeta+A');await input.pressSequentially(text);}
 
-test.beforeEach(async({page})=>{await page.goto('/api-examples/calendar.html');await page.locator('#specimen-time-field input').waitFor();});
+test.beforeEach(async({page})=>{await page.goto('/legacy/api-examples/calendar.html');await page.locator('#specimen-time-field input').waitFor();});
 test('localized edits commit canonical values and real date/time FormData; draft invalidity never rounds',async({page})=>{
  const field=page.locator('#specimen-time-field'),input=field.locator('input');
  await expect(input).toHaveValue('09:30 AM');await typeTime(input,'9:45 AM');await expect(field).toHaveJSProperty('value','09:30');await input.press('Enter');await expect(field).toHaveJSProperty('value','09:45');
@@ -48,7 +48,7 @@ test('composition preserves drafts and same-value author writes take precedence'
 test('early server-rendered editing survives hydration',async({page})=>{
  let release!:()=>void;const gate=new Promise<void>(resolve=>{release=resolve;});await page.route('**/assets/*.js',async route=>{await gate;await route.continue();});
  try {
-  await page.goto('/api-examples/calendar.html',{waitUntil:'commit'});const input=page.locator('#specimen-time-field input');await input.waitFor();await typeTime(input,'10:45 AM');release();
+  await page.goto('/legacy/api-examples/calendar.html',{waitUntil:'commit'});const input=page.locator('#specimen-time-field input');await input.waitFor();await typeTime(input,'10:45 AM');release();
   await page.waitForFunction(()=>customElements.get('en-time-field') && (document.querySelector('#specimen-time-field') as any)?.hasUpdated);await expect(input).toHaveValue('10:45 AM');await input.press('Enter');await expect(page.locator('#specimen-time-field')).toHaveJSProperty('value','10:45');
  } finally {release();}
 });

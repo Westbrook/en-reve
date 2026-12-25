@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-const route = '/api-examples/navigation-sidebar.html?progress-report';
+const route = '/legacy/api-examples/navigation-sidebar.html?progress-report';
 const navSelector = '#workspace-navigation';
 async function start(page: import('@playwright/test').Page, width = 1100) {
   await page.setViewportSize({ width, height: 850 });
@@ -113,7 +113,7 @@ test('early group interaction and authored nodes survive hydration', async ({ pa
   expect(await link.evaluate(el=>(window as any).earlyArchive===el)).toBe(true);
 });
 test('sidebar API describes groups, state, Parts and the live example',async({page})=>{
- await page.goto('/api-reference.html?component=en-navigation&progress-report');
+ await page.goto('/legacy/api-reference.html?component=en-navigation&progress-report');
  const guide=page.locator('#api-navigation-guide');
  await expect(guide).toHaveCount(1);
  await expect(guide).toContainText('revealCurrent()');

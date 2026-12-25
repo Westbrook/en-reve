@@ -1,7 +1,7 @@
 import {test,expect,type Page} from '@playwright/test';
 const css='color(display-p3 1 0.125 0 / 0.5)';
 async function fixture(page:Page,value=css) {
-  await page.goto('/api-examples/color-picker.html');
+  await page.goto('/legacy/api-examples/color-picker.html');
   await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
   await page.evaluate(value=>{
     const picker=document.createElement('en-color-picker') as any;
@@ -86,14 +86,14 @@ test('supported paint retains Display-P3 gradient declarations without altering 
 test('initial P3 fallback and plane controls survive SSR and hydration without changing storage',async({browser,page})=>{
   const context=await browser.newContext({javaScriptEnabled:false});
   try {
-    const noJS=await context.newPage();await noJS.goto('/api-examples/color-picker.html');
+    const noJS=await context.newPage();await noJS.goto('/legacy/api-examples/color-picker.html');
     const picker=noJS.locator('#wide-picker');
     await expect(picker.locator('[part=space]')).toContainText('Display-P3');
     await expect(picker.getByRole('slider',{name:'Saturation',exact:true})).toHaveValue('90');
     await expect(picker.locator('[part=gamut-message]')).toContainText('Showing an sRGB fallback');
     expect(await picker.locator('[part=preview]').getAttribute('style')).not.toContain('display-p3');
   } finally {await context.close();}
-  await page.goto('/api-examples/color-picker.html');await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
+  await page.goto('/legacy/api-examples/color-picker.html');await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
   await expect(page.locator('#wide-picker')).toHaveJSProperty('value','color(display-p3 1 0.2 0.1 / 0.65)');
   await expect(page.locator('#wide-picker').getByRole('slider',{name:'Saturation',exact:true})).toHaveValue('90');
   if(await page.evaluate(()=>CSS.supports('color','color(display-p3 1 0 0)'))){
