@@ -1,0 +1,1 @@
+import{t as e}from"./tabs-CfgeCB_i.js";e();

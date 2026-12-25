@@ -1,0 +1,1 @@
+import{n as e,t}from"./carousel-C1ex-22q.js";e();export{t as carouselDefinition};

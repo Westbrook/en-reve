@@ -1,1 +1,0 @@
-import{t as e}from"./slider-CYPTb652.js";e();

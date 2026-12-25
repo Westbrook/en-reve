@@ -1,0 +1,1 @@
+import{n as e,t}from"./command-palette-BtuQk15M.js";e();export{t as commandPaletteDefinition};

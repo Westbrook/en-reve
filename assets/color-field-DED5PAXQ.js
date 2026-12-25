@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{a as t,o as n}from"./registration-DO-xSYBj.js";import{n as r,t as i}from"./color-field-DT0B4cT7.js";function a(){return(a=e((()=>{t(),r(),n(customElements,i)})))()}export{a as t};
+//# sourceMappingURL=color-field-DED5PAXQ.js.map

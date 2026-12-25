@@ -1,1 +1,0 @@
-import{n as e,t}from"./command-palette-De4piN-V.js";e();export{t as commandPaletteDefinition};

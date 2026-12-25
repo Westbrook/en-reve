@@ -1,1 +1,0 @@
-import{n as e,t}from"./color-plane-BlR3zwOO.js";e();export{t as colorPlaneDefinition};

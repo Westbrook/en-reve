@@ -1,0 +1,1 @@
+import{t as e}from"./tab-CHs-rI3H.js";e();

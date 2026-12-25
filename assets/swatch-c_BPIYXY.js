@@ -1,0 +1,1 @@
+import{t as e}from"./swatch-CnmVmJ7F.js";e();
