@@ -463,7 +463,7 @@
             }
           ],
           "codeDelivery": "canonical static imports; no feature-level async code split in inspected source",
-          "dataDelivery": "Complete questions array and retained answer map; persistence/submission belong to app (source lines 23–24).",
+          "dataDelivery": "Complete questions array and retained answer map; persistence/submission belong to app (source lines 23\u201324).",
           "construction": "already conditional current-step editor construction",
           "virtualization": "none in inspected feature",
           "consumer": "Consumers of this tag under its existing contract; no measured adoption/unused-frequency claim is made by this source audit.",
@@ -480,7 +480,7 @@
             "construction": "already conditional current-step editor construction",
             "optionalCode": "canonical static imports; no feature-level async code split in inspected source",
             "hydration": "Separate SSR/client owner; not ordinary feature materialization.",
-            "data": "Complete questions array and retained answer map; persistence/submission belong to app (source lines 23–24).",
+            "data": "Complete questions array and retained answer map; persistence/submission belong to app (source lines 23\u201324).",
             "virtualization": "none in inspected feature"
           }
         },
@@ -829,7 +829,7 @@
           "trigger": "No new opt-in is delivered. Existing eager rendering and synchronous opening behavior remain in effect.",
           "fallback": "Retain the current eager component behavior for this consumer; no new failure or asynchronous fallback is introduced.",
           "prerequisites": [],
-          "rationale": "The generated inactive menus provide an optimistic 94-node bound (69.630% of the component), but only 3.455–3.467% of the actual route, below the frozen 5% route gate. Even removing the entire host would save only 4.961–4.980%. This rejects rollout for the current consumer despite a material component subtree; it does not reject future menubar construction capability for other workloads.",
+          "rationale": "The generated inactive menus provide an optimistic 94-node bound (69.630% of the component), but only 3.455\u20133.467% of the actual route, below the frozen 5% route gate. Even removing the entire host would save only 4.961\u20134.980%. This rejects rollout for the current consumer despite a material component subtree; it does not reject future menubar construction capability for other workloads.",
           "qualification": "Deterministic eligibility rejection for the unchanged named consumer only: all six Chromium/Firefox/WebKit desktop and 390px viewport observations agree. No new runtime implementation, timing, retention, package saving or manual acceptance is claimed. The original aborted readiness run contributes no pooled results.",
           "evidence": [
             {
@@ -954,7 +954,7 @@
           "trigger": "No new opt-in is delivered. Existing eager rendering and synchronous opening behavior remain in effect.",
           "fallback": "Retain the current eager component behavior for this consumer; no new failure or asynchronous fallback is introduced.",
           "prerequisites": [],
-          "rationale": "The settled closed extra area contains 0 desktop or 16 phone-width nodes (0–0.588% of route nodes). More decisively, deleting the entire host could remove only 2.249–2.574%, below the frozen 5% route gate. That whole-host bound rejects current-route adoption for either proposed construction variant. Variant B initial constructor savings remain unmeasured; count=Infinity alone does not reject its distinct algorithm or future larger consumers.",
+          "rationale": "The settled closed extra area contains 0 desktop or 16 phone-width nodes (0\u20130.588% of route nodes). More decisively, deleting the entire host could remove only 2.249\u20132.574%, below the frozen 5% route gate. That whole-host bound rejects current-route adoption for either proposed construction variant. Variant B initial constructor savings remain unmeasured; count=Infinity alone does not reject its distinct algorithm or future larger consumers.",
           "qualification": "Deterministic eligibility rejection for the unchanged named consumer only: all six Chromium/Firefox/WebKit desktop and 390px viewport observations agree. No new runtime implementation, timing, retention, package saving or manual acceptance is claimed. The original aborted readiness run contributes no pooled results.",
           "evidence": [
             {
@@ -10585,7 +10585,7 @@
               "startLine": 36,
               "endLine": 61,
               "sha256": "cf1114b0d5c0b2e04fb64cf9bbd2ac160bcc31e153e2a1d111aa0532f79b733e",
-              "claim": "Max bounded 1–10, selected-control focus and render."
+              "claim": "Max bounded 1\u201310, selected-control focus and render."
             },
             {
               "path": "packages/elements/src/rating/template.ts",
@@ -12605,6 +12605,58 @@
             "data": "local authored properties/descriptors; no internal network delivery",
             "virtualization": "none in inspected feature"
           }
+        }
+      ]
+    },
+    {
+      "tag": "en-qr-code",
+      "componentDelivery": {
+        "disposition": "implemented",
+        "entry": "@en-reve/elements/definitions/qr-code.js",
+        "loader": "Canonical elementLoaders + DefinitionLoader load/ensure",
+        "registration": "Explicit dependencies-first ensure; load-only never registers.",
+        "evidence": [
+          {
+            "path": "packages/elements/src/definitions/qr-code.ts",
+            "startLine": 1,
+            "endLine": 4,
+            "sha256": "ea5f01b4dda5c1af09607a6a9346f86a93b70b07a9bb611e1ece2445c64a1f99"
+          }
+        ]
+      },
+      "publicEntries": {
+        "class": "@en-reve/elements/qr-code.js",
+        "definition": "@en-reve/elements/definitions/qr-code.js",
+        "define": "@en-reve/elements/define/qr-code.js"
+      },
+      "canonicalDependencies": [],
+      "features": [
+        {
+          "id": "en-reve/en-qr-code/deterministic-svg",
+          "version": 1,
+          "disposition": "essential-eager",
+          "support": "eager",
+          "deferredCosts": [],
+          "owner": "component",
+          "trigger": "current component rendering",
+          "fallback": "Existing eager behavior retained.",
+          "prerequisites": [],
+          "rationale": "Deterministic zero-dependency ISO/IEC 18004 SVG encoding is the primary displayed content, with full SSR parity and no secondary hidden overlay or external runtime dependency.",
+          "qualification": "source-verified",
+          "evidence": [
+            {
+              "path": "packages/elements/src/qr-code.ts",
+              "startLine": 1,
+              "endLine": 123,
+              "sha256": "41e8fdd10ef182073eb313263ac08c8a44137e50e38d56a9f0d06f887823b444"
+            },
+            {
+              "path": "packages/primitives/src/state/qr-code.ts",
+              "startLine": 1,
+              "endLine": 20,
+              "sha256": "5f26738686768769caf954f6669dee5ef807d9d831d4734ae924d87103200e4a"
+            }
+          ]
         }
       ]
     }

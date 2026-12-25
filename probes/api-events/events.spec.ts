@@ -76,22 +76,21 @@ for(const cancel of ['cancel','replace','disconnect'] as const)test(`${cancel} a
  },cancel)).toEqual([['loading','idle'],true,0,false]);
 });
 
-test('legacy callbacks settle once, allow retry and are safe after await',async({page})=>{
+test('callbacks settle once, allow retry and are safe after await',async({page})=>{
  expect(await page.evaluate(async()=>{
   const feed=document.createElement('en-activity-feed');feed.items=[];feed.hasMore=true;document.body.append(feed);await feed.updateComplete;
   let request:any;const states:unknown[]=[];
-  feed.addEventListener('en-load',e=>request=e.detail);feed.addEventListener('en-load-state-change',e=>states.push([e.detail.status,e.detail.requestId]));
+  feed.addEventListener('en-load-request',e=>request=e.detail);feed.addEventListener('en-load-state-change',e=>states.push([e.detail.status,e.detail.requestId]));
   feed.requestOlder();await Promise.resolve();request.fail('retry');request.complete({items:[],hasMore:false});await Promise.resolve();
   const error=feed.error;feed.requestOlder();request.complete({items:[],hasMore:false});await Promise.resolve();
   return [error,states,feed.hasMore,feed.loading];
  })).toEqual(['retry',[['loading',1],['error',1],['loading',2],['empty',2]],false,false]);
 });
 
-test('response claim is synchronous and single; new callbacks can also claim',async({page})=>{
+test('response claim is synchronous and single; callbacks can also claim',async({page})=>{
  expect(await page.evaluate(async()=>{
   const feed=document.createElement('en-activity-feed');feed.items=[];feed.hasMore=true;document.body.append(feed);await feed.updateComplete;
-  const errors:string[]=[];let retained:any,legacy=0;
-  feed.addEventListener('en-load',()=>legacy++);
+  const errors:string[]=[];let retained:any;
   feed.addEventListener('en-load-request',event=>{
    retained=event;event.respondWith({items:[],hasMore:true});
    try{event.respondWith({items:[],hasMore:true});}catch(error){errors.push((error as Error).name);}
@@ -100,8 +99,8 @@ test('response claim is synchronous and single; new callbacks can also claim',as
   try{retained.respondWith({items:[],hasMore:true});}catch(error){errors.push((error as Error).name);}
   await Promise.resolve();await Promise.resolve();
   feed.addEventListener('en-load-request',event=>event.detail.complete({items:[],hasMore:false}),{once:true});feed.requestOlder();await Promise.resolve();
-  return [errors,legacy,feed.hasMore];
- })).toEqual([['InvalidStateError','InvalidStateError'],0,false]);
+  return [errors,feed.hasMore];
+ })).toEqual([['InvalidStateError','InvalidStateError'],false]);
 });
 
 test('canceling from a loading listener produces an ordered terminal path',async({page})=>{
@@ -114,23 +113,23 @@ test('canceling from a loading listener produces an ordered terminal path',async
  })).toEqual([false,['loading','idle'],false,true]);
 });
 
-test('tree status events are noncancelable and preserve legacy notification',async({page})=>{
+test('tree status events are noncancelable',async({page})=>{
  expect(await page.evaluate(async()=>{
-  const tree=document.createElement('en-tree');tree.items=[{value:'a',label:'A',lazy:true}];tree.expanded=['a'];tree.loadChildren=async()=>[];
-  const modern:unknown[]=[],legacy:unknown[]=[];
+  const tree=document.createElement('en-tree');tree.items=[{value:'a',label:'A',lazy:true}];tree.expandedKeys=['a'];tree.loadChildren=async()=>[];
+  const modern:unknown[]=[];
   tree.addEventListener('en-load-state-change',e=>{e.preventDefault();modern.push([e.detail.key,e.detail.status,e.cancelable,e.defaultPrevented]);});
-  tree.addEventListener('en-load',e=>legacy.push(e.detail.status));document.body.append(tree);await tree.updateComplete;await new Promise(r=>setTimeout(r,0));
-  return [modern,legacy,tree.getBranchState('a').status];
- })).toEqual([[['a','loading',false,false],['a','empty',false,false]],['loading','empty'],'empty']);
+  document.body.append(tree);await tree.updateComplete;await new Promise(r=>setTimeout(r,0));
+  return [modern,tree.getBranchState('a').status];
+ })).toEqual([[['a','loading',false,false],['a','empty',false,false]],'empty']);
 });
 
-test('tree cancellation during loading does not emit an obsolete legacy loading event',async({page})=>{
+test('tree cancellation during loading transitions cleanly to idle',async({page})=>{
  expect(await page.evaluate(async()=>{
-  const tree=document.createElement('en-tree');tree.items=[{value:'a',label:'A',lazy:true}];tree.expanded=['a'];let called=0;tree.loadChildren=async()=>{called++;return [];};
-  const modern:string[]=[],legacy:string[]=[];
-  tree.addEventListener('en-load-state-change',e=>{modern.push(e.detail.status);if(e.detail.status==='loading'){tree.expanded=[];tree.loadChildren=undefined;}});
-  tree.addEventListener('en-load',e=>legacy.push(e.detail.status));document.body.append(tree);await tree.updateComplete;await new Promise(r=>setTimeout(r,0));return [modern,legacy,called];
- })).toEqual([['loading','idle'],['idle'],0]);
+  const tree=document.createElement('en-tree');tree.items=[{value:'a',label:'A',lazy:true}];tree.expandedKeys=['a'];let called=0;tree.loadChildren=async()=>{called++;return [];};
+  const modern:string[]=[];
+  tree.addEventListener('en-load-state-change',e=>{modern.push(e.detail.status);if(e.detail.status==='loading'){tree.expandedKeys=[];tree.loadChildren=undefined;}});
+  document.body.append(tree);await tree.updateComplete;await new Promise(r=>setTimeout(r,0));return [modern,called];
+ })).toEqual([['loading','idle'],0]);
 });
 
 for(const tag of ['en-navigation-group','en-navigation'] as const)test(`${tag} supports vetoes, silent writes and terminal notifications`,async({page})=>{

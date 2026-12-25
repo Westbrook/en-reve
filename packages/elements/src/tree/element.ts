@@ -25,7 +25,6 @@ export type TreeReorderEvent = CustomEvent<TreeMove>;
 export interface TreeEventMap {
   'en-change': TreeChangeEvent;
   'en-load-state-change': TreeLoadStateChangeEvent;
-  /** @deprecated Use en-load-state-change. */ 'en-load': TreeLoadStateChangeEvent;
   'en-reorder': TreeReorderEvent;
 }
 
@@ -53,7 +52,6 @@ export interface TreeEventMap {
  * @csspart move-status - Polite operation announcements.
  * @fires {CustomEvent<import('@en-reve/primitives/interactions/tree-operations.js').TreeMove>} en-reorder - Cancelable structural proposal before mutation; author hierarchy writes supersede the default move.
  * @fires {TreeLoadStateChangeEvent} en-load-state-change - Noncancelable branch loading, loaded, empty, error or canceled-to-idle status.
- * @fires {TreeLoadStateChangeEvent} en-load - Deprecated status notification alias; subscribe to one status name.
  * @fires {CustomEvent<import('@en-reve/primitives/interactions/events.js').ChangeDetail<TreeSelectionSnapshot, 'selection' | 'expansion'>>} en-change - One synchronous cancelable tentative snapshot {selectedKey, selectedKeys, expandedKeys}, with legacy value/values/expanded aliases; cancellation restores still-owned state while author writes and accepted nested changes win.
  */
 export class EnTree extends EnElement<TreeEventMap> {

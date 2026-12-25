@@ -37,6 +37,7 @@ export interface ThemeReviewDraft {
 	setToken(id: string, value: unknown): boolean;
 	restoreToken(id: string): boolean;
 	setContext(context: { mode?: ThemeMode; density?: ThemeDensity }): boolean;
+	applyEdits(edits: readonly ReviewDraftEdit[]): boolean;
 	undo(): boolean;
 	redo(): boolean;
 	reset(): boolean;
@@ -178,6 +179,144 @@ function model(baseOptions: ThemeOptions, initial?: ModelSnapshot): ThemeReviewD
 			const clean = options(context);
 			return commit({ ...current(), ...clean }, { type: 'context', ...clean });
 		},
+		applyEdits(edits) {
+			if (!Array.isArray(edits)) fail('review-schema', 'Review edits must be an array.');
+			if (edits.length === 0) return false;
+			let pendingHistory = [...history];
+			let pendingPosition = position;
+			let pendingTheme = theme;
+			let pendingDirty = false;
+			let pendingMode: ThemeMode = theme.mode;
+			let pendingDensity: ThemeDensity = theme.density;
+			const getPendingBasis = () => {
+				const key = `${pendingMode}/${pendingDensity}`;
+				if (!basisCache.has(key)) basisCache.set(key, resolveTheme({ ...baseOptions, mode: pendingMode, density: pendingDensity }));
+				return basisCache.get(key)!;
+			};
+			const curEntry = () => pendingHistory[pendingPosition];
+			const flush = () => {
+				if (!pendingDirty) return;
+				pendingTheme = resolveTheme(curEntry().options);
+				pendingDirty = false;
+			};
+			const pushNormalized = (candidateOptions: ThemeOptions, edit: ReviewDraftEdit): void => {
+				if (curEntry().edits.length >= editLimit) fail('review-capacity', 'A local draft supports at most 1000 successful edits. Reset this draft before starting another sequence.');
+				const nextEdits = [...curEntry().edits, deepFreeze(clone(edit))];
+				pendingHistory = [...pendingHistory.slice(0, pendingPosition + 1), { options: deepFreeze(candidateOptions), edits: nextEdits }];
+				if (pendingHistory.length > historyLimit) pendingHistory.shift();
+				pendingPosition = pendingHistory.length - 1;
+				pendingDirty = true;
+			};
+			const push = (next: ThemeOptions, edit: ReviewDraftEdit): boolean => {
+				const candidateOptions = options(next);
+				if (equal(candidateOptions, curEntry().options)) return false;
+				pushNormalized(candidateOptions, edit);
+				return true;
+			};
+			let pendingDeps: Map<string, readonly string[]> | undefined;
+			const getPendingDeps = () => {
+				if (!pendingDeps) {
+					pendingDeps = new Map();
+					const seed = pendingDirty ? getPendingBasis() : pendingTheme;
+					for (const [tokenId, tok] of Object.entries(seed.tokens)) pendingDeps.set(tokenId, tok.dependencies);
+					if (pendingDirty) {
+						const curPins = curEntry().options.pins ?? {};
+						for (const [tokenId, val] of Object.entries(curPins)) {
+							const target = aliasTarget(val);
+							pendingDeps.set(tokenId, target ? [target] : []);
+						}
+					}
+				}
+				return pendingDeps;
+			};
+			const hasPath = (from: string, target: string): boolean => {
+				const deps = getPendingDeps();
+				const seen = new Set<string>();
+				const stack = [from];
+				while (stack.length) {
+					const node = stack.pop()!;
+					if (node === target) return true;
+					if (seen.has(node)) continue;
+					seen.add(node);
+					const next = deps.get(node);
+					if (next) for (const dep of next) if (!seen.has(dep)) stack.push(dep);
+				}
+				return false;
+			};
+			let changed = false;
+			for (const raw of edits) {
+				const edit = record(raw, 'Review edit');
+				if (edit.type === 'token') {
+					knownKeys(edit, ['type', 'id', 'value'], 'Token edit');
+					if (typeof edit.id !== 'string' || !Object.hasOwn(edit, 'value')) fail('review-schema', 'A token edit requires an ID and value.');
+					const id = edit.id;
+					const value = edit.value;
+					const basisTheme = getPendingBasis();
+					const targetAlias = aliasTarget(value);
+					const curOpts = curEntry().options;
+					const curPins = curOpts.pins ?? {};
+					let normalizedValue: unknown;
+					try { normalizedValue = value === undefined ? undefined : JSON.parse(stableStringify(value)); }
+					catch { fail('review-schema', 'Theme options must contain finite JSON data.'); }
+					const samePin = Object.hasOwn(curPins, id) && equal(curPins[id], normalizedValue);
+					if (targetAlias) {
+						const tok = basisTheme.tokens[id];
+						if (!tok) fail('unknown-token', `Unknown editor token ${id}.`, id);
+						const targetTok = basisTheme.tokens[targetAlias];
+						if (!targetTok || targetTok.type !== tok.type || targetAlias === id || hasPath(targetAlias, id)) {
+							fail('managed-choice', `${id}: this alias is incompatible or cyclic.`, id);
+						}
+					} else if (!samePin) {
+						try {
+							validateEdit(basisTheme, pendingDirty ? basisTheme : pendingTheme, id, value, !pendingDirty);
+						} catch (error) {
+							if (!pendingDirty) throw error;
+							flush();
+							validateEdit(basisTheme, pendingTheme, id, value, true);
+						}
+					}
+					if (!samePin) {
+						const nextPins = { ...curPins, [id]: normalizedValue };
+						pushNormalized({ ...curOpts, pins: nextPins }, { type: 'token', id, value: normalizedValue });
+						if (pendingDeps) pendingDeps.set(id, targetAlias ? [targetAlias] : []);
+						changed = true;
+					}
+				} else if (edit.type === 'restore') {
+					knownKeys(edit, ['type', 'id'], 'Restore edit');
+					if (typeof edit.id !== 'string') fail('review-schema', 'A restore edit requires an ID.');
+					const id = edit.id;
+					const basisTheme = getPendingBasis();
+					if (!basisTheme.tokens[id]) fail('unknown-token', `Unknown editor token ${id}.`, id);
+					const curOpts = curEntry().options;
+					if (Object.hasOwn(curOpts.pins ?? {}, id) || Object.hasOwn(flattenTokens(curOpts.source ?? {}), id)) {
+						const next = options(curOpts);
+						if (next.pins) { const pins = { ...next.pins }; delete pins[id]; next.pins = pins; }
+						if (next.source) next.source = withoutSourceToken(next.source, id);
+						if (push(next, { type: 'restore', id })) {
+							if (pendingDeps) pendingDeps.set(id, basisTheme.tokens[id].dependencies);
+							changed = true;
+						}
+					}
+				} else if (edit.type === 'context') {
+					knownKeys(edit, ['type', 'mode', 'density'], 'Context edit');
+					const { type: _type, ...context } = edit;
+					const clean = options(context);
+					const nextMode = (clean.mode ?? pendingMode) as ThemeMode;
+					const nextDensity = (clean.density ?? pendingDensity) as ThemeDensity;
+					if (push({ ...curEntry().options, ...clean }, { type: 'context', ...clean })) {
+						pendingMode = nextMode;
+						pendingDensity = nextDensity;
+						pendingDeps = undefined;
+						changed = true;
+					}
+				} else fail('review-schema', 'Unknown review edit type.');
+			}
+			flush();
+			history = pendingHistory;
+			position = pendingPosition;
+			theme = pendingTheme;
+			return changed;
+		},
 		undo() {
 			if (!draft.canUndo) return false;
 			position -= 1;
@@ -249,22 +388,7 @@ export function reopenReviewDraft(json: string, expected: ReviewDraftOpenOptions
 		&& previousState.base.sourceHash === base.sourceHash && previousEdits.length <= edits.length
 		&& previousEdits.every((edit, index) => equal(edit, edits[index]));
 	const draft = model(baseOptions, reusable ? previousState : undefined);
-	for (const value of edits.slice(reusable ? previousEdits.length : 0)) {
-		const edit = record(value, 'Review edit');
-		if (edit.type === 'token') {
-			knownKeys(edit, ['type', 'id', 'value'], 'Token edit');
-			if (typeof edit.id !== 'string' || !Object.hasOwn(edit, 'value')) fail('review-schema', 'A token edit requires an ID and value.');
-			draft.setToken(edit.id, edit.value);
-		} else if (edit.type === 'restore') {
-			knownKeys(edit, ['type', 'id'], 'Restore edit');
-			if (typeof edit.id !== 'string') fail('review-schema', 'A restore edit requires an ID.');
-			draft.restoreToken(edit.id);
-		} else if (edit.type === 'context') {
-			knownKeys(edit, ['type', 'mode', 'density'], 'Context edit');
-			const { type, ...context } = edit;
-			draft.setContext(context);
-		} else fail('review-schema', 'Unknown review edit type.');
-	}
+	draft.applyEdits(edits.slice(reusable ? previousEdits.length : 0) as readonly ReviewDraftEdit[]);
 	const rebuilt = draft.prepare(metadata(candidate));
 	if (!equal(candidate.artifactHashes, rebuilt.artifactHashes) || !equal(artifacts, rebuilt.artifacts)) fail('artifact-integrity', 'Candidate artifacts do not match the recomputed source and CSS.');
 	if (!equal(candidate, rebuilt)) fail('candidate-integrity', 'Candidate identity, changes or diagnostics do not match the recomputed review.');

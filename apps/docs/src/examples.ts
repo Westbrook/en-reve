@@ -1230,7 +1230,7 @@ class DataTableComparison extends AsyncDirective {
     {key:'open',label:'Action',width:'8rem',renderCell:row=>html`<en-button size="small" variant="ghost" @click=${()=>{this.message=`Opened ${row.name}. This action belongs to the application.`;this.refresh();}}>Open<span style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)"> ${row.name}</span></en-button>`},
   ];
   private composedColumns:readonly TableColumn<StudyRecord>[]=[{key:'selection',label:'Selection',headerLabelHidden:true,width:'4.5rem',renderCell:row=>html`<en-checkbox class="table-choice" label=${`Select ${row.name}`} .checked=${this.selected.includes(row.id)} @en-change=${(event:CustomEvent<{proposed:boolean}>)=>{if(this.locked){event.preventDefault();return;}queueMicrotask(()=>{if(!event.defaultPrevented){this.selected=event.detail.proposed?[...this.selected,row.id]:this.selected.filter(key=>key!==row.id);this.refresh();}});}}></en-checkbox>`},...this.columns];
-  private model=new TableModel({items:this.records,columns:this.composedColumns,key:this.key,pageSize:10,mode:'paginated',sort:this.sort});
+  private model=new TableModel({items:this.records,columns:this.composedColumns,getKey:this.key,pageSize:10,mode:'paginated',sort:this.sort});
   private connect=(node:Element|undefined)=>{this.root=node as HTMLElement|undefined;};
   private get table(){return this.root?.querySelector<EnDataTable<StudyRecord>>('#records-table');}
   private refresh(){if(this.isConnected)this.setValue(this.render());}

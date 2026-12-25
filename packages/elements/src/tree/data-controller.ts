@@ -16,7 +16,7 @@ export interface Callbacks {
 
 /** Model-owned tree interaction. Mounted rows are presentation, never the source of hierarchy. */
 export class TreeDataController implements ReactiveController {
-  readonly model = new VirtualCollection<TreeDataRow>({ items: [], key: row => row.item.value, estimateSize: 48, initialCount: 20 });
+  readonly model = new VirtualCollection<TreeDataRow>({ items: [], getKey: row => row.item.value, estimateSize: 48, initialCount: 20 });
   readonly virtual: VirtualCollectionController<TreeDataRow>;
   rows: readonly TreeDataRow[] = [];
   byKey = new Map<string, TreeDataRow>();

@@ -26,8 +26,6 @@ export class TreeLazyController implements ReactiveController {
     this.message = `${label}: ${state.status === 'loading' ? 'loading children.' : state.status === 'error' ? 'could not load children. Use Retry.' : state.status === 'empty' ? 'folder is empty.' : state.status === 'loaded' ? 'children loaded.' : 'loading canceled.'}`;
     this.host.requestUpdate();
     dispatchNotification(this.host, 'en-load-state-change', { key, ...state });
-    // A status listener can cancel or replace the branch synchronously.
-    if(this.states.get(key)===state)dispatchNotification(this.host, 'en-load', { key, ...state });
   }
   cancel(key?: string): void {
     for (const [value, request] of [...this.requests]) if (key === undefined || value === key) {

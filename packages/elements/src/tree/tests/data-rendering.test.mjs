@@ -12,7 +12,7 @@ const items = normalizeTreeData(Array.from({ length: 8 }, (_, branch) => ({ valu
 test('sparse tree retains real ancestor groups, exact gap extent and logical order across distant pins', () => {
   const rows = deriveTreeDataRows(items, treeSnapshot('0-0', items.map(item => item.value)));
   const byKey = new Map(rows.map(row => [row.item.value, row]));
-  const model = new VirtualCollection({ items: rows, key: row => row.item.value, estimateSize: 48, initialCount: 20 });
+  const model = new VirtualCollection({ items: rows, getKey: row => row.item.value, estimateSize: 48, initialCount: 20 });
   model.setViewport(48 * 400, 400);
   model.pin('0-0'); model.pin('7-99');
   const output = [...render(treeDataTemplate({ multiple: false, reorderable: false, branchState: () => ({status: 'idle', requestId: 0}), label: 'Files', error: '', virtualize: true, current: '0-0', rows, byKey, model }))].join('');

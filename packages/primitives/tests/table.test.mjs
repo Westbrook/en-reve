@@ -9,7 +9,7 @@ import { tableHeader, tableRows } from '../dist/templates/table.js';
 
 const items = Array.from({ length: 100 }, (_, index) => ({ key: `item-${index}`, amount: 100 - index }));
 const columns = [{ key: 'amount', label: 'Amount', compare: (a, b) => a.amount - b.amount, rowHeader: true, renderCell: item => item.amount }];
-const make = (options = {}) => new TableModel({ items, key: item => item.key, columns, initialCount: 5, pageSize: 10, ...options });
+const make = (options = {}) => new TableModel({ items, getKey: item => item.key, columns, initialCount: 5, pageSize: 10, ...options });
 const descendants = node => [node, ...(node.childNodes ?? []).flatMap(descendants)];
 const attr = (node, name) => node.attrs?.find(attribute => attribute.name === name)?.value;
 

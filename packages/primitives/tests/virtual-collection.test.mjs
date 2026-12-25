@@ -4,7 +4,7 @@ import { Signal } from 'signal-polyfill';
 import { VirtualCollection } from '../dist/state/virtual-collection.js';
 
 const records = (count) => Array.from({ length: count }, (_, index) => ({ id: `row-${index}` }));
-const make = (items, options = {}) => new VirtualCollection({ items, key: (item) => item.id, estimateSize: 20, overscan: 0, ...options });
+const make = (items, options = {}) => new VirtualCollection({ items, getKey: (item) => item.id, estimateSize: 20, overscan: 0, ...options });
 const mounted = (model) => model.entries.filter((entry) => entry.kind === 'item');
 const checkCoverage = (model) => {
   let offset = 0;

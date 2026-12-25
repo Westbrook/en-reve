@@ -59,7 +59,9 @@ test('showcase is visible in server HTML before JavaScript', async ({ browser, b
 	await expect(page.locator('.showcase-card')).toHaveCount(16);
 	await expect(page.getByRole('textbox', { name: 'Project name', exact: true })).toBeVisible();
 	await expect(page.locator('#showcase-team').getByRole('heading', { name: 'Better, together.', exact: true })).toBeVisible();
-	await expect(page.locator('#scope-gaps').getByText('QR-code display and generation', { exact: true })).toBeVisible();
+	await expect(page.locator('#showcase-share en-qr-code')).toBeVisible();
+	await expect(page.locator('#showcase-share').getByRole('img', { name: 'QR code to open the En Reve showcase', exact: true })).toBeVisible();
+	await expect(page.locator('#scope-gaps').getByText('Custom overlay scroll area element', { exact: true })).toBeVisible();
 	await expect(page.getByRole('link', { name: 'Progress Report', exact: true })).toHaveCount(0);
 	await context.close();
 });

@@ -27,7 +27,7 @@ export function createAssetsWorkflow({ requestUpdate }: WorkflowOptions) {
 	const refs: AssetsRefs = { root: createRef(), search: createRef(), collectionHeading: createRef() };
 	let tableHost: LitElement | undefined;
 	let tableController: TableController<Asset> | undefined;
-	const table = new TableModel<Asset>({ items: state.records, key: asset => asset.id, columns: assetColumnDefinitions, mode: 'all', pageSize: 20, initialCount: 20, estimateSize: 100 });
+	const table = new TableModel<Asset>({ items: state.records, getKey: asset => asset.id, columns: assetColumnDefinitions, mode: 'all', pageSize: 20, initialCount: 20, estimateSize: 100 });
 	let previousRecords = state.records;
 	let previousQuery = state.query;
 	let previousFilter = state.filter;

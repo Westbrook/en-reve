@@ -55,6 +55,7 @@ const defaultRejectionText = (rejections: readonly FileRejection[]): string => {
  * @fires {CustomEvent<FileRejectionDetail>} en-reject - Noncancelable invalid-batch notification; no partial selection is applied.
  */
 export class EnFileUpload extends EnElement {
+  static override shadowRootOptions = { ...EnElement.shadowRootOptions, referenceTarget: 'control' };
   static override properties = {
     error: { noAccessor: true },
     files: { attribute: false, noAccessor: true },

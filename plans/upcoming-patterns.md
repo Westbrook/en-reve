@@ -22,4 +22,4 @@ release tooling and performance evidence remain real work in existing workstream
 Source presence is not acceptance. Older family plans retain their baseline history;
 this index reflects current implementation status as verified on 2026-12-24.
 
-Of the original uncommitted discussion candidates, charts (`en-chart`), OTP/PIN entry (`en-otp-field`), and hover-preview cards (`en-hover-card`) are now implemented. **QR-code display/generation** and **custom scroll areas** remain uncommitted discussion candidates.
+Of the original uncommitted discussion candidates, charts (`en-chart`), OTP/PIN entry (`en-otp-field`), hover-preview cards (`en-hover-card`), and QR-code display/generation (`en-qr-code` + `@en-reve/primitives/state/qr-code.js`) are now implemented, and token-driven native scrollbar styling is available via `@en-reve/styles/scroll-area.css` (`.en-scroll-area`). Only a JS-driven custom overlay scrollbar element remains an optional future discussion candidate.

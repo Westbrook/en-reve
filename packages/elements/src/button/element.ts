@@ -58,6 +58,7 @@ import { HostDescriptions } from '../internal/host-descriptions.js';
  * @cssprop --en-button-inline-size - Inline size of the button outside an en-button-group (defaults to auto).
  */
 export class EnButton<Events extends { [K in keyof Events]: Event } = {}> extends EnElement<Events> {
+  static override shadowRootOptions = { ...EnElement.shadowRootOptions, referenceTarget: 'control' };
   static override properties = {
     variant: { reflect: true },
     disabled: { type: Boolean, reflect: true },

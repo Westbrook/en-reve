@@ -202,3 +202,31 @@ test('a divergent edit prefix or base falls back to complete validation', () => 
 		file.edits[0].value = dimension(100);
 	}), { previousDraft: previous }), hasCode('managed-choice'));
 });
+
+test('applyEdits matches sequential edits, enforces alias cycles, and rolls back atomically on error', () => {
+	const edits = [
+		{ type: 'token', id: 'rhythm.base', value: dimension(.375) },
+		{ type: 'token', id: 'color.brand', value: colorFromHex('#146C43') },
+		{ type: 'token', id: 'color.action', value: '{color.brand}' },
+		{ type: 'context', mode: 'dark' },
+		{ type: 'restore', id: 'color.action' },
+	];
+	const sequential = createReviewDraft();
+	for (const edit of edits) {
+		if (edit.type === 'token') sequential.setToken(edit.id, edit.value);
+		else if (edit.type === 'restore') sequential.restoreToken(edit.id);
+		else sequential.setContext({ mode: edit.mode });
+	}
+	const batched = createReviewDraft();
+	assert.equal(batched.applyEdits(edits), true);
+	assert.equal(batched.theme.sourceHash, sequential.theme.sourceHash);
+	assert.equal(batched.exportJSON(metadata), sequential.exportJSON(metadata));
+	assert.equal(batched.applyEdits([]), false);
+
+	const beforeHash = batched.theme.sourceHash;
+	assert.throws(() => batched.applyEdits([
+		{ type: 'token', id: 'color.brand', value: colorFromHex('#2563EB') },
+		{ type: 'token', id: 'color.action', value: '{color.action}' },
+	]), hasCode('managed-choice'));
+	assert.equal(batched.theme.sourceHash, beforeHash);
+});

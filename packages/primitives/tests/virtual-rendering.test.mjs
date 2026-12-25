@@ -7,7 +7,7 @@ import { VirtualCollection } from '../dist/state/virtual-collection.js';
 import { virtualListRows, virtualTableRows } from '../dist/templates/virtual-collection.js';
 
 const items = Array.from({ length: 10000 }, (_, index) => ({ id: `item-${index}`, name: `Asset ${index}` }));
-const model = () => new VirtualCollection({ items, key: item => item.id, initialCount: 20 });
+const model = () => new VirtualCollection({ items, getKey: item => item.id, initialCount: 20 });
 const descendants = node => [node, ...(node.childNodes ?? []).flatMap(descendants)];
 const attr = (node, name) => node.attrs?.find(attribute => attribute.name === name)?.value;
 const documentFor = template => parse([...render(template)].join(''));

@@ -13,7 +13,7 @@
     "packages/elements/src/accordion/template.ts": "18968b96b833869092f5f54afe2cd141c6e7002b5afe299f02caf4986e73ac79",
     "packages/elements/src/action-overflow.ts": "a7487aa1250e859548ed8a769b7b6bbcfbf063ca7f321df37007fedfe7ba5998",
     "packages/elements/src/activation.ts": "1272e0a7db3eab7176e5e9fcfc1ebceb0a387a2a78545e4b0444ab330b37cbf0",
-    "packages/elements/src/activity-feed.ts": "63609f38d00549556268649f442d9d7bf5ced618780885b899d9fd07f14f48df",
+    "packages/elements/src/activity-feed.ts": "0a0d606e2091187d96e416da15c3d3462881d18c8a0a0f0487ce5a58ef7f4f48",
     "packages/elements/src/activity-item.ts": "50350fa8b22a036f3047de0f04b764fee409f66563e6ee1df459630ebe9531d4",
     "packages/elements/src/alert.ts": "0bca15bdaba0647869a136256b65368b462ab669b58896afc51b617fc18547fb",
     "packages/elements/src/alert/element.ts": "8b0b3bb659e23850cfeb369072b96da0e4e7164b3c9f6dd1ff71406dad41f4dc",
@@ -35,9 +35,9 @@
     "packages/elements/src/button-group/index.ts": "42de21e8a0eec0f6c194b4f47171e3c51f7ce6eced2dc9abb1edec20d67bf936",
     "packages/elements/src/button-group/template.ts": "70284a397ef289d8bda2c9ae62a8f3d842a1e152fece2def056dd629576c1878",
     "packages/elements/src/button.ts": "f9f2a5a0501b223785884a219f34e29e470b709abf1137c35cbbd076af16c690",
-    "packages/elements/src/button/element.ts": "780fdd3af88dc287bbde91edae4db2eaab5e0ef788dbee50847e4539dbf59e05",
+    "packages/elements/src/button/element.ts": "d85cd14ec45ad4bf1a5d207f5db6dbd7d0f3d2f2837e26537ec67b6253f98c94",
     "packages/elements/src/button/index.ts": "c962894608762e4339464cce5fbda130d13efb00f53ab346977dc02b35935b57",
-    "packages/elements/src/button/template.ts": "fd214dce15f5e4d24e80676aae5d68d97bf33620ca9868142f9f8ac141993aaa",
+    "packages/elements/src/button/template.ts": "4815addaa5891098a8a943036481e9a301bf7a62c5a8a23156cce0ca8873211c",
     "packages/elements/src/calendar.ts": "d8f1814ae4545d5dcbf5e35ca193ee7fad001ddd06fde650415d025d4b1be86d",
     "packages/elements/src/calendar/element.ts": "d73cd7c6420cbee0843d1efc7727ee0eb8853393615c30576274f3b9cb26af86",
     "packages/elements/src/calendar/index.ts": "5ec276b564851a5bb84e37c1d3592a6fad66729575ca943373516f1b3e094df7",
@@ -47,7 +47,7 @@
     "packages/elements/src/card/template.ts": "041140bf7470b58608df425a49acb4840490f379aaa0f013073b11eb8be30633",
     "packages/elements/src/carousel-slide.ts": "82f0aecd1d9fd13716ff3cec18406a2223cda88a51082ea3686a1ce54ae86f66",
     "packages/elements/src/carousel.ts": "70a0f17283cdda3f707ece78bbe3e65fa569d77e0c1fa9b736fe6700d3841691",
-    "packages/elements/src/catalog.ts": "6cbe0cddd9039464589669422577e203714813fb424162bdebcb99f1375d3944",
+    "packages/elements/src/catalog.ts": "6ba7023eea742b05d9c7dc4801a81b91606258364c369606269831622b5008c6",
     "packages/elements/src/chart.ts": "1140d560dd02bf494967bb2c72e17d6679e8b3ed1db2ce0f6c5dacc9df6b2d04",
     "packages/elements/src/chat-composer.ts": "4115769d4bac53e68508766946fe37e0d051489b59d50e8f8aeee13988a22b6e",
     "packages/elements/src/chat-composer/element.ts": "a089c10c1f0348d5c0578b9d0da28c22133d4ecd8dbaeb3f44749527f5c22c6b",
@@ -155,6 +155,7 @@
     "packages/elements/src/define/progress-bar.ts": "ba7201c0609f79be43d77c02f456acb6702595e269b2742e2112e94773095b30",
     "packages/elements/src/define/progress-step.ts": "5889dbe371c5334f27c564bc61a27e0a43b907fddb9cd0889be6166e8a1b9353",
     "packages/elements/src/define/progress-steps.ts": "c189c26045baeaff52a4bd3d02f17c063a54bacc215a7bb71e4aeb06b3f6ccf4",
+    "packages/elements/src/define/qr-code.ts": "078b47182b6ef2368c85eddd7bad4a872b7f328ed9576770a96c55c481759704",
     "packages/elements/src/define/query-builder.ts": "6a37426448ee333119f611b6c287b3628c6ea8824ff45de482cda48d56ea22e1",
     "packages/elements/src/define/questionnaire.ts": "658985659a4fa08649e90d3a50ffe6069bc3a932b2a7fb92eadd2c1f965d731b",
     "packages/elements/src/define/radio-group.ts": "5deca4bf9e51f27307ebcddd05f2670300b9623cff4eaac68e7ed904cbc07515",
@@ -252,6 +253,7 @@
     "packages/elements/src/definitions/progress-bar.ts": "734b95edeaa65bfd1e94714e09334a9c5168a330f2eee61d2e90ba3f8732be72",
     "packages/elements/src/definitions/progress-step.ts": "abd8a37e20ad5a79ba63a3bd1a5fb3c374ca894eada3db8508430cdffa5d6b9b",
     "packages/elements/src/definitions/progress-steps.ts": "90e10a2ac16c0c5c056c8ca14f403389b99d058a1878adfdf3733f27e861ec19",
+    "packages/elements/src/definitions/qr-code.ts": "e8c29187c445b1c7e66750e2c568a1720cc41a9359e9ac534fd4c9cb8dd06fef",
     "packages/elements/src/definitions/query-builder.ts": "f1531c787057956e1642249564eee3930099b536887fec0ab3401d42461dad53",
     "packages/elements/src/definitions/questionnaire.ts": "8fd25633cd9d4690e541c082fd955d394ef7fb0aa2b9c648740e962fc5537945",
     "packages/elements/src/definitions/radio-group.ts": "b2913d132698c351c676c14e47d8c58ae7a73a83b9345caa0ceb0a716433db38",
@@ -293,7 +295,7 @@
     "packages/elements/src/definitions/tree-item.ts": "4c063ec31868eb4a54913acf78bb7d3c0135f436057e3e69072d97adc99c0d51",
     "packages/elements/src/definitions/tree.ts": "7e66783747c04e91809f44be9085beb7813fa5edd8199e16496b961ef82afff9",
     "packages/elements/src/definitions/validation-summary.ts": "bb282141075b15f05010af033f0afe7f7d16bedb84c7356b5abbdefbaa53722c",
-    "packages/elements/src/delivery-catalog.ts": "8010349a9c9088c6cbd7b94c3af232e4f121067ff5d51f778d03bfba24103de0",
+    "packages/elements/src/delivery-catalog.ts": "d90c6a05862ad88ffe83541405b11ea87e6fdd11e777f79de81d641bb24dc46a",
     "packages/elements/src/delivery-date-picker.ts": "524431eec2bd4bb9b04911f6e68a733693bb3fec586ee6970dd7742fc7233616",
     "packages/elements/src/delivery-profiles.ts": "a065f3cd00022f4687cac91bce72fddc3eead67b2aa2d1da8cebe63af0cd5d9d",
     "packages/elements/src/delivery.ts": "2d26afcdb921dd6a8e541d2c9586f1e3329675b12b85a4cc4827d8c51d17791c",
@@ -321,7 +323,7 @@
     "packages/elements/src/events.ts": "aa94baa81ca3685ab54b67de10a1c8d9bfa6e87b1e508967cbb572891f9277ce",
     "packages/elements/src/file-upload.ts": "9eaa18296c470258cb954f53ba95104a337dd1ad0e2fbd6de9638baca5b8f4a4",
     "packages/elements/src/file-upload/drop-controller.ts": "04b48b5d03883ab7b2334364c713c698c617a528ec025ead804a4d4f32e3b454",
-    "packages/elements/src/file-upload/element.ts": "26605b5c25eae9edc858b2fd24398f19d484779ec2a865d9eaa91a49aaa612e3",
+    "packages/elements/src/file-upload/element.ts": "a68762bd230d08fad42a7077fc7fb5050f33c28ae99998d8d3f4c0a60b2e7586",
     "packages/elements/src/file-upload/index.ts": "f94b85de8e9cdfdabfb6e507c6ca36860571707b04fbc0596677000fb2e8754a",
     "packages/elements/src/file-upload/template.ts": "cba911769aff058e56cf04886b5772c97bb54a9b28925e51682003c4126f6660",
     "packages/elements/src/forms-private/default-state.ts": "60e1b66d8f7526bab73d282f4ec83d05e808c38c8886c151f46b1b5083e09177",
@@ -334,7 +336,7 @@
     "packages/elements/src/icon/element.ts": "22bb9b32506566b57ee1128c117dfb4a3fbee6d62ac48bed462cee9173970e05",
     "packages/elements/src/icon/index.ts": "6e7310bed8f2f4bddf9d6be2b518cb74d8f08943ea10df0ff811f3fdc195349d",
     "packages/elements/src/icon/template.ts": "e7b8196969e4dd8ca5242707337c0505dfcb853fe9271a2c8bb77ae18f8cdd08",
-    "packages/elements/src/index.ts": "cc57f11213a78d0392c98502aae4dbadf739c41178c3f2ae53b77e5ce86fe4aa",
+    "packages/elements/src/index.ts": "fa1fcb2721825e37dc826588d338678902ff23223b20c9ac58f6e5683a819c8c",
     "packages/elements/src/internal/calendar-adapter.ts": "9660d0dacb842ff5acba7741ca7b0fd0e17d856f673cdfcde01cd36f30762d6f",
     "packages/elements/src/internal/carousel-context.ts": "046b63abaf68feea66eee69d20f5234b7a63af8b776d9f7d4ca577bc8eba270d",
     "packages/elements/src/internal/child-upgrades.ts": "ce305302c663624e0cd7dd321c73a2f75476f29514c189a61ecb1ca3a10ef034",
@@ -368,12 +370,12 @@
     "packages/elements/src/internal/selection-item.ts": "28237df3bc13896fc9f299019cb86a8e00c657953cc8cc61db1933509bbbaec2",
     "packages/elements/src/internal/time.ts": "2f0622980c4f3d2dcb184d7780584d80a793997ad5c7d1b81bcb52a136a675eb",
     "packages/elements/src/lazy-loader.ts": "619ddef46e247dcf175a2a4866bc5e63ed2b99e9873ae417c86fcc5fc8031e81",
-    "packages/elements/src/lazy-manifest.ts": "6f1c156fdfad4d8ec4f3ae79228d0dc51f1542750973b469e4910330d4e7fd8e",
+    "packages/elements/src/lazy-manifest.ts": "42d5a39ddb88e91211eab4441e735f377ab7459feb2b70b5c6550d6f7555d6b6",
     "packages/elements/src/lazy.ts": "f8b81b52b3f36d6d4340173cb1e7f29ccf63e2dd9ac0b97e22a4fc48ca8713bd",
     "packages/elements/src/link.ts": "87549a248a547c948d475b7930f3432096db5927f02fa71e185c76ce351e747c",
-    "packages/elements/src/link/element.ts": "be2644a5dd2b7e404f06762de26d922f6cec531d614059f1ad550a83b0179f8d",
+    "packages/elements/src/link/element.ts": "749625cdd1c1a9f9a1e5a773eb77deb050bd3166817be4a9c137af4f184879a7",
     "packages/elements/src/link/index.ts": "1807661f77e531afa52f501e8faf5755bf7058f2b5220f2b30bc835e1e61640b",
-    "packages/elements/src/link/template.ts": "d3ac4ecbc5e5b3d0d4962fc46225f3cd744c71adfdc6d30657858343bc3e409b",
+    "packages/elements/src/link/template.ts": "1c730e092d5d24571f15ad9afef969f2df5ff88e82113ed6a3a853c86d75eade",
     "packages/elements/src/media-viewer.ts": "8c4e28deaf8f7b7bec952fc984386a4e737fc02c2cf810741d76382dc33837f9",
     "packages/elements/src/menu-item.ts": "9a12c525e350453f8458dbd4a998b0430c5532019a4b59602e04ab3abc137ba1",
     "packages/elements/src/menu-item/element.ts": "6b2f469f91e1baf01daf25fa2f35acb57525f35579ae09ef04d084440e94a634",
@@ -418,6 +420,7 @@
     "packages/elements/src/progress-steps.ts": "9a27a77e27e1b1f8f067a125a3b44f3b4c2f4b29582f3360df869678082c27dd",
     "packages/elements/src/progress-steps/element.ts": "a79a11096578e6fe314a30d423ce3340cd5bc09b77dcf575586573609bb00b22",
     "packages/elements/src/progress-steps/index.ts": "bb07743ddd6f789f3dd1918c350edabdc4fdcbb4edf17c99812873fbb8a978a4",
+    "packages/elements/src/qr-code.ts": "22f45a8f89a772770b18cd6dbd62c94dfac613fa87d8ca3abc2337d75aa2e302",
     "packages/elements/src/query-builder.ts": "eabfc1e511ba288926c6dcaf89221d8415936b00ccfb43afdbbfe2656617bafd",
     "packages/elements/src/questionnaire.ts": "ecd852251612f81a6c4a35cd99d131ee82ae71e9f06fb622b5a31ae002f53463",
     "packages/elements/src/radio-group.ts": "b836bfd94fdeff5e391e1bd6f64e7d836aeff4044b34e775fabcc4973e7d430f",
@@ -434,7 +437,7 @@
     "packages/elements/src/rich-text-editor.ts": "4270dc3f350142e56d9a16e2f60ac7878fb9bdf0394a8e5a5c05ac0fe1f74302",
     "packages/elements/src/rich-text-editor/clipboard.ts": "6d91d40af5cd520568647efc5d4ebfd8816859a7b4d44dc9fd63299afcab1425",
     "packages/elements/src/rich-text-editor/document.ts": "ca9fb793c7e3e49cf352332159f41f9c10b972c8e4ab866728a7230ce7bbcd0e",
-    "packages/elements/src/rich-text-editor/element.ts": "a23bd861217769f1dffb0db9f6ddd4209399f2db42dd2ccc3b354d31bbb103c8",
+    "packages/elements/src/rich-text-editor/element.ts": "2cd2c37679c8f0445b36c2ed0181b5be4cdca14a0ac86709456fdf697824c214",
     "packages/elements/src/rich-text-editor/ranges.ts": "6aa7146faf439f3f1f7c41fb1bfa353ee2967e899330521a46f33c4eb4996dc1",
     "packages/elements/src/search-input.ts": "828a5d23745af7eed7b10a27e1ab58b93ddbb23f60900a31e2cc0c87d68e6f85",
     "packages/elements/src/search-input/element.ts": "a57629490a0ce8530f60bb6a916f2850f92c2233a7377f8e29987b443e9e645d",
@@ -460,7 +463,7 @@
     "packages/elements/src/skeleton/index.ts": "fee61d94a94e8dd361025d162a18caf73a85b4370f099893db82855609b3c34d",
     "packages/elements/src/skeleton/template.ts": "bb63afebb629383b5aa9ad761cec8d59d308b7ae1b4796d06744456413610fce",
     "packages/elements/src/slider.ts": "5137b87052cf84d3ef231670c501f7dc6d5b78fb907026fb44d292decfe3caf9",
-    "packages/elements/src/slider/index.ts": "ac453b0610cce95ae486388fc9dfcae3b93ffb8fcdc6c7968d703fcf4ce24c5a",
+    "packages/elements/src/slider/index.ts": "9aee406f9e631199ab0ef0a87597f755143e3ae4e6ed56e726e9c5bdd066f732",
     "packages/elements/src/slider/number.ts": "d80480b3ca22b2910c61f3453b9d87003821ca31d7e3b3a73b0d68d8d02b0840",
     "packages/elements/src/slider/numeric-base.ts": "5d91e4e2c91686ff69ed0fd44106cf537bb3dde844281bad852699b509db4558",
     "packages/elements/src/slider/template.ts": "dbb978dc3dcd872d57eaed6978cff64fe9c3dc0f1f4d907c917a94a97fea4904",
@@ -521,7 +524,7 @@
     "packages/elements/src/toggle-button.ts": "52788cddeb19f2417d373f0e5b11d9c427eace98b5a27f337349a153c0a0f743",
     "packages/elements/src/toggle-group.ts": "bed5677fae9037c2bfb165a11ca725848f9345dee1da47c623f1b0a6a7d3f0a9",
     "packages/elements/src/token-editor.ts": "ef05d7001e150f85962eb3032001cbadbe3b5bbc8b05884f3353638f6e64ac7c",
-    "packages/elements/src/token-editor/element.ts": "9288214b1d8f550645a29dd999e5c6699e484c7755e48eeed668b2d5fabb93ed",
+    "packages/elements/src/token-editor/element.ts": "fadea829195e5de36513ddb40fc5104aa90350fc07f435e7a701b2e08fa0ce37",
     "packages/elements/src/token-editor/extensions.ts": "5faae939bd6adbb96cf63baffdb85df79ec5c6f05cf01c02f26f15d7084a370b",
     "packages/elements/src/toolbar.ts": "00f68067dc34db76ec72536795c58910eab1457fd9e0c550f6966dd4cd99ebb0",
     "packages/elements/src/toolbar/element.ts": "92350700b6be3abe37ee5054115c6dd685b79e2c6c6c78d932d84e5f4db0f702",
@@ -541,12 +544,12 @@
     "packages/elements/src/tree-item/index.ts": "26b76064cf488fe502c4cb34ef92881e9c43d8b77796265e6dcdb1ed51a695c5",
     "packages/elements/src/tree-item/template.ts": "0b4b7668c3b119750f55a4a615ec87effd4e2e0d183157aa73bd927d1159c49c",
     "packages/elements/src/tree.ts": "3c4b3abaa4038ff27a5235cc0997d8a074f3e40706b7c07d9f06ad8f92a2b121",
-    "packages/elements/src/tree/data-controller.ts": "f7fefa11d5a5bac400444d8832a4dd09aada161d68fa313fbdab3d6963b68c64",
+    "packages/elements/src/tree/data-controller.ts": "151891900f540f7017adb980aa39aecb7df3a970a7a66b8110455402f0bb652f",
     "packages/elements/src/tree/data-template.ts": "26ae14decc61b6ed123863ce862014adb98952442b939c6e44c3319caa44ae76",
-    "packages/elements/src/tree/element.ts": "0963557dd4ba5fbaac6ad18797506f82c8f2a4f4fca2ff9c8f14f0a63273d8f1",
+    "packages/elements/src/tree/element.ts": "cba00da66835cb39e817b1f810bf0a2be73c917d9cc1ed926ca427591cdc2b99",
     "packages/elements/src/tree/index.ts": "24dad9710058993ec5df583fc44fcd8f1e256f750bf100deb1d493a50a2ce17e",
     "packages/elements/src/tree/interaction-controller.ts": "2ffb1f20e2ba2edffc68260bc9577ecb3658ae030922c45ca3796b6b95991867",
-    "packages/elements/src/tree/lazy-controller.ts": "d7e47e0f0e52730378947fa663aadd4c43c7c16b07cb4127a0367518b6558edb",
+    "packages/elements/src/tree/lazy-controller.ts": "bc3eee9ecf58bf7e4549b16f4843b26da533e4a1b990eab4427747447a21a770",
     "packages/elements/src/tree/move-controller.ts": "24b4af880ac8a176e379505526cba5b73ac8005fec9c9c317ee78425aa2ede74",
     "packages/elements/src/tree/template.ts": "51177d66eb201e757e44f8c296c0f28fac015341baabaaf8096d5dde3a90e887",
     "packages/elements/src/validation-summary.ts": "dbc46f599dfaa4be03a34bd2fbb7f84265444af9a65b29d9596a0ddc3e7455cd",
@@ -573,7 +576,7 @@
     "packages/styles/src/file-upload.ts": "bdaff96f531969e9893b3551ae0ca51f04a7d4651a0b7cda9ed4105c08e2953b",
     "packages/styles/src/form-navigation.ts": "a2f4c1b8829030dea0ba9c5263c70304becc345876073d10cbc892563e5fd5a5",
     "packages/styles/src/foundations.ts": "7b38927f1c32d14197e6a5fc3b8059970c65c843c8efb90a82a797ee7144e71d",
-    "packages/styles/src/index.ts": "a02223724b10ea589cbdf0c9a046d87530fcdc2a362dce8870d09fa5ced7c9c7",
+    "packages/styles/src/index.ts": "2afcb9051d1ecc8dfec6347685c5d63f2f8de0bcc446882ed0cd0c96d3bec840",
     "packages/styles/src/internal/breadcrumbs.ts": "00ce62ea0e2abfdfd452ab18ce341c7596a8b4aabc4f2c295a7c29039e1e73bc",
     "packages/styles/src/internal/button-rules.ts": "0aad21e34ce8cb000f0efa61f65b7ac9738bfb8b41b801c13fe53f031e822086",
     "packages/styles/src/internal/choice-label.ts": "822c19fe1fd88ad8629679bd91f4ee924857f513df33434ca2650175942cee1a",
@@ -606,6 +609,7 @@
     "packages/styles/src/radio.ts": "95d073cca188f45cbc5e163527b4efaac19fc5fb26d23b1ceba7d9fad46dbd57",
     "packages/styles/src/recipes.ts": "012c4dc23dcdc8824b90648c68438d1173fa57511ccbb4a95fbcb7cbd3c51e84",
     "packages/styles/src/rich-text-editor.ts": "e5694bb11b7fa4392a71e7d9cf54ab2cc9a96730c64b7bc6d0638ecca07afd3c",
+    "packages/styles/src/scroll-area.ts": "b4ccd4394cbf4af389f18a68f1102c2dcab445c02b9e03fe39e8c2bee48fa629",
     "packages/styles/src/selection.ts": "74e6b437c3eee26e07fe5d51d56b252424795d5a63170e20bb65e24bf56fb094",
     "packages/styles/src/surfaces.ts": "1842bc1e401de179d2be88ff32bdddec87a359c0502e27651c5ea4ba6175f0e3",
     "packages/styles/src/table.ts": "3c27f720c2bd00cb8b6bb1f4bbf54e3df1b6159a392aedb8db606f5b57c0494f",
@@ -621,10 +625,10 @@
     "Registry semantic tokens may be graph-only inputs with no direct CSS consumer. Unsupported names and unwired hooks remain visible as reviewed findings."
   ],
   "summary": {
-    "productionFiles": 610,
+    "productionFiles": 614,
     "registryContracts": 793,
     "discoveredNames": 722,
-    "sourceReferences": 2731,
+    "sourceReferences": 2747,
     "authoredAnnotations": 1015,
     "cemAssociations": 1257,
     "reviewedFindings": 16,
@@ -4634,7 +4638,7 @@
         {
           "cssName": "--en-activity-gap",
           "file": "packages/elements/src/activity-feed.ts",
-          "line": 77,
+          "line": 73,
           "description": "Space between entries and feed sections."
         }
       ],
@@ -4906,7 +4910,7 @@
         {
           "cssName": "--en-activity-viewport-size",
           "file": "packages/elements/src/activity-feed.ts",
-          "line": 71,
+          "line": 68,
           "description": "Virtual history block size; defaults to 28rem."
         }
       ],
@@ -5883,6 +5887,14 @@
           "form": "var",
           "expression": "var(--en-border-width,1px)",
           "fallback": "1px"
+        },
+        {
+          "cssName": "--en-border-width",
+          "file": "packages/elements/src/qr-code.ts",
+          "line": 44,
+          "form": "var",
+          "expression": "var(--en-border-width)",
+          "fallback": null
         },
         {
           "cssName": "--en-border-width",
@@ -17043,6 +17055,14 @@
           "form": "token",
           "expression": "t('--en-color-focus')",
           "fallback": "defaultCSSValue(\"--en-color-focus\")"
+        },
+        {
+          "cssName": "--en-color-focus",
+          "file": "packages/styles/src/scroll-area.ts",
+          "line": 30,
+          "form": "token",
+          "expression": "t('--en-color-focus')",
+          "fallback": "defaultCSSValue(\"--en-color-focus\")"
         }
       ],
       "declarations": [],
@@ -17239,6 +17259,14 @@
           "cssName": "--en-color-line",
           "file": "packages/elements/src/editor-toolbar.ts",
           "line": 33,
+          "form": "var",
+          "expression": "var(--en-color-line)",
+          "fallback": null
+        },
+        {
+          "cssName": "--en-color-line",
+          "file": "packages/elements/src/qr-code.ts",
+          "line": 44,
           "form": "var",
           "expression": "var(--en-color-line)",
           "fallback": null
@@ -17455,6 +17483,22 @@
           "cssName": "--en-color-line",
           "file": "packages/styles/src/recipes.ts",
           "line": 20,
+          "form": "token",
+          "expression": "t('--en-color-line')",
+          "fallback": "defaultCSSValue(\"--en-color-line\")"
+        },
+        {
+          "cssName": "--en-color-line",
+          "file": "packages/styles/src/scroll-area.ts",
+          "line": 16,
+          "form": "token",
+          "expression": "t('--en-color-line')",
+          "fallback": "defaultCSSValue(\"--en-color-line\")"
+        },
+        {
+          "cssName": "--en-color-line",
+          "file": "packages/styles/src/scroll-area.ts",
+          "line": 44,
           "form": "token",
           "expression": "t('--en-color-line')",
           "fallback": "defaultCSSValue(\"--en-color-line\")"
@@ -19907,6 +19951,22 @@
         },
         {
           "cssName": "--en-color-surface",
+          "file": "packages/elements/src/qr-code.ts",
+          "line": 45,
+          "form": "var",
+          "expression": "var(--en-color-surface)",
+          "fallback": null
+        },
+        {
+          "cssName": "--en-color-surface",
+          "file": "packages/elements/src/qr-code.ts",
+          "line": 120,
+          "form": "var",
+          "expression": "var(--en-color-surface, #ffffff)",
+          "fallback": "#ffffff"
+        },
+        {
+          "cssName": "--en-color-surface",
           "file": "packages/styles/src/carousel.ts",
           "line": 45,
           "form": "token",
@@ -20853,6 +20913,14 @@
         },
         {
           "cssName": "--en-color-text",
+          "file": "packages/elements/src/qr-code.ts",
+          "line": 46,
+          "form": "var",
+          "expression": "var(--en-color-text)",
+          "fallback": null
+        },
+        {
+          "cssName": "--en-color-text",
           "file": "packages/styles/src/calendar.ts",
           "line": 11,
           "form": "token",
@@ -21608,6 +21676,22 @@
         },
         {
           "cssName": "--en-color-text-muted",
+          "file": "packages/elements/src/qr-code.ts",
+          "line": 51,
+          "form": "var",
+          "expression": "var(--en-color-text-muted)",
+          "fallback": null
+        },
+        {
+          "cssName": "--en-color-text-muted",
+          "file": "packages/elements/src/qr-code.ts",
+          "line": 59,
+          "form": "var",
+          "expression": "var(--en-color-text-muted)",
+          "fallback": null
+        },
+        {
+          "cssName": "--en-color-text-muted",
           "file": "packages/styles/src/button-group.ts",
           "line": 45,
           "form": "token",
@@ -22026,6 +22110,14 @@
           "cssName": "--en-color-text-muted",
           "file": "packages/styles/src/recipes.ts",
           "line": 18,
+          "form": "token",
+          "expression": "t('--en-color-text-muted')",
+          "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
+        },
+        {
+          "cssName": "--en-color-text-muted",
+          "file": "packages/styles/src/scroll-area.ts",
+          "line": 52,
           "form": "token",
           "expression": "t('--en-color-text-muted')",
           "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
@@ -35325,6 +35417,14 @@
           "form": "token",
           "expression": "t('--en-focus-offset')",
           "fallback": "defaultCSSValue(\"--en-focus-offset\")"
+        },
+        {
+          "cssName": "--en-focus-offset",
+          "file": "packages/styles/src/scroll-area.ts",
+          "line": 31,
+          "form": "token",
+          "expression": "t('--en-focus-offset')",
+          "fallback": "defaultCSSValue(\"--en-focus-offset\")"
         }
       ],
       "declarations": [],
@@ -35608,6 +35708,14 @@
           "cssName": "--en-focus-width",
           "file": "packages/styles/src/recipes.ts",
           "line": 23,
+          "form": "token",
+          "expression": "t('--en-focus-width')",
+          "fallback": "defaultCSSValue(\"--en-focus-width\")"
+        },
+        {
+          "cssName": "--en-focus-width",
+          "file": "packages/styles/src/scroll-area.ts",
+          "line": 30,
           "form": "token",
           "expression": "t('--en-focus-width')",
           "fallback": "defaultCSSValue(\"--en-focus-width\")"
@@ -71422,6 +71530,14 @@
         },
         {
           "cssName": "--en-radius-control",
+          "file": "packages/elements/src/qr-code.ts",
+          "line": 43,
+          "form": "var",
+          "expression": "var(--en-radius-control)",
+          "fallback": null
+        },
+        {
+          "cssName": "--en-radius-control",
           "file": "packages/elements/src/transcript.ts",
           "line": 21,
           "form": "var",
@@ -72524,6 +72640,14 @@
           "cssName": "--en-radius-pill",
           "file": "packages/styles/src/navigation.ts",
           "line": 153,
+          "form": "token",
+          "expression": "t('--en-radius-pill')",
+          "fallback": "defaultCSSValue(\"--en-radius-pill\")"
+        },
+        {
+          "cssName": "--en-radius-pill",
+          "file": "packages/styles/src/scroll-area.ts",
+          "line": 45,
           "form": "token",
           "expression": "t('--en-radius-pill')",
           "fallback": "defaultCSSValue(\"--en-radius-pill\")"
@@ -88200,6 +88324,14 @@
         },
         {
           "cssName": "--en-space-2",
+          "file": "packages/elements/src/qr-code.ts",
+          "line": 35,
+          "form": "var",
+          "expression": "var(--en-space-2)",
+          "fallback": null
+        },
+        {
+          "cssName": "--en-space-2",
           "file": "packages/elements/src/query-builder.ts",
           "line": 19,
           "form": "var",
@@ -102740,7 +102872,7 @@
         {
           "cssName": "--en-tree-viewport-size",
           "file": "packages/elements/src/tree/element.ts",
-          "line": 45,
+          "line": 44,
           "description": "Virtual data viewport fallback block size when the host is unsized; defaults to 24rem. A sized host takes precedence."
         }
       ],

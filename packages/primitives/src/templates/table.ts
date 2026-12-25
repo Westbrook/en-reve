@@ -54,8 +54,8 @@ export function tableRows<T>(model: TableModel<T>, columns: readonly TableColumn
 	if (columns.length !== model.columns.length || columns.some((column, index) => column.key !== model.columns[index]?.key)) throw new RangeError('Rendered columns must match the table model columns in order.');
 	const renderCells = (item: T, index: number) => tableCells(item, index, columns);
 	if (model.mode === 'windowed' || model.mode === 'virtual') return virtualTableRows(model.collection, { ...options, columns: columns.length, renderCells });
-	return repeat(model.pageItems, model.key, (item, pageIndex) => {
+	return repeat(model.pageItems, model.getKey, (item, pageIndex) => {
 		const index = model.firstIndex + pageIndex;
-		return html`<tr data-record=${model.key(item)} aria-rowindex=${pageIndex + (options.headerRows ?? 1) + 1} class=${ifDefined(options.rowClass?.(item, index))} data-selected=${ifDefined(options.rowSelected?.(item, index) ? '' : undefined)}>${renderCells(item, index)}</tr>`;
+		return html`<tr data-record=${model.getKey(item)} aria-rowindex=${pageIndex + (options.headerRows ?? 1) + 1} class=${ifDefined(options.rowClass?.(item, index))} data-selected=${ifDefined(options.rowSelected?.(item, index) ? '' : undefined)}>${renderCells(item, index)}</tr>`;
 	});
 }

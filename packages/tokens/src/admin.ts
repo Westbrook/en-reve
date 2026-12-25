@@ -23,10 +23,17 @@ const managedAlphaRoles = new Set([
 
 /** Managed choices are authoring guidance, never an accessibility certificate. */
 export function editorDescriptor(theme: ResolvedTheme, id: string): EditorDescriptor {
+  return descriptorFor(theme, id, true);
+}
+
+function descriptorFor(theme: ResolvedTheme, id: string, includeAliasTargets: boolean): EditorDescriptor {
   const token = theme.tokens[id];
   if (!token) throw new TokenError('unknown-token',`Unknown editor token ${id}.`,id);
-  const dependents = new Set(affectedTokens(theme,[id]));
-  const aliasTargets = Object.values(theme.tokens).filter(candidate => candidate.type === token.type && candidate.id !== id && !dependents.has(candidate.id)).map(candidate => candidate.id).sort();
+  let aliasTargets: string[] = [];
+  if (includeAliasTargets) {
+    const dependents = new Set(affectedTokens(theme,[id]));
+    aliasTargets = Object.values(theme.tokens).filter(candidate => candidate.type === token.type && candidate.id !== id && !dependents.has(candidate.id)).map(candidate => candidate.id).sort();
+  }
   const base = {tokenId:id,cssName:token.cssName,aliasTargets,supportsPin:true as const};
   switch (token.type) {
     case 'color': return {...base,kind:'color',alpha:managedAlphaRoles.has(id)};
@@ -105,8 +112,8 @@ export function managedEditors(theme: ResolvedTheme): Record<string,EditorDescri
     .map(contract => contract.tokenId!).sort().map(id => [id,editorDescriptor(theme,id)]));
 }
 export function validateManagedValue(theme: ResolvedTheme, id: string, value: unknown): void {
-  const descriptor = editorDescriptor(theme,id);
   const alias = aliasTarget(value);
+  const descriptor = descriptorFor(theme, id, Boolean(alias));
   if (alias) { if (!descriptor.aliasTargets.includes(alias)) throw new TokenError('managed-choice',`${id}: this alias is incompatible or cyclic.`,id); return; }
   validateValue(theme.tokens[id].type,value,id);
   if (descriptor.choices && !descriptor.choices.some(choice => stableStringify(choice) === stableStringify(value))) throw new TokenError('managed-choice',`${id}: choose one of the managed values or customize in code.`,id);

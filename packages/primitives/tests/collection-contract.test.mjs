@@ -6,9 +6,9 @@ import { normalizeTreeData, treeSnapshot, deriveTreeDataRows } from '../dist/int
 import { proposeTreeMove, treeIndex } from '../dist/interactions/tree-operations.js';
 import { normalizeFormChildren, normalizeProgressItems } from '../dist/interactions/form-children.js';
 
-test('getKey wins over legacy key; generic primitives retain all unique string identities', () => {
+test('getKey extracts unique string identities in generic primitives', () => {
   const items = [{ id: '' }, { id: ' ' }, { id: ' spaced ' }];
-  const collection = new VirtualCollection({ items, getKey: row => row.id, key: () => 'wrong' });
+  const collection = new VirtualCollection({ items, getKey: row => row.id });
   assert.equal(collection.indexOf(''), 0);
   assert.equal(collection.indexOf(' '), 1);
   assert.equal(collection.indexOf(' spaced '), 2);
@@ -18,9 +18,8 @@ test('getKey wins over legacy key; generic primitives retain all unique string i
 });
 test('table virtual and windowed aliases share logical rows and paginated transitions', () => {
   const model = new TableModel({ items: [{id:'a'}, {id:'b'}, {id:'c'}], getKey: row => row.id,
-    key: () => 'wrong', columns: [{key:'name', label:'Name'}], mode:'virtual', pageSize:1 });
+    columns: [{key:'name', label:'Name'}], mode:'virtual', pageSize:1 });
   assert.equal(model.getKey(model.items[0]), 'a');
-  assert.equal(model.key, model.getKey);
   assert.equal(model.pageItems.length, 3);
   model.setMode('paginated'); model.setPage(2);
   assert.equal(model.pageItems[0].id, 'c');

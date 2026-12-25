@@ -62,6 +62,28 @@ export const deliveryCatalog: DeliveryCatalog = freezeDeliveryData<DeliveryCatal
       ]
     },
     {
+      "tag": "en-qr-code",
+      "entry": "@en-reve/elements/definitions/qr-code.js",
+      "dependencies": [],
+      "profiles": [
+        "en-reve/eager",
+        "en-reve/date-picker-single-deferred"
+      ],
+      "features": [
+        {
+          "id": "en-reve/en-qr-code/deterministic-svg",
+          "version": "1",
+          "disposition": "essential-eager",
+          "support": "eager",
+          "owner": "component",
+          "deferredCosts": [],
+          "trigger": "current component rendering",
+          "fallback": "Existing eager behavior retained.",
+          "prerequisites": []
+        }
+      ]
+    },
+    {
       "tag": "en-media-viewer",
       "entry": "@en-reve/elements/definitions/media-viewer.js",
       "dependencies": [

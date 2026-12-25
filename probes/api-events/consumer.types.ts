@@ -42,7 +42,6 @@ table.addEventListener('en-page-change', consumer.onPage);
 feed.addEventListener('en-load-request', consumer.onLoad, { signal: new AbortController().signal });
 feed.removeEventListener('en-load-request', consumer.onLoad, { capture: false });
 feed.addEventListener('en-load-state-change', consumer.onState);
-feed.addEventListener('en-load', (event: CustomEvent<ActivityLoadDetail>) => event.detail.fail('test'));
 feed.addEventListener('en-load-request', { handleEvent: consumer.onLoad });
 feed.removeEventListener('en-load-request', { handleEvent: consumer.onLoad });
 feed.addEventListener('en-load-request', null);

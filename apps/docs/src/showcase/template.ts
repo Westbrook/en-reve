@@ -182,8 +182,7 @@ function chat(app: ShowcaseApp) {
 
 function share(app: ShowcaseApp) {
 	return card(app, 'share', 'Bring another screen', html`
-		<div class="showcase-share-art" aria-hidden="true"><en-icon name="arrow-right" size="large"></en-icon></div>
-		<p>Open this showcase on another screen to compare the layout.</p>
+		<en-qr-code value="https://westbrook.github.io/en-reve/showcase" label="QR code to open the En Reve showcase">Scan to open on another screen</en-qr-code>
 		<a href=${app.href('/showcase')}>Open showcase</a>
 		<en-button variant="secondary" @click=${() => app.copyLink()}>Copy showcase link</en-button>
 		<p class="showcase-caption">A localhost address opens only on the computer running this preview.</p>
@@ -212,11 +211,10 @@ export function showcaseGrid(app: ShowcaseApp) {
 export function scopeTemplate() {
 	return html`<section id="scope-gaps" class="showcase-scope" aria-labelledby="scope-heading">
 		<h2 id="scope-heading">What’s missing?</h2>
-		<p>This page composes a focused subset of the library’s elements and native content recipes. The following dedicated patterns are neither implemented nor explicitly included in the current 72-pattern plan. They remain discussion candidates.</p>
+		<p>This page composes a focused subset of the library’s elements and native content recipes. All dedicated reference patterns are now implemented or covered by native CSS helpers; only a JS-driven custom overlay scrollbar element remains a discussion candidate.</p>
 		<div class="showcase-gap-grid">
-			<div><h3>Visible in the reference</h3><dl><dt>QR-code display and generation</dt><dd>A real encoder and text/link alternative for device handoff. This page uses an ordinary copyable link.</dd></dl></div>
-			<div><h3>Elsewhere in the component catalog</h3><dl><dt><a href="https://ui.shadcn.com/docs/components/scroll-area">Custom scroll area</a></dt><dd>A dedicated scrollbar presentation. Native scrolling already works throughout the library.</dd></dl></div>
+			<div><h3>Optional future discussion</h3><dl><dt><a href="https://ui.shadcn.com/docs/components/scroll-area">Custom overlay scroll area element</a></dt><dd>Token-driven native scrollbar styling is available via <code>@en-reve/styles/scroll-area.css</code> (<code>.en-scroll-area</code>); a JS-driven custom overlay thumb/track element remains optional.</dd></dl></div>
 		</div>
-		<details><summary>Available elsewhere in the library, or covered by composition</summary><p>Charts (<code>en-chart</code>), OTP / PIN entry (<code>en-otp-field</code>), hover-preview cards (<code>en-hover-card</code>), button groups (<code>en-button-group</code>), custom calendars/date pickers and local time fields, data tables, pagination, carousel, file upload, toasts, tree view, rich text and token editors, progress steps, nested navigation, split views, and virtualized activity feeds are all implemented in <code>@en-reve/elements</code> and demonstrated on the sticker sheet and API reference pages. Cards, metadata, dividers, keyboard-key labels, and simple layout do not require separate custom elements.</p><p>The current icon catalog is small; the page uses its existing glyphs. This audit compares the implementation, current Markdown plans, and 72-pattern inventory with the <a href="https://ui.shadcn.com/">shadcn/ui reference</a>. No new pattern commitment is implied.</p></details>
+		<details><summary>Available elsewhere in the library, or covered by composition</summary><p>QR-code generation (<code>en-qr-code</code>), charts (<code>en-chart</code>), OTP / PIN entry (<code>en-otp-field</code>), hover-preview cards (<code>en-hover-card</code>), button groups (<code>en-button-group</code>), custom calendars/date pickers and local time fields, data tables, pagination, carousel, file upload, toasts, tree view, rich text and token editors, progress steps, nested navigation, split views, and virtualized activity feeds are all implemented in <code>@en-reve/elements</code> and demonstrated on the sticker sheet and API reference pages. Cards, metadata, dividers, keyboard-key labels, and simple layout do not require separate custom elements.</p><p>The current icon catalog is small; the page uses its existing glyphs. This audit compares the implementation, current Markdown plans, and 72-pattern inventory with the <a href="https://ui.shadcn.com/">shadcn/ui reference</a>. No new pattern commitment is implied.</p></details>
 	</section>`;
 }

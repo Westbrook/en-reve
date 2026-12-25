@@ -37,14 +37,11 @@ export interface ActivityLoadStateDetail extends LoadStateDetail {
  readonly error?:string;
 }
 export type ActivityLoadStateChangeEvent=LoadStateChangeEvent<ActivityLoadStateDetail>;
-export type ActivityPageChangeEvent=PageChangeEvent & CustomEvent<ChangeDetail<number,'pagination'> & {
- /** @deprecated Use proposed. */ readonly page:number;
-}>;
+export type ActivityPageChangeEvent=PageChangeEvent;
 export interface ActivityFeedEventMap {
  'en-page-change':ActivityPageChangeEvent;
  'en-load-request':ActivityLoadRequestEvent;
  'en-load-state-change':ActivityLoadStateChangeEvent;
- /** @deprecated Use en-load-request. */ 'en-load':CustomEvent<ActivityLoadDetail>;
  'en-action':CustomEvent<ActionDetail<'show-updates'|'load-more'>>;
 }
 /**
@@ -71,8 +68,7 @@ export interface ActivityFeedEventMap {
  * @cssprop --en-activity-viewport-size - Virtual history block size; defaults to 28rem.
  * @fires {ActivityLoadRequestEvent} en-load-request - Cancelable older-page request; synchronously claim respondWith, or use complete/fail callbacks.
  * @fires {ActivityLoadStateChangeEvent} en-load-state-change - Noncancelable loading, loaded, empty, error or canceled-to-idle status.
- * @fires {CustomEvent<ActivityLoadDetail>} en-load - Deprecated request fallback when en-load-request was not claimed or canceled.
- * @fires {ActivityPageChangeEvent} en-page-change - Cancelable tentative page proposal; previous/proposed/reason plus deprecated page alias.
+ * @fires {ActivityPageChangeEvent} en-page-change - Cancelable tentative page proposal; previous, proposed and reason.
  * @csspart announcement - Explicit polite status text, separate from the list.
  * @cssprop --en-activity-gap - Space between entries and feed sections.
  * @fires {CustomEvent<ActionDetail<'show-updates'|'load-more'>>} en-action - Cancelable show-updates or load-more request. Authored mode only requests; data mode reveals the buffer or starts en-load-request after acceptance. Focus is not moved.
@@ -107,7 +103,7 @@ export class EnActivityFeed extends EnElement<ActivityFeedEventMap>{
   const state=Object.freeze({status,requestId:request.id,cursor:request.cursor,...(error===undefined?{}:{error})});
   this.loadStateValue=state;dispatchNotification(this,'en-load-state-change',state);
  }
- private readonly collection=new VirtualCollection<ActivityRecord>({items:[],key:item=>item.key,estimateSize:180,initialCount:8,overscan:2});
+ private readonly collection=new VirtualCollection<ActivityRecord>({items:[],getKey:item=>item.key,estimateSize:180,initialCount:8,overscan:2});
  private readonly virtual=new VirtualCollectionController(this,this.collection,{
   viewport:()=>this.scrollElement,content:()=>this.renderRoot.querySelector('[data-history-list]'),enabled:()=>this.items!==undefined&&this.mode==='virtual',
  });
@@ -230,9 +226,6 @@ export class EnActivityFeed extends EnElement<ActivityFeedEventMap>{
   const event=new RequestEvent('en-load-request',{detail,bubbles:true,composed:true,cancelable:true});
   try{
    request.accepted=this.dispatchEvent(event);
-   if(request.accepted&&!claimed&&owns()&&revision===this.itemsRevision&&(!connected||this.isConnected)){
-    request.accepted=this.dispatchEvent(new EventClass<ActivityLoadDetail>('en-load',{detail,bubbles:true,composed:true,cancelable:true}));
-   }
   }finally{dispatching=false;}
   if(!request.accepted||!owns()||revision!==this.itemsRevision||(connected&&!this.isConnected)){
    if(this.activeLoad===request)this.activeLoad=undefined;
@@ -257,7 +250,7 @@ export class EnActivityFeed extends EnElement<ActivityFeedEventMap>{
    stage:value=>{this.pageValue=value;},rollback:value=>{this.pageValue=value;},
    canCommit:()=>itemsRevision===this.itemsRevision&&this.items!==undefined&&next<=this.pageCount,
    commit:()=>this.requestUpdate('page',previous),
-  },{eventName:'en-page-change',extraDetail:{page:next}});
+  },{eventName:'en-page-change'});
   return outcome;
  }
  /** Reveal a loaded key; paged mode selects its full page. Does not move focus. */

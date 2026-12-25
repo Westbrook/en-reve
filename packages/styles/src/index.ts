@@ -39,3 +39,4 @@ export {carouselStyles,carouselSlideStyles} from './carousel.js';
 export { colorWheelStyles } from './color-wheel.js';
 
 export { patternStyles } from './patterns.js';
+export { scrollAreaStyles } from './scroll-area.js';

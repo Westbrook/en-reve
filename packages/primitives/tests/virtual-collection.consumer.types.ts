@@ -25,7 +25,7 @@ import { TableController } from '../dist/interactions/table.js';
 import { tableHeader, tableRows, type TableColumn } from '../dist/templates/table.js';
 type Asset = { id: string; name: string };
 const columns: readonly TableColumn<Asset>[] = [{ key: 'name', label: 'Name', rowHeader: true, compare: (a, b) => a.name.localeCompare(b.name), renderCell: item => item.name }];
-const table = new TableModel<Asset>({ items: [], key: item => item.id, columns, pageSize: 20 });
+const table = new TableModel<Asset>({ items: [], getKey: item => item.id, columns, pageSize: 20 });
 table.setSort({ column: 'name', direction: 'ascending' });
 table.setFilter(item => item.name.startsWith('A'));
 tableHeader(columns, { sort: table.sort, onSort: sort => table.setSort(sort), sortLabel: (label, direction) => `${label} ${direction}` });

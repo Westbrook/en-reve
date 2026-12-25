@@ -1962,6 +1962,468 @@
         "commit": "affe3d2dffa77e653f810fa666f32af6c966b8e1",
         "path": "plans/component-follow-up-backlog.md"
       }
+    },
+    {
+      "path": "apps/docs/src/virtual-collection-demo.ts",
+      "sha256": "9c33e76a034e811b526952d2d44888948533cdbc21a7da74c6bb94b734ba796d",
+      "receipts": [
+        "apps/docs/tests/verification-candidate-impact-20261003.json",
+        "apps/docs/tests/verification-candidate-state-catalogue-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-producer-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-reader-20261003.json",
+        "apps/docs/tests/verification-collection-style-recipes-20261002.json",
+        "apps/docs/tests/verification-color-recipes-20261002.json",
+        "apps/docs/tests/verification-complete-api-consumers-20261002.json",
+        "apps/docs/tests/verification-expanded-catalogue-20261003.json",
+        "apps/docs/tests/verification-expanded-gallery-20261003.json",
+        "apps/docs/tests/verification-gallery-consumers-20261002.json",
+        "apps/docs/tests/verification-gallery-navigation-20261002.json",
+        "apps/docs/tests/verification-gallery-presentation-20261002.json",
+        "apps/docs/tests/verification-generated-examples-20261002.json",
+        "apps/docs/tests/verification-geometry-density-20261003.json",
+        "apps/docs/tests/verification-github-pages-20261003.json",
+        "apps/docs/tests/verification-guides-20261002.json",
+        "apps/docs/tests/verification-helper-recipes-20261002.json",
+        "apps/docs/tests/verification-impact-20261003.json",
+        "apps/docs/tests/verification-notification-recipes-20261002.json",
+        "apps/docs/tests/verification-offline-review-20261002.json",
+        "apps/docs/tests/verification-presentation-recipes-20261002.json",
+        "apps/docs/tests/verification-preview-coverage-20261003.json",
+        "apps/docs/tests/verification-project-visual-capture-20261003.json",
+        "apps/docs/tests/verification-semantic-closeout-20261003.json",
+        "apps/docs/tests/verification-specimen-catalogue-20261003.json",
+        "apps/docs/tests/verification-version-review-20261002.json",
+        "apps/docs/tests/verification-visual-assessment-20261003.json",
+        "apps/docs/tests/verification-visual-parts-20261003.json",
+        "apps/docs/tests/verification-workflow-catalogue-20261003.json",
+        "probes/collection-recipes/verification-20261002.json"
+      ],
+      "snapshot": "tooling/testing/qualification-sources/20261003/9c33e76a034e811b526952d2d44888948533cdbc21a7da74c6bb94b734ba796d.txt",
+      "origin": {
+        "kind": "git",
+        "commit": "affe3d2dffa77e653f810fa666f32af6c966b8e1",
+        "path": "apps/docs/src/virtual-collection-demo.ts"
+      }
+    },
+    {
+      "path": "probes/state-recipes/recipes.ts",
+      "sha256": "bd86e895ca4c87c138a948d8a53c9238ce55cf8be4d2aceabbe2691dffe8cc95",
+      "receipts": [
+        "probes/state-recipes/verification-20261002.json"
+      ],
+      "snapshot": "tooling/testing/qualification-sources/20261003/bd86e895ca4c87c138a948d8a53c9238ce55cf8be4d2aceabbe2691dffe8cc95.txt",
+      "origin": {
+        "kind": "git",
+        "commit": "affe3d2dffa77e653f810fa666f32af6c966b8e1",
+        "path": "probes/state-recipes/recipes.ts"
+      }
+    },
+    {
+      "path": "packages/styles/src/index.ts",
+      "sha256": "b2bc19b566f94148be877a0af42575626abc4f66d4eddde6cd46a2889daceec2",
+      "receipts": [
+        "apps/docs/tests/verification-candidate-impact-20261003.json",
+        "apps/docs/tests/verification-candidate-state-catalogue-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-producer-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-reader-20261003.json",
+        "apps/docs/tests/verification-collection-style-recipes-20261002.json",
+        "apps/docs/tests/verification-color-recipes-20261002.json",
+        "apps/docs/tests/verification-expanded-catalogue-20261003.json",
+        "apps/docs/tests/verification-expanded-gallery-20261003.json",
+        "apps/docs/tests/verification-geometry-density-20261003.json",
+        "apps/docs/tests/verification-github-pages-20261003.json",
+        "apps/docs/tests/verification-guides-20261002.json",
+        "apps/docs/tests/verification-helper-recipes-20261002.json",
+        "apps/docs/tests/verification-impact-20261003.json",
+        "apps/docs/tests/verification-notification-recipes-20261002.json",
+        "apps/docs/tests/verification-offline-review-20261002.json",
+        "apps/docs/tests/verification-preview-coverage-20261003.json",
+        "apps/docs/tests/verification-project-visual-capture-20261003.json",
+        "apps/docs/tests/verification-semantic-closeout-20261003.json",
+        "apps/docs/tests/verification-specimen-catalogue-20261003.json",
+        "apps/docs/tests/verification-version-review-20261002.json",
+        "apps/docs/tests/verification-visual-assessment-20261003.json",
+        "apps/docs/tests/verification-visual-parts-20261003.json",
+        "apps/docs/tests/verification-workflow-catalogue-20261003.json",
+        "probes/color-recipes/verification-20261002.json",
+        "probes/notification-recipes/verification-20261002.json"
+      ],
+      "snapshot": "tooling/testing/qualification-sources/20261003/b2bc19b566f94148be877a0af42575626abc4f66d4eddde6cd46a2889daceec2.txt",
+      "origin": {
+        "kind": "git",
+        "commit": "affe3d2dffa77e653f810fa666f32af6c966b8e1",
+        "path": "packages/styles/src/index.ts"
+      }
+    },
+    {
+      "path": "packages/primitives/src/state/table.ts",
+      "sha256": "d9983764b2d61fb7549dfe4d970e776e88574d3a5b0111940679cb3e9f75995f",
+      "receipts": [
+        "apps/docs/tests/verification-candidate-impact-20261003.json",
+        "apps/docs/tests/verification-candidate-state-catalogue-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-producer-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-reader-20261003.json",
+        "apps/docs/tests/verification-expanded-catalogue-20261003.json",
+        "apps/docs/tests/verification-expanded-gallery-20261003.json",
+        "apps/docs/tests/verification-geometry-density-20261003.json",
+        "apps/docs/tests/verification-github-pages-20261003.json",
+        "apps/docs/tests/verification-impact-20261003.json",
+        "apps/docs/tests/verification-preview-coverage-20261003.json",
+        "apps/docs/tests/verification-project-visual-capture-20261003.json",
+        "apps/docs/tests/verification-semantic-closeout-20261003.json",
+        "apps/docs/tests/verification-specimen-catalogue-20261003.json",
+        "apps/docs/tests/verification-visual-assessment-20261003.json",
+        "apps/docs/tests/verification-visual-parts-20261003.json",
+        "apps/docs/tests/verification-workflow-catalogue-20261003.json"
+      ],
+      "snapshot": "tooling/testing/qualification-sources/20261003/d9983764b2d61fb7549dfe4d970e776e88574d3a5b0111940679cb3e9f75995f.txt",
+      "origin": {
+        "kind": "git",
+        "commit": "affe3d2dffa77e653f810fa666f32af6c966b8e1",
+        "path": "packages/primitives/src/state/table.ts"
+      }
+    },
+    {
+      "path": "packages/primitives/src/state/virtual-collection.ts",
+      "sha256": "3ad0a3b7f063287403ef290c10114c46a748e20608c54075bf6d489fbe696b48",
+      "receipts": [
+        "apps/docs/tests/verification-candidate-impact-20261003.json",
+        "apps/docs/tests/verification-candidate-state-catalogue-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-producer-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-reader-20261003.json",
+        "apps/docs/tests/verification-expanded-catalogue-20261003.json",
+        "apps/docs/tests/verification-expanded-gallery-20261003.json",
+        "apps/docs/tests/verification-geometry-density-20261003.json",
+        "apps/docs/tests/verification-github-pages-20261003.json",
+        "apps/docs/tests/verification-impact-20261003.json",
+        "apps/docs/tests/verification-preview-coverage-20261003.json",
+        "apps/docs/tests/verification-project-visual-capture-20261003.json",
+        "apps/docs/tests/verification-semantic-closeout-20261003.json",
+        "apps/docs/tests/verification-specimen-catalogue-20261003.json",
+        "apps/docs/tests/verification-visual-assessment-20261003.json",
+        "apps/docs/tests/verification-visual-parts-20261003.json",
+        "apps/docs/tests/verification-workflow-catalogue-20261003.json"
+      ],
+      "snapshot": "tooling/testing/qualification-sources/20261003/3ad0a3b7f063287403ef290c10114c46a748e20608c54075bf6d489fbe696b48.txt",
+      "origin": {
+        "kind": "git",
+        "commit": "affe3d2dffa77e653f810fa666f32af6c966b8e1",
+        "path": "packages/primitives/src/state/virtual-collection.ts"
+      }
+    },
+    {
+      "path": "packages/primitives/src/state/collection.ts",
+      "sha256": "bff8d31b387fa3fd7e31994fe02d2fde09cdb41890aa2166d9178bfcc81ff4aa",
+      "receipts": [
+        "apps/docs/tests/verification-candidate-impact-20261003.json",
+        "apps/docs/tests/verification-candidate-state-catalogue-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-producer-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-reader-20261003.json",
+        "apps/docs/tests/verification-expanded-catalogue-20261003.json",
+        "apps/docs/tests/verification-expanded-gallery-20261003.json",
+        "apps/docs/tests/verification-geometry-density-20261003.json",
+        "apps/docs/tests/verification-github-pages-20261003.json",
+        "apps/docs/tests/verification-impact-20261003.json",
+        "apps/docs/tests/verification-preview-coverage-20261003.json",
+        "apps/docs/tests/verification-project-visual-capture-20261003.json",
+        "apps/docs/tests/verification-semantic-closeout-20261003.json",
+        "apps/docs/tests/verification-specimen-catalogue-20261003.json",
+        "apps/docs/tests/verification-visual-assessment-20261003.json",
+        "apps/docs/tests/verification-visual-parts-20261003.json",
+        "apps/docs/tests/verification-workflow-catalogue-20261003.json"
+      ],
+      "snapshot": "tooling/testing/qualification-sources/20261003/bff8d31b387fa3fd7e31994fe02d2fde09cdb41890aa2166d9178bfcc81ff4aa.txt",
+      "origin": {
+        "kind": "git",
+        "commit": "affe3d2dffa77e653f810fa666f32af6c966b8e1",
+        "path": "packages/primitives/src/state/collection.ts"
+      }
+    },
+    {
+      "path": "packages/primitives/src/templates/table.ts",
+      "sha256": "2913c5a85a7df64774e6eeb7744391195498bb58feebb06cf4624ab2749c7371",
+      "receipts": [
+        "apps/docs/tests/verification-candidate-impact-20261003.json",
+        "apps/docs/tests/verification-candidate-state-catalogue-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-producer-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-reader-20261003.json",
+        "apps/docs/tests/verification-expanded-catalogue-20261003.json",
+        "apps/docs/tests/verification-expanded-gallery-20261003.json",
+        "apps/docs/tests/verification-geometry-density-20261003.json",
+        "apps/docs/tests/verification-github-pages-20261003.json",
+        "apps/docs/tests/verification-impact-20261003.json",
+        "apps/docs/tests/verification-preview-coverage-20261003.json",
+        "apps/docs/tests/verification-project-visual-capture-20261003.json",
+        "apps/docs/tests/verification-semantic-closeout-20261003.json",
+        "apps/docs/tests/verification-specimen-catalogue-20261003.json",
+        "apps/docs/tests/verification-visual-assessment-20261003.json",
+        "apps/docs/tests/verification-visual-parts-20261003.json",
+        "apps/docs/tests/verification-workflow-catalogue-20261003.json"
+      ],
+      "snapshot": "tooling/testing/qualification-sources/20261003/2913c5a85a7df64774e6eeb7744391195498bb58feebb06cf4624ab2749c7371.txt",
+      "origin": {
+        "kind": "git",
+        "commit": "affe3d2dffa77e653f810fa666f32af6c966b8e1",
+        "path": "packages/primitives/src/templates/table.ts"
+      }
+    },
+    {
+      "path": "packages/elements/src/activity-feed.ts",
+      "sha256": "3b0db3000be5ce0c2a4b454d52e66c4381f20d51e5d9a2a02f65bb5199711918",
+      "receipts": [
+        "apps/docs/tests/verification-candidate-impact-20261003.json",
+        "apps/docs/tests/verification-candidate-state-catalogue-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-producer-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-reader-20261003.json",
+        "apps/docs/tests/verification-expanded-catalogue-20261003.json",
+        "apps/docs/tests/verification-expanded-gallery-20261003.json",
+        "apps/docs/tests/verification-geometry-density-20261003.json",
+        "apps/docs/tests/verification-github-pages-20261003.json",
+        "apps/docs/tests/verification-impact-20261003.json",
+        "apps/docs/tests/verification-preview-coverage-20261003.json",
+        "apps/docs/tests/verification-project-visual-capture-20261003.json",
+        "apps/docs/tests/verification-semantic-closeout-20261003.json",
+        "apps/docs/tests/verification-specimen-catalogue-20261003.json",
+        "apps/docs/tests/verification-visual-assessment-20261003.json",
+        "apps/docs/tests/verification-visual-parts-20261003.json",
+        "apps/docs/tests/verification-workflow-catalogue-20261003.json"
+      ],
+      "snapshot": "tooling/testing/qualification-sources/20261003/3b0db3000be5ce0c2a4b454d52e66c4381f20d51e5d9a2a02f65bb5199711918.txt",
+      "origin": {
+        "kind": "git",
+        "commit": "affe3d2dffa77e653f810fa666f32af6c966b8e1",
+        "path": "packages/elements/src/activity-feed.ts"
+      }
+    },
+    {
+      "path": "packages/elements/src/link/element.ts",
+      "sha256": "f63ba9829f1e1392c09173444c4da4e74105a16cf4a341d6d64bc6a0df3f6227",
+      "receipts": [
+        "apps/docs/tests/verification-candidate-impact-20261003.json",
+        "apps/docs/tests/verification-candidate-state-catalogue-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-producer-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-reader-20261003.json",
+        "apps/docs/tests/verification-expanded-catalogue-20261003.json",
+        "apps/docs/tests/verification-expanded-gallery-20261003.json",
+        "apps/docs/tests/verification-geometry-density-20261003.json",
+        "apps/docs/tests/verification-github-pages-20261003.json",
+        "apps/docs/tests/verification-impact-20261003.json",
+        "apps/docs/tests/verification-preview-coverage-20261003.json",
+        "apps/docs/tests/verification-project-visual-capture-20261003.json",
+        "apps/docs/tests/verification-semantic-closeout-20261003.json",
+        "apps/docs/tests/verification-specimen-catalogue-20261003.json",
+        "apps/docs/tests/verification-visual-assessment-20261003.json",
+        "apps/docs/tests/verification-visual-parts-20261003.json",
+        "apps/docs/tests/verification-workflow-catalogue-20261003.json"
+      ],
+      "snapshot": "tooling/testing/qualification-sources/20261003/f63ba9829f1e1392c09173444c4da4e74105a16cf4a341d6d64bc6a0df3f6227.txt",
+      "origin": {
+        "kind": "git",
+        "commit": "affe3d2dffa77e653f810fa666f32af6c966b8e1",
+        "path": "packages/elements/src/link/element.ts"
+      }
+    },
+    {
+      "path": "packages/elements/src/link/template.ts",
+      "sha256": "a19730e5ac62382946a14201e237871847c4e22a8fa695bde18d9278912ea0f4",
+      "receipts": [
+        "apps/docs/tests/verification-candidate-impact-20261003.json",
+        "apps/docs/tests/verification-candidate-state-catalogue-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-producer-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-reader-20261003.json",
+        "apps/docs/tests/verification-expanded-catalogue-20261003.json",
+        "apps/docs/tests/verification-expanded-gallery-20261003.json",
+        "apps/docs/tests/verification-geometry-density-20261003.json",
+        "apps/docs/tests/verification-github-pages-20261003.json",
+        "apps/docs/tests/verification-impact-20261003.json",
+        "apps/docs/tests/verification-preview-coverage-20261003.json",
+        "apps/docs/tests/verification-project-visual-capture-20261003.json",
+        "apps/docs/tests/verification-semantic-closeout-20261003.json",
+        "apps/docs/tests/verification-specimen-catalogue-20261003.json",
+        "apps/docs/tests/verification-visual-assessment-20261003.json",
+        "apps/docs/tests/verification-visual-parts-20261003.json",
+        "apps/docs/tests/verification-workflow-catalogue-20261003.json"
+      ],
+      "snapshot": "tooling/testing/qualification-sources/20261003/a19730e5ac62382946a14201e237871847c4e22a8fa695bde18d9278912ea0f4.txt",
+      "origin": {
+        "kind": "git",
+        "commit": "affe3d2dffa77e653f810fa666f32af6c966b8e1",
+        "path": "packages/elements/src/link/template.ts"
+      }
+    },
+    {
+      "path": "packages/elements/src/file-upload/element.ts",
+      "sha256": "a415f18e0370968d73a94415c8d7c014813ceb65037a859adb8761f8ebe22fcc",
+      "receipts": [
+        "apps/docs/tests/verification-candidate-impact-20261003.json",
+        "apps/docs/tests/verification-candidate-state-catalogue-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-producer-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-reader-20261003.json",
+        "apps/docs/tests/verification-expanded-catalogue-20261003.json",
+        "apps/docs/tests/verification-expanded-gallery-20261003.json",
+        "apps/docs/tests/verification-geometry-density-20261003.json",
+        "apps/docs/tests/verification-github-pages-20261003.json",
+        "apps/docs/tests/verification-impact-20261003.json",
+        "apps/docs/tests/verification-preview-coverage-20261003.json",
+        "apps/docs/tests/verification-project-visual-capture-20261003.json",
+        "apps/docs/tests/verification-semantic-closeout-20261003.json",
+        "apps/docs/tests/verification-specimen-catalogue-20261003.json",
+        "apps/docs/tests/verification-visual-assessment-20261003.json",
+        "apps/docs/tests/verification-visual-parts-20261003.json",
+        "apps/docs/tests/verification-workflow-catalogue-20261003.json"
+      ],
+      "snapshot": "tooling/testing/qualification-sources/20261003/a415f18e0370968d73a94415c8d7c014813ceb65037a859adb8761f8ebe22fcc.txt",
+      "origin": {
+        "kind": "git",
+        "commit": "affe3d2dffa77e653f810fa666f32af6c966b8e1",
+        "path": "packages/elements/src/file-upload/element.ts"
+      }
+    },
+    {
+      "path": "packages/elements/src/rich-text-editor/element.ts",
+      "sha256": "39705c4f1e16ff585133af167450dfb5510f4ca9ba3485513569d97e1d2eca16",
+      "receipts": [
+        "apps/docs/tests/verification-candidate-impact-20261003.json",
+        "apps/docs/tests/verification-candidate-state-catalogue-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-producer-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-reader-20261003.json",
+        "apps/docs/tests/verification-expanded-catalogue-20261003.json",
+        "apps/docs/tests/verification-expanded-gallery-20261003.json",
+        "apps/docs/tests/verification-geometry-density-20261003.json",
+        "apps/docs/tests/verification-github-pages-20261003.json",
+        "apps/docs/tests/verification-impact-20261003.json",
+        "apps/docs/tests/verification-preview-coverage-20261003.json",
+        "apps/docs/tests/verification-project-visual-capture-20261003.json",
+        "apps/docs/tests/verification-semantic-closeout-20261003.json",
+        "apps/docs/tests/verification-specimen-catalogue-20261003.json",
+        "apps/docs/tests/verification-visual-assessment-20261003.json",
+        "apps/docs/tests/verification-visual-parts-20261003.json",
+        "apps/docs/tests/verification-workflow-catalogue-20261003.json"
+      ],
+      "snapshot": "tooling/testing/qualification-sources/20261003/39705c4f1e16ff585133af167450dfb5510f4ca9ba3485513569d97e1d2eca16.txt",
+      "origin": {
+        "kind": "git",
+        "commit": "affe3d2dffa77e653f810fa666f32af6c966b8e1",
+        "path": "packages/elements/src/rich-text-editor/element.ts"
+      }
+    },
+    {
+      "path": "packages/elements/src/tree/element.ts",
+      "sha256": "89b9dd4bfab095dd0e6f23590ef1d1c28b9d9d630457540df32a9976deb9d079",
+      "receipts": [
+        "apps/docs/tests/verification-candidate-impact-20261003.json",
+        "apps/docs/tests/verification-candidate-state-catalogue-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-producer-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-reader-20261003.json",
+        "apps/docs/tests/verification-expanded-catalogue-20261003.json",
+        "apps/docs/tests/verification-expanded-gallery-20261003.json",
+        "apps/docs/tests/verification-geometry-density-20261003.json",
+        "apps/docs/tests/verification-github-pages-20261003.json",
+        "apps/docs/tests/verification-impact-20261003.json",
+        "apps/docs/tests/verification-preview-coverage-20261003.json",
+        "apps/docs/tests/verification-project-visual-capture-20261003.json",
+        "apps/docs/tests/verification-semantic-closeout-20261003.json",
+        "apps/docs/tests/verification-specimen-catalogue-20261003.json",
+        "apps/docs/tests/verification-visual-assessment-20261003.json",
+        "apps/docs/tests/verification-visual-parts-20261003.json",
+        "apps/docs/tests/verification-workflow-catalogue-20261003.json"
+      ],
+      "snapshot": "tooling/testing/qualification-sources/20261003/89b9dd4bfab095dd0e6f23590ef1d1c28b9d9d630457540df32a9976deb9d079.txt",
+      "origin": {
+        "kind": "git",
+        "commit": "affe3d2dffa77e653f810fa666f32af6c966b8e1",
+        "path": "packages/elements/src/tree/element.ts"
+      }
+    },
+    {
+      "path": "packages/elements/src/tree/lazy-controller.ts",
+      "sha256": "54af7e9a71030c9012d11c3066b942f940c02061f3edb5de044d8a8c0de25393",
+      "receipts": [
+        "apps/docs/tests/verification-candidate-impact-20261003.json",
+        "apps/docs/tests/verification-candidate-state-catalogue-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-producer-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-reader-20261003.json",
+        "apps/docs/tests/verification-expanded-catalogue-20261003.json",
+        "apps/docs/tests/verification-expanded-gallery-20261003.json",
+        "apps/docs/tests/verification-geometry-density-20261003.json",
+        "apps/docs/tests/verification-github-pages-20261003.json",
+        "apps/docs/tests/verification-impact-20261003.json",
+        "apps/docs/tests/verification-preview-coverage-20261003.json",
+        "apps/docs/tests/verification-project-visual-capture-20261003.json",
+        "apps/docs/tests/verification-semantic-closeout-20261003.json",
+        "apps/docs/tests/verification-specimen-catalogue-20261003.json",
+        "apps/docs/tests/verification-visual-assessment-20261003.json",
+        "apps/docs/tests/verification-visual-parts-20261003.json",
+        "apps/docs/tests/verification-workflow-catalogue-20261003.json"
+      ],
+      "snapshot": "tooling/testing/qualification-sources/20261003/54af7e9a71030c9012d11c3066b942f940c02061f3edb5de044d8a8c0de25393.txt",
+      "origin": {
+        "kind": "git",
+        "commit": "affe3d2dffa77e653f810fa666f32af6c966b8e1",
+        "path": "packages/elements/src/tree/lazy-controller.ts"
+      }
+    },
+    {
+      "path": "packages/elements/src/tree/data-controller.ts",
+      "sha256": "5cf687cfa3a24483ce238ac848bee5e9bc6b4f5627a9b69e40b45e2afd55dd68",
+      "receipts": [
+        "apps/docs/tests/verification-candidate-impact-20261003.json",
+        "apps/docs/tests/verification-candidate-state-catalogue-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-producer-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-reader-20261003.json",
+        "apps/docs/tests/verification-expanded-catalogue-20261003.json",
+        "apps/docs/tests/verification-expanded-gallery-20261003.json",
+        "apps/docs/tests/verification-geometry-density-20261003.json",
+        "apps/docs/tests/verification-github-pages-20261003.json",
+        "apps/docs/tests/verification-impact-20261003.json",
+        "apps/docs/tests/verification-preview-coverage-20261003.json",
+        "apps/docs/tests/verification-project-visual-capture-20261003.json",
+        "apps/docs/tests/verification-semantic-closeout-20261003.json",
+        "apps/docs/tests/verification-specimen-catalogue-20261003.json",
+        "apps/docs/tests/verification-visual-assessment-20261003.json",
+        "apps/docs/tests/verification-visual-parts-20261003.json",
+        "apps/docs/tests/verification-workflow-catalogue-20261003.json"
+      ],
+      "snapshot": "tooling/testing/qualification-sources/20261003/5cf687cfa3a24483ce238ac848bee5e9bc6b4f5627a9b69e40b45e2afd55dd68.txt",
+      "origin": {
+        "kind": "git",
+        "commit": "affe3d2dffa77e653f810fa666f32af6c966b8e1",
+        "path": "packages/elements/src/tree/data-controller.ts"
+      }
+    },
+    {
+      "path": "packages/styles/scripts/export-css.mjs",
+      "sha256": "3cd9231c13e2ebefba50708e566d4d1afb3190c1642f50bab065a41bf92d0929",
+      "receipts": [
+        "apps/docs/tests/verification-candidate-impact-20261003.json",
+        "apps/docs/tests/verification-candidate-state-catalogue-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-producer-20261003.json",
+        "apps/docs/tests/verification-candidate-visual-reader-20261003.json",
+        "apps/docs/tests/verification-color-recipes-20261002.json",
+        "apps/docs/tests/verification-expanded-catalogue-20261003.json",
+        "apps/docs/tests/verification-expanded-gallery-20261003.json",
+        "apps/docs/tests/verification-geometry-density-20261003.json",
+        "apps/docs/tests/verification-github-pages-20261003.json",
+        "apps/docs/tests/verification-guides-20261002.json",
+        "apps/docs/tests/verification-helper-recipes-20261002.json",
+        "apps/docs/tests/verification-impact-20261003.json",
+        "apps/docs/tests/verification-offline-review-20261002.json",
+        "apps/docs/tests/verification-preview-coverage-20261003.json",
+        "apps/docs/tests/verification-project-visual-capture-20261003.json",
+        "apps/docs/tests/verification-semantic-closeout-20261003.json",
+        "apps/docs/tests/verification-specimen-catalogue-20261003.json",
+        "apps/docs/tests/verification-version-review-20261002.json",
+        "apps/docs/tests/verification-visual-assessment-20261003.json",
+        "apps/docs/tests/verification-visual-parts-20261003.json",
+        "apps/docs/tests/verification-workflow-catalogue-20261003.json",
+        "probes/color-recipes/verification-20261002.json"
+      ],
+      "snapshot": "tooling/testing/qualification-sources/20261003/3cd9231c13e2ebefba50708e566d4d1afb3190c1642f50bab065a41bf92d0929.txt",
+      "origin": {
+        "kind": "git",
+        "commit": "affe3d2dffa77e653f810fa666f32af6c966b8e1",
+        "path": "packages/styles/scripts/export-css.mjs"
+      }
     }
   ]
 }

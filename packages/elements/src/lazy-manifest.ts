@@ -2,6 +2,7 @@
 // Literal imports preserve chunk boundaries; this module imports no component at startup.
 export const elementLoaders = Object.freeze({
   'en-tag': () => import('./definitions/tag.js').then(module => module.tagDefinition),
+  'en-qr-code': () => import('./definitions/qr-code.js').then(module => module.qrCodeDefinition),
   'en-media-viewer': () => import('./definitions/media-viewer.js').then(module => module.mediaViewerDefinition),
   'en-chart': () => import('./definitions/chart.js').then(module => module.chartDefinition),
   'en-transcript': () => import('./definitions/transcript.js').then(module => module.transcriptDefinition),

@@ -32,6 +32,7 @@ const families = {
   pagination: ['paginationStyles'],
   tree: ['treeStyles', 'treeItemStyles'],
   'file-upload': ['fileUploadStyles'],
+  'scroll-area': ['scrollAreaStyles'],
 };
 
 for (const [family, names] of Object.entries(families)) {

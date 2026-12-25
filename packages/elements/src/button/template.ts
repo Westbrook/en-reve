@@ -18,6 +18,7 @@ export interface ButtonView {
 
 export const buttonTemplate = (view: ButtonView) => html`
   <button
+    id="control"
     class=${view.iconOnly ? 'en-button en-icon-button' : 'en-button'}
     ?data-icon-only=${view.iconOnly}
     part="control"

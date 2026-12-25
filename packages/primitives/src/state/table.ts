@@ -24,9 +24,7 @@ export class TableModel<T> {
 	readonly collection: VirtualCollection<T>;
 	readonly revision = new Signal.State(0);
 	private columnDefinitions: readonly TableColumnDefinition<T>[];
-	/** @deprecated Use getKey. */
-	readonly key: (item: T) => string;
-	get getKey(): (item: T) => string { return this.key; }
+	readonly getKey: (item: T) => string;
 	private rowsPerPage: number;
 	#source: readonly T[];
 	#items: readonly T[] = [];
@@ -37,7 +35,7 @@ export class TableModel<T> {
 	constructor(options: TableModelOptions<T>) {
 		this.columnDefinitions = Object.freeze([...options.columns]);
 		if (!this.columns.length || new Set(this.columns.map(column => column.key)).size !== this.columns.length) throw new RangeError('Table columns require unique keys and at least one column.');
-		this.key = collectionGetKey(options);
+		this.getKey = collectionGetKey(options);
 		this.rowsPerPage = options.pageSize ?? 20;
 		if (!Number.isInteger(this.pageSize) || this.pageSize < 1) throw new RangeError('Table pageSize must be a positive integer.');
 		this.#mode = options.mode ?? 'windowed';
@@ -51,7 +49,7 @@ export class TableModel<T> {
 	#refresh(source: readonly T[], sort: TableSort | undefined, filter: ((item: T) => boolean) | undefined, page: number) {
 		const keys = new Set<string>();
 		for (const item of source) {
-			const key = this.key(item);
+			const key = this.getKey(item);
 			if (typeof key !== 'string' || keys.has(key)) throw new TypeError('Table records require unique string keys.');
 			keys.add(key);
 		}

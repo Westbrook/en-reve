@@ -14,6 +14,7 @@ import { linkTemplate } from './template.js';
  * @csspart control - The native anchor.
  */
 export class EnLink extends EnElement {
+  static override shadowRootOptions = { ...EnElement.shadowRootOptions, referenceTarget: 'control' };
   static override properties = {
     href: { type: String },
     target: { type: String },

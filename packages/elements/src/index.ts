@@ -150,5 +150,6 @@ export {EnChart} from './chart.js';
 export {EnMediaViewer} from './media-viewer.js';
 
 export {EnTag} from './tag.js';
+export {EnQrCode, type QrErrorCorrection, type QrMatrix} from './qr-code.js';
 
 export { createElementScope, elementScopeCapabilities, type ElementScope, type ElementScopeOptions, type ElementScopeCapabilities } from './element-scope.js';

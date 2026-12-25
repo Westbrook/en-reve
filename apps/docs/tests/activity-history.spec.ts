@@ -36,7 +36,7 @@ test('paged reading mounts every page entry with stable order and does not windo
 });
 
 test('cancelable requests, aborted stale results, retry and keyed append preserve loaded records',async({page})=>{
- await load(page);await feed(page).evaluate((el:any)=>{(window as any).loads=[];el.addEventListener('en-load',(event:any)=>(window as any).loads.push(event.detail));});
+ await load(page);await feed(page).evaluate((el:any)=>{(window as any).loads=[];el.addEventListener('en-load-request',(event:any)=>(window as any).loads.push(event.detail));});
  await feed(page).getByRole('button',{name:'Load older activity',exact:true}).click();await expect(feed(page)).toHaveJSProperty('loading',true);await expect(feed(page).getByRole('button',{name:'Cancel loading'})).toBeVisible();await feed(page).getByRole('button',{name:'Cancel loading'}).click();await expect(feed(page)).toHaveJSProperty('loading',false);await expect(feed(page).getByRole('button',{name:'Load older activity',exact:true})).toBeFocused();expect(await page.evaluate(()=>(window as any).loads[0].signal.aborted)).toBe(true);
  await page.evaluate(()=>(window as any).loads[0].complete({items:[{key:'stale',author:'Old',text:'Stale result'}],hasMore:false}));expect(await feed(page).evaluate((el:any)=>el.items.length)).toBe(160);
  await feed(page).getByRole('button',{name:'Load older activity',exact:true}).click();await demo(page).getByRole('button',{name:'Fail older page'}).click();await expect(feed(page).getByRole('button',{name:'Retry older activity'})).toBeVisible();await expect(feed(page)).toHaveJSProperty('loading',false);await expect(feed(page).getByRole('status')).toHaveCount(1);expect(await feed(page).evaluate((el:any)=>el.items.length)).toBe(160);
@@ -46,14 +46,14 @@ test('cancelable requests, aborted stale results, retry and keyed append preserv
 test('cancellation and authoritative same-value writes win over interaction proposals',async({page})=>{
  await load(page);await feed(page).evaluate((el:any)=>{el.bufferItems([{key:'queued',author:'Mira',text:'Queued'}]);el.addEventListener('en-action',()=>{el.items=el.items;},{once:true});el.showUpdates();});await expect(feed(page)).toHaveJSProperty('pendingCount',1);expect(await feed(page).evaluate((el:any)=>el.items[0].key)).toBe('history-0');
  await feed(page).evaluate((el:any)=>{el.mode='paged';el.addEventListener('en-page-change',()=>{el.page=el.page;},{once:true});el.goToPage(2);});await expect(feed(page)).toHaveJSProperty('page',2);
- await feed(page).evaluate((el:any)=>{el.addEventListener('en-load',(event:Event)=>event.preventDefault(),{once:true});el.requestOlder();});await expect(feed(page)).toHaveJSProperty('loading',false);
- await feed(page).evaluate((el:any)=>{el.addEventListener('en-load',()=>el.cancelLoad(),{once:true});el.requestOlder();});await expect(feed(page)).toHaveJSProperty('loading',false);
- await feed(page).evaluate((el:any)=>{el.addEventListener('en-load',()=>el.remove(),{once:true});el.requestOlder();(window as any).removedActivity=el;});expect(await page.evaluate(()=>(window as any).removedActivity.loading)).toBe(false);
+ await feed(page).evaluate((el:any)=>{el.addEventListener('en-load-request',(event:Event)=>event.preventDefault(),{once:true});el.requestOlder();});await expect(feed(page)).toHaveJSProperty('loading',false);
+ await feed(page).evaluate((el:any)=>{el.addEventListener('en-load-request',()=>el.cancelLoad(),{once:true});el.requestOlder();});await expect(feed(page)).toHaveJSProperty('loading',false);
+ await feed(page).evaluate((el:any)=>{el.addEventListener('en-load-request',()=>el.remove(),{once:true});el.requestOlder();(window as any).removedActivity=el;});expect(await page.evaluate(()=>(window as any).removedActivity.loading)).toBe(false);
 });
 
 test('external replacement aborts pending requests and invalid duplicate keys fail atomically',async({page})=>{
  await load(page);const result=await feed(page).evaluate((el:any)=>{const before=el.items;try{el.items=[before[0],before[0]];}catch{}return el.items===before;});expect(result).toBe(true);
- await feed(page).evaluate((el:any)=>{el.addEventListener('en-load',(event:any)=>(window as any).oldRequest=event.detail,{once:true});el.requestOlder();el.items=[{key:'replacement',author:'New',text:'Replacement history'}];});await expect(feed(page)).toHaveJSProperty('loading',false);expect(await page.evaluate(()=>(window as any).oldRequest.signal.aborted)).toBe(true);await page.evaluate(()=>(window as any).oldRequest.complete({items:[{key:'wrong',author:'Old',text:'Wrong'}],hasMore:false}));expect(await feed(page).evaluate((el:any)=>el.items.map((item:any)=>item.key))).toEqual(['replacement']);
+ await feed(page).evaluate((el:any)=>{el.addEventListener('en-load-request',(event:any)=>(window as any).oldRequest=event.detail,{once:true});el.requestOlder();el.items=[{key:'replacement',author:'New',text:'Replacement history'}];});await expect(feed(page)).toHaveJSProperty('loading',false);expect(await page.evaluate(()=>(window as any).oldRequest.signal.aborted)).toBe(true);await page.evaluate(()=>(window as any).oldRequest.complete({items:[{key:'wrong',author:'Old',text:'Wrong'}],hasMore:false}));expect(await feed(page).evaluate((el:any)=>el.items.map((item:any)=>item.key))).toEqual(['replacement']);
 });
 
 test('focused removal and mode/page transitions recover focus within the history',async({page})=>{
@@ -74,7 +74,7 @@ test('mobile RTL and themed data history remains bounded with meaningful accessi
 });
 
 test('settling while Cancel is focused recovers focus to the exhausted viewport',async({page})=>{
- await load(page);await feed(page).evaluate((el:any)=>{el.addEventListener('en-load',(event:any)=>(window as any).settleRequest=event.detail,{once:true});el.requestOlder();});await feed(page).getByRole('button',{name:'Cancel loading'}).focus();await page.evaluate(()=>(window as any).settleRequest.complete({items:[],hasMore:false}));await expect(feed(page)).toHaveJSProperty('loading',false);await expect(viewport(page)).toBeFocused();await expect(feed(page).getByRole('button',{name:'Load older activity',exact:true})).toBeDisabled();
+ await load(page);await feed(page).evaluate((el:any)=>{el.addEventListener('en-load-request',(event:any)=>(window as any).settleRequest=event.detail,{once:true});el.requestOlder();});await feed(page).getByRole('button',{name:'Cancel loading'}).focus();await page.evaluate(()=>(window as any).settleRequest.complete({items:[],hasMore:false}));await expect(feed(page)).toHaveJSProperty('loading',false);await expect(viewport(page)).toBeFocused();await expect(feed(page).getByRole('button',{name:'Load older activity',exact:true})).toBeDisabled();
 });
 
 for (const externalScroll of [false, true]) {

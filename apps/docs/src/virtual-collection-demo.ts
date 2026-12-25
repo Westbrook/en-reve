@@ -70,7 +70,7 @@ export class VirtualCollectionDemo extends LitElement {
 			renderCell: item => html`${item.name}<p class="description">${item.description}</p>` },
 		{ key: 'type', label: 'Type', width: '20%', renderCell: item => item.type },
 	];
-	private tableModel = new TableModel<Asset>({ items: this.records, columns: this.columns, key: item => item.key, estimateSize: 72, overscan: 3, initialCount: 20, pageSize: this.pageSize, sort: { column: 'name', direction: 'ascending' } });
+	private tableModel = new TableModel<Asset>({ items: this.records, columns: this.columns, getKey: item => item.key, estimateSize: 72, overscan: 3, initialCount: 20, pageSize: this.pageSize, sort: { column: 'name', direction: 'ascending' } });
 	private get model() { return this.tableModel.collection; }
 	private controller = new TableController(this, this.tableModel, {
 		table: () => this.table,

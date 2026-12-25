@@ -14,11 +14,27 @@ function templates(markup) {
 }
 const attr = (node, name) => node.attrs.find(attr => attr.name === name)?.value;
 
-test('each field renderer serializes its own target, including nested and textarea adapters', async () => {
+test('each field and control renderer serializes its own target, including nested and textarea adapters', async () => {
   const markup = await renderToString(html`<en-card><en-text-field label="Name"></en-text-field><en-textarea label="Notes" value="hello"></en-textarea><en-select label="Format"></en-select><en-combobox label="Asset"></en-combobox></en-card><en-button>Save</en-button>`);
   const roots = templates(markup).filter(node => attr(node, 'shadowrootmode'));
-  assert.equal(roots.filter(node => attr(node, 'shadowrootreferencetarget') === 'control').length, 4);
-  assert.equal(roots.filter(node => attr(node, 'shadowrootreferencetarget') === undefined).length, roots.length - 4);
+  assert.equal(roots.filter(node => attr(node, 'shadowrootreferencetarget') === 'control').length, 5);
+  assert.equal(roots.filter(node => attr(node, 'shadowrootreferencetarget') === undefined).length, roots.length - 5);
+  assert.ok(!markup.includes('data-en-reference-target-ssr'));
+});
+
+test('interactive controls across buttons, links, sliders, file upload and editors serialize referenceTarget="control"', async () => {
+  const markup = await renderToString(html`
+    <en-button>Save</en-button>
+    <en-toggle-button>Pin</en-toggle-button>
+    <en-link href="/docs">Docs</en-link>
+    <en-slider label="Opacity" value="50"></en-slider>
+    <en-color-slider label="Hue" channel="hue" value="180"></en-color-slider>
+    <en-file-upload label="Assets"></en-file-upload>
+    <en-token-editor label="Prompt"></en-token-editor>
+    <en-rich-text-editor label="Brief"></en-rich-text-editor>
+  `);
+  const roots = templates(markup).filter(node => attr(node, 'shadowrootmode'));
+  assert.equal(roots.filter(node => attr(node, 'shadowrootreferencetarget') === 'control').length, 8);
   assert.ok(!markup.includes('data-en-reference-target-ssr'));
 });
 

@@ -12,7 +12,7 @@ feed.bufferItems([{key:'update-2',author:'Alex',text:'Shared a revision'}]);
 const shown:boolean=feed.showUpdates();
 const revealed:boolean=feed.scrollToKey('update-1',{behavior:'instant',block:'center',inline:'nearest',container:'nearest'});
 feed.mode='paged';feed.pageSize=20;feed.goToPage(2);
-feed.addEventListener('en-load',event=>{
+feed.addEventListener('en-load-request',event=>{
  const request=(event as CustomEvent<ActivityLoadDetail>).detail;
  const signal:AbortSignal=request.signal;
  const result:ActivityPage={items:records,cursor:'older-2',hasMore:false};

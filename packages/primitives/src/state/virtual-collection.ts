@@ -11,11 +11,10 @@ interface VirtualCollectionSettings<T> {
   initialCount?: number;
 }
 
-/** Stable, unique identity; canonical getKey wins over the deprecated key callback. */
-export type VirtualCollectionOptions<T> = VirtualCollectionSettings<T> & (
-  | { getKey: (item: T) => string; key?: (item: T) => string }
-  | { getKey?: (item: T) => string; key: (item: T) => string }
-);
+/** Stable, unique identity for collection records. */
+export type VirtualCollectionOptions<T> = VirtualCollectionSettings<T> & {
+  getKey: (item: T) => string;
+};
 
 export type VirtualEntry<T> = Readonly<
   | { kind: 'item'; key: string; item: T; index: number; offset: number; size: number }

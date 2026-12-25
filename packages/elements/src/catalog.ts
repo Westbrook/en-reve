@@ -1,4 +1,5 @@
 import {tagDefinition} from './definitions/tag.js';
+import {qrCodeDefinition} from './definitions/qr-code.js';
 import {mediaViewerDefinition} from './definitions/media-viewer.js';
 import {chartDefinition} from './definitions/chart.js';
 import {transcriptDefinition} from './definitions/transcript.js';
@@ -100,6 +101,7 @@ import {registerDefinitions} from '@en-reve/primitives/interactions/registration
 /** All catalog roots, including explicitly authored children. No registration on import. */
 export const definitions = [
   tagDefinition,
+  qrCodeDefinition,
   mediaViewerDefinition,
   chartDefinition,
   transcriptDefinition,

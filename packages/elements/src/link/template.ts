@@ -10,6 +10,7 @@ export interface LinkView {
 
 export const linkTemplate = (view: LinkView) => html`
   <a
+    id="control"
     class="en-link"
     part="control"
     href=${ifDefined(view.href)}

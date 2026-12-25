@@ -73,6 +73,7 @@ import { syncRangePresentation } from '@en-reve/primitives/interactions/range-pr
  * @fires {import('@en-reve/primitives/interactions/events.js').ChangeEvent<number>} en-change - Tentative, cancelable change; the property and form data expose the proposed state during dispatch.
  */
 export class EnSlider extends NumericChoiceBase {
+  static override shadowRootOptions = { ...NumericChoiceBase.shadowRootOptions, referenceTarget: 'control' };
   static override properties = {
     ...NumericChoiceBase.properties, min: { type: Number }, max: { type: Number }, step: { type: Number },
     orientation: { type: String, reflect: true },

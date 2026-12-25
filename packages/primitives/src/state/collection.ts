@@ -6,9 +6,8 @@ export function isCollectionKey(key: unknown): key is string {
   return typeof key === 'string' && key.trim().length > 0;
 }
 
-/** Resolve the canonical extractor first; retain key as a compatibility option. */
-export function collectionGetKey<T>(options: { getKey?: (item: T) => string; key?: (item: T) => string }): (item: T) => string {
-  const getKey = options.getKey !== undefined ? options.getKey : options.key;
-  if (typeof getKey !== 'function') throw new TypeError('Collections require a getKey function (legacy alias: key).');
-  return getKey;
+/** Validate and return the canonical key extractor. */
+export function collectionGetKey<T>(options: { getKey: (item: T) => string }): (item: T) => string {
+  if (typeof options.getKey !== 'function') throw new TypeError('Collections require a getKey function.');
+  return options.getKey;
 }
