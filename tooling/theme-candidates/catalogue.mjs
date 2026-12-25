@@ -15,6 +15,7 @@ export const candidateRecipes = Object.freeze({
 	kinetic: 'originals/kinetic',
 	observatory: 'originals/observatory',
 	sleeve: 'originals/sleeve',
+	'airbnb-inspired': 'inspired/airbnb',
 });
 export const candidateIds = Object.freeze(Object.keys(candidateRecipes));
 

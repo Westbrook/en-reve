@@ -49403,5 +49403,863 @@
 				}
 			]
 		}
+	},
+	{
+		"id": "airbnb-inspired",
+		"inputs": {
+			"light": "inspired/airbnb.light.json",
+			"dark": "inspired/airbnb.dark.json"
+		},
+		"density": "comfortable",
+		"title": "Airbnb-inspired · Rausch & soft marketplace surfaces",
+		"rationale": "Inspired by the unofficial Airbnb DESIGN.md curation (shadcn.io/design/airbnb, May 2026). Pairs pure white canvas, ink text (#222222), contrast-adapted Rausch (#e00b41 for 4.89:1 AA button/link text), soft 14px card rounding, a single shadow tier on hover/overlays, pill search inputs, crisp 2px ink focus borders, ink-underline active tabs, and monochrome ink star ratings. Adds a matching restrained dark branch, AA status tokens, and Inter font substitution for proprietary Airbnb Cereal VF.",
+		"reference": {
+			"flavor": "Unofficial inspired adaptation of shadcn.io/design/airbnb/raw (May 12, 2026)",
+			"mapping": "tooling/theme-candidates/inspired/airbnb-mapping.md"
+		},
+		"baseOptions": {
+			"light": {
+				"mode": "light",
+				"density": "comfortable",
+				"source": {
+					"font": {
+						"body": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Inter",
+									"-apple-system",
+									"BlinkMacSystemFont",
+									"system-ui",
+									"Roboto",
+									"Helvetica Neue",
+									"sans-serif"
+								]
+							},
+							"size": {
+								"$type": "dimension",
+								"$value": {
+									"value": 1,
+									"unit": "rem"
+								}
+							},
+							"line-height": {
+								"$type": "number",
+								"$value": 1.5
+							}
+						},
+						"ui": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Inter",
+									"-apple-system",
+									"BlinkMacSystemFont",
+									"system-ui",
+									"Roboto",
+									"Helvetica Neue",
+									"sans-serif"
+								]
+							},
+							"size": {
+								"$type": "dimension",
+								"$value": {
+									"value": 0.875,
+									"unit": "rem"
+								}
+							},
+							"line-height": {
+								"$type": "number",
+								"$value": 1.43
+							}
+						},
+						"label-strong": {
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 500
+							}
+						},
+						"heading-small": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Inter",
+									"-apple-system",
+									"BlinkMacSystemFont",
+									"system-ui",
+									"Roboto",
+									"Helvetica Neue",
+									"sans-serif"
+								]
+							},
+							"size": {
+								"$type": "dimension",
+								"$value": {
+									"value": 1.25,
+									"unit": "rem"
+								}
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 600
+							},
+							"line-height": {
+								"$type": "number",
+								"$value": 1.2
+							},
+							"tracking": {
+								"$type": "dimension",
+								"$value": {
+									"value": -0.01,
+									"unit": "em"
+								}
+							}
+						},
+						"heading-medium": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Inter",
+									"-apple-system",
+									"BlinkMacSystemFont",
+									"system-ui",
+									"Roboto",
+									"Helvetica Neue",
+									"sans-serif"
+								]
+							},
+							"size": {
+								"$type": "dimension",
+								"$value": {
+									"value": 1.375,
+									"unit": "rem"
+								}
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 500
+							},
+							"line-height": {
+								"$type": "number",
+								"$value": 1.18
+							},
+							"tracking": {
+								"$type": "dimension",
+								"$value": {
+									"value": -0.02,
+									"unit": "em"
+								}
+							}
+						},
+						"heading-large": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Inter",
+									"-apple-system",
+									"BlinkMacSystemFont",
+									"system-ui",
+									"Roboto",
+									"Helvetica Neue",
+									"sans-serif"
+								]
+							},
+							"size": {
+								"$type": "dimension",
+								"$value": {
+									"value": 1.75,
+									"unit": "rem"
+								}
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 700
+							},
+							"line-height": {
+								"$type": "number",
+								"$value": 1.43
+							},
+							"tracking": {
+								"$type": "dimension",
+								"$value": {
+									"value": 0,
+									"unit": "px"
+								}
+							}
+						}
+					},
+					"radius": {
+						"control": {
+							"$type": "dimension",
+							"$value": {
+								"value": 8,
+								"unit": "px"
+							}
+						},
+						"container": {
+							"$type": "dimension",
+							"$value": {
+								"value": 14,
+								"unit": "px"
+							}
+						},
+						"dialog": {
+							"$type": "dimension",
+							"$value": {
+								"value": 20,
+								"unit": "px"
+							}
+						}
+					},
+					"shadow": {
+						"overlay": {
+							"$type": "shadow",
+							"$value": [
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0,
+											0,
+											0
+										],
+										"alpha": 0.02
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 0,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 0,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 1,
+										"unit": "px"
+									}
+								},
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0,
+											0,
+											0
+										],
+										"alpha": 0.04
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 2,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 6,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								},
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0,
+											0,
+											0
+										],
+										"alpha": 0.1
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 4,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 8,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								}
+							]
+						},
+						"dialog": {
+							"$type": "shadow",
+							"$value": [
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0,
+											0,
+											0
+										],
+										"alpha": 0.02
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 0,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 0,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 1,
+										"unit": "px"
+									}
+								},
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0,
+											0,
+											0
+										],
+										"alpha": 0.04
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 2,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 6,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								},
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0,
+											0,
+											0
+										],
+										"alpha": 0.1
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 4,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 8,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								}
+							]
+						}
+					},
+					"component": {
+						"button": {
+							"radius": {
+								"$type": "dimension",
+								"$value": {
+									"value": 8,
+									"unit": "px"
+								}
+							}
+						}
+					}
+				}
+			},
+			"dark": {
+				"mode": "dark",
+				"density": "comfortable",
+				"source": {
+					"font": {
+						"body": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Inter",
+									"-apple-system",
+									"BlinkMacSystemFont",
+									"system-ui",
+									"Roboto",
+									"Helvetica Neue",
+									"sans-serif"
+								]
+							},
+							"size": {
+								"$type": "dimension",
+								"$value": {
+									"value": 1,
+									"unit": "rem"
+								}
+							},
+							"line-height": {
+								"$type": "number",
+								"$value": 1.5
+							}
+						},
+						"ui": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Inter",
+									"-apple-system",
+									"BlinkMacSystemFont",
+									"system-ui",
+									"Roboto",
+									"Helvetica Neue",
+									"sans-serif"
+								]
+							},
+							"size": {
+								"$type": "dimension",
+								"$value": {
+									"value": 0.875,
+									"unit": "rem"
+								}
+							},
+							"line-height": {
+								"$type": "number",
+								"$value": 1.43
+							}
+						},
+						"label-strong": {
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 500
+							}
+						},
+						"heading-small": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Inter",
+									"-apple-system",
+									"BlinkMacSystemFont",
+									"system-ui",
+									"Roboto",
+									"Helvetica Neue",
+									"sans-serif"
+								]
+							},
+							"size": {
+								"$type": "dimension",
+								"$value": {
+									"value": 1.25,
+									"unit": "rem"
+								}
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 600
+							},
+							"line-height": {
+								"$type": "number",
+								"$value": 1.2
+							},
+							"tracking": {
+								"$type": "dimension",
+								"$value": {
+									"value": -0.01,
+									"unit": "em"
+								}
+							}
+						},
+						"heading-medium": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Inter",
+									"-apple-system",
+									"BlinkMacSystemFont",
+									"system-ui",
+									"Roboto",
+									"Helvetica Neue",
+									"sans-serif"
+								]
+							},
+							"size": {
+								"$type": "dimension",
+								"$value": {
+									"value": 1.375,
+									"unit": "rem"
+								}
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 500
+							},
+							"line-height": {
+								"$type": "number",
+								"$value": 1.18
+							},
+							"tracking": {
+								"$type": "dimension",
+								"$value": {
+									"value": -0.02,
+									"unit": "em"
+								}
+							}
+						},
+						"heading-large": {
+							"family": {
+								"$type": "fontFamily",
+								"$value": [
+									"Inter",
+									"-apple-system",
+									"BlinkMacSystemFont",
+									"system-ui",
+									"Roboto",
+									"Helvetica Neue",
+									"sans-serif"
+								]
+							},
+							"size": {
+								"$type": "dimension",
+								"$value": {
+									"value": 1.75,
+									"unit": "rem"
+								}
+							},
+							"weight": {
+								"$type": "fontWeight",
+								"$value": 700
+							},
+							"line-height": {
+								"$type": "number",
+								"$value": 1.43
+							},
+							"tracking": {
+								"$type": "dimension",
+								"$value": {
+									"value": 0,
+									"unit": "px"
+								}
+							}
+						}
+					},
+					"radius": {
+						"control": {
+							"$type": "dimension",
+							"$value": {
+								"value": 8,
+								"unit": "px"
+							}
+						},
+						"container": {
+							"$type": "dimension",
+							"$value": {
+								"value": 14,
+								"unit": "px"
+							}
+						},
+						"dialog": {
+							"$type": "dimension",
+							"$value": {
+								"value": 20,
+								"unit": "px"
+							}
+						}
+					},
+					"shadow": {
+						"overlay": {
+							"$type": "shadow",
+							"$value": [
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0,
+											0,
+											0
+										],
+										"alpha": 0.24
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 0,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 0,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 1,
+										"unit": "px"
+									}
+								},
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0,
+											0,
+											0
+										],
+										"alpha": 0.36
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 2,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 6,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								},
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0,
+											0,
+											0
+										],
+										"alpha": 0.48
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 4,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 8,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								}
+							]
+						},
+						"dialog": {
+							"$type": "shadow",
+							"$value": [
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0,
+											0,
+											0
+										],
+										"alpha": 0.24
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 0,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 0,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 1,
+										"unit": "px"
+									}
+								},
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0,
+											0,
+											0
+										],
+										"alpha": 0.36
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 2,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 6,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								},
+								{
+									"color": {
+										"colorSpace": "srgb",
+										"components": [
+											0,
+											0,
+											0
+										],
+										"alpha": 0.48
+									},
+									"offsetX": {
+										"value": 0,
+										"unit": "px"
+									},
+									"offsetY": {
+										"value": 4,
+										"unit": "px"
+									},
+									"blur": {
+										"value": 8,
+										"unit": "px"
+									},
+									"spread": {
+										"value": 0,
+										"unit": "px"
+									}
+								}
+							]
+						}
+					},
+					"component": {
+						"button": {
+							"radius": {
+								"$type": "dimension",
+								"$value": {
+									"value": 8,
+									"unit": "px"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"label": "Airbnb-inspired",
+		"companion": {
+			"schemaVersion": 1,
+			"id": "airbnb-inspired-variants",
+			"rules": [
+				{
+					"target": "button",
+					"variant": "primary",
+					"tokens": {
+						"--en-button-rest-background": "color.action",
+						"--en-button-rest-color": "color.on-action",
+						"--en-button-hover-background": "color.action-hover",
+						"--en-button-hover-color": "color.on-action",
+						"--en-button-pressed-background": "color.action-pressed",
+						"--en-button-pressed-color": "color.on-action",
+						"--en-button-border-color": "color.action"
+					}
+				},
+				{
+					"target": "button",
+					"variant": "secondary",
+					"tokens": {
+						"--en-button-rest-background": "color.surface",
+						"--en-button-rest-color": "color.text",
+						"--en-button-hover-background": "color.surface-subtle",
+						"--en-button-hover-color": "color.text",
+						"--en-button-pressed-background": "color.surface-subtle",
+						"--en-button-pressed-color": "color.text",
+						"--en-button-border-color": "color.text"
+					}
+				},
+				{
+					"target": "button",
+					"variant": "ghost",
+					"tokens": {
+						"--en-button-rest-color": "color.text",
+						"--en-button-hover-background": "color.surface-subtle",
+						"--en-button-hover-color": "color.text",
+						"--en-button-pressed-background": "color.surface-subtle",
+						"--en-button-pressed-color": "color.text"
+					}
+				},
+				{
+					"target": "button",
+					"variant": "danger",
+					"tokens": {
+						"--en-button-rest-background": "color.surface",
+						"--en-button-rest-color": "color.danger-text",
+						"--en-button-hover-background": "color.surface-subtle",
+						"--en-button-hover-color": "color.danger-text",
+						"--en-button-pressed-background": "color.surface-subtle",
+						"--en-button-pressed-color": "color.danger-text",
+						"--en-button-border-color": "color.danger-text"
+					}
+				},
+				{
+					"target": "airbnb-action",
+					"presentation": "soft-cta",
+					"tokens": {}
+				},
+				{
+					"target": "airbnb-field",
+					"presentation": "crisp-focus",
+					"tokens": {}
+				},
+				{
+					"target": "airbnb-surface",
+					"presentation": "single-tier-card",
+					"tokens": {}
+				},
+				{
+					"target": "airbnb-tabs",
+					"presentation": "ink-underline",
+					"tokens": {}
+				},
+				{
+					"target": "airbnb-rating",
+					"presentation": "ink-stars",
+					"tokens": {}
+				}
+			]
+		}
 	}
 ]

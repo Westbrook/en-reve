@@ -47,13 +47,13 @@ function pairFromBaselines(name, baseOptions) {
 	return pair;
 }
 
-test('the catalogue contains all eight inspired and five original pairs in canonical order', () => {
-	assert.equal(candidateIds.length, 13);
-	assert.equal(definitions.length * modes.length, 26);
+test('the catalogue contains all nine inspired and five original pairs in canonical order', () => {
+	assert.equal(candidateIds.length, 14);
+	assert.equal(definitions.length * modes.length, 28);
 	assert.deepEqual(candidateIds, [
 		'spectrum-inspired', 'fluent-inspired', 'astryx-inspired', 'shadcn-inspired',
 		'radix-inspired', 'web-awesome-inspired', 'chakra-inspired', 'holotable-inspired',
-		'vellum', 'signal', 'kinetic', 'observatory', 'sleeve',
+		'vellum', 'signal', 'kinetic', 'observatory', 'sleeve', 'airbnb-inspired',
 	]);
 	assert.equal(validateCandidateDefinitions(definitions), definitions);
 });

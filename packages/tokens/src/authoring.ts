@@ -21,6 +21,7 @@ import { webAwesomeDetailsTargets, webAwesomeDetailsPresentations } from './comp
 import { sourceAlertTargets, sourceAlertPresentations } from './companion/source-alert.js';
 import { observatoryTargets, observatoryPresentations } from './companion/observatory.js';
 import { sleeveTargets, sleevePresentations } from './companion/sleeve.js';
+import { airbnbTargets, airbnbPresentations } from './companion/airbnb.js';
 
 /** Opt-in: application-owned component tokens remain legal. Warnings don't affect identity. */
 export function unknownComponentHooks(theme: Pick<ResolvedTheme, 'tokens'>): readonly ThemeDiagnostic[] {
@@ -63,13 +64,13 @@ const targets = {
   ...controlTargets, ...displayTargets, ...feedbackTargets,
   ...navigationTargets, ...collectionsTargets, ...specializedTargets, ...typographyTargets,
   ...spectrumTargets, ...spectrumTabsTargets, ...fluentTargets, ...astryxTargets, ...sourceShapeTargets, ...radixTargets, ...sliderTargets, ...webAwesomeDetailsTargets, ...sourceAlertTargets,
-  ...observatoryTargets, ...sleeveTargets,
+  ...observatoryTargets, ...sleeveTargets, ...airbnbTargets,
 } as const;
 const presentations = {
   ...controlPresentations, ...displayPresentations, ...feedbackPresentations,
   ...navigationPresentations, ...collectionsPresentations, ...specializedPresentations, ...typographyPresentations,
   ...spectrumPresentations, ...spectrumTabsPresentations, ...fluentPresentations, ...astryxPresentations, ...sourceShapePresentations, ...radixPresentations, ...sliderPresentations, ...webAwesomeDetailsPresentations, ...sourceAlertPresentations,
-  ...observatoryPresentations, ...sleevePresentations,
+  ...observatoryPresentations, ...sleevePresentations, ...airbnbPresentations,
 } as const satisfies CompanionPresentationRegistry;
 type PresentationNames<Registry> = { [Target in keyof Registry]: keyof Registry[Target] }[keyof Registry] & string;
 export interface ThemeCompanionRule {

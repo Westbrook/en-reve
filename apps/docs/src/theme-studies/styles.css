@@ -320,3 +320,24 @@
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 }
+
+/* Airbnb-inspired 64px rating display & nightly price */
+.study-shell[data-study='airbnb-inspired'] .airbnb-rating-hero {
+	margin: 0;
+	font-size: clamp(2.75rem, 5vw, 4rem);
+	font-weight: 700;
+	line-height: 1.05;
+	letter-spacing: -0.025em;
+	font-variant-numeric: tabular-nums;
+	color: var(--en-color-text);
+}
+
+.study-shell[data-study='airbnb-inspired'] .airbnb-price {
+	margin: 0;
+	font-size: 1.3125rem;
+	font-weight: 700;
+	line-height: 1.3;
+	font-variant-numeric: tabular-nums;
+	color: var(--en-color-text);
+}
+

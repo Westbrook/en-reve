@@ -646,6 +646,71 @@ const sleeveStudy = (): TemplateResult => html`
 	</div>
 `;
 
+const airbnbStudy = (): TemplateResult => html`
+	<div class="study-shell" data-study="airbnb-inspired">
+		<en-search-input label="Search stays" placeholder="Where to? · Any week · Add guests"></en-search-input>
+		<div class="study-split-main">
+			<en-card>
+				<div class="study-stack">
+					<div class="study-row-between">
+						<h3 class="study-card-title">Cedar Loft above the Bay</h3>
+						<en-badge variant="neutral">Guest favorite</en-badge>
+					</div>
+					<en-tabs label="Listing categories" value="homes">
+						<en-tab slot="tab" value="homes">Homes</en-tab>
+						<en-tab slot="tab" value="experiences">Experiences</en-tab>
+						<en-tab slot="tab" value="services">Services</en-tab>
+						<en-tab-panel value="homes">
+							<p class="study-muted">4 guests · 2 bedrooms · 2 beds · 1 bath · Self check-in with keypad.</p>
+						</en-tab-panel>
+						<en-tab-panel value="experiences">
+							<p class="study-muted">Guided coastal kayak tour and wood-fired sourdough tasting nearby.</p>
+						</en-tab-panel>
+						<en-tab-panel value="services">
+							<p class="study-muted">Optional private chef, airport transfer, and mid-stay linen refresh.</p>
+						</en-tab-panel>
+					</en-tabs>
+					<hr class="study-divider">
+					<div class="study-row-between">
+						<div>
+							<p class="airbnb-rating-hero">4.92</p>
+							<p class="study-muted">One of the most loved homes on the coast</p>
+						</div>
+						<en-rating label="Guest rating" .value=${5} max="5"></en-rating>
+					</div>
+					<div class="study-kpi-grid">
+						<div class="study-kpi"><span class="study-kpi-label">Cleanliness</span><span class="study-kpi-value">4.9</span></div>
+						<div class="study-kpi"><span class="study-kpi-label">Check-in</span><span class="study-kpi-value">5.0</span></div>
+						<div class="study-kpi"><span class="study-kpi-label">Location</span><span class="study-kpi-value">4.8</span></div>
+					</div>
+				</div>
+			</en-card>
+			<en-card>
+				<div class="study-stack">
+					<div class="study-row-between">
+						<p class="airbnb-price">$287 <span class="study-muted">night</span></p>
+						<en-tag>4 nights</en-tag>
+					</div>
+					<en-text-field label="Check-in / Check-out" value="May 14 – May 18"></en-text-field>
+					<en-number-field label="Guests" .value=${2} min="1" max="4"></en-number-field>
+					<en-switch ?checked=${true}>Flexible cancellation</en-switch>
+					<hr class="study-divider">
+					<div class="study-row-between">
+						<span class="study-muted">Total before taxes</span>
+						<strong>$1,148</strong>
+					</div>
+					<div class="study-row">
+						<en-button variant="primary">Reserve</en-button>
+						<en-button variant="secondary">Save</en-button>
+						<en-button variant="ghost">Share</en-button>
+					</div>
+					<p class="study-muted">You won't be charged yet.</p>
+				</div>
+			</en-card>
+		</div>
+	</div>
+`;
+
 export const themeStudies: readonly ThemeStudyMeta[] = [
 	{
 		id: 'default',
@@ -758,6 +823,14 @@ export const themeStudies: readonly ThemeStudyMeta[] = [
 		title: 'Vinyl Catalog & Listening Room',
 		summary: '10px vermilion jacket band, tilted stamp selections across segmented controls, tabs, and badges, and crisp offset-shadow Swiss framing.',
 		render: sleeveStudy,
+	},
+	{
+		id: 'airbnb-inspired',
+		name: 'Airbnb-inspired',
+		kicker: 'Inspired · Marketplace (unofficial DESIGN.md)',
+		title: 'Stay Listing & Reservation Card',
+		summary: 'Pure white canvas, contrast-adapted Rausch CTA (#e00b41), soft 14px cards with single-tier hover shadow, pill search, 2px ink focus, and monochrome ink stars.',
+		render: airbnbStudy,
 	},
 ];
 

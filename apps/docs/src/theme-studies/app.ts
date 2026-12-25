@@ -129,7 +129,7 @@ export class ThemeStudiesApp extends LitElement {
 					<div class="studies-intro">
 						<div>
 							<h1>Theme Studies</h1>
-							<p>Fourteen bespoke interfaces — one crafted specifically for each en-reve theme — built from the same custom elements and shaped through tokens and companion presentations.</p>
+							<p>Fifteen bespoke interfaces — one crafted specifically for each en-reve theme — built from the same custom elements and shaped through tokens and companion presentations.</p>
 						</div>
 						<a href=${this.showcaseHref()}>Open ${study.name} in Showcase →</a>
 					</div>
@@ -143,7 +143,7 @@ export class ThemeStudiesApp extends LitElement {
 							<en-select label="Reading direction" .value=${this.direction} .items=${[{ value: 'ltr', label: 'Left to right' }, { value: 'rtl', label: 'Right to left' }]}
 								@en-change=${(event: Event) => acceptValueChange<string>(event, value => { if (value === 'ltr' || value === 'rtl') { this.direction = value; this.paint(); this.touch(); } return this.direction; })}></en-select>
 						</div>
-						<div class="studies-rail" role="group" aria-label="All 14 theme studies">
+						<div class="studies-rail" role="group" aria-label="All 15 theme studies">
 							${themeStudies.map(item => html`
 								<button type="button" class="studies-pill" aria-pressed=${String(item.id === this.selectedTheme)} @click=${() => void this.chooseTheme(item.id)}>
 									${item.name}
