@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 
-const path = '/api-examples/virtual-collection.html?progress-report';
+const path = '/legacy/api-examples/virtual-collection.html?progress-report';
 const demo = (page: Page) => page.locator('en-virtual-collection-demo');
 const rows = (page: Page) => demo(page).locator('[data-en-virtual-key], [data-record]');
 const key = (number: number) => `asset-${String(number).padStart(5, '0')}`;
@@ -525,7 +525,7 @@ for (const view of ['table', 'list'] as const) {
 	});
 }
 
-for(const [name,path] of [['standalone','/api-examples/virtual-collection.html'],['sheet','/']] as const){
+for(const [name,path] of [['standalone','/legacy/api-examples/virtual-collection.html'],['sheet','/']] as const){
  test(`virtual reveal pointer entry in ${name}`,async({page},info)=>{
   await page.goto(path);
   const demo=page.locator('en-virtual-collection-demo');

@@ -108,7 +108,7 @@ export class APILiveDemoController implements ReactiveController {
 				&& document.documentElement.dataset.enApiExampleDocument === state.documentId);
 		} catch { /* Native links may leave this origin. */ }
 		if (state.phase === 'error' || !activeCase) {
-			if (frame) { this.connect(frame); frame.src = `/api-examples/${frame.dataset.exampleId}.html`; }
+			if (frame) { this.connect(frame); frame.src = `/legacy/api-examples/${frame.dataset.exampleId}.html`; }
 		} else { state.resetRevision++; this.send(id); }
 		this.host.requestUpdate();
 	}
@@ -125,7 +125,7 @@ export class APILiveDemoController implements ReactiveController {
 				<div class="api-demo-workbench">
 					${this.elementControls.render(id)}
 				<iframe class="api-demo-frame" data-example-id=${example.id} data-component-tag=${componentTag} title=${`${example.title} live example`}
-					src=${`/api-examples/${example.id}.html`} loading="lazy" @load=${(event: Event) => this.connect(event.currentTarget as HTMLIFrameElement)}></iframe>
+					src=${`/legacy/api-examples/${example.id}.html`} loading="lazy" @load=${(event: Event) => this.connect(event.currentTarget as HTMLIFrameElement)}></iframe>
 				</div>
 			</section>
 		`;

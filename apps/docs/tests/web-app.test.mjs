@@ -49,7 +49,7 @@ test('manifest URLs retain a single identity, launch, shortcuts and icons within
     }
     const plugin = webAppPlugin();
     plugin.configResolved({ base });
-    const head = plugin.transformIndexHtml.handler(await readFile(new URL('workflows/settings.html', docs), 'utf8'));
+    const head = plugin.transformIndexHtml.handler(await readFile(new URL('legacy/workflows/settings.html', docs), 'utf8'));
     assert(head.includes(`href="${base}manifest.json"`));
     assert(head.includes(`href="${base}apple-touch-icon.png"`));
   }

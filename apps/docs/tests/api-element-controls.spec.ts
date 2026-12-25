@@ -12,7 +12,7 @@ const apply = async (page: Page, property: string) => {
 	await expect(controls(page).locator('.api-controls-status')).toContainText(`${property} applied`);
 };
 async function open(page: Page, tag: string) {
-	await page.goto(`/api-reference?component=${tag}`);
+	await page.goto(`/legacy/api-reference?component=${tag}`);
 	await expect(page.getByRole('heading', { name: tag, exact: true })).toBeVisible();
 	await page.locator('.api-demo-frame').scrollIntoViewIfNeeded();
 	await expect(page.locator('.api-demo-frame')).toHaveAttribute('data-example-ready', 'true');

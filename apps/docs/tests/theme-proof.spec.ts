@@ -4,7 +4,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import {readFile} from 'node:fs/promises';
 const directions=['editorial','precision','studio'];
 async function ready(page:any,direction='editorial',mode='light'){
- await page.goto('/theme-proof.html?progress-report');await expect(page.locator('#workspace')).toHaveAttribute('data-ready','true');
+ await page.goto('/legacy/theme-proof.html?progress-report');await expect(page.locator('#workspace')).toHaveAttribute('data-ready','true');
  await page.locator('#direction').selectOption(direction);await page.locator('#appearance').selectOption(mode);
  await expect(page.locator('#theme-status')).toContainText('Declared text-pair contrast checks pass');
 }
@@ -119,7 +119,7 @@ test('draft round-trip, rejected import and portable CSS',async({page})=>{
  await page.evaluate(css=>{const style=document.createElement('style');style.textContent=css;document.head.append(style);const fixture=document.createElement('section');fixture.id='transferred';fixture.className='proof-surface';fixture.dataset.proofTheme='studio';fixture.dataset.appearance='dark';fixture.innerHTML='<en-button>Transferred action</en-button><en-card>Transferred card</en-card>';document.body.append(fixture);},css);
  await expect(page.locator('#transferred')).toHaveCSS('color-scheme','dark');expect(await radius(page.locator('#transferred en-button button'))).toBe('16px');
  await expect(page.locator('#transferred en-card [part=base]')).not.toHaveCSS('box-shadow','none');
- await page.goto('/theme-proof.html');await expect(page.locator('#progress-return')).toBeHidden();
+ await page.goto('/legacy/theme-proof.html');await expect(page.locator('#progress-return')).toBeHidden();
 });
 test('forced colors retain focus and content',async({page,browserName})=>{
  test.skip(Boolean(emulationLimits.forcedColors[browserName]),emulationLimits.forcedColors[browserName]);
@@ -139,7 +139,7 @@ test('reduced motion retains focus and content independently of forced colors',a
 test('touch targets and hover capability retain the interaction floor',async({browser,browserName,baseURL})=>{
  test.skip(Boolean(emulationLimits.touch[browserName]),emulationLimits.touch[browserName]);
  const context=await browser.newContext({baseURL,hasTouch:true,viewport:{width:390,height:844},reducedMotion:'reduce'});const page=await context.newPage();
- await page.goto('/theme-proof.html');await expect(page.locator('#workspace')).toHaveAttribute('data-ready','true');await page.locator('#direction').selectOption('precision');await page.locator('#size').selectOption('small');
+ await page.goto('/legacy/theme-proof.html');await expect(page.locator('#workspace')).toHaveAttribute('data-ready','true');await page.locator('#direction').selectOption('precision');await page.locator('#size').selectOption('small');
  expect(await page.evaluate(()=>matchMedia('(any-pointer: coarse)').matches)).toBe(true);
  for(const s of ['#outside-button button','#outside-input input','#ink input[type=range]']){const box=await page.locator(s).first().boundingBox();expect(box!.height).toBeGreaterThanOrEqual(44);}
  await context.close();

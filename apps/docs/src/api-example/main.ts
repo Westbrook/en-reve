@@ -9,7 +9,7 @@ if (window.parent === window) {
 	navigation.className = 'api-example-navigation';
 	navigation.setAttribute('aria-label', 'Example navigation');
 	const link = document.createElement('a');
-	link.href = new URLSearchParams(location.search).has('progress-report') ? '/api-examples?progress-report' : '/api-examples';
+	link.href = new URLSearchParams(location.search).has('progress-report') ? '/legacy/api-examples?progress-report' : '/legacy/api-examples';
 	link.textContent = 'All API examples';
 	navigation.append(link);
 	document.body.prepend(navigation);

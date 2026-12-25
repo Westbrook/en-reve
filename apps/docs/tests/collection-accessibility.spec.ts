@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const path = '/api-examples/virtual-collection.html?progress-report';
+const path = '/legacy/api-examples/virtual-collection.html?progress-report';
 const demo = (page: Page) => page.locator('en-virtual-collection-demo');
 const records = (page: Page) => demo(page).locator('[data-en-virtual-key], [data-record]');
 const record = (page: Page, key: string) => demo(page).locator(`[data-en-virtual-key="${key}"], [data-record="${key}"]`);

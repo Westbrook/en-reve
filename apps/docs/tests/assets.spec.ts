@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 
-const path = '/workflows/assets?progress-report';
+const path = '/legacy/workflows/assets?progress-report';
 const scene = (page: Page) => page.locator('[data-workflow="assets"]');
 const group = (page: Page) => scene(page).getByRole('group', { name: 'Choose one asset', exact: true });
 const list = (page: Page) => group(page).getByRole('list', { name: 'Available assets', exact: true });

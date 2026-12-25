@@ -4,7 +4,7 @@ export function fileUploadReference(href: (path: string) => string) {
 	return html`
 		<section class="api-section" id="api-file-upload-guide" tabindex="-1" aria-labelledby="api-file-upload-guide-title">
 			<h3 id="api-file-upload-guide-title">File intake and transfer ownership</h3>
-			<p><a href=${href('/api-examples/file-upload')}>Try file selection and transfer recovery</a>, including picker selection, dropping files, removal and a local transfer simulation. The same recipe is available in <a href=${href('/workflows/assets#assets-file-intake')}>Bring your own study files in the Asset browser</a>.</p>
+			<p><a href=${href('/legacy/api-examples/file-upload')}>Try file selection and transfer recovery</a>, including picker selection, dropping files, removal and a local transfer simulation. The same recipe is available in <a href=${href('/legacy/workflows/assets#assets-file-intake')}>Bring your own study files in the Asset browser</a>.</p>
 			<h4>For people choosing files</h4>
 			<p>Use the file chooser with a keyboard or touch, or drop files onto the control. Dropping is an additional input path; it is never required. Choosing again replaces the entire selection. With multiple selection enabled, choose the desired files together. Remove an individual file with its named Remove button. Canceling the chooser keeps the existing selection.</p>
 			<p>A rejected batch leaves the previous selection intact and explains what needs to change. This demo accepts PNG, JPEG and PDF files up to 5 MB each. File selection alone does not upload anything. The simulation controls explicitly move between pending, failed, retried and completed states without reading or sending file contents.</p>

@@ -35,6 +35,8 @@ test.beforeEach(async({context,page},info)=>{
 
 test('performance results include current source, linked evidence, sorting and downloads under the project prefix',async({page})=>{
  await page.goto(origin+prefix+'?progress-report');
+ await expect(page.locator('en-site-home')).not.toHaveAttribute('data-ssr');
+ await page.goto(origin+prefix+'legacy/?progress-report');
  await expect(page.locator('en-sticker-app')).not.toHaveAttribute('data-ssr');
  await page.getByRole('link',{name:'Performance results',exact:true}).click();
  await expect(page).toHaveURL(origin+prefix+'performance/?progress-report');
@@ -109,18 +111,18 @@ test.describe('performance results without JavaScript',()=>{
 });
 test.afterEach(async({},info)=>{expect((info as any).deploymentFailures).toEqual([]);});
 test('project base preserves hydrated navigation, nested controls and fragment links',async({page})=>{
- await page.goto(origin+prefix+'guides.html?progress-report');
+ await page.goto(origin+prefix+'legacy/guides.html?progress-report');
  await expect(page.locator('base')).toHaveAttribute('href',origin+prefix);
  await expect(page.getByRole('heading',{level:1})).toHaveText('A shared language for creative applications');
  await page.getByRole('link',{name:'Skip to handbook'}).focus();await page.keyboard.press('Enter');
- await expect(page).toHaveURL(/\/en-reve\/guides\.html(?:\?[^#]*)?#main$/);
+ await expect(page).toHaveURL(/\/en-reve\/legacy\/guides\.html(?:\?[^#]*)?#main$/);
  const internal=page.locator('a[data-preserve-report]').first();expect(await internal.getAttribute('href')).toContain(prefix);
  await internal.click();await expect(page.locator('en-sticker-app')).not.toHaveAttribute('data-ssr');expect(new URL(page.url()).pathname.startsWith(prefix)).toBeTruthy();
- await page.goto(origin+prefix+'api-examples/calendar.html');
+ await page.goto(origin+prefix+'legacy/api-examples/calendar.html');
  await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
  const calendar=page.locator('#specimen-calendar');
  await calendar.locator('button[data-date="2026-09-20"]').click();await expect(calendar).toHaveJSProperty('value','2026-09-20');
- await page.goto(origin+prefix+'api-examples/rich-text.html');
+ await page.goto(origin+prefix+'legacy/api-examples/rich-text.html');
  await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
  const editor=page.locator('#rich-brief');await editor.evaluate((el:any)=>{el.value='';el.focus();});
  const input=editor.getByRole('textbox');await input.pressSequentially('/rev');
@@ -128,7 +130,7 @@ test('project base preserves hydrated navigation, nested controls and fragment l
  await expect(editor).toHaveJSProperty('value','/review');
  // A freshly authored fragment retains this document and its query under <base>.
  await page.evaluate(()=>{const a=document.createElement('a');a.href='#deployment-target';a.textContent='Local section';a.id='deployment-link';const target=document.createElement('h2');target.id='deployment-target';target.textContent='Local section target';document.body.append(a,target);});
- await page.locator('#deployment-link').click();await expect(page).toHaveURL(/\/en-reve\/api-examples\/rich-text\.html#deployment-target$/);
+ await page.locator('#deployment-link').click();await expect(page).toHaveURL(/\/en-reve\/legacy\/api-examples\/rich-text\.html#deployment-target$/);
  await page.screenshot({path:test.info().outputPath('github-project-route.png')});
 });
 test('review manifest, handbook artifacts and preview frames bind to the subpath build',async({page})=>{
@@ -140,12 +142,12 @@ test('review manifest, handbook artifacts and preview frames bind to the subpath
  }
  const index=JSON.parse(await readFile(resolve(root!,'guides/contract-index.json'),'utf8'));
  for(const item of [...index.artifacts,...index.skills]){expect(item.href.startsWith(prefix)).toBeTruthy();const bytes=await readFile(resolve(root!,item.href.slice(prefix.length)));expect(createHash('sha256').update(bytes).digest('hex')).toBe(item.sha256);}
- await page.goto(origin+prefix+'theme-review.html');
+ await page.goto(origin+prefix+'legacy/theme-review.html');
  await expect(page.getByRole('button',{name:'Export candidate',exact:true})).toBeEnabled();
  await page.getByRole('combobox',{name:'Preview page',exact:true}).selectOption('sso');
  await page.getByRole('button',{name:'Load previews',exact:true}).click();
  for(const variant of ['baseline','candidate']){
-  const frame=page.locator('iframe[data-variant="'+variant+'"]');await expect(frame).toHaveAttribute('src',prefix+'workflows?theme-preview');
+  const frame=page.locator('iframe[data-variant="'+variant+'"]');await expect(frame).toHaveAttribute('src',prefix+'legacy/workflows?theme-preview');
   await expect(frame.contentFrame().locator('en-workflows-app')).not.toHaveAttribute('data-ssr');
  }
  const downloaded=page.waitForEvent('download');await page.getByRole('button',{name:'Export candidate',exact:true}).click();

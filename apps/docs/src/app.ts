@@ -201,13 +201,14 @@ ${['carousel', 'menu-choices', 'focus-motion', 'child-authored-choices', 'conten
         <a class="wordmark" href="#sheet" aria-label="en-reve sticker sheet"><span class="mark" aria-hidden="true">en</span><span>en-reve</span></a>
         <div class="header-context"><span>Design system</span><en-badge class="version">0.1.0 · design review</en-badge></div>
         <nav class="header-context" aria-label="Documentation pages">
-          <a href=${this.progressReportEnabled ? '/?progress-report' : '/index.html'} aria-current="page">Sticker sheet</a>
-          <a href=${this.progressReportEnabled ? '/showcase?progress-report' : '/showcase'}>Showcase</a>
-          <a href=${this.progressReportEnabled ? '/workflows?progress-report' : '/workflows'}>Workflows</a>
-          <a href=${this.progressReportEnabled ? '/theme-review?progress-report' : '/theme-review'}>Theme Review</a>
-          <a href=${this.progressReportEnabled ? '/api-reference?progress-report' : '/api-reference'}>API reference</a>
-          <a href=${this.progressReportEnabled ? '/api-examples?progress-report' : '/api-examples'}>API examples</a>
-          <a href=${this.progressReportEnabled ? '/guides.html?progress-report' : '/guides.html'}>Handbook</a>
+          <a href=${this.progressReportEnabled ? '/?progress-report' : '/'}>New docs</a>
+          <a href=${this.progressReportEnabled ? '/legacy/?progress-report' : '/legacy/index.html'} aria-current="page">Sticker sheet</a>
+          <a href=${this.progressReportEnabled ? '/legacy/showcase?progress-report' : '/legacy/showcase'}>Showcase</a>
+          <a href=${this.progressReportEnabled ? '/legacy/workflows?progress-report' : '/legacy/workflows'}>Workflows</a>
+          <a href=${this.progressReportEnabled ? '/legacy/theme-review?progress-report' : '/legacy/theme-review'}>Theme Review</a>
+          <a href=${this.progressReportEnabled ? '/legacy/api-reference?progress-report' : '/legacy/api-reference'}>API reference</a>
+          <a href=${this.progressReportEnabled ? '/legacy/api-examples?progress-report' : '/legacy/api-examples'}>API examples</a>
+          <a href=${this.progressReportEnabled ? '/legacy/guides.html?progress-report' : '/legacy/guides.html'}>Handbook</a>
           ${import.meta.env.BASE_URL === '/en-reve/' ? html`<a href=${this.progressReportEnabled ? '/en-reve/performance/?progress-report' : '/en-reve/performance/'}>Performance results</a>` : nothing}
         </nav>
       </header>

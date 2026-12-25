@@ -502,9 +502,9 @@ export class ThemeReviewApp extends LitElement {
 		return html`
 			${skipLinkTemplate({href:'#theme-review',label:'Skip to Theme Review'})}
 			<header class="site-header">
-				<a class="wordmark" href=${this.href('/')} aria-label="en-reve sticker sheet"><span class="mark" aria-hidden="true">en</span><span>en-reve</span></a>
+				<a class="wordmark" href=${this.href('/legacy/')} aria-label="en-reve sticker sheet"><span class="mark" aria-hidden="true">en</span><span>en-reve</span></a>
 				<div class="header-context"><span>Design system</span><en-badge class="version">0.1.0 · design review</en-badge></div>
-				<nav class="header-context" aria-label="Documentation pages"><a href=${this.href('/')}>Sticker sheet</a><a href=${this.href('/showcase')}>Showcase</a><a href=${this.href('/workflows')}>Workflows</a><a href=${this.href('/theme-review')} aria-current="page">Theme Review</a><a href=${this.href('/api-reference')}>API reference</a></nav>
+				<nav class="header-context" aria-label="Documentation pages"><a href=${this.href('/')}>New docs</a><a href=${this.href('/legacy/')}>Sticker sheet</a><a href=${this.href('/legacy/showcase')}>Showcase</a><a href=${this.href('/legacy/workflows')}>Workflows</a><a href=${this.href('/legacy/theme-review')} aria-current="page">Theme Review</a><a href=${this.href('/legacy/api-reference')}>API reference</a></nav>
 			</header>
 			<main id="theme-review" tabindex="-1">
 				<div class="page-heading"><div><h1>Theme Review</h1><p class="lede">Shape the system, try the result, and prepare a candidate for your team.</p></div><en-badge>Local draft</en-badge></div>

@@ -20,9 +20,9 @@ test.afterEach(async ({ page }, info) => {
   expect(errors, 'No browser runtime errors during the actual workflow').toEqual([]);
 });
 const workflowPages = {
-  sso: { path: '/workflows', legacyPath: '/workflows.html', label: 'Sign-in', title: 'SSO workflow' },
-  settings: { path: '/workflows/settings', legacyPath: '/workflows/settings.html', label: 'Settings', title: 'design settings workflow' },
-  chat: { path: '/workflows/chat', legacyPath: '/workflows/chat.html', label: 'Chat', title: 'chat workflow' },
+  sso: { path: '/legacy/workflows', legacyPath: '/legacy/workflows.html', label: 'Sign-in', title: 'SSO workflow' },
+  settings: { path: '/legacy/workflows/settings', legacyPath: '/legacy/workflows/settings.html', label: 'Settings', title: 'design settings workflow' },
+  chat: { path: '/legacy/workflows/chat', legacyPath: '/legacy/workflows/chat.html', label: 'Chat', title: 'chat workflow' },
 } as const;
 type WorkflowId = keyof typeof workflowPages;
 async function assertIsolated(page: Page, id: WorkflowId) {
@@ -105,7 +105,7 @@ test('SSR account drafts retain native identity and become the exact hydrated su
   let release!: () => void;
   const gate = new Promise<void>(resolve => { release = resolve; });
   await page.route('**/assets/*.js', async route => { await gate; await route.continue(); });
-  await page.goto('/workflows.html', { waitUntil: 'commit' });
+  await page.goto('/legacy/workflows.html', { waitUntil: 'commit' });
   await expect(page.locator('en-workflows-app')).toHaveAttribute('data-ssr', '');
   const workspace = sso(page).getByRole('textbox', { name: 'Workspace', exact: true });
   const email = sso(page).getByRole('textbox', { name: 'Work email', exact: true });
@@ -744,7 +744,7 @@ test('each direct and legacy document owns one isolated SSR workflow without Jav
 });
 
 test('native page navigation, history and legacy links preserve preview context', async ({ page }) => {
-  await page.goto('/workflows.html?progress-report&review=workflow-pages');
+  await page.goto('/legacy/workflows.html?progress-report&review=workflow-pages');
   await waitForWorkflow(page, 'sso');
   await sso(page).getByRole('textbox', { name: 'Workspace', exact: true }).fill('Only in this sign-in document');
   const light = page.getByRole('radio', { name: 'Light', exact: true });
@@ -800,7 +800,7 @@ test('native page navigation, history and legacy links preserve preview context'
   await waitForWorkflow(page, 'sso');await assertContext();
   await expect(sso(page).getByRole('textbox', { name: 'Workspace', exact: true })).toHaveValue('');
 
-  for (const [legacy, id] of [['/workflows.html', 'settings'], ['/workflows', 'chat']] as const) {
+  for (const [legacy, id] of [['/legacy/workflows.html', 'settings'], ['/legacy/workflows', 'chat']] as const) {
     await page.goto(`${legacy}?progress-report&review=legacy&theme=dark&density=spacious&direction=rtl#${id}`);
     await expect.poll(() => new URL(page.url()).pathname).toBe(workflowPages[id].path);
     await waitForWorkflow(page, id);
@@ -812,7 +812,7 @@ test('native page navigation, history and legacy links preserve preview context'
     await expect(page.getByRole('combobox', { name: 'Density', exact: true })).toHaveValue('spacious');
     await expect(page.getByRole('combobox', { name: 'Reading direction', exact: true })).toHaveValue('rtl');
   }
-  await page.goto('/workflows/settings.html?progress-report&theme=unknown&density=unknown&direction=unknown');
+  await page.goto('/legacy/workflows/settings.html?progress-report&theme=unknown&density=unknown&direction=unknown');
   await waitForWorkflow(page, 'settings');
   await expect(page.getByRole('radio', { name: 'Auto', exact: true })).toBeChecked();
   await expect(page.getByRole('combobox', { name: 'Density', exact: true })).toHaveValue('comfortable');

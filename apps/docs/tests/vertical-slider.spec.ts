@@ -7,7 +7,7 @@ test('vertical slider renders before JavaScript, hydrates in place, and supports
 	const gate = new Promise<void>(resolve => { release = resolve; });
 	await page.route('**/assets/*.js', async route => { await gate; await route.continue(); });
 	try {
-		await page.goto('/?progress-report#choices', { waitUntil: 'commit' });
+		await page.goto('/legacy/?progress-report#choices', { waitUntil: 'commit' });
 		const specimen = page.locator('[data-specimen="vertical-slider"]');
 		const range = specimen.getByRole('slider', { name: 'Brush size', exact: true });
 		const editor = specimen.getByRole('spinbutton', { name: 'Brush size Exact value', exact: true });

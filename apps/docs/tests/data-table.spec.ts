@@ -1,5 +1,5 @@
 import {test,expect,type Page} from '@playwright/test';
-const route='/api-examples/data-table.html?progress-report';
+const route='/legacy/api-examples/data-table.html?progress-report';
 const table=(page:Page)=>page.locator('#records-table');
 async function start(page:Page){await page.goto(route);await page.waitForFunction(()=>!!customElements.get('en-data-table'));await table(page).evaluate(async(el:any)=>{await el.updateComplete;});}
 async function virtual(page:Page){await page.getByRole('combobox',{name:'Delivery',exact:true}).selectOption('windowed');await expect(table(page)).toHaveAttribute('mode','windowed');}
@@ -122,7 +122,7 @@ test('theme changes, source documentation and API controls reach the data elemen
   await info.attach('theme-'+label,{body:await surface.screenshot(),contentType:'image/png'});
  }
  await info.attach('data-table-holotable',{body:await surface.screenshot(),contentType:'image/png'});
- await page.goto('/api-reference?component=en-data-table&progress-report');
+ await page.goto('/legacy/api-reference?component=en-data-table&progress-report');
  await expect(page.getByRole('heading',{name:'en-data-table',exact:true})).toBeVisible();
  await page.locator('.api-demo-frame').scrollIntoViewIfNeeded();
  await expect(page.locator('.api-demo-frame')).toHaveAttribute('data-example-ready','true');

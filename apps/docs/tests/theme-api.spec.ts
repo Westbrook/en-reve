@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {resolveTheme,emitThemeCSS,colorFromHex,createReviewDraft,validateRenderedRelationships,createThemeCompanion,type RenderedRelationship} from '@en-reve/tokens';
 const styles=await Promise.all(['controls','selection','navigation','surfaces','typography','feedback'].map(async name=>readFile(new URL(`../../../packages/styles/dist/${name}.css`,import.meta.url),'utf8')));
 async function fixture(page:Page,pins:Record<string,unknown>={},mode:'light'|'dark'='light') {
- await page.goto('/showcase?progress-report'); await expect(page.getByRole('button',{name:'Download JSON',exact:true})).toBeEnabled();
+ await page.goto('/legacy/showcase?progress-report'); await expect(page.getByRole('button',{name:'Download JSON',exact:true})).toBeEnabled();
  await page.evaluate(()=>document.fonts.ready);
  await page.evaluate(()=>{document.body.innerHTML=`<main id="fixture" class="en-foundation" data-en-theme="test" data-en-appearance="light" style="padding:32px;background:var(--en-color-surface);color:var(--en-color-text)">
  <div class="buttons">${['primary','secondary','ghost','danger'].map(v=>`<en-button id="${v}" variant="${v}">${v} action</en-button>`).join('')}</div>

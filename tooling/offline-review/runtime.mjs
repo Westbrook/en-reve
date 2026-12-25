@@ -53,8 +53,11 @@ export async function verifyPackage(root) {
   const manifest = JSON.parse(await readFile(resolve(root, 'offline-review.json'), 'utf8'));
   if (manifest.schema !== 'en-reve/offline-review' || manifest.schemaVersion !== 1 || !Array.isArray(manifest.files)) throw new Error('Unsupported offline review package');
   await verifyFiles(root, manifest.files, 'offline-review.json', actual);
-  for (const required of ['serve.mjs', 'site/review-build.json', 'site/theme-review.html', 'candidate.json', 'index.html']) {
+  for (const required of ['serve.mjs', 'site/review-build.json', 'candidate.json', 'index.html']) {
     if (!manifest.files.some(entry => entry.path === required)) throw new Error('Missing required package entry: ' + required);
+  }
+  if (!manifest.files.some(entry => entry.path === 'site/theme-review.html' || entry.path === 'site/legacy/theme-review.html')) {
+    throw new Error('Missing required package entry: site/theme-review.html');
   }
   const build = JSON.parse(await readFile(resolve(root, 'site/review-build.json'), 'utf8'));
   if (manifest.buildFingerprint !== build.fingerprint) throw new Error('Package build identity mismatch');
@@ -78,7 +81,11 @@ export async function startOfflineReview(root, { port = 0 } = {}) {
         const name = pathname.replace(/^\//, '').replace(/\/$/, '') || 'index.html';
         safePath(name);
         path = 'site/' + name;
-        if (!hashes.has(path) && !extname(name)) path += '.html';
+        if (!hashes.has(path) && !extname(name)) {
+          if (hashes.has(path + '.html')) path += '.html';
+          else if (hashes.has(path + '/index.html')) path += '/index.html';
+          else path += '.html';
+        }
       }
       if (!hashes.has(path)) { response.writeHead(404).end(); return; }
       // Check the actual bytes immediately before delivery as well as at startup.

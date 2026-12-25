@@ -1,6 +1,6 @@
 import {test,expect,type Page} from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
-const url='/api-examples/chat-patterns.html';
+const url='/legacy/api-examples/chat-patterns.html';
 const errors=new WeakMap<Page,string[]>();
 test.beforeEach(({page})=>{const list:string[]=[];errors.set(page,list);page.on('pageerror',error=>list.push(error.message));page.on('console',message=>{if(message.type()==='error')list.push(message.text());});});
 test.afterEach(({page})=>{expect(errors.get(page)).toEqual([]);});
@@ -59,7 +59,7 @@ test('inspired themes stay bounded on narrow RTL layouts and pass baseline acces
 });
 test('full source and both API guides include state and slot ownership',async({page})=>{
  await load(page);await expect(page.getByText('View example code',{exact:false})).toBeVisible();
- for(const tag of ['en-chat-message','en-chat-composer']){await page.goto(`/api-reference.html?component=${tag}`);await expect(page.locator('#api-chat-guide')).toContainText('requestSend()');await expect(page.locator('#api-chat-guide')).toContainText('slot');}
+ for(const tag of ['en-chat-message','en-chat-composer']){await page.goto(`/legacy/api-reference.html?component=${tag}`);await expect(page.locator('#api-chat-guide')).toContainText('requestSend()');await expect(page.locator('#api-chat-guide')).toContainText('slot');}
 });
 test('forwarded editors retain identity and send follows later assignment',async({page})=>{
  await load(page);await page.evaluate(()=>{const wrapper=document.createElement('div');wrapper.id='forward-composer';wrapper.attachShadow({mode:'open'}).innerHTML='<en-chat-composer><slot name="draft" slot="editor"></slot></en-chat-composer>';wrapper.innerHTML='<textarea slot="draft" aria-label="Forwarded draft">Original</textarea>';document.body.append(wrapper);});
@@ -71,7 +71,7 @@ test('attachment-only sends are allowed while selected and blank requests are bl
  await load(page);await demo(page).locator('input[type=file]').setInputFiles({name:'attachment.pdf',mimeType:'application/pdf',buffer:Buffer.from('local')});await expect(composer(page)).toHaveJSProperty('allowEmpty',true);await demo(page).getByRole('button',{name:'Send message',exact:true}).click();await expect(composer(page)).toHaveJSProperty('sending',true);await demo(page).getByRole('button',{name:'Complete send'}).click();await expect(composer(page)).toHaveJSProperty('allowEmpty',false);expect(await composer(page).evaluate((el:any)=>el.requestSend())).toBe(false);await expect(demo(page).locator('en-chat-message').last()).toContainText('attachment.pdf');
 });
 test('custom send slot has one accessible action in initial HTML and reacts to removal',async({page,browser})=>{
- const context=await browser.newContext({javaScriptEnabled:false});try{const server=await context.newPage();await server.goto('/workflows/chat');await expect(server.locator('#chat en-chat-composer').first().getByRole('button',{name:'Send message',exact:true})).toHaveCount(1);}finally{await context.close();}
+ const context=await browser.newContext({javaScriptEnabled:false});try{const server=await context.newPage();await server.goto('/legacy/workflows/chat');await expect(server.locator('#chat en-chat-composer').first().getByRole('button',{name:'Send message',exact:true})).toHaveCount(1);}finally{await context.close();}
  await load(page);await composer(page).evaluate(el=>{const button=document.createElement('button');button.slot='send';button.textContent='Custom send';el.append(button);});await expect(composer(page).getByRole('button',{name:'Send message',exact:true})).toHaveCount(0);await expect(composer(page).getByRole('button',{name:'Custom send'})).toHaveCount(1);await composer(page).locator('button[slot=send]').evaluate(el=>el.remove());await expect(composer(page).getByRole('button',{name:'Send message',exact:true})).toHaveCount(1);
 });
 const cover={name:'cover.svg',mimeType:'image/svg+xml',buffer:Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90"><rect width="160" height="90" fill="#2457d6"/></svg>')};

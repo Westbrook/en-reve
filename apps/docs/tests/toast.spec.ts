@@ -1,6 +1,6 @@
 import {test,expect,type Page} from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
-const url='/api-examples/toast.html';
+const url='/legacy/api-examples/toast.html';
 const demo=(page:Page)=>page.locator('[data-toast-demo]');
 const region=(page:Page)=>demo(page).locator('en-toast-region[label="Demo notifications"]');
 async function load(page:Page){await page.goto(url);await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');await region(page).evaluate(async(el:any)=>{await el.ownerDocument.defaultView.customElements.whenDefined(el.localName);await el.updateComplete;});await expect(demo(page).getByRole('button',{name:'Save snapshot',exact:true})).toBeVisible();}
@@ -73,7 +73,7 @@ test('multiple messages retain DOM order, reset clears them, and source and APIs
  await load(page);await demo(page).getByRole('button',{name:'Queue three updates'}).click();await expect(region(page).locator('en-toast')).toHaveCount(4);await expect(region(page).locator('en-toast')).toHaveText([/Notifications stay/,/Export 1/,/Export 2/,/Export 3/]);
  await page.getByRole('button',{name:'Reset example',exact:true}).click();await expect(region(page).locator('en-toast')).toHaveCount(1);await expect(region(page).getByRole('status')).toBeEmpty();
  await expect(page.getByText('View example code',{exact:false})).toBeVisible();
- for(const component of ['en-toast','en-toast-region']){await page.goto(`/api-reference.html?component=${component}`);await expect(page.locator('#api-toast-guide')).toContainText('preventDefault');}
+ for(const component of ['en-toast','en-toast-region']){await page.goto(`/legacy/api-reference.html?component=${component}`);await expect(page.locator('#api-toast-guide')).toContainText('preventDefault');}
 });
 test('narrow RTL, themes and reduced motion retain bounded visible controls',async({page})=>{
  await page.setViewportSize({width:390,height:844});await load(page);await page.emulateMedia({reducedMotion:'reduce'});await demo(page).evaluate(el=>el.setAttribute('dir','rtl'));

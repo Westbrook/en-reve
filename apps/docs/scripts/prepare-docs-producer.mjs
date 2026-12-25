@@ -43,7 +43,7 @@ const sourceInputs = [
   'src/workflows/assets/template.ts',
 ].map(path => resolve(docsRoot, path));
 const cssInputs = stylesheetAssets.map(asset => ({ ...asset, path: require.resolve(asset.specifier) }));
-const watchedFiles = [...sourceInputs, ...['change-consumption.ts', 'color-spaces-demo.ts', 'editor-color-extension.ts'].map(name => resolve(docsRoot, 'src', name)), resolve(docsRoot, 'src/virtual-collection-demo.ts'), resolve(docsRoot, 'src/file-upload-demo.ts'), resolve(docsRoot, 'src/tree-data-demo.ts'), resolve(docsRoot, 'src/calendar-demo.ts'), resolve(docsRoot, 'src/multi-step-demo.ts'), resolve(docsRoot, 'src/workflows/settings/scenarios.ts'), resolve(docsRoot, 'workflows/settings.html'), ...cssInputs.map(asset => asset.path)];
+const watchedFiles = [...sourceInputs, ...['change-consumption.ts', 'color-spaces-demo.ts', 'editor-color-extension.ts'].map(name => resolve(docsRoot, 'src', name)), resolve(docsRoot, 'src/virtual-collection-demo.ts'), resolve(docsRoot, 'src/file-upload-demo.ts'), resolve(docsRoot, 'src/tree-data-demo.ts'), resolve(docsRoot, 'src/calendar-demo.ts'), resolve(docsRoot, 'src/multi-step-demo.ts'), resolve(docsRoot, 'src/workflows/settings/scenarios.ts'), resolve(docsRoot, 'legacy/workflows/settings.html'), ...cssInputs.map(asset => asset.path)];
 
 async function writeChanged(path, content) {
   const bytes = Buffer.isBuffer(content) ? content : Buffer.from(content);

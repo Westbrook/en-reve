@@ -4,7 +4,7 @@ for (const theme of ['spectrum-inspired', 'fluent-inspired', 'astryx-inspired', 
 	test(`${theme} preserves table selection geometry across appearance and density`, async ({ page }, info) => {
 		const errors: string[] = [];
 		page.on('pageerror', error => errors.push(error.message));
-		await page.goto('/api-examples/virtual-collection.html?progress-report');
+		await page.goto('/legacy/api-examples/virtual-collection.html?progress-report');
 		const demo = page.locator('en-virtual-collection-demo');
 		await page.getByRole('combobox', { name: 'Inspired theme', exact: true }).selectOption(theme);
 		await expect(page.getByRole('status', { name: 'Theme result' })).toContainText('applied');

@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { build } from 'vite';
 import { deploymentBase, deploymentPaths, deploymentDocument, deploymentURL } from './deployment-paths.mjs';
-import { injectStickerSheet, injectWorkflows, injectThemeReview, injectShowcase, injectConversation, injectAPIReference, injectAPIExample, injectReviewBuild } from './document.mjs';
+import { injectStickerSheet, injectWorkflows, injectThemeReview, injectShowcase, injectConversation, injectAPIReference, injectAPIExample, injectReviewBuild, injectSiteHome, injectSiteBenchmarks, injectSiteAccessibility, injectSiteGuides } from './document.mjs';
 import { createDocumentStylesInliner } from './document-styles.mjs';
 import { createDSDStylesExternalizer } from './dsd-styles.mjs';
 import { writeServiceWorker } from './service-worker.mjs';
@@ -25,8 +25,8 @@ const externalizeDSDStyles = createDSDStylesExternalizer({ outputRoot, base });
 const serverOutput = resolve(workspaceRoot, 'node_modules/.cache/en-reve-docs-ssr');
 
 async function finalizeDocument(source, options) {
-  const inlined = await inlineDocumentStyles(source, options);
-  const minified = await minifyDocument(inlined, options);
+  const prepared = options?.externalDocumentStyles ? source : await inlineDocumentStyles(source, options);
+  const minified = await minifyDocument(prepared, options);
   if (options?.inlineDSDStyles) {
     return {
       html: minified.html,
@@ -76,15 +76,36 @@ await build({
 });
 // The shim must be installed before evaluating component classes. A static
 // import in this bootstrap would allow dependency evaluation to run too early.
-const { renderStickerSheet, renderWorkflows, workflowPages, renderThemeReview, renderShowcase, renderConversation, renderAPIReference, renderAPIExample, reviewCaseIds } = await import(pathToFileURL(resolve(serverOutput, 'render-entry.mjs')).href);
-const rendered = await renderStickerSheet();
-const indexPath = resolve(outputRoot, 'index.html');
-const shell = await readFile(indexPath, 'utf8');
-const { html: document, report: minification } = await finalizeDocument(injectStickerSheet(shell, rendered), { filename: 'index.html' });
-await writeFile(indexPath, document);
+const { renderSiteHome, renderSiteBenchmarks, renderSiteAccessibility, renderSiteGuides, renderStickerSheet, renderWorkflows, workflowPages, renderThemeReview, renderShowcase, renderConversation, renderAPIReference, renderAPIExample, reviewCaseIds } = await import(pathToFileURL(resolve(serverOutput, 'render-entry.mjs')).href);
+
 await mkdir(resolve(outputRoot, 'evidence'), { recursive: true });
+
+// Render the new En Reve site pages at root (external cacheable stylesheets across MPA routes).
+const siteDocuments = [
+  { file: 'index.html', receipt: 'site-home-ssr.json', label: 'Site home', render: renderSiteHome, inject: injectSiteHome },
+  { file: 'benchmarks/index.html', receipt: 'site-benchmarks-ssr.json', label: 'Benchmarks', render: renderSiteBenchmarks, inject: injectSiteBenchmarks },
+  { file: 'accessibility/index.html', receipt: 'site-accessibility-ssr.json', label: 'Accessibility', render: renderSiteAccessibility, inject: injectSiteAccessibility },
+  { file: 'guides/index.html', receipt: 'site-guides-ssr.json', label: 'Guides', render: renderSiteGuides, inject: injectSiteGuides },
+];
+const siteReceipts = {};
+for (const page of siteDocuments) {
+  const renderedPage = await page.render();
+  const pagePath = resolve(outputRoot, page.file);
+  const { html: pageDoc, report } = await finalizeDocument(page.inject(await readFile(pagePath, 'utf8'), renderedPage), { filename: page.file, externalDocumentStyles: true });
+  await writeFile(pagePath, pageDoc);
+  siteReceipts[page.file] = page.receipt;
+  await writeFile(resolve(outputRoot, 'evidence', page.receipt), JSON.stringify({ mode: 'build-time', page: page.file, bytes: Buffer.byteLength(pageDoc), minification: report, customElementTags: renderedPage.tags }, null, 2) + '\n');
+  console.log(`Rendered ${page.label} at build time: ${renderedPage.tags.length} custom element types, ${Buffer.byteLength(pageDoc)} HTML bytes.`);
+}
+
+// Render preserved legacy documentation under /legacy/.
+const rendered = await renderStickerSheet();
+const indexPath = resolve(outputRoot, 'legacy/index.html');
+const shell = await readFile(indexPath, 'utf8');
+const { html: document, report: minification } = await finalizeDocument(injectStickerSheet(shell, rendered), { filename: 'legacy/index.html' });
+await writeFile(indexPath, document);
 await writeFile(resolve(outputRoot, 'evidence/ssr.json'), JSON.stringify({ mode: 'build-time', bytes: Buffer.byteLength(document), minification, customElementTags: rendered.tags }, null, 2) + '\n');
-console.log(`Rendered the sticker sheet at build time: ${rendered.tags.length} custom element types, ${Buffer.byteLength(document)} HTML bytes.`);
+console.log(`Rendered the legacy sticker sheet at build time: ${rendered.tags.length} custom element types, ${Buffer.byteLength(document)} HTML bytes.`);
 
 const workflowDocuments = [
   ...workflowPages.map(page => ({ ...page, workflowId: page.id })),
@@ -102,27 +123,27 @@ for (const page of workflowDocuments) {
 }
 
 const themeReview = await renderThemeReview();
-const themeReviewPath = resolve(outputRoot, 'theme-review.html');
-const { html: themeReviewDocument } = await finalizeDocument(injectThemeReview(await readFile(themeReviewPath, 'utf8'), themeReview), { filename: 'theme-review.html' });
+const themeReviewPath = resolve(outputRoot, 'legacy/theme-review.html');
+const { html: themeReviewDocument } = await finalizeDocument(injectThemeReview(await readFile(themeReviewPath, 'utf8'), themeReview), { filename: 'legacy/theme-review.html' });
 await writeFile(themeReviewPath, themeReviewDocument);
 console.log(`Rendered Theme Review at build time: ${Buffer.byteLength(themeReviewDocument)} HTML bytes.`);
 await writeFile(resolve(outputRoot, 'evidence/theme-review-ssr.json'), JSON.stringify({mode:'build-time',bytes:Buffer.byteLength(themeReviewDocument),customElementTags:themeReview.tags},null,2)+'\n');
 
 const showcase = await renderShowcase();
-const showcasePath = resolve(outputRoot, 'showcase.html');
-const { html: showcaseDocument, report: showcaseMinification } = await finalizeDocument(injectShowcase(await readFile(showcasePath, 'utf8'), showcase), { filename: 'showcase.html', inlineDSDStyles: true });
+const showcasePath = resolve(outputRoot, 'legacy/showcase.html');
+const { html: showcaseDocument, report: showcaseMinification } = await finalizeDocument(injectShowcase(await readFile(showcasePath, 'utf8'), showcase), { filename: 'legacy/showcase.html', inlineDSDStyles: true });
 await writeFile(showcasePath, showcaseDocument);
 await writeFile(resolve(outputRoot, 'evidence/showcase-ssr.json'), JSON.stringify({mode:'build-time',bytes:Buffer.byteLength(showcaseDocument),minification:showcaseMinification,customElementTags:showcase.tags},null,2)+'\n');
 
 const conversation = await renderConversation();
-const conversationPath = resolve(outputRoot, 'conversation.html');
-const { html: conversationDocument, report: conversationMinification } = await finalizeDocument(injectConversation(await readFile(conversationPath, 'utf8'), conversation), { filename: 'conversation.html' });
+const conversationPath = resolve(outputRoot, 'legacy/conversation.html');
+const { html: conversationDocument, report: conversationMinification } = await finalizeDocument(injectConversation(await readFile(conversationPath, 'utf8'), conversation), { filename: 'legacy/conversation.html' });
 await writeFile(conversationPath, conversationDocument);
 await writeFile(resolve(outputRoot, 'evidence/conversation-ssr.json'), JSON.stringify({mode:'build-time',bytes:Buffer.byteLength(conversationDocument),minification:conversationMinification,customElementTags:conversation.tags},null,2)+'\n');
 
 const apiReference = await renderAPIReference();
-const apiReferencePath = resolve(outputRoot, 'api-reference.html');
-const { html: apiReferenceDocument } = await finalizeDocument(injectAPIReference(await readFile(apiReferencePath, 'utf8'), apiReference), { filename: 'api-reference.html' });
+const apiReferencePath = resolve(outputRoot, 'legacy/api-reference.html');
+const { html: apiReferenceDocument } = await finalizeDocument(injectAPIReference(await readFile(apiReferencePath, 'utf8'), apiReference), { filename: 'legacy/api-reference.html' });
 await writeFile(apiReferencePath, apiReferenceDocument);
 await writeFile(resolve(outputRoot, 'evidence/api-reference-ssr.json'), JSON.stringify({mode:'build-time',bytes:Buffer.byteLength(apiReferenceDocument),customElementTags:apiReference.tags},null,2)+'\n');
 
@@ -181,7 +202,7 @@ for (const asset of assets.filter(asset => asset.path.endsWith('.html'))) {
   await writeFile(path, bound);
   asset.sha256 = 'sha256:' + createHash('sha256').update(bound).digest('hex');
 }
-const renderedReceipts = {...apiExampleReceipts,'showcase.html':'showcase-ssr.json','conversation.html':'conversation-ssr.json','index.html':'ssr.json','theme-review.html':'theme-review-ssr.json','api-reference.html':'api-reference-ssr.json', ...Object.fromEntries(workflowDocuments.map(page=>[page.file,page.id==='sso'?'workflows-ssr.json':`workflows-${page.id}-ssr.json`]))};
+const renderedReceipts = {...siteReceipts, ...apiExampleReceipts,'legacy/showcase.html':'showcase-ssr.json','legacy/conversation.html':'conversation-ssr.json','legacy/index.html':'ssr.json','legacy/theme-review.html':'theme-review-ssr.json','legacy/api-reference.html':'api-reference-ssr.json', ...Object.fromEntries(workflowDocuments.map(page=>[page.file,page.id==='sso'?'workflows-ssr.json':`workflows-${page.id}-ssr.json`]))};
 for (const [page, receiptName] of Object.entries(renderedReceipts)) {
   const receiptPath = resolve(outputRoot, 'evidence', receiptName);
   const receipt = JSON.parse(await readFile(receiptPath, 'utf8'));
@@ -190,4 +211,4 @@ for (const [page, receiptName] of Object.entries(renderedReceipts)) {
   await writeFile(receiptPath, JSON.stringify(receipt, null, 2) + '\n');
 }
 for (const asset of assets) asset.sha256 = 'sha256:' + createHash('sha256').update(await readFile(resolve(outputRoot, asset.path))).digest('hex');
-await writeFile(resolve(outputRoot, 'review-build.json'), JSON.stringify({schemaVersion:1, deployment:{basePath:base,baseURL:base === '/' ? null : 'https://westbrook.github.io' + base}, fingerprint, assets, caseIds:reviewCaseIds, pages:[{id:'sheet',path:base,caseIds:reviewCaseIds}, ...workflowDocuments.map(page=>({id:page.id,path:deploymentURL(page.path, base),caseIds:[page.workflowId], ...(page.scenario ? {scenario:page.scenario} : {})}))]}, null, 2) + '\n');
+await writeFile(resolve(outputRoot, 'review-build.json'), JSON.stringify({schemaVersion:1, deployment:{basePath:base,baseURL:base === '/' ? null : 'https://westbrook.github.io' + base}, fingerprint, assets, caseIds:reviewCaseIds, pages:[{id:'sheet',path:deploymentURL('/legacy/', base),caseIds:reviewCaseIds}, ...workflowDocuments.map(page=>({id:page.id,path:deploymentURL(page.path, base),caseIds:[page.workflowId], ...(page.scenario ? {scenario:page.scenario} : {})}))]}, null, 2) + '\n');

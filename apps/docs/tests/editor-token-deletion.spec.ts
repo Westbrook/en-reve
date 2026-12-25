@@ -7,7 +7,7 @@ async function boundary(input:Locator,side:'before'|'after'){
  },side);
 }
 for(const id of ['rich-brief','rich-reply','plain-reply'])for(const trigger of ['@','/'])test(`${id} deletes into ${trigger} from either side without selecting the chip`,async({page})=>{
- await page.goto('/api-examples/rich-text.html');const host=page.locator('#'+id),input=host.getByRole('textbox');await expect(input).toHaveAttribute('contenteditable','true');
+ await page.goto('/legacy/api-examples/rich-text.html');const host=page.locator('#'+id),input=host.getByRole('textbox');await expect(input).toHaveAttribute('contenteditable','true');
  for(const side of ['after','before'] as const){
   await host.evaluate((el:any)=>{el.value='';el.focus();});await input.pressSequentially('Before '+trigger+(trigger==='@'?'Cov':'rev'));await expect(host.getByRole('option')).toHaveCount(1);await input.press('Enter');await expect(input.locator('[data-token]')).toHaveCount(1);
   await input.pressSequentially(' tail');const committed=await host.evaluate((el:any)=>el.value);
@@ -20,7 +20,7 @@ for(const id of ['rich-brief','rich-reply','plain-reply'])for(const trigger of [
 });
 
 test('rich token deletion honors veto, explicit editing, native input and removal policy',async({page})=>{
- await page.goto('/api-examples/rich-text.html');const host=page.locator('#rich-brief'),input=host.getByRole('textbox');await expect(input).toHaveAttribute('contenteditable','true');
+ await page.goto('/legacy/api-examples/rich-text.html');const host=page.locator('#rich-brief'),input=host.getByRole('textbox');await expect(input).toHaveAttribute('contenteditable','true');
  const seed=async()=>{
   await host.evaluate((el:any)=>{el.value='';el.focus();});await input.pressSequentially('@Cov');await expect(host.getByRole('option')).toHaveCount(1);await input.press('Enter');await expect(input.locator('[data-token]')).toHaveCount(1);
  };

@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 const host = (page: Page) => page.locator('#large-carousel');
 async function load(page: Page) {
-    await page.goto('/api-examples/carousel.html');
+    await page.goto('/legacy/api-examples/carousel.html');
     await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
     await expect(host(page).getByRole('button', { name: 'Next slide' })).toBeVisible();
     await expect(host(page)).toHaveJSProperty('currentKey', 'study-1');

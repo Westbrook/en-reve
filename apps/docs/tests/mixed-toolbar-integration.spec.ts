@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const route = '/api-examples/mixed-toolbar.html';
+const route = '/legacy/api-examples/mixed-toolbar.html';
 test('explicit mixed toolbar has a labelled group and visible controls in initial HTML', async ({ browser, baseURL }) => {
 	const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
 	try {
@@ -30,7 +30,7 @@ test('isolated mixed demo applies edits and retains a usable narrow RTL layout',
 });
 
 test('Settings restores the saved output pair while preserving other preview edits', async ({ page }) => {
-	await page.goto('/workflows/settings');
+	await page.goto('/legacy/workflows/settings');
 	await expect(page.locator('en-workflows-app')).not.toHaveAttribute('data-ssr');
 	const group = page.locator('#settings-output-controls');
 	await expect(group.getByRole('group', { name: 'Output controls' })).toBeVisible();

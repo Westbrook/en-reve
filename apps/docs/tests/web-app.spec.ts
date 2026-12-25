@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 // Production delivery checks. Home Screen installation itself requires Apple hardware.
 test('nested pages expose the same install identity and all icons decode', async ({ page, request }) => {
-  for (const path of ['/', '/showcase.html', '/workflows/settings', '/api-examples/card.html']) {
+  for (const path of ['/', '/benchmarks/', '/legacy/showcase.html', '/legacy/workflows/settings', '/legacy/api-examples/card.html']) {
     await page.goto(path);
     await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/manifest.json');
     await expect(page.locator('meta[name="apple-mobile-web-app-capable"]')).toHaveAttribute('content', 'yes');
@@ -26,7 +26,7 @@ test('nested pages expose the same install identity and all icons decode', async
 for (const viewport of [{ width: 390, height: 844 }, { width: 844, height: 390 }, { width: 820, height: 1180 }]) {
   test(`safe-area content and navigation remain usable at ${viewport.width}×${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto('/conversation.html');
+    await page.goto('/legacy/conversation.html');
     // Deterministic geometry stress: emulation cannot create real hardware cutouts.
     await page.addStyleTag({ content: ':root { --docs-safe-top: 24px; --docs-safe-right: 32px; --docs-safe-bottom: 34px; --docs-safe-left: 32px; }' });
     const bounds = await page.evaluate(() => {
@@ -42,7 +42,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 844, height: 390 }
 
 test('service worker caches core assets and serves visited pages while offline', async ({ context, page, browserName }) => {
   test.skip(browserName === 'webkit', 'Playwright context.setOffline with Service Workers is not consistently supported on Linux WebKit.');
-  await page.goto('/showcase.html');
+  await page.goto('/legacy/showcase.html');
   await expect(page.locator('en-showcase-app')).not.toHaveAttribute('data-ssr');
   await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.ready;
