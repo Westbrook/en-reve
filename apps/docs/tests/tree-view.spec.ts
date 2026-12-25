@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 async function fixture(page: Page) {
-	await page.goto('/api-examples/tree-view.html');
+	await page.goto('/legacy/api-examples/tree-view.html');
 	await page.waitForFunction(() => Boolean(customElements.get('en-tree') && customElements.get('en-tree-item')));
 	await page.evaluate(() => {
 		document.body.innerHTML = `<button id="before">Before tree</button>
@@ -125,7 +125,7 @@ test('RTL reverses horizontal branch navigation while typeahead follows visible 
 });
 
 test('shared project demo rejects selection, permits expansion and handles removed/restored content', async ({ page }) => {
-	await page.goto('/api-examples/tree-view.html?progress-report');
+	await page.goto('/legacy/api-examples/tree-view.html?progress-report');
 	const demo = page.locator('.tree-view-demo');
 	await demo.getByRole('checkbox', { name: 'Keep the current selection', exact: true }).check();
 	await demo.getByRole('treeitem', { name: 'Caption', exact: true }).click();
@@ -143,7 +143,7 @@ test('shared project demo rejects selection, permits expansion and handles remov
 });
 
 test('Settings outline selection is useful without changing output settings or saved state', async ({ page }) => {
-	await page.goto('/workflows/settings?progress-report');
+	await page.goto('/legacy/workflows/settings?progress-report');
 	await expect(page.locator('en-workflows-app')).not.toHaveAttribute('data-ssr');
 	const before = await page.locator('[data-settings-current]').textContent();
 	const saved = await page.locator('[data-settings-saved]').textContent();
@@ -165,7 +165,7 @@ test('Settings outline selection is useful without changing output settings or s
 
 for (const component of ['en-tree', 'en-tree-item']) {
 	test(`${component} API exposes hierarchy guidance, parts and the shared live example`, async ({ page }) => {
-		await page.goto(`/api-reference?component=${component}&progress-report`);
+		await page.goto(`/legacy/api-reference?component=${component}&progress-report`);
 		const guide = page.locator('#api-tree-guide');
 		await expect(guide.getByRole('heading', { name: 'Hierarchy and selection' })).toBeVisible();
 		await guide.getByRole('link', { name: 'Review the project hierarchy' }).click();
@@ -176,7 +176,7 @@ for (const component of ['en-tree', 'en-tree-item']) {
 
 for (const theme of ['spectrum-inspired', 'fluent-inspired', 'astryx-inspired', 'shadcn-inspired', 'holotable-inspired']) {
 	test(`${theme} keeps tree selection, hierarchy and narrow RTL layout usable`, async ({ page }, info) => {
-		await page.goto('/api-examples/tree-view.html?progress-report');
+		await page.goto('/legacy/api-examples/tree-view.html?progress-report');
 		await page.getByRole('combobox', { name: 'Inspired theme', exact: true }).selectOption(theme);
 		await expect(page.getByRole('status', { name: 'Theme result' })).toContainText('applied');
 		await page.setViewportSize({ width: 390, height: 844 });
@@ -266,7 +266,7 @@ test('transferring an item to another tree retains the new parent ownership', as
 });
 
 test('theme updates preserve exploration while Reset restores the example', async ({ page }) => {
-	await page.goto('/api-examples/tree-view.html?progress-report');
+	await page.goto('/legacy/api-examples/tree-view.html?progress-report');
 	await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
 	const demo = page.locator('.tree-view-demo');
 	await demo.getByRole('treeitem', { name: 'Artwork', exact: true }).focus();

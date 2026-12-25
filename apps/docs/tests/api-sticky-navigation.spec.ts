@@ -7,7 +7,7 @@ for (const profile of [
 ]) {
 	test(`API section links remain reachable and clear their targets in ${profile.name}`, async ({ page }) => {
 		await page.setViewportSize({ width: profile.width, height: profile.height });
-		await page.goto('/api-reference?component=en-text-field&progress-report#api-cssParts');
+		await page.goto('/legacy/api-reference?component=en-text-field&progress-report#api-cssParts');
 		await expect(page.getByRole('heading', { name: 'en-text-field', exact: true })).toBeVisible();
 		const jumps = page.getByRole('navigation', { name: 'Component API sections', exact: true });
 		await expect.poll(() => jumps.evaluate(element => getComputedStyle(element).position)).toBe('sticky');

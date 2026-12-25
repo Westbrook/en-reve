@@ -1,7 +1,7 @@
 import {test,expect,type Page} from '@playwright/test';
 const initial='color(display-p3 1 0.2 0.1 / 0.65)';
 async function fixture(page:Page,value=initial){
-  await page.goto('/api-examples/color-picker.html');
+  await page.goto('/legacy/api-examples/color-picker.html');
   await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
   await page.evaluate(value=>{const picker=document.createElement('en-color-picker') as any;picker.id='plane-fixture';picker.value=value;picker.format='rgb';picker.plane=true;picker.alpha=true;document.body.append(picker);},value);
   const picker=page.locator('#plane-fixture');await expect(picker.getByRole('slider',{name:'Saturation',exact:true})).toBeVisible();await picker.scrollIntoViewIfNeeded();return picker;

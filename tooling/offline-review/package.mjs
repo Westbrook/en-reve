@@ -11,7 +11,7 @@ export async function packageReview({ buildDirectory, candidateFile, outputDirec
   if (output === buildRoot || output.startsWith(buildRoot + sep) || buildRoot.startsWith(output + sep)) throw new Error('Output must be separate from the build');
   const snapshot = await inspectBuild(buildRoot);
   const { build, assets } = snapshot;
-  if (!assets.some(entry => entry.path === 'theme-review.html')) throw new Error('Theme Review page is missing');
+  if (!assets.some(entry => entry.path === 'theme-review.html' || entry.path === 'legacy/theme-review.html')) throw new Error('Theme Review page is missing');
   const candidateStat = await lstat(candidateFile);
   if (!candidateStat.isFile() || candidateStat.size > 8_000_000) throw new Error('Candidate must be a regular JSON file under 8 MB');
   const candidateBytes = await readFile(candidateFile);

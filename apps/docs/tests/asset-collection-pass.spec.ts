@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 const scene = (page: Page) => page.locator('[data-workflow="assets"]');
 const table = (page: Page) => scene(page).getByRole('table', { name: 'Available assets', exact: true });
 async function openLarge(page: Page) {
-	await page.goto('/workflows/assets?progress-report');
+	await page.goto('/legacy/workflows/assets?progress-report');
 	await expect(page.locator('en-workflows-app')).not.toHaveAttribute('data-ssr');
 	await scene(page).getByText('Review a larger collection', { exact: true }).click();
 	await scene(page).getByRole('combobox', { name: 'Library size', exact: true }).selectOption('large');

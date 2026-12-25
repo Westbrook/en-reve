@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 
-const path = '/api-examples/pagination.html?progress-report';
+const path = '/legacy/api-examples/pagination.html?progress-report';
 const pager = (page: Page) => page.locator('#api-pagination');
 async function open(page: Page) {
 	await page.goto(path);
@@ -105,7 +105,7 @@ test('phone width RTL and enlarged text retain reachable controls without overfl
 });
 
 test('collection consumers use pagination and preserve selected record across pages', async ({ page }) => {
-	await page.goto('/api-examples/virtual-collection.html?progress-report');
+	await page.goto('/legacy/api-examples/virtual-collection.html?progress-report');
 	const collection = page.locator('en-virtual-collection-demo');
 	await collection.getByRole('combobox', { name: 'Delivery', exact: true }).selectOption('paginated');
 	const pages = collection.locator('en-pagination'); await expect(pages).toHaveCount(1);
@@ -118,7 +118,7 @@ test('collection consumers use pagination and preserve selected record across pa
 
 
 test('API controls edit the pagination target and reset restores the authored page', async ({ page }) => {
-	await page.goto('/api-reference?component=en-pagination&progress-report');
+	await page.goto('/legacy/api-reference?component=en-pagination&progress-report');
 	await expect(page.getByRole('heading', { name: 'en-pagination', exact: true })).toBeVisible();
 	await page.locator('.api-demo-frame').scrollIntoViewIfNeeded();
 	await expect(page.locator('.api-demo-frame')).toHaveAttribute('data-example-ready', 'true');

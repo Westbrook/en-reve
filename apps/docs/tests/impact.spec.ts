@@ -32,7 +32,7 @@ test('generated impact selection contains broad uncached rendered-style changes'
     const links=await staticPage.locator('.specimen-preview-link a').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
     for(const href of links){const example=await request.get(href!);expect(example.ok(),href!).toBe(true);}
   } finally {await staticContext.close();}
-  await page.goto('/');await expect(page.locator('en-sticker-app')).toHaveJSProperty('hasUpdated',true);
+  await page.goto('/legacy/');await expect(page.locator('en-sticker-app')).toHaveJSProperty('hasUpdated',true);
   await page.evaluate(async()=>{
     await document.fonts.ready;
     for(let pass=0;pass<3;pass++){

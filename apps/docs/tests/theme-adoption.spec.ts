@@ -9,7 +9,7 @@ async function draftFor(d:any,mode:'light'|'dark'){
 async function canonical(page:Page,property:string,value:string){return page.evaluate(({property,value})=>{const el=document.createElement('span');el.style.setProperty(property,value);document.body.append(el);const out=getComputedStyle(el).getPropertyValue(property);el.remove();return out;},{property,value});}
 async function paint(page:Page,selector:string,property:string){return page.locator(selector).evaluate((e,p)=>getComputedStyle(e).getPropertyValue(p),property);}
 for(const d of definitions)test(`${d.id}: shipped variants, family anatomy, auto appearance and portable CSS`,async({page},info)=>{
- await page.goto(`/showcase?theme=${d.id}&appearance=light&progress-report`);
+ await page.goto(`/legacy/showcase?theme=${d.id}&appearance=light&progress-report`);
  await expect(page.locator('html')).toHaveAttribute('data-en-theme',d.id);
  await expect(page.getByRole('button',{name:'Download CSS',exact:true})).toBeEnabled();
  await page.addStyleTag({content:nativeCSS+emitThemeCSS(resolveTheme({name:'nested'}))});
@@ -57,7 +57,7 @@ for(const d of definitions)test(`${d.id}: shipped variants, family anatomy, auto
 });
 
 test('changing and resetting presets removes variant rules without replacing controls',async({page})=>{
- await page.goto('/showcase?theme=astryx-inspired&appearance=light');await expect(page.locator('html')).toHaveAttribute('data-en-theme','astryx-inspired');
+ await page.goto('/legacy/showcase?theme=astryx-inspired&appearance=light');await expect(page.locator('html')).toHaveAttribute('data-en-theme','astryx-inspired');
  await page.locator('#project-title input').fill('Retained edit');const handle=await page.locator('#project-title input').elementHandle();
  await page.locator('#showcase-theme').getByRole('combobox').selectOption('radix-inspired');await expect(page.locator('html')).toHaveAttribute('data-en-theme','radix-inspired');await expect(page.locator('#project-title input')).toHaveValue('Retained edit');expect(await handle!.evaluate(e=>e.isConnected)).toBe(true);
  await page.getByRole('button',{name:'Reset theme',exact:true}).click();await expect(page.locator('html')).not.toHaveAttribute('data-en-theme','radix-inspired');await expect(page.locator('#project-title input')).toHaveValue('Retained edit');

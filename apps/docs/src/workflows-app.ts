@@ -189,15 +189,16 @@ export class WorkflowsApp extends LitElement {
 		return html`
 			${skipLinkTemplate({ href: '#workflows', label: 'Skip to workflows' })}
 			<header class="site-header">
-				<a class="wordmark" href=${this.pageHref('/')} aria-label="en-reve sticker sheet"><span class="mark" aria-hidden="true">en</span><span>en-reve</span></a>
+				<a class="wordmark" href=${this.pageHref('/legacy/')} aria-label="en-reve sticker sheet"><span class="mark" aria-hidden="true">en</span><span>en-reve</span></a>
 				<div class="header-context"><span>Design system</span><en-badge class="version">0.1.0 · design review</en-badge></div>
 				<nav class="header-context" aria-label="Documentation pages">
-					<a href=${this.pageHref('/')}>Sticker sheet</a>
-					<a href=${this.pageHref('/showcase')}>Showcase</a>
+					<a href=${this.pageHref('/')}>New docs</a>
+					<a href=${this.pageHref('/legacy/')}>Sticker sheet</a>
+					<a href=${this.pageHref('/legacy/showcase')}>Showcase</a>
 					<a href=${this.pageHref(workflowPages[0].path)} aria-current=${this.definition.id === 'sso' ? 'page' : nothing}>Workflows</a>
-					<a href=${this.pageHref('/theme-review')}>Theme Review</a>
-					<a href=${this.pageHref('/api-reference')}>API reference</a>
-                    <a href=${this.pageHref('/guides.html')}>Handbook</a>
+					<a href=${this.pageHref('/legacy/theme-review')}>Theme Review</a>
+					<a href=${this.pageHref('/legacy/api-reference')}>API reference</a>
+                    <a href=${this.pageHref('/legacy/guides.html')}>Handbook</a>
 				</nav>
 			</header>
 			<main id="workflows" tabindex="-1" class="en-navigation-target">

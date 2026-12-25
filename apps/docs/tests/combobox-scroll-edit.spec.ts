@@ -101,7 +101,7 @@ for (const owner of ['document', 'brief'] as const) {
 		page.on('pageerror', error => errors.push(error.message));
 		page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
 		info.annotations.push({ type: 'emulation-limit', description: 'Touch/mobile viewport emulation with native DOM scrollBy and Backspace. No software keyboard, touch swipe, rubber-band scrolling, physical iOS 18.7.7, or manual AT is emulated.' });
-		await page.goto('/workflows/selection');
+		await page.goto('/legacy/workflows/selection');
 		await expect(page.locator('en-workflows-app')).not.toHaveAttribute('data-ssr');
 		await expect.poll(() => host(page).evaluate(element => Boolean((element as HTMLElement & { hasUpdated?: boolean }).hasUpdated))).toBe(true);
 		await info.attach('environment', { body: JSON.stringify({

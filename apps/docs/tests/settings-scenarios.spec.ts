@@ -1,12 +1,12 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const routes = [
-	{ path: '/workflows/settings', label: 'Explore', scenario: 'explore', title: 'Design settings' },
-	{ path: '/workflows/settings/commands', label: 'Commands', scenario: 'commands', title: 'Compare command entry points' },
-	{ path: '/workflows/settings/validation', label: 'Validation', scenario: 'validation', title: 'Recover from invalid input' },
-	{ path: '/workflows/settings/save-retry', label: 'Save and retry', scenario: 'save-retry', title: 'Recover from a failed save' },
-	{ path: '/workflows/settings/pending-save', label: 'Pending save', scenario: 'pending-save', title: 'Keep editing during a pending save' },
-	{ path: '/workflows/settings/incoming-update', label: 'Incoming update', scenario: 'incoming-update', title: 'Review an incoming update' },
+	{ path: '/legacy/workflows/settings', label: 'Explore', scenario: 'explore', title: 'Design settings' },
+	{ path: '/legacy/workflows/settings/commands', label: 'Commands', scenario: 'commands', title: 'Compare command entry points' },
+	{ path: '/legacy/workflows/settings/validation', label: 'Validation', scenario: 'validation', title: 'Recover from invalid input' },
+	{ path: '/legacy/workflows/settings/save-retry', label: 'Save and retry', scenario: 'save-retry', title: 'Recover from a failed save' },
+	{ path: '/legacy/workflows/settings/pending-save', label: 'Pending save', scenario: 'pending-save', title: 'Keep editing during a pending save' },
+	{ path: '/legacy/workflows/settings/incoming-update', label: 'Incoming update', scenario: 'incoming-update', title: 'Review an incoming update' },
 ] as const;
 type Scenario = typeof routes[number]['scenario'];
 const scene = (page: Page) => page.locator('#settings');
@@ -149,7 +149,7 @@ test('direct validation hydration preserves the early native exact-entry draft, 
 });
 
 test('native scenario navigation, history and refresh retain preview context while links load separate documents', async ({ page }) => {
-	await page.goto('/workflows/settings?progress-report&review=settings-scenarios&theme=dark&density=compact&direction=rtl');
+	await page.goto('/legacy/workflows/settings?progress-report&review=settings-scenarios&theme=dark&density=compact&direction=rtl');
 	await ready(page, 'explore');
 	await assertPreviewContext(page);
 	for (const scenario of ['commands', 'validation', 'save-retry'] as const) {
@@ -294,7 +294,7 @@ test('Validation follows its palette Save journey, focuses the real field error 
 
 test('narrow RTL scenario links retain native keyboard navigation and reading direction across pages', async ({ page, browserName }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
-	await page.goto('/workflows/settings/commands?direction=rtl&progress-report');
+	await page.goto('/legacy/workflows/settings/commands?direction=rtl&progress-report');
 	await ready(page, 'commands');
 	await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 	const commands = navigation(page).getByRole('link', { name: 'Commands', exact: true });

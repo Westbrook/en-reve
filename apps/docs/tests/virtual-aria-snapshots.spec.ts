@@ -1,6 +1,6 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 
-const path = '/api-examples/virtual-collection.html?progress-report';
+const path = '/legacy/api-examples/virtual-collection.html?progress-report';
 const demo = (page: Page) => page.locator('en-virtual-collection-demo');
 const table = (page: Page) => demo(page).locator('table');
 const viewport = (page: Page) => demo(page).locator('en-table [part~="viewport"]');

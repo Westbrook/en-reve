@@ -1,6 +1,6 @@
 import {test,expect,type Page} from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
-const url='/api-examples/presence-activity.html';
+const url='/legacy/api-examples/presence-activity.html';
 const demo=(page:Page)=>page.locator('[data-presence-activity-demo]');
 const group=(page:Page)=>demo(page).locator('en-presence-group');
 const feed=(page:Page)=>demo(page).locator('#activity-feed-example');
@@ -34,7 +34,7 @@ test('overflow is cancellable, author writes win, and live membership/hidden cha
  await group(page).evaluate(el=>el.lastElementChild!.remove());await expect(more).toHaveAccessibleName('Show 2 more collaborators');
 });
 test('collapsing an engaged identity recovers focus and removing the group cleans up overflow',async({page})=>{
- await load(page);await group(page).getByRole('button').click();const last=group(page).locator('en-presence').last();await last.evaluate(el=>el.setAttribute('href','/workflows/assets'));await last.getByRole('link').focus();await group(page).evaluate((el:any)=>el.expanded=false);await expect(group(page).getByRole('button')).toBeFocused();
+ await load(page);await group(page).getByRole('button').click();const last=group(page).locator('en-presence').last();await last.evaluate(el=>el.setAttribute('href','/legacy/workflows/assets'));await last.getByRole('link').focus();await group(page).evaluate((el:any)=>el.expanded=false);await expect(group(page).getByRole('button')).toBeFocused();
  await group(page).evaluate(el=>{(window as any).removedGroup=el;el.remove();});expect(await page.evaluate(()=>(window as any).removedGroup.querySelectorAll('[data-en-presence-overflow]').length)).toBe(0);await demo(page).evaluate(el=>el.append((window as any).removedGroup));await expect(group(page).locator('[data-en-presence-overflow]')).toHaveCount(2);
 });
 test('buffered incoming updates keep keyed entries, focus and reading position until explicitly shown',async({page})=>{
@@ -61,8 +61,8 @@ test('five themes in mobile RTL stay bounded and expose named controls without a
 });
 test('source, API surfaces, styling Parts and Chat integration are reachable',async({page})=>{
  await load(page);await expect(page.getByText('View example code',{exact:false})).toBeVisible();await page.addStyleTag({content:'en-presence::part(base){border-radius:3px} en-activity-feed::part(list){gap:23px}'});expect(await group(page).locator('en-presence').first().locator('.presence').evaluate(el=>getComputedStyle(el).borderRadius)).toBe('3px');expect(await feed(page).getByRole('list').evaluate(el=>getComputedStyle(el).gap)).toBe('23px');
- for(const component of ['en-presence','en-presence-group','en-activity-item','en-activity-feed']){await page.goto(`/api-reference.html?component=${component}`);await expect(page.locator('#api-presence-activity-guide')).toContainText('preventDefault');}
- await page.goto('/workflows/chat.html');await page.getByText('Collaborators and project activity',{exact:true}).click();await expect(demo(page).getByRole('heading',{name:'Cover study collaboration'})).toBeVisible();await expect(group(page).getByRole('button',{name:'Show 2 more collaborators'})).toBeVisible();await demo(page).getByRole('button',{name:'Simulate incoming update'}).click();await expect(feed(page).getByRole('status')).toContainText('1 new update');
+ for(const component of ['en-presence','en-presence-group','en-activity-item','en-activity-feed']){await page.goto(`/legacy/api-reference.html?component=${component}`);await expect(page.locator('#api-presence-activity-guide')).toContainText('preventDefault');}
+ await page.goto('/legacy/workflows/chat.html');await page.getByText('Collaborators and project activity',{exact:true}).click();await expect(demo(page).getByRole('heading',{name:'Cover study collaboration'})).toBeVisible();await expect(group(page).getByRole('button',{name:'Show 2 more collaborators'})).toBeVisible();await demo(page).getByRole('button',{name:'Simulate incoming update'}).click();await expect(feed(page).getByRole('status')).toContainText('1 new update');
 });
 
 test('overflow disappearing while focused returns to the named group; customization and localization remain reactive',async({page})=>{
@@ -97,13 +97,13 @@ test('older loading previews the final card geometry at its append position with
 
 
 test('presence href is native navigation before and after hydration with reactive target and rel',async({page,browser})=>{
- const context=await browser.newContext({javaScriptEnabled:false});try{const server=await context.newPage();await server.goto(url);await expect(server.locator('#presence-actions-example').getByRole('link',{name:'Mira Chen Available'})).toHaveAttribute('href','/workflows/assets?progress-report');}finally{await context.close();}
+ const context=await browser.newContext({javaScriptEnabled:false});try{const server=await context.newPage();await server.goto(url);await expect(server.locator('#presence-actions-example').getByRole('link',{name:'Mira Chen Available'})).toHaveAttribute('href','/legacy/workflows/assets?progress-report');}finally{await context.close();}
  await load(page);const presence=demo(page).locator('#presence-actions-example en-presence');const link=presence.getByRole('link',{name:'Mira Chen Available'});
  await expect(link).toHaveAttribute('part','base link');await expect(presence.locator('slot[name="actions"]')).toHaveCount(0);await expect(group(page).getByRole('link')).toHaveCount(0);
  await presence.evaluate((el:any)=>{el.target='_blank';el.rel='noopener noreferrer';el.focus();});await expect(link).toBeFocused();await expect(link).toHaveAttribute('target','_blank');await expect(link).toHaveAttribute('rel','noopener noreferrer');
  const popupPromise=page.waitForEvent('popup');await link.press('Enter');const popup=await popupPromise;await popup.waitForURL('**/workflows/assets?progress-report');await popup.close();
  await presence.evaluate((el:any)=>{el.href='';});await expect(presence.getByRole('link')).toHaveCount(0);await expect(presence.locator('.presence[part="base"]')).not.toHaveAttribute('tabindex');
- await presence.evaluate((el:any)=>{el.href='/workflows/assets?progress-report';el.target='';el.rel='';});await expect(link).not.toHaveAttribute('target');await expect(link).not.toHaveAttribute('rel');await link.focus();await link.press('Enter');await page.waitForURL('**/workflows/assets?progress-report');
+ await presence.evaluate((el:any)=>{el.href='/legacy/workflows/assets?progress-report';el.target='';el.rel='';});await expect(link).not.toHaveAttribute('target');await expect(link).not.toHaveAttribute('rel');await link.focus();await link.press('Enter');await page.waitForURL('**/workflows/assets?progress-report');
 });
 
 test('linked presence uses theme hover and focus without changing geometry',async({page})=>{

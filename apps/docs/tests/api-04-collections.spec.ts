@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 async function load(page: Page, example: string, tag: string) {
-  await page.goto(`/api-examples/${example}.html`);
+  await page.goto(`/legacy/api-examples/${example}.html`);
   await page.waitForFunction(tag => !!customElements.get(tag), tag);
 }
 test('canonical tree data keeps selection aliases, veto and authoritative writes', async ({page}) => {
@@ -96,7 +96,7 @@ test('table virtual alias windows rows and keeps paginated/full rendering',async
   expect(await table.evaluate((table:any)=>{try{table.selectedKeys=[' '];return false;}catch{return true;}})).toBe(true);
 });
 test('invalid progress arrays expose diagnostics and child precedence remains intact',async({page})=>{
-  await page.goto('/workflows/multi-step.html');await page.waitForFunction(()=>!!customElements.get('en-progress-steps'));
+  await page.goto('/legacy/workflows/multi-step.html');await page.waitForFunction(()=>!!customElements.get('en-progress-steps'));
   await page.evaluate(()=>{
     document.body.innerHTML='<en-progress-steps id="test"></en-progress-steps>';
     (document.querySelector('#test') as any).items=[{value:'x',label:'First'},{value:'x',label:'Duplicate'}];

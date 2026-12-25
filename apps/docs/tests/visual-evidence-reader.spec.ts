@@ -29,7 +29,7 @@ test.beforeEach(async({page})=>{const list:string[]=[];errors.set(page,list);pag
 test.afterEach(async({page})=>expect(errors.get(page)).toEqual([]));
 test('real capture import, stale draft, undo and separate portable exports retain their identities',async({page,browser,browserName},info)=>{
  const fixture=await capture(browser,browserName,info);
- await page.goto('/theme-review');await expect(page.getByLabel('Import visual evidence')).toBeEnabled();
+ await page.goto('/legacy/theme-review');await expect(page.getByLabel('Import visual evidence')).toBeEnabled();
  await importFile(page,'Import visual evidence',fixture.bundle);await expect(page.locator('[data-evidence-applicability]')).toContainText('Stale for this draft');
  await page.getByRole('button',{name:'Open captured candidate',exact:true}).click();await expect(page.locator('[data-evidence-applicability]')).toContainText('Captured source matches');
  await page.locator('.visual-results summary').first().click();await expect(page.locator('.visual-images img')).toHaveCount(3);await expect.poll(()=>page.locator('.visual-images img').evaluateAll(images=>images.every(image=>(image as HTMLImageElement).naturalWidth>0))).toBe(true);
@@ -77,7 +77,7 @@ test('real capture import, stale draft, undo and separate portable exports retai
 });
 test('paired mobile evidence exposes missing images and rejects stale builds without replacing the draft',async({page,browser,browserName},info)=>{
  const fixture=await capture(browser,browserName,info,true),bundle=JSON.parse(fixture.bundle);bundle.files=bundle.files.filter((f:any)=>!f.path.endsWith('.png'));
- await page.setViewportSize({width:390,height:844});await page.goto('/theme-review');await expect(page.getByLabel('Import visual evidence')).toBeEnabled();await importFile(page,'Import visual evidence',JSON.stringify(bundle));
+ await page.setViewportSize({width:390,height:844});await page.goto('/legacy/theme-review');await expect(page.getByLabel('Import visual evidence')).toBeEnabled();await importFile(page,'Import visual evidence',JSON.stringify(bundle));
  await expect(page.locator('.visual-evidence')).toContainText('artifacts missing');await page.getByRole('button',{name:'Open captured candidate',exact:true}).click();await expect(page.locator('[data-evidence-applicability]')).toContainText('Captured source matches');
  await expect(page.locator('.visual-results summary')).toHaveCount(4);await page.locator('.visual-results summary').first().click();await expect(page.locator('.visual-images img')).toHaveCount(0);await expect(page.locator('.visual-images').first()).toContainText('Expected image missing');
  const assessmentForm=page.locator('.visual-assessment-form').first();
@@ -128,7 +128,7 @@ test('visual evidence and candidate reference roundtrip without external network
 
 test('a pending assessment import cannot replace notes after the draft changes',async({page,browser,browserName},info)=>{
  const fixture=await capture(browser,browserName,info);
- await page.goto('/theme-review');await expect(page.getByLabel('Import visual evidence')).toBeEnabled();
+ await page.goto('/legacy/theme-review');await expect(page.getByLabel('Import visual evidence')).toBeEnabled();
  await importFile(page,'Import visual evidence',fixture.bundle);await page.getByRole('button',{name:'Open captured candidate',exact:true}).click();
  await page.locator('.visual-results summary').first().click();const form=page.locator('.visual-assessment-form').first();
  await form.getByLabel('Rationale or follow-up',{exact:true}).fill('Keep this existing note.');await form.getByRole('button',{name:'Save assessment',exact:true}).click();

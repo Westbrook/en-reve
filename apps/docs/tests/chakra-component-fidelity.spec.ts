@@ -16,7 +16,7 @@ const test = base.extend<{}, { chakraCSS: string }>({
     const setupErrors: string[] = [];
     page.on('pageerror', error => setupErrors.push(error.message));
     try {
-      await page.goto('/showcase?appearance=light&progress-report');
+      await page.goto('/legacy/showcase?appearance=light&progress-report');
       await expect(page.locator('en-showcase-app')).not.toHaveAttribute('data-ssr');
       await expect(page.getByRole('button', { name: 'Download JSON', exact: true })).toBeEnabled();
       const themes = page.locator('#showcase-theme');
@@ -71,7 +71,7 @@ test.afterEach(async ({ page }) => {
 });
 
 async function open(page: Page, example: string, appearance: Appearance, css: string) {
-  await page.goto(`/api-examples/${example}.html?progress-report`);
+  await page.goto(`/legacy/api-examples/${example}.html?progress-report`);
   await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
   await expect(page.locator(`[data-specimen="${example}"]`)).toBeVisible();
   await page.waitForFunction(() => [...document.querySelectorAll('[data-specimen] *')]
@@ -551,7 +551,7 @@ for (const appearance of ['light', 'dark'] as const) {
     await evidence(page, info, `${appearance}-file-upload`, { dropzone }, upload);
     await upload.getByRole('button', { name: 'Remove review.pdf', exact: true }).click();
     await expect(upload.getByRole('button', { name: 'Remove review.pdf', exact: true })).toHaveCount(0);
-    await page.goto(`/component-patterns?theme=chakra-inspired&appearance=${appearance}`);
+    await page.goto(`/legacy/component-patterns?theme=chakra-inspired&appearance=${appearance}`);
     await expect(page.locator('html')).toHaveAttribute('data-en-theme', 'chakra-inspired');
     await settleTheme(page);
     const code = page.locator('code.en-code');
@@ -627,7 +627,7 @@ test('full nested theme boundaries and switching away remove companion presentat
   await page.locator('html').evaluate(element => element.setAttribute('data-en-appearance', 'dark'));
   expect(await style(native, ['border-radius', 'font-size', 'background-color'])).toEqual(before);
   await evidence(page, info, 'nested-theme-boundaries', { before });
-  await page.goto('/api-examples/mixed-toolbar.html?progress-report');
+  await page.goto('/legacy/api-examples/mixed-toolbar.html?progress-report');
   const theme = page.getByRole('combobox', { name: 'Inspired theme', exact: true });
   const field = specimen(page).getByRole('textbox', { name: 'Study title', exact: true });
   const original = await style(field, ['border-radius', 'background-color']);

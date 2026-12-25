@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const path = '/api-examples/calendar.html';
+const path = '/legacy/api-examples/calendar.html';
 test.beforeEach(async ({ page }) => {
   await page.goto(path);
   await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');

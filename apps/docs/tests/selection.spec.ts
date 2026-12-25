@@ -2,12 +2,12 @@ import { expect, test, type Page } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 
 const workflows = [
-	{ id: 'sso', label: 'Sign-in', path: '/workflows', file: '/workflows.html' },
-	{ id: 'settings', label: 'Settings', path: '/workflows/settings', file: '/workflows/settings.html' },
-	{ id: 'chat', label: 'Chat', path: '/workflows/chat', file: '/workflows/chat.html' },
-	{ id: 'selection', label: 'Selection', path: '/workflows/selection', file: '/workflows/selection.html' },
-	{ id: 'multi-step', label: 'Project brief', path: '/workflows/multi-step', file: '/workflows/multi-step.html' },
-	{ id: 'assets', label: 'Assets', path: '/workflows/assets', file: '/workflows/assets.html' },
+	{ id: 'sso', label: 'Sign-in', path: '/legacy/workflows', file: '/legacy/workflows.html' },
+	{ id: 'settings', label: 'Settings', path: '/legacy/workflows/settings', file: '/legacy/workflows/settings.html' },
+	{ id: 'chat', label: 'Chat', path: '/legacy/workflows/chat', file: '/legacy/workflows/chat.html' },
+	{ id: 'selection', label: 'Selection', path: '/legacy/workflows/selection', file: '/legacy/workflows/selection.html' },
+	{ id: 'multi-step', label: 'Project brief', path: '/legacy/workflows/multi-step', file: '/legacy/workflows/multi-step.html' },
+	{ id: 'assets', label: 'Assets', path: '/legacy/workflows/assets', file: '/legacy/workflows/assets.html' },
 ] as const;
 const initialProject = 'Studio North · Autumn campaign';
 const finalProject = 'Willow · Year in review';
@@ -84,7 +84,7 @@ test('Selection SSR keeps the native input, early query and selection range thro
 	await page.route('**/assets/*.js', async route => { await gate; await route.continue(); });
 	try {
 		// Hashless initial navigation isolates hydration from native fragment focusing.
-		await page.goto('/workflows/selection', { waitUntil: 'commit' });
+		await page.goto('/legacy/workflows/selection', { waitUntil: 'commit' });
 		await expect(page.locator('en-workflows-app')).toHaveAttribute('data-ssr', '');
 		await assertPage(page, workflows[3]);
 		const input = project(page);
@@ -113,7 +113,7 @@ test('Selection SSR keeps the native input, early query and selection range thro
 });
 
 test('Selection submits an explicitly chosen ID, rejects unavailable or unfinished queries, and resets the form receipt', async ({ page }) => {
-	await page.goto('/workflows/selection');
+	await page.goto('/legacy/workflows/selection');
 	await hydrated(page);
 	const input = project(page);
 	await input.scrollIntoViewIfNeeded();
@@ -171,7 +171,7 @@ test('Selection submits an explicitly chosen ID, rejects unavailable or unfinish
 test('Selection supports keyboard scrolling and real project selection in narrow RTL layouts with scoped accessibility checks', async ({ page }, info) => {
 	for (const viewport of [{ width: 390, height: 844 }, { width: 844, height: 390 }]) {
 		await page.setViewportSize(viewport);
-		await page.goto('/workflows/selection?direction=rtl&density=spacious');
+		await page.goto('/legacy/workflows/selection?direction=rtl&density=spacious');
 		await hydrated(page);
 		await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 		await expect(page.getByRole('combobox', { name: 'Reading direction', exact: true })).toHaveValue('rtl');
@@ -239,7 +239,7 @@ test('all six workflow documents remain separately addressable and native naviga
 		}
 	} finally { await context.close(); }
 
-	await page.goto('/workflows/selection?progress-report&review=selection-navigation&theme=dark&density=compact&direction=rtl');
+	await page.goto('/legacy/workflows/selection?progress-report&review=selection-navigation&theme=dark&density=compact&direction=rtl');
 	await hydrated(page);
 	await choose(page, finalProject);
 	await scene(page).getByRole('button', { name: 'Assign brief', exact: true }).click();

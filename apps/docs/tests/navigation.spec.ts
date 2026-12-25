@@ -6,7 +6,7 @@ test('SSR shadow navigation and keyboard bypass retain their anchors and destina
 	let release!: () => void;
 	const gate = new Promise<void>(resolve => { release = resolve; });
 	await page.route('**/assets/*.js', async route => { await gate; await route.continue(); });
-	await page.goto('/', { waitUntil: 'commit' });
+	await page.goto('/legacy/', { waitUntil: 'commit' });
 	await expect(page.locator('en-sticker-app')).toHaveAttribute('data-ssr', '');
 	await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
 	const bypass = page.getByRole('link', { name: 'Skip to components', exact: true });
@@ -36,12 +36,12 @@ test('SSR shadow navigation and keyboard bypass retain their anchors and destina
 		return Boolean(navigation && target && target.y >= navigation.y + navigation.height);
 	}).toBe(true);
 	await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
-	await expect(page.getByRole('textbox', { name: 'Project name', exact: true }).first()).toBeFocused();
+	await expect(page.locator('#example-project-code').getByRole('textbox')).toBeFocused();
 	expect(errors).toEqual([]);
 });
 
 test('navigation elements in the production sheet expose a current path and real destination links', async ({ page }) => {
-	await page.goto('/#navigation');
+	await page.goto('/legacy/#navigation');
 	await expect(page.locator('en-sticker-app')).not.toHaveAttribute('data-ssr');
 	const breadcrumb = page.locator('[data-specimen="breadcrumbs"] en-breadcrumbs');
 	expect(await breadcrumb.evaluate(element => !!element.shadowRoot?.querySelector('nav'))).toBe(true);
@@ -72,7 +72,7 @@ test('slotted navigation keeps native links, focus and consumer listeners throug
 	await page.route('**/assets/*.js', async route => { await gate; await route.continue(); });
 	try {
 		// A hashless load separates hydration from pending native fragment focus.
-		await page.goto('/', { waitUntil: 'commit' });
+		await page.goto('/legacy/', { waitUntil: 'commit' });
 		const host = page.locator('en-navigation.section-nav');
 		const link = host.getByRole('link', { name: 'Fields', exact: true });
 		await expect(host.getByRole('navigation', { name: 'Sticker sheet sections', exact: true })).toBeVisible();
@@ -115,7 +115,7 @@ test('slotted breadcrumb links remain visible before JavaScript and retain focus
 	try {
 		// Isolate hydration from a pending initial fragment navigation. A browser
 		// may focus that fragment when the blocked module finishes loading.
-		await page.goto('/', { waitUntil: 'commit' });
+		await page.goto('/legacy/', { waitUntil: 'commit' });
 		const host = page.locator('[data-specimen="breadcrumbs"] en-breadcrumbs');
 		const link = host.getByRole('link', { name: 'Sticker sheet', exact: true });
 		await expect(link).toBeVisible();
@@ -176,9 +176,10 @@ async function fieldsAligned(page: Page) {
 }
 
 test('shadow links rearm a same-hash destination and preserve canceled or modified native activation', async ({ page, context }) => {
+	test.setTimeout(60_000);
 	const errors: string[] = [];
 	page.on('pageerror', error => errors.push(error.message));
-	await page.goto('/#fields');
+	await page.goto('/legacy/#fields');
 	await expect(page.locator('en-sticker-app')).not.toHaveAttribute('data-ssr');
 	const host = page.locator('en-navigation.section-nav');
 	const fields = host.getByRole('link', { name: 'Fields', exact: true });

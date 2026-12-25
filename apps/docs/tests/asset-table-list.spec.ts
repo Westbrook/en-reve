@@ -12,7 +12,7 @@ test.beforeEach(async ({ page, browser }, info) => {
 	const messages: string[] = []; failures.set(page, messages);
 	page.on('pageerror', error => messages.push(error.message));
 	info.annotations.push({ type: 'browser-version', description: browser.version() });
-	await page.goto('/workflows/assets?progress-report');
+	await page.goto('/legacy/workflows/assets?progress-report');
 	await expect(page.locator('en-workflows-app')).not.toHaveAttribute('data-ssr');
 	await expect.poll(() => page.locator('en-workflows-app').evaluate((node: any) => Boolean(node.hasUpdated))).toBe(true);
 });
