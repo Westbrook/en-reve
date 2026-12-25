@@ -5849,14 +5849,14 @@ All three runs completed serially with zero failures (`180/180` ok, `CLS = 0.000
 - Desktop interactions anchor: [reference-2026-12-24-desktop-interactions baseline](../showcases/performance/baselines/reference-2026-12-24-desktop-interactions/baseline.json) / [summary](../showcases/performance/baselines/reference-2026-12-24-desktop-interactions/summary.json)
 - Mobile interactions anchor: [reference-2026-12-24-mobile-interactions baseline](../showcases/performance/baselines/reference-2026-12-24-mobile-interactions/baseline.json) / [summary](../showcases/performance/baselines/reference-2026-12-24-mobile-interactions/summary.json)
 
-| Suite | Run ID | Profile / cache | n / failures | Median LCP or INP ms | p75 ms | Range ms | Median Card FO ms | Median `styleMs` | Max CLS | Wire KiB |
-| --- | --- | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: |
-| Load | conf-20261224-en-reve-load | desktop/cold | 30 / 0 | 404.0 | 424.0 | 380.0–692.0 | 336.0 | 43.5 | 0.0000 | 98.6 |
-| Load | conf-20261224-en-reve-load | desktop/warm | 30 / 0 | 236.0 | 244.0 | 220.0–388.0 | 205.1 | 32.2 | 0.0000 | 0.3 |
-| Load | conf-20261224-en-reve-load | mobile/cold | 30 / 0 | 1830.0 | 1883.0 | 1668.0–2072.0 | 1808.0 | 242.6 | 0.0000 | 98.6 |
-| Load | conf-20261224-en-reve-load | mobile/warm | 30 / 0 | 1128.0 | 1172.0 | 1020.0–1564.0 | 1196.2 | 189.9 | 0.0000 | 0.3 |
-| Interactions | conf-20261224-en-reve-desktop-interactions | desktop/warm | 30 / 0 | 80.0 | 88.0 | 72.0–104.0 | — | 207.9 | 0.0000 | 0.3 |
-| Interactions | conf-20261224-en-reve-mobile-interactions | mobile/warm | 30 / 0 | 308.0 | 358.0 | 272.0–632.0 | — | 1195.7 | 0.0000 | 0.3 |
+| Suite | Run ID | Date (UTC) | Profile / cache | n / failures | Median LCP or INP ms | p75 ms | Range ms | Median Card FO ms | Median `styleMs` | Max CLS | Wire KiB |
+| --- | --- | --- | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| Load | conf-20261224-en-reve-load | 2026-12-25 | desktop/cold | 30 / 0 | 404.0 | 424.0 | 380.0–692.0 | 336.0 | 43.5 | 0.0000 | 98.6 |
+| Load | conf-20261224-en-reve-load | 2026-12-25 | desktop/warm | 30 / 0 | 236.0 | 244.0 | 220.0–388.0 | 205.1 | 32.2 | 0.0000 | 0.3 |
+| Load | conf-20261224-en-reve-load | 2026-12-25 | mobile/cold | 30 / 0 | 1830.0 | 1883.0 | 1668.0–2072.0 | 1808.0 | 242.6 | 0.0000 | 98.6 |
+| Load | conf-20261224-en-reve-load | 2026-12-25 | mobile/warm | 30 / 0 | 1128.0 | 1172.0 | 1020.0–1564.0 | 1196.2 | 189.9 | 0.0000 | 0.3 |
+| Interactions | conf-20261224-en-reve-desktop-interactions | 2026-12-25 | desktop/warm | 30 / 0 | 80.0 | 88.0 | 72.0–104.0 | — | 207.9 | 0.0000 | 0.3 |
+| Interactions | conf-20261224-en-reve-mobile-interactions | 2026-12-25 | mobile/warm | 30 / 0 | 308.0 | 358.0 | 272.0–632.0 | — | 1195.7 | 0.0000 | 0.3 |
 
 ### En Reve pre-optimization (`c1fe7550`) vs. promoted `n=30` (`f92f1058`) delta
 
