@@ -1,2 +1,0 @@
-import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{a as t,o as n}from"./registration-DO-xSYBj.js";import{n as r,t as i}from"./token-editor-C5c0HP6I.js";function a(){return(a=e((()=>{t(),i(),n(customElements,r)})))()}export{a as t};
-//# sourceMappingURL=token-editor-DR3TH6e5.js.map

@@ -1,0 +1,1 @@
+import{n as e,t}from"./command-palette-h2IFPH6V.js";e();export{t as commandPaletteDefinition};

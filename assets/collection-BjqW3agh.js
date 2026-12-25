@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";function t(e){return typeof e==`string`&&e.trim().length>0}function n(e){if(typeof e.getKey!=`function`)throw TypeError(`Collections require a getKey function.`);return e.getKey}function r(){return(r=e((()=>{})))()}export{r as n,t as r,n as t};
+//# sourceMappingURL=collection-BjqW3agh.js.map
