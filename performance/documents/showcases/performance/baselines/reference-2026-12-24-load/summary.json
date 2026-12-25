@@ -1,0 +1,1089 @@
+{
+  "schema": 1,
+  "id": "conf-20261224-en-reve-load",
+  "harnessSha256": "764099c6a8fa6b6ae08a08da820382fd189bc6eac228cb82846068d5545e0558",
+  "analysisSha256": "539c95e451c23fdbe12c7370e02728ba01b63342e5a9a704823f01aa232db7a0",
+  "expected": 120,
+  "observed": 120,
+  "complete": true,
+  "failures": [],
+  "groups": [
+    {
+      "system": "en-reve",
+      "profile": "desktop",
+      "cache": "cold",
+      "instrument": "true",
+      "total": 30,
+      "failed": 0,
+      "metrics": {
+        "startupVisible": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupInput": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupResult": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupFrame": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupDispatchLag": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupSemantic": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupFeedback": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "firstInputDelay": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "responseTransferBytes": {
+          "n": 30,
+          "min": 101001,
+          "median": 101001,
+          "p75": 101001,
+          "max": 101001
+        },
+        "htmlTransferBytes": {
+          "n": 30,
+          "min": 360,
+          "median": 360,
+          "p75": 360,
+          "max": 360
+        },
+        "jsTransferBytes": {
+          "n": 30,
+          "min": 94439,
+          "median": 94439,
+          "p75": 94439,
+          "max": 94439
+        },
+        "cssTransferBytes": {
+          "n": 30,
+          "min": 6202,
+          "median": 6202,
+          "p75": 6202,
+          "max": 6202
+        },
+        "fontTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "otherTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "responseCount": {
+          "n": 30,
+          "min": 4,
+          "median": 4,
+          "p75": 4,
+          "max": 4
+        },
+        "cachedResponses": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "incompleteResponses": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "timingTransferBytes": {
+          "n": 30,
+          "min": 101662,
+          "median": 101662,
+          "p75": 101662,
+          "max": 101662
+        },
+        "htmlEncodedBodyBytes": {
+          "n": 30,
+          "min": 185,
+          "median": 185,
+          "p75": 185,
+          "max": 185
+        },
+        "htmlDecodedBodyBytes": {
+          "n": 30,
+          "min": 442,
+          "median": 442,
+          "p75": 442,
+          "max": 442
+        },
+        "decodedPageBodyBytes": {
+          "n": 30,
+          "min": 521818,
+          "median": 521818,
+          "p75": 521818,
+          "max": 521818
+        },
+        "timingZeroSizeEntries": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "tbt": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "speedIndex": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "ttfb": {
+          "n": 30,
+          "min": 15,
+          "median": 17.700000002980232,
+          "p75": 20.600000001490116,
+          "max": 29.799999997019768
+        },
+        "fcp": {
+          "n": 30,
+          "min": 380,
+          "median": 404,
+          "p75": 424,
+          "max": 692
+        },
+        "lcp": {
+          "n": 30,
+          "min": 380,
+          "median": 404,
+          "p75": 424,
+          "max": 692
+        },
+        "cls": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "scriptedINP": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "cardsDOM": {
+          "n": 30,
+          "min": 170.09999999403954,
+          "median": 188,
+          "p75": 196.67500000447035,
+          "max": 304.1000000089407
+        },
+        "cardsFrameOpportunity": {
+          "n": 30,
+          "min": 314.5,
+          "median": 335.95000000298023,
+          "p75": 353.55000000819564,
+          "max": 585.1000000089407
+        },
+        "fontsReady": {
+          "n": 30,
+          "min": 312.8999999910593,
+          "median": 333.90000000596046,
+          "p75": 351.80000000074506,
+          "max": 582.4000000059605
+        },
+        "longTaskMs": {
+          "n": 30,
+          "min": 211,
+          "median": 221.5,
+          "p75": 235.25,
+          "max": 416
+        },
+        "loafMs": {
+          "n": 30,
+          "min": 215.79999999701977,
+          "median": 226.25,
+          "p75": 240,
+          "max": 538.5999999940395
+        },
+        "resourceTransferBytes": {
+          "n": 30,
+          "min": 101177,
+          "median": 101177,
+          "p75": 101177,
+          "max": 101177
+        },
+        "scriptMs": {
+          "n": 30,
+          "min": 76.61999999999999,
+          "median": 82.8955,
+          "p75": 85.035,
+          "max": 146.354
+        },
+        "layoutMs": {
+          "n": 30,
+          "min": 21.598,
+          "median": 24.1535,
+          "p75": 26.33925,
+          "max": 41.543
+        },
+        "styleMs": {
+          "n": 30,
+          "min": 40.259,
+          "median": 43.5475,
+          "p75": 48.23225,
+          "max": 87.673
+        },
+        "taskMs": {
+          "n": 30,
+          "min": 321.351,
+          "median": 340.591,
+          "p75": 358.44875,
+          "max": 598.583
+        }
+      },
+      "actions": {},
+      "memory": [],
+      "bfcache": null,
+      "scrollMaximumIntervalMs": {
+        "n": 0,
+        "median": null,
+        "p75": null
+      }
+    },
+    {
+      "system": "en-reve",
+      "profile": "desktop",
+      "cache": "warm",
+      "instrument": "true",
+      "total": 30,
+      "failed": 0,
+      "metrics": {
+        "startupVisible": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupInput": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupResult": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupFrame": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupDispatchLag": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupSemantic": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupFeedback": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "firstInputDelay": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "responseTransferBytes": {
+          "n": 30,
+          "min": 276,
+          "median": 276,
+          "p75": 276,
+          "max": 276
+        },
+        "htmlTransferBytes": {
+          "n": 30,
+          "min": 276,
+          "median": 276,
+          "p75": 276,
+          "max": 276
+        },
+        "jsTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "cssTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "fontTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "otherTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "responseCount": {
+          "n": 30,
+          "min": 4,
+          "median": 4,
+          "p75": 4,
+          "max": 4
+        },
+        "cachedResponses": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "incompleteResponses": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "timingTransferBytes": {
+          "n": 30,
+          "min": 485,
+          "median": 485,
+          "p75": 485,
+          "max": 485
+        },
+        "htmlEncodedBodyBytes": {
+          "n": 30,
+          "min": 185,
+          "median": 185,
+          "p75": 185,
+          "max": 185
+        },
+        "htmlDecodedBodyBytes": {
+          "n": 30,
+          "min": 442,
+          "median": 442,
+          "p75": 442,
+          "max": 442
+        },
+        "decodedPageBodyBytes": {
+          "n": 30,
+          "min": 521818,
+          "median": 521818,
+          "p75": 521818,
+          "max": 521818
+        },
+        "timingZeroSizeEntries": {
+          "n": 30,
+          "min": 3,
+          "median": 3,
+          "p75": 3,
+          "max": 3
+        },
+        "tbt": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "speedIndex": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "ttfb": {
+          "n": 30,
+          "min": 1.800000011920929,
+          "median": 4.100000001490116,
+          "p75": 5.674999997019768,
+          "max": 8.200000002980232
+        },
+        "fcp": {
+          "n": 30,
+          "min": 220,
+          "median": 236,
+          "p75": 244,
+          "max": 388
+        },
+        "lcp": {
+          "n": 30,
+          "min": 220,
+          "median": 236,
+          "p75": 244,
+          "max": 388
+        },
+        "cls": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "scriptedINP": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "cardsDOM": {
+          "n": 30,
+          "min": 81.70000000298023,
+          "median": 93.85000000149012,
+          "p75": 96.29999999329448,
+          "max": 111.29999999701977
+        },
+        "cardsFrameOpportunity": {
+          "n": 30,
+          "min": 191.1000000089407,
+          "median": 205.09999999403954,
+          "p75": 211.77500000968575,
+          "max": 365.59999999403954
+        },
+        "fontsReady": {
+          "n": 30,
+          "min": 185.70000000298023,
+          "median": 203.15000000596046,
+          "p75": 206.75000001117587,
+          "max": 364.40000000596046
+        },
+        "longTaskMs": {
+          "n": 30,
+          "min": 0,
+          "median": 145.5,
+          "p75": 147.75,
+          "max": 270
+        },
+        "loafMs": {
+          "n": 30,
+          "min": 0,
+          "median": 151.60000000149012,
+          "p75": 154.72499999776483,
+          "max": 280.40000000596046
+        },
+        "resourceTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "scriptMs": {
+          "n": 30,
+          "min": 51.092999999999996,
+          "median": 55.9655,
+          "p75": 58.333999999999996,
+          "max": 81.35100000000001
+        },
+        "layoutMs": {
+          "n": 30,
+          "min": 9.476,
+          "median": 10.2915,
+          "p75": 10.74475,
+          "max": 36.937
+        },
+        "styleMs": {
+          "n": 30,
+          "min": 29.616,
+          "median": 32.2385,
+          "p75": 33.335249999999995,
+          "max": 70.049
+        },
+        "taskMs": {
+          "n": 30,
+          "min": 236.297,
+          "median": 249.629,
+          "p75": 257.03675,
+          "max": 431.32
+        }
+      },
+      "actions": {},
+      "memory": [],
+      "bfcache": null,
+      "scrollMaximumIntervalMs": {
+        "n": 0,
+        "median": null,
+        "p75": null
+      }
+    },
+    {
+      "system": "en-reve",
+      "profile": "mobile",
+      "cache": "warm",
+      "instrument": "true",
+      "total": 30,
+      "failed": 0,
+      "metrics": {
+        "startupVisible": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupInput": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupResult": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupFrame": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupDispatchLag": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupSemantic": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupFeedback": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "firstInputDelay": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "responseTransferBytes": {
+          "n": 30,
+          "min": 276,
+          "median": 276,
+          "p75": 276,
+          "max": 299
+        },
+        "htmlTransferBytes": {
+          "n": 30,
+          "min": 276,
+          "median": 276,
+          "p75": 276,
+          "max": 299
+        },
+        "jsTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "cssTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "fontTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "otherTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "responseCount": {
+          "n": 30,
+          "min": 4,
+          "median": 4,
+          "p75": 4,
+          "max": 4
+        },
+        "cachedResponses": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "incompleteResponses": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "timingTransferBytes": {
+          "n": 30,
+          "min": 485,
+          "median": 485,
+          "p75": 485,
+          "max": 485
+        },
+        "htmlEncodedBodyBytes": {
+          "n": 30,
+          "min": 185,
+          "median": 185,
+          "p75": 185,
+          "max": 185
+        },
+        "htmlDecodedBodyBytes": {
+          "n": 30,
+          "min": 442,
+          "median": 442,
+          "p75": 442,
+          "max": 442
+        },
+        "decodedPageBodyBytes": {
+          "n": 30,
+          "min": 521818,
+          "median": 521818,
+          "p75": 521818,
+          "max": 521818
+        },
+        "timingZeroSizeEntries": {
+          "n": 30,
+          "min": 3,
+          "median": 3,
+          "p75": 3,
+          "max": 3
+        },
+        "tbt": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "speedIndex": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "ttfb": {
+          "n": 30,
+          "min": 2,
+          "median": 5.149999998509884,
+          "p75": 7.375,
+          "max": 11.099999994039536
+        },
+        "fcp": {
+          "n": 30,
+          "min": 1020,
+          "median": 1128,
+          "p75": 1172,
+          "max": 1564
+        },
+        "lcp": {
+          "n": 30,
+          "min": 1020,
+          "median": 1128,
+          "p75": 1172,
+          "max": 1564
+        },
+        "cls": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "scriptedINP": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "cardsDOM": {
+          "n": 30,
+          "min": 501.6000000089407,
+          "median": 540.6999999955297,
+          "p75": 593.9500000029802,
+          "max": 793.2999999970198
+        },
+        "cardsFrameOpportunity": {
+          "n": 30,
+          "min": 1087.0999999940395,
+          "median": 1196.2499999925494,
+          "p75": 1254.1000000014901,
+          "max": 1651.2999999970198
+        },
+        "fontsReady": {
+          "n": 30,
+          "min": 1077,
+          "median": 1177.1499999985099,
+          "p75": 1238.3249999918044,
+          "max": 1628.5
+        },
+        "longTaskMs": {
+          "n": 30,
+          "min": 845,
+          "median": 941.5,
+          "p75": 1007.25,
+          "max": 1410
+        },
+        "loafMs": {
+          "n": 30,
+          "min": 954.5999999940395,
+          "median": 1072.2000000029802,
+          "p75": 1119.0749999918044,
+          "max": 1516.3999999910593
+        },
+        "resourceTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "scriptMs": {
+          "n": 30,
+          "min": 279.25,
+          "median": 305.7225,
+          "p75": 339.43674999999996,
+          "max": 505.873
+        },
+        "layoutMs": {
+          "n": 30,
+          "min": 40.008,
+          "median": 60.8995,
+          "p75": 66.20725,
+          "max": 140.064
+        },
+        "styleMs": {
+          "n": 30,
+          "min": 171.734,
+          "median": 189.93900000000002,
+          "p75": 204.14974999999998,
+          "max": 291.22900000000004
+        },
+        "taskMs": {
+          "n": 30,
+          "min": 1188.044,
+          "median": 1303.7635,
+          "p75": 1400.00575,
+          "max": 1747.4350000000002
+        }
+      },
+      "actions": {},
+      "memory": [],
+      "bfcache": null,
+      "scrollMaximumIntervalMs": {
+        "n": 0,
+        "median": null,
+        "p75": null
+      }
+    },
+    {
+      "system": "en-reve",
+      "profile": "mobile",
+      "cache": "cold",
+      "instrument": "true",
+      "total": 30,
+      "failed": 0,
+      "metrics": {
+        "startupVisible": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupInput": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupResult": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupFrame": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupDispatchLag": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupSemantic": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupFeedback": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "firstInputDelay": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "responseTransferBytes": {
+          "n": 30,
+          "min": 101001,
+          "median": 101001,
+          "p75": 101001,
+          "max": 101024
+        },
+        "htmlTransferBytes": {
+          "n": 30,
+          "min": 360,
+          "median": 360,
+          "p75": 360,
+          "max": 360
+        },
+        "jsTransferBytes": {
+          "n": 30,
+          "min": 94439,
+          "median": 94439,
+          "p75": 94439,
+          "max": 94489
+        },
+        "cssTransferBytes": {
+          "n": 30,
+          "min": 6175,
+          "median": 6202,
+          "p75": 6202,
+          "max": 6225
+        },
+        "fontTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "otherTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "responseCount": {
+          "n": 30,
+          "min": 4,
+          "median": 4,
+          "p75": 4,
+          "max": 4
+        },
+        "cachedResponses": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "incompleteResponses": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "timingTransferBytes": {
+          "n": 30,
+          "min": 101662,
+          "median": 101662,
+          "p75": 101662,
+          "max": 101662
+        },
+        "htmlEncodedBodyBytes": {
+          "n": 30,
+          "min": 185,
+          "median": 185,
+          "p75": 185,
+          "max": 185
+        },
+        "htmlDecodedBodyBytes": {
+          "n": 30,
+          "min": 442,
+          "median": 442,
+          "p75": 442,
+          "max": 442
+        },
+        "decodedPageBodyBytes": {
+          "n": 30,
+          "min": 521818,
+          "median": 521818,
+          "p75": 521818,
+          "max": 521818
+        },
+        "timingZeroSizeEntries": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "tbt": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "speedIndex": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "ttfb": {
+          "n": 30,
+          "min": 16.799999997019768,
+          "median": 22.700000010430813,
+          "p75": 25.825000002980232,
+          "max": 30.700000002980232
+        },
+        "fcp": {
+          "n": 30,
+          "min": 1668,
+          "median": 1830,
+          "p75": 1883,
+          "max": 2072
+        },
+        "lcp": {
+          "n": 30,
+          "min": 1668,
+          "median": 1830,
+          "p75": 1883,
+          "max": 2072
+        },
+        "cls": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "scriptedINP": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "cardsDOM": {
+          "n": 30,
+          "min": 882.7000000029802,
+          "median": 950.3000000044703,
+          "p75": 992.6000000014901,
+          "max": 1104.800000011921
+        },
+        "cardsFrameOpportunity": {
+          "n": 30,
+          "min": 1666.5999999940395,
+          "median": 1808,
+          "p75": 1860.9249999970198,
+          "max": 2061.7000000029802
+        },
+        "fontsReady": {
+          "n": 30,
+          "min": 1642,
+          "median": 1795.5499999970198,
+          "p75": 1843.8499999940395,
+          "max": 2050.5
+        },
+        "longTaskMs": {
+          "n": 30,
+          "min": 1156,
+          "median": 1308.5,
+          "p75": 1357.25,
+          "max": 1552
+        },
+        "loafMs": {
+          "n": 30,
+          "min": 1387.199999988079,
+          "median": 1516.6500000059605,
+          "p75": 1582.6249999925494,
+          "max": 1773.6000000089407
+        },
+        "resourceTransferBytes": {
+          "n": 30,
+          "min": 101177,
+          "median": 101177,
+          "p75": 101177,
+          "max": 101177
+        },
+        "scriptMs": {
+          "n": 30,
+          "min": 403.41700000000003,
+          "median": 454.09400000000005,
+          "p75": 478.73024999999996,
+          "max": 562.0469999999999
+        },
+        "layoutMs": {
+          "n": 30,
+          "min": 93.24300000000001,
+          "median": 106.501,
+          "p75": 109.9815,
+          "max": 138.232
+        },
+        "styleMs": {
+          "n": 30,
+          "min": 219.06300000000002,
+          "median": 242.613,
+          "p75": 269.3855,
+          "max": 348.777
+        },
+        "taskMs": {
+          "n": 30,
+          "min": 1618.552,
+          "median": 1767.721,
+          "p75": 1805.88275,
+          "max": 1993.6229999999998
+        }
+      },
+      "actions": {},
+      "memory": [],
+      "bfcache": null,
+      "scrollMaximumIntervalMs": {
+        "n": 0,
+        "median": null,
+        "p75": null
+      }
+    }
+  ],
+  "comparisons": []
+}

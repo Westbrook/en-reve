@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "name": "reference-2026-12-24-mobile-interactions",
+  "createdAt": "2026-12-25T02:44:35.244Z",
+  "reason": "Qualified n=30 En Reve HEAD f92f1058 mobile warm interaction anchor after sizing/selection style-recalc optimization",
+  "sourceRun": "conf-20261224-en-reve-mobile-interactions",
+  "harnessSha256": "764099c6a8fa6b6ae08a08da820382fd189bc6eac228cb82846068d5545e0558",
+  "host": {
+    "platform": "linux",
+    "release": "6.18.65",
+    "architecture": "x64",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.30GHz",
+    "logicalCpus": 2,
+    "totalMemory": 8345567232,
+    "node": "v26.13.1",
+    "power": "unavailable"
+  },
+  "timingBudgets": {
+    "lcp": {
+      "absolute": 50,
+      "relative": 0.1
+    },
+    "fcp": {
+      "absolute": 50,
+      "relative": 0.1
+    },
+    "cardsFrameOpportunity": {
+      "absolute": 50,
+      "relative": 0.1
+    },
+    "scriptedINP": {
+      "absolute": 16,
+      "relative": 0.1
+    },
+    "cls": {
+      "absolute": 0.01,
+      "relative": 0.1
+    }
+  },
+  "sizes": {
+    "radix-react": {
+      "raw": 1132431,
+      "gzip": 213736,
+      "brotli": 162669
+    },
+    "fluent-react": {
+      "raw": 845174,
+      "gzip": 230804,
+      "brotli": 182921
+    },
+    "spectrum-react": {
+      "raw": 1135454,
+      "gzip": 315509,
+      "brotli": 244749
+    },
+    "astryx-react": {
+      "raw": 1816886,
+      "gzip": 530218,
+      "brotli": 436472
+    },
+    "shadcn-react": {
+      "raw": 655050,
+      "gzip": 194375,
+      "brotli": 163907
+    },
+    "fluent-web-components": {
+      "raw": 295617,
+      "gzip": 73011,
+      "brotli": 60138
+    },
+    "spectrum-web-components": {
+      "raw": 1456690,
+      "gzip": 263995,
+      "brotli": 206732
+    },
+    "en-reve": {
+      "raw": 526310,
+      "gzip": 126364,
+      "brotli": 101792
+    },
+    "web-awesome": {
+      "raw": 574906,
+      "gzip": 130537,
+      "brotli": 100821
+    }
+  },
+  "runSummarySha256": "806d8c70b3d3f9768b58dcab289ab2180f9c3686ce34052624ba9f2dac3f7d47",
+  "qualification": "Exploratory workstation baseline; timing gates require same host/browser/protocol and independent confirmation."
+}

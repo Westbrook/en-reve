@@ -1,0 +1,577 @@
+{
+  "schema": 1,
+  "id": "conf-20261224-en-reve-mobile-interactions",
+  "harnessSha256": "764099c6a8fa6b6ae08a08da820382fd189bc6eac228cb82846068d5545e0558",
+  "analysisSha256": "539c95e451c23fdbe12c7370e02728ba01b63342e5a9a704823f01aa232db7a0",
+  "expected": 30,
+  "observed": 30,
+  "complete": true,
+  "failures": [],
+  "groups": [
+    {
+      "system": "en-reve",
+      "profile": "mobile",
+      "cache": "warm",
+      "instrument": "true",
+      "total": 30,
+      "failed": 0,
+      "metrics": {
+        "startupVisible": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupInput": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupResult": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupFrame": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupDispatchLag": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupSemantic": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "startupFeedback": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "firstInputDelay": {
+          "n": 30,
+          "min": 7.399999991059303,
+          "median": 13.149999991059303,
+          "p75": 16.025000005960464,
+          "max": 24.799999997019768
+        },
+        "responseTransferBytes": {
+          "n": 30,
+          "min": 276,
+          "median": 276,
+          "p75": 276,
+          "max": 299
+        },
+        "htmlTransferBytes": {
+          "n": 30,
+          "min": 276,
+          "median": 276,
+          "p75": 276,
+          "max": 299
+        },
+        "jsTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "cssTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "fontTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "otherTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "responseCount": {
+          "n": 30,
+          "min": 4,
+          "median": 4,
+          "p75": 4,
+          "max": 4
+        },
+        "cachedResponses": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "incompleteResponses": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "timingTransferBytes": {
+          "n": 30,
+          "min": 485,
+          "median": 485,
+          "p75": 485,
+          "max": 485
+        },
+        "htmlEncodedBodyBytes": {
+          "n": 30,
+          "min": 185,
+          "median": 185,
+          "p75": 185,
+          "max": 185
+        },
+        "htmlDecodedBodyBytes": {
+          "n": 30,
+          "min": 442,
+          "median": 442,
+          "p75": 442,
+          "max": 442
+        },
+        "decodedPageBodyBytes": {
+          "n": 30,
+          "min": 521818,
+          "median": 521818,
+          "p75": 521818,
+          "max": 521818
+        },
+        "timingZeroSizeEntries": {
+          "n": 30,
+          "min": 3,
+          "median": 3,
+          "p75": 3,
+          "max": 3
+        },
+        "tbt": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "speedIndex": {
+          "n": 0,
+          "median": null,
+          "p75": null
+        },
+        "ttfb": {
+          "n": 30,
+          "min": 2.0999999940395355,
+          "median": 5.199999995529652,
+          "p75": 6.975000001490116,
+          "max": 10.5
+        },
+        "fcp": {
+          "n": 30,
+          "min": 948,
+          "median": 1070,
+          "p75": 1151,
+          "max": 1784
+        },
+        "lcp": {
+          "n": 30,
+          "min": 948,
+          "median": 1070,
+          "p75": 1151,
+          "max": 1784
+        },
+        "cls": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "scriptedINP": {
+          "n": 30,
+          "min": 272,
+          "median": 308,
+          "p75": 358,
+          "max": 632
+        },
+        "cardsDOM": {
+          "n": 30,
+          "min": 481,
+          "median": 551.25,
+          "p75": 614.5999999940395,
+          "max": 801.6999999880791
+        },
+        "cardsFrameOpportunity": {
+          "n": 30,
+          "min": 1020,
+          "median": 1138.25,
+          "p75": 1228.3250000067055,
+          "max": 1868.5999999940395
+        },
+        "fontsReady": {
+          "n": 30,
+          "min": 1012.5999999940395,
+          "median": 1127.2999999970198,
+          "p75": 1204.824999999255,
+          "max": 1845
+        },
+        "longTaskMs": {
+          "n": 30,
+          "min": 2068,
+          "median": 2227,
+          "p75": 2458.25,
+          "max": 3539
+        },
+        "loafMs": {
+          "n": 30,
+          "min": 2385.6000000089407,
+          "median": 2611.8999999910593,
+          "p75": 2769.2000000067055,
+          "max": 3950.400000050664
+        },
+        "resourceTransferBytes": {
+          "n": 30,
+          "min": 0,
+          "median": 0,
+          "p75": 0,
+          "max": 0
+        },
+        "scriptMs": {
+          "n": 30,
+          "min": 608.336,
+          "median": 678.6949999999999,
+          "p75": 742.7905000000001,
+          "max": 934.823
+        },
+        "layoutMs": {
+          "n": 30,
+          "min": 133.98,
+          "median": 160.123,
+          "p75": 176.83599999999998,
+          "max": 219.61
+        },
+        "styleMs": {
+          "n": 30,
+          "min": 1081.279,
+          "median": 1195.7334999999998,
+          "p75": 1290.7795,
+          "max": 1885.469
+        },
+        "taskMs": {
+          "n": 30,
+          "min": 4919.177000000001,
+          "median": 5285.3575,
+          "p75": 5708.51375,
+          "max": 7477.536
+        }
+      },
+      "actions": {
+        "canvas-landscape-first": {
+          "semanticMs": {
+            "n": 30,
+            "min": 39.8999999910593,
+            "median": 48.350000001490116,
+            "p75": 58.74999999627471,
+            "max": 85.70000000298023
+          },
+          "frameOpportunityMs": {
+            "n": 30,
+            "min": 67.79999999701977,
+            "median": 78.64999999850988,
+            "p75": 105.57499999925494,
+            "max": 128.29999999701977
+          },
+          "eventDuration": {
+            "n": 30,
+            "min": 72,
+            "median": 88,
+            "p75": 104,
+            "max": 136
+          },
+          "eventMissing": 0
+        },
+        "canvas-portrait-first": {
+          "semanticMs": {
+            "n": 30,
+            "min": 36.29999999701977,
+            "median": 42.49999999254942,
+            "p75": 46.57500000298023,
+            "max": 64.20000000298023
+          },
+          "frameOpportunityMs": {
+            "n": 30,
+            "min": 61.599999994039536,
+            "median": 72.5,
+            "p75": 87.72500000149012,
+            "max": 124.5
+          },
+          "eventDuration": {
+            "n": 30,
+            "min": 64,
+            "median": 80,
+            "p75": 104,
+            "max": 128
+          },
+          "eventMissing": 0
+        },
+        "asset-add-first": {
+          "semanticMs": {
+            "n": 30,
+            "min": 33.8999999910593,
+            "median": 54.899999998509884,
+            "p75": 66.85000000149012,
+            "max": 93.5
+          },
+          "frameOpportunityMs": {
+            "n": 30,
+            "min": 63.8999999910593,
+            "median": 87.14999999850988,
+            "p75": 102.42499999701977,
+            "max": 134.1000000089407
+          },
+          "eventDuration": {
+            "n": 30,
+            "min": 64,
+            "median": 96,
+            "p75": 104,
+            "max": 136
+          },
+          "eventMissing": 0
+        },
+        "asset-reset-first": {
+          "semanticMs": {
+            "n": 30,
+            "min": 23.600000008940697,
+            "median": 42,
+            "p75": 50.5,
+            "max": 77.59999999403954
+          },
+          "frameOpportunityMs": {
+            "n": 30,
+            "min": 59.1000000089407,
+            "median": 74.54999999701977,
+            "p75": 82.875,
+            "max": 143.5
+          },
+          "eventDuration": {
+            "n": 30,
+            "min": 64,
+            "median": 80,
+            "p75": 80,
+            "max": 160
+          },
+          "eventMissing": 0
+        },
+        "dialog-open-first": {
+          "semanticMs": {
+            "n": 30,
+            "min": 225.80000001192093,
+            "median": 257.95000000298023,
+            "p75": 305.67500000819564,
+            "max": 554.7999999970198
+          },
+          "frameOpportunityMs": {
+            "n": 30,
+            "min": 277.29999999701977,
+            "median": 309.95000000298023,
+            "p75": 347.6250000074506,
+            "max": 622.7999999970198
+          },
+          "eventDuration": {
+            "n": 30,
+            "min": 272,
+            "median": 304,
+            "p75": 352,
+            "max": 632
+          },
+          "eventMissing": 0
+        },
+        "canvas-landscape-warm": {
+          "semanticMs": {
+            "n": 30,
+            "min": 31.299999997019768,
+            "median": 37.55000000447035,
+            "p75": 42.974999994039536,
+            "max": 86
+          },
+          "frameOpportunityMs": {
+            "n": 30,
+            "min": 58.20000000298023,
+            "median": 67.45000000298023,
+            "p75": 75.92500000447035,
+            "max": 156.20000000298023
+          },
+          "eventDuration": {
+            "n": 30,
+            "min": 64,
+            "median": 72,
+            "p75": 80,
+            "max": 152
+          },
+          "eventMissing": 0
+        },
+        "canvas-portrait-warm": {
+          "semanticMs": {
+            "n": 30,
+            "min": 35.599999994039536,
+            "median": 41.650000005960464,
+            "p75": 60.95000000298023,
+            "max": 80.09999999403954
+          },
+          "frameOpportunityMs": {
+            "n": 30,
+            "min": 63.599999994039536,
+            "median": 75.50000000745058,
+            "p75": 113.97499999776483,
+            "max": 137.59999999403954
+          },
+          "eventDuration": {
+            "n": 30,
+            "min": 64,
+            "median": 80,
+            "p75": 118,
+            "max": 136
+          },
+          "eventMissing": 0
+        },
+        "asset-add-warm": {
+          "semanticMs": {
+            "n": 30,
+            "min": 35.900000005960464,
+            "median": 54.05000000447035,
+            "p75": 70.07500000670552,
+            "max": 136.6000000089407
+          },
+          "frameOpportunityMs": {
+            "n": 30,
+            "min": 57.900000005960464,
+            "median": 82.1000000089407,
+            "p75": 107.20000000298023,
+            "max": 177.90000000596046
+          },
+          "eventDuration": {
+            "n": 30,
+            "min": 64,
+            "median": 88,
+            "p75": 108,
+            "max": 176
+          },
+          "eventMissing": 0
+        },
+        "asset-reset-warm": {
+          "semanticMs": {
+            "n": 30,
+            "min": 29.799999997019768,
+            "median": 37.70000000298023,
+            "p75": 44,
+            "max": 101.90000000596046
+          },
+          "frameOpportunityMs": {
+            "n": 30,
+            "min": 58.599999994039536,
+            "median": 74.69999999552965,
+            "p75": 84.92500000074506,
+            "max": 164.79999999701977
+          },
+          "eventDuration": {
+            "n": 30,
+            "min": 64,
+            "median": 80,
+            "p75": 86,
+            "max": 176
+          },
+          "eventMissing": 0
+        },
+        "dialog-open-warm": {
+          "semanticMs": {
+            "n": 30,
+            "min": 110,
+            "median": 134.95000000298023,
+            "p75": 166.40000000596046,
+            "max": 282
+          },
+          "frameOpportunityMs": {
+            "n": 30,
+            "min": 137.5,
+            "median": 172.60000000149012,
+            "p75": 198.92500000447035,
+            "max": 319.79999999701977
+          },
+          "eventDuration": {
+            "n": 30,
+            "min": 136,
+            "median": 168,
+            "p75": 206,
+            "max": 328
+          },
+          "eventMissing": 0
+        },
+        "review-submit": {
+          "semanticMs": {
+            "n": 30,
+            "min": 19.900000005960464,
+            "median": 39.94999999552965,
+            "p75": 54.79999999701977,
+            "max": 75.90000000596046
+          },
+          "frameOpportunityMs": {
+            "n": 30,
+            "min": 51.1000000089407,
+            "median": 79.65000000596046,
+            "p75": 104.67500000074506,
+            "max": 129.90000000596046
+          },
+          "eventDuration": {
+            "n": 30,
+            "min": 64,
+            "median": 88,
+            "p75": 112,
+            "max": 144
+          },
+          "eventMissing": 0
+        },
+        "commands-first": {
+          "semanticMs": {
+            "n": 30,
+            "min": 131.5,
+            "median": 156.05000000447035,
+            "p75": 197.67499999329448,
+            "max": 289.40000000596046
+          },
+          "frameOpportunityMs": {
+            "n": 30,
+            "min": 186.6000000089407,
+            "median": 234.80000000447035,
+            "p75": 286.5499999932945,
+            "max": 382.70000000298023
+          },
+          "eventDuration": {
+            "n": 30,
+            "min": 192,
+            "median": 228,
+            "p75": 268,
+            "max": 392
+          },
+          "eventMissing": 0
+        }
+      },
+      "memory": [],
+      "bfcache": null,
+      "scrollMaximumIntervalMs": {
+        "n": 30,
+        "min": 16.800000000000182,
+        "median": 33.30000000000018,
+        "p75": 33.399999999999636,
+        "max": 50
+      }
+    }
+  ],
+  "comparisons": []
+}

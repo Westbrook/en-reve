@@ -1,9 +1,9 @@
 {
   "source": "plans/native-showcase-performance-results.md",
-  "sourceHash": "4e9d1fc241fa058de4f225ff5044a944dd3402b6af1c0e1ad0dda291e245a009",
+  "sourceHash": "971940a7695d9ceb0991810053584e69ae1e4ef0d585b2ac28a30e96a1496bc8",
   "basePath": "/en-reve/performance/",
-  "buildHash": "4fba79c3e3f225de1e847f349f1c6d60ae3e20dfdd3d373b00f414b79d9a68d2",
-  "resourceCount": 76,
+  "buildHash": "c3b36c144741e7b82670be753f575c544a72d6d38a2343670cd5cbecae34262f",
+  "resourceCount": 82,
   "resources": [
     {
       "source": "plans/native-showcase-en-reve-main-results.md",
@@ -384,6 +384,36 @@
       "source": "showcases/performance/reports/campaigns/main-be47f046-20261001-v1-calendar/recovery-qualification.json",
       "path": "documents/showcases/performance/reports/campaigns/main-be47f046-20261001-v1-calendar/recovery-qualification.json",
       "sha256": "515aa6e71556f520fd1a923fa9067177c353f6f875377beb1be61292681c7837"
+    },
+    {
+      "source": "showcases/performance/baselines/reference-2026-12-24-load/baseline.json",
+      "path": "documents/showcases/performance/baselines/reference-2026-12-24-load/baseline.json",
+      "sha256": "b5b07b36d4469b709e9e1c1448ca04d6a2fdcbcd70875883abd6ec4879baf59d"
+    },
+    {
+      "source": "showcases/performance/baselines/reference-2026-12-24-load/summary.json",
+      "path": "documents/showcases/performance/baselines/reference-2026-12-24-load/summary.json",
+      "sha256": "b3ff59f247cc7a302c6a5ed14457896195138f7efedab09a9d73149fd96e004d"
+    },
+    {
+      "source": "showcases/performance/baselines/reference-2026-12-24-desktop-interactions/baseline.json",
+      "path": "documents/showcases/performance/baselines/reference-2026-12-24-desktop-interactions/baseline.json",
+      "sha256": "362d1dd1501f2e4c993ebf9f1d98803268a5ce0c0e0ddc6e15160f58d9dc7c08"
+    },
+    {
+      "source": "showcases/performance/baselines/reference-2026-12-24-desktop-interactions/summary.json",
+      "path": "documents/showcases/performance/baselines/reference-2026-12-24-desktop-interactions/summary.json",
+      "sha256": "79706c62cb6876f57d0429fcf37fca0337fa9bb2f15dc0b1dd91cdef974e1b9c"
+    },
+    {
+      "source": "showcases/performance/baselines/reference-2026-12-24-mobile-interactions/baseline.json",
+      "path": "documents/showcases/performance/baselines/reference-2026-12-24-mobile-interactions/baseline.json",
+      "sha256": "4f4957a624ef25de4a03a4fa7048b268076348c26c4162cab1efe8f9535e8798"
+    },
+    {
+      "source": "showcases/performance/baselines/reference-2026-12-24-mobile-interactions/summary.json",
+      "path": "documents/showcases/performance/baselines/reference-2026-12-24-mobile-interactions/summary.json",
+      "sha256": "806d8c70b3d3f9768b58dcab289ab2180f9c3686ce34052624ba9f2dac3f7d47"
     }
   ],
   "chapters": [
@@ -391,11 +421,12 @@
       "id": "index",
       "file": "index.html",
       "title": "Overview & reference",
-      "tableCount": 7,
+      "tableCount": 10,
       "sections": [
         "linux-x86-64-refresh-and-en-reve-optimization-cohort-2026-12-02-2026-12-03",
         "second-pass-measurements",
-        "first-reference-comparison"
+        "first-reference-comparison",
+        "promoted-n-30-en-reve-baseline-and-9-system-refresh-2026-12-24-linux-x86-64"
       ]
     },
     {
