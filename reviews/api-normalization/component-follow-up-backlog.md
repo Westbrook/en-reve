@@ -23,14 +23,14 @@ Research acceptance means a source-backed recommendation and migration/test cost
 not an automatic implementation commitment. API-09's reusable definition graph
 is implemented; it remains separate from Context Protocol runtime data exchange.
 
-Accepted planning scope: 2026-09-16. The user requested that every follow-up in
-our component-family summary become planned work, with implementation handled
-separately. Tree, upload, navigation, split-view, table, editor, toast and carousel
-follow-up slices have been implemented, with approval and remaining manual review
-tracked in the Progress Report. Activity history/paging/virtualization is available
-for review. COLOR-1 and the DATE-3 adapter/modern Buddhist foundation are now
-implemented for review; COLOR-2 and DATE-1 are implemented for review; DATE-2 is implemented for review. Priority is sequencing,
-not a delivery date. API names beyond existing contracts are design proposals.
+Accepted planning scope: 2026-09-16. Every code-implementable follow-up slice
+across all 11 families (`TREE-1/2/3`, `UPLOAD-1/2`, `NAV-1/2`, `SPLIT-1`,
+`TABLE-1/2`, `EDIT-1/2`, `TOAST-1/2/3`, `COLOR-1/2`, `DATE-1/2/3`,
+`CAROUSEL-1/2`, and `ACTIVITY-1`) is implemented with automated unit, SSR, and
+Playwright coverage plus runnable documentation demos. `TABLE-3` (real macOS
+VoiceOver investigation) and manual physical-device/assistive-technology
+acceptance (`ACCEPT-2`) remain separate from automated coverage and are tracked
+in the Progress Report. Priority is sequencing, not a delivery date.
 
 This is the authoritative continuation queue. Earlier family plans describe their
 implemented baselines and historical checkpoints; their old “next family” wording
@@ -118,7 +118,7 @@ TREE-1: implemented shared keyed multiple selection for authored, data and virtu
 
 Implementation: NAV-1/2 are implemented in [navigation-sidebar.md](navigation-sidebar.md),
 with nested native disclosure groups and the narrow inline-disclosure option.
-Desktop/mobile review remains open; the Drawer comparison and SPLIT-1 workspace are available for review.
+Desktop/mobile review remains open; the Drawer comparison is available for review and the SPLIT-1 workspace is approved below.
 
 ## 4. Split view / splitter
 
@@ -173,7 +173,7 @@ Verification and publication receipts are maintained in the Progress Report. TAB
   Collaborative transport, rich tables/embeds and arbitrary executable plugins are
   not introduced by this follow-up.
 
-Implementation checkpoint (2026-09-17): EDIT-1 and caret-relative popup positioning are implemented for review. See [clipboard contract](editor-clipboard.md). Native OS clipboard, physical mobile/IME and VoiceOver qualification remain manual; no claim of device acceptance follows from browser tests.
+Implementation checkpoint: EDIT-1 clipboard interoperability and EDIT-2 caret-relative popup positioning, ancestor scroll/RTL clamping, contextual toolbar coordination, and modal `en-dialog` layering are implemented and covered in `apps/docs/tests/editor-geometry.spec.ts` and `apps/docs/tests/editor-clipboard.spec.ts`. See [clipboard contract](editor-clipboard.md). Native OS clipboard, physical mobile/IME and VoiceOver qualification remain manual; no claim of device acceptance follows from browser tests.
 
 ## 7. Toast / notification region — newly committed
 
@@ -249,6 +249,13 @@ Implementation checkpoint (2026-09-17): CAROUSEL-1 optional thumbnails/positions
   where their actual requirements match. Exit: older/newer navigation, reading order,
   dynamic group boundaries and loading announcements pass automated and manual review.
 
+Implementation checkpoint: ACTIVITY-1 is implemented in `en-activity-feed` with
+keyed `items` (`list`, `virtual`, and `paged` modes), `bufferItems`/`showUpdates`,
+canonical `en-load-request` / `en-load-state-change` events (retaining `en-load`
+only as a deprecated fallback), and coverage in
+`apps/docs/tests/activity-history.spec.ts`. See [presence and activity](presence-activity.md).
+Physical VoiceOver and mobile reading-cursor review remain manual.
+
 ## Cross-family acceptance and delivery
 
 **ACCEPT-1 — Integrations:** calendar/date picker, form navigation, presence/activity,
@@ -272,7 +279,9 @@ workstreams, with no duplicate scope units here.
 Each slice's implementation kickoff records API decisions, supported boundaries,
 focused tests and one review scenario before coding. Each handoff names remaining
 limitations, refreshes build-bound theme artifacts, and updates the independent
-Progress Report. The original planning-only turn requested no runtime changes. The subsequent implementation requests authorize TREE-1/UPLOAD-1/2 and TREE-2/3, with publication for review.
+Progress Report.
 
-Charts, QR codes, OTP/PIN entry, hover-preview cards and custom scroll areas were
-not in the follow-up list being accepted and remain discussion candidates.
+Charts (`en-chart`), OTP/PIN entry (`en-otp-field`), and hover-preview cards
+(`en-hover-card`) were outside this original follow-up list and have since shipped
+separately. Only QR-code display/generation and custom scroll areas remain
+discussion candidates; see [upcoming patterns](upcoming-patterns.md).
