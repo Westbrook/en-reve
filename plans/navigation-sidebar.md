@@ -30,7 +30,8 @@
 4. Publish to the authorized existing Site and expose a focused review card.
 
 Drawer delivery remains an application composition choice. This slice implements
-the planned narrow disclosure option; collapsible split panes remain SPLIT-1.
+the narrow inline-disclosure option; collapsible split panes are implemented in
+[split-collapse.md](split-collapse.md) (SPLIT-1).
 
 ## Implementation and verification
 

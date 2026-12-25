@@ -14,7 +14,7 @@ The audit compared the current 46-tag CEM, element/style/primitives sources, all
 | Hover-preview card | [Hover Card](https://ui.shadcn.com/docs/components/hover-card) in broader catalog | Tooltip and click-triggered popover foundations exist, but no rich preview hover/focus lifecycle contract. |
 | Custom scroll area | [Scroll Area](https://ui.shadcn.com/docs/components/scroll-area) in broader catalog | Native scrolling exists. No dedicated cross-browser scrollbar presentation. |
 
-These remain discussion candidates. This audit does not expand the committed 72-pattern scope.
+These were discussion candidates at the 2026-09-11 audit checkpoint. Since then, `en-chart`, `en-otp-field`, and `en-hover-card` have been implemented and shipped (while `/showcase` intentionally keeps its authored activity figure/table as an application-owned composition). Only **QR-code generation/display** and **custom scroll area** remain unbuilt discussion candidates; see `plans/upcoming-patterns.md` and `#scope-gaps` on `/showcase`.
 
 ## Already retained scope
 

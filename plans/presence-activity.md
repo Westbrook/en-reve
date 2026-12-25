@@ -98,11 +98,15 @@ continuity is not promised for a virtual DOM; paginated reading remains availabl
 
 `bufferItems` leaves the visible history untouched until `showUpdates`; newest-first
 keyed batches deduplicate on reveal without discarding the current reading anchor.
-`requestOlder` emits cancelable en-action/en-load with cursor, AbortSignal and
-guarded complete/fail callbacks. Cancel, disconnect or author items replacement
-invalidates the request. Errors retain history/cursor for retry, and duplicate keys
-are rejected atomically. The application supplies transport and concise loading /
-outcome announcements. Property writes win over interaction proposals.
+`requestOlder` emits cancelable `en-action` followed by canonical `en-load-request`
+with `cursor`, `AbortSignal`, `respondWith(pageOrPromise)`, and guarded
+`complete`/`fail` callbacks (retaining `en-load` only as a deprecated fallback
+when `en-load-request` is neither claimed nor canceled, per `plans/api-01-events.md`).
+Noncancelable `en-load-state-change` notifications report lifecycle status. Cancel,
+disconnect or author items replacement invalidates the request. Errors retain
+history/cursor for retry, and duplicate keys are rejected atomically. The
+application supplies transport and concise loading / outcome announcements.
+Property writes win over interaction proposals.
 
 The Large activity history demo adds virtual/paged/full reading, buffered arrivals,
 explicit reveal, 160 initial entries, 40-entry older-page simulation, fail/retry/
