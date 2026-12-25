@@ -1,35 +1,25 @@
 # Planned component follow-up work
 
 Current queue, accepted 2026-09-16: [component follow-up backlog](component-follow-up-backlog.md).
-Implementation resumed with TREE-1 and UPLOAD-1/2. They are implemented with passing automated checks; remaining slices are still planned. Tree lazy branches and reordering are next.
+All 11 component-family extension passes below have been implemented in `packages/elements`, `packages/primitives`, `packages/styles`, and `packages/ssr`, with automated unit/SSR/browser tests and runnable docs demos. Existing manual review, `TABLE-3` (real macOS VoiceOver traversal investigation), and physical-device/assistive-technology acceptance remain outstanding.
 
-The first pass of all standalone families in the retained list is implemented,
-including rich text editing and its persistent/contextual toolbars. Existing
-manual review and full supported-environment acceptance are still outstanding.
-
-| Order | Next family pass | Planned slices |
-| --- | --- | --- |
-| 1 | Tree View | Multiple selection; lazy branches; accessible reordering |
-| 2 | File upload | External `for` drop surfaces; realistic transfer simulation |
-| 3 | Navigation / sidebar | Nested groups; responsive disclosure and composition |
-| 4 | Split view / splitter | Collapse/restore; responsive focus safety |
-| 5 | Tables / virtual collections | Consumer API evaluation; rendering/invalidation; VoiceOver investigation |
-| 6 | Composer / editors | Clipboard interoperability; long-draft geometry and device qualification |
-| 7 | Toasts | Expandable history; gestures; placement variants |
-| 8 | Color picker | Wider color spaces; two-dimensional controls |
-| 9 | Calendar / date picker | Ranges; time selection; alternate calendars |
-| 10 | Carousel | Richer navigation; large/virtualized collections |
-| 11 | Activity feed | Large/virtualized history and accessible reading alternatives |
-
-The canonical backlog defines dependencies, acceptance boundaries and scope
-accounting. The previously unscheduled enhancements in rows 7–11 are now committed
-planned work. The 72-pattern inventory does not gain units for extension passes.
-The Progress Report adds 16 relative effort units for this newly agreed scope.
+| Order | Family pass | Implemented slices | Remaining non-code / manual scope |
+| --- | --- | --- | --- |
+| 1 | Tree View | `TREE-1` multiple selection; `TREE-2` lazy branches; `TREE-3` reordering | Manual AT & touch review |
+| 2 | File upload | `UPLOAD-1` external `for`/`dropTarget` drop surfaces; `UPLOAD-2` transfer simulation demo | Manual OS drag/drop review |
+| 3 | Navigation / sidebar | `NAV-1` nested disclosure groups; `NAV-2` responsive inline-disclosure & drawer composition | Manual desktop/mobile review |
+| 4 | Split view / splitter | `SPLIT-1` collapse/restore, remembered bounds, focus recovery | Environment-specific acceptance |
+| 5 | Tables / virtual collections | `TABLE-1` `en-data-table` facade; `TABLE-2` contextual minification & CSSOM/scroll-padding hardening | `TABLE-3` real macOS VoiceOver investigation |
+| 6 | Composer / editors | `EDIT-1` structured clipboard interoperability; `EDIT-2` long-draft caret-relative & modal geometry | Manual OS clipboard, mobile/IME & VoiceOver |
+| 7 | Toasts | `TOAST-1` expandable history; `TOAST-2` swipe dismissal; `TOAST-3` logical placements | Manual touch/keyboard & spoken announcements |
+| 8 | Color picker | `COLOR-1` sRGB / Display-P3 value contract; `COLOR-2` 2D HSV `en-color-plane` | Physical wide-gamut & AT review |
+| 9 | Calendar / date picker | `DATE-1` ranges; `DATE-2` local `en-time-field`; `DATE-3` Buddhist alternate calendar | Competent Thai & AT review |
+| 10 | Carousel | `CAROUSEL-1` thumbnail/position picker; `CAROUSEL-2` keyed virtualized collections & list mode | Manual VoiceOver & physical touch review |
+| 11 | Activity feed | `ACTIVITY-1` keyed grouped history, async paging, buffering, virtual & paginated modes | Manual VoiceOver & touch review |
 
 Cross-family review, documentation, framework/package consumption, theme adoption,
 release tooling and performance evidence remain real work in existing workstreams.
 Source presence is not acceptance. Older family plans retain their baseline history;
-this index supersedes their historical “next” sequence.
+this index reflects current implementation status as verified on 2026-12-24.
 
-Charts, QR codes, OTP/PIN entry, hover-preview cards and custom scroll areas remain
-uncommitted discussion candidates, outside the follow-up list accepted in this turn.
+Of the original uncommitted discussion candidates, charts (`en-chart`), OTP/PIN entry (`en-otp-field`), and hover-preview cards (`en-hover-card`) are now implemented. **QR-code display/generation** and **custom scroll areas** remain uncommitted discussion candidates.

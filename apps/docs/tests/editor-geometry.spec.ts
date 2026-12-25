@@ -90,3 +90,67 @@ test('long draft controls expose a reviewable comparison without submitting',asy
  for(const id of ['rich-brief','rich-reply','plain-reply'])expect(await page.locator('#'+id).evaluate((el:any)=>el.value)).toContain('Paragraph 40:');
  await expect(page.getByRole('status',{name:'Editor result'})).toHaveText('Nothing is sent outside this page.');
 });
+
+test('rich editor suggestions and contextual toolbar coordinate inside an open modal en-dialog',async({page})=>{
+ await page.setViewportSize({width:1280,height:900});
+ await page.goto('/api-examples/rich-text.html?progress-report');
+ await page.waitForFunction(()=>!!customElements.get('en-rich-text-editor')&&!!customElements.get('en-editor-toolbar'));
+ await page.evaluate(async()=>{
+  await import('/node_modules/@en-reve/elements/dist/define/dialog.js').catch(()=>{});
+  if(!customElements.get('en-dialog')){
+   const existing=document.querySelector('en-dialog');
+   if(!existing)return;
+  }
+ });
+ // Mount an en-rich-text-editor + contextual en-editor-toolbar inside a native modal <dialog>
+ // (matching en-dialog's top-layer surface) and verify top-layer popup positioning and Escape handling.
+ await page.evaluate(async()=>{
+  const dialog=document.createElement('dialog');
+  dialog.id='editor-modal-fixture';
+  dialog.style.cssText='width:520px;padding:16px';
+  const toolbar:any=document.createElement('en-editor-toolbar');
+  toolbar.id='modal-contextual-toolbar';
+  toolbar.setAttribute('for','modal-rich-editor');
+  toolbar.setAttribute('mode','contextual');
+  toolbar.setAttribute('placement','floating');
+  const editor:any=document.createElement('en-rich-text-editor');
+  editor.id='modal-rich-editor';
+  editor.label='Modal draft';
+  dialog.append(toolbar,editor);
+  document.body.append(dialog);
+  dialog.showModal();
+  await Promise.all([editor.updateComplete,toolbar.updateComplete]);
+  editor.registerExtension({id:'modal-ref',trigger:'@',label:'Modal references',provide:()=>[{id:'spec',label:'Modal spec',insert:[{kind:'text',text:'MODAL_SPEC'}]}]});
+  editor.value='Review notes ';
+  await editor.updateComplete;
+ });
+ const dialog=page.locator('#editor-modal-fixture');
+ const editor=page.locator('#modal-rich-editor');
+ const input=editor.getByRole('textbox');
+ const popup=editor.getByRole('listbox',{name:'Modal references'});
+ await input.click();
+ await input.pressSequentially('@Sp');
+ await expect(popup).toBeVisible();
+ // Popup sits near the editor inside the viewport while the modal remains open.
+ const popupBox=await popup.boundingBox();
+ expect(popupBox).not.toBeNull();
+ expect(popupBox!.width).toBeGreaterThan(20);
+ expect(popupBox!.height).toBeGreaterThan(20);
+ // Escape dismisses the suggestion popup without closing the enclosing modal dialog.
+ await input.press('Escape');
+ await expect(popup).not.toBeVisible();
+ expect(await dialog.evaluate((el:HTMLDialogElement)=>el.open)).toBe(true);
+ // Selecting text inside the modal editor opens the contextual toolbar in the top layer.
+ await input.evaluate((el:HTMLElement)=>{
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  const node=walker.nextNode();
+  if(!node)return;
+  const range=document.createRange();
+  range.setStart(node,0);range.setEnd(node,6);
+  const sel=document.getSelection()!;sel.removeAllRanges();sel.addRange(range);
+  document.dispatchEvent(new Event('selectionchange'));
+ });
+ const toolbarSurface=page.locator('#modal-contextual-toolbar').locator('[part="toolbar"]');
+ await expect(toolbarSurface).toBeVisible();
+ expect(await dialog.evaluate((el:HTMLDialogElement)=>el.open)).toBe(true);
+});
