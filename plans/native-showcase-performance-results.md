@@ -5824,3 +5824,65 @@ Same-session comparison on Linux x86_64 (`Chromium 153.0.8010.12`, protocol `764
 | Astryx React | cmp9-20261203-desktop-load | 2026-12-03 | desktop/warm | 3 / 0 | 340.0 | 340.0 | 0.0000 | 306.0 |
 | Radix React | cmp9-20261203-desktop-load | 2026-12-03 | desktop/warm | 3 / 0 | 372.0 | 372.0 | 0.0000 | 173.3 |
 | Spectrum React S2 | cmp9-20261203-desktop-load | 2026-12-03 | desktop/warm | 3 / 0 | 504.0 | 504.0 | 0.0000 | 440.6 |
+
+## Promoted `n=30` En Reve baseline and 9-system refresh (2026-12-24, Linux x86_64)
+
+Separate Linux x86_64 2-vCPU VM cohort (Ubuntu 24.04, Chromium `153.0.8010.12`, Firefox `155.0`, WebKit `26.6`; protocol `764099c6a8fa6b6ae08a08da820382fd189bc6eac228cb82846068d5545e0558`). Do not pool these values with historical macOS runs above.
+
+Five comparison showcases with newer upstream npm releases were upgraded, rebuilt, archived via `prepare:lab -- --candidate`, and passed full 9-system functional and secondary qualification (`0` errors):
+- `astryx-react`: `@astryxdesign/core` & `@astryxdesign/theme-neutral` `0.7.17` → `0.7.35`
+- `fluent-web-components`: `@fluentui/web-components` `3.2.5` → `3.3.0` (`@fluentui/tokens` `1.0.0-alpha.25`)
+- `shadcn-react`: `@base-ui/react` `1.9.0` → `1.10.0`, `lucide-react` `1.86.0` → `1.96.0`, `shadcn` `4.23.1` → `4.24.1`
+- `spectrum-web-components`: `@adobe/spectrum-wc` `2.0.0-beta.7` → `2.0.0-beta.8` (Gen1 `@spectrum-web-components/*` `1.12.6`)
+- `web-awesome`: `@awesome.me/webawesome` `3.15.0` → `3.16.0`
+
+Unchanged peers remain pinned at `fluent-react` (`9.75.3`), `radix-react` (`3.3.0`), and `spectrum-react` (`1.9.0`).
+
+In `@en-reve/styles` (`f92f1058`), two style-recalc optimizations eliminated the mobile `dialog-open-first` INP spike identified on `c1fe7550`:
+1. `packages/styles/src/internal/sizing.ts` & `packages/styles/src/internal/token-values.ts`: reset consumed `--_en-sized-*` roles to `initial` on default `:host` (falling through directly to `var(--en-*-medium, var(--en-*, default))` while blocking unintended inheritance), bind `size="small"` and `size="large"` directly without `calc()`, and reserve `calc()` strictly for `size="inherit"`.
+2. `packages/styles/src/foundations.ts`: scope `:host::selection, .en-foundation::selection` without the descendant combinator for Blink/WebKit (where `::selection` inherits cleanly into shadow and slotted descendants) while retaining the descendant fallback under `@supports (-moz-appearance: none)` for Firefox (verified with painted-pixel checks across Chromium, Firefox, and WebKit).
+
+### Promoted `n=30` En Reve `f92f1058` release anchors
+
+All three runs completed serially with zero failures (`180/180` ok, `CLS = 0.0000` max across all 180 samples) against qualification receipt `opt1-ff-20261224-qual` (`22/22` checks, `0` errors) and were promoted as named baselines:
+- Load anchor: [reference-2026-12-24-load baseline](../showcases/performance/baselines/reference-2026-12-24-load/baseline.json) / [summary](../showcases/performance/baselines/reference-2026-12-24-load/summary.json)
+- Desktop interactions anchor: [reference-2026-12-24-desktop-interactions baseline](../showcases/performance/baselines/reference-2026-12-24-desktop-interactions/baseline.json) / [summary](../showcases/performance/baselines/reference-2026-12-24-desktop-interactions/summary.json)
+- Mobile interactions anchor: [reference-2026-12-24-mobile-interactions baseline](../showcases/performance/baselines/reference-2026-12-24-mobile-interactions/baseline.json) / [summary](../showcases/performance/baselines/reference-2026-12-24-mobile-interactions/summary.json)
+
+| Suite | Run ID | Profile / cache | n / failures | Median LCP or INP ms | p75 ms | Range ms | Median Card FO ms | Median `styleMs` | Max CLS | Wire KiB |
+| --- | --- | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| Load | conf-20261224-en-reve-load | desktop/cold | 30 / 0 | 404.0 | 424.0 | 380.0–692.0 | 336.0 | 43.5 | 0.0000 | 98.6 |
+| Load | conf-20261224-en-reve-load | desktop/warm | 30 / 0 | 236.0 | 244.0 | 220.0–388.0 | 205.1 | 32.2 | 0.0000 | 0.3 |
+| Load | conf-20261224-en-reve-load | mobile/cold | 30 / 0 | 1830.0 | 1883.0 | 1668.0–2072.0 | 1808.0 | 242.6 | 0.0000 | 98.6 |
+| Load | conf-20261224-en-reve-load | mobile/warm | 30 / 0 | 1128.0 | 1172.0 | 1020.0–1564.0 | 1196.2 | 189.9 | 0.0000 | 0.3 |
+| Interactions | conf-20261224-en-reve-desktop-interactions | desktop/warm | 30 / 0 | 80.0 | 88.0 | 72.0–104.0 | — | 207.9 | 0.0000 | 0.3 |
+| Interactions | conf-20261224-en-reve-mobile-interactions | mobile/warm | 30 / 0 | 308.0 | 358.0 | 272.0–632.0 | — | 1195.7 | 0.0000 | 0.3 |
+
+### En Reve pre-optimization (`c1fe7550`) vs. promoted `n=30` (`f92f1058`) delta
+
+| Cell & metric | Pre-opt `c1fe7550` (`n=5` load / `n=3` int) | Promoted `f92f1058` (`n=30`) | Delta |
+| --- | ---: | ---: | ---: |
+| `desktop/cold` LCP / `styleMs` | 440.0 / 56.7 ms | 404.0 / 43.5 ms | -36.0 ms (-8.2%) / -23.1% |
+| `desktop/warm` LCP / `styleMs` | 284.0 / 44.8 ms | 236.0 / 32.2 ms | -48.0 ms (-16.9%) / -28.1% |
+| `mobile/cold` LCP / `styleMs` | 1872.0 / 283.9 ms | 1830.0 / 242.6 ms | -42.0 ms (-2.2%) / -14.5% |
+| `mobile/warm` LCP / `styleMs` | 1156.0 / 243.4 ms | 1128.0 / 189.9 ms | -28.0 ms (-2.4%) / -22.0% |
+| `desktop/warm` Scripted INP / `styleMs` | 96.0 / 274.2 ms | 80.0 / 207.9 ms | -16.0 ms (-16.7%) / -24.2% |
+| `mobile/warm` Scripted INP / `styleMs` | 432.0 / 1583.9 ms | 308.0 / 1195.7 ms | -124.0 ms (-28.7%) / -24.5% |
+| `mobile/warm` `dialog-open-first` | 432.0 ms | 304.0 ms | -128.0 ms (-29.6%) |
+
+### Refreshed 9-system comparison (2026-12-24, desktop and mobile load, warm interactions, asset sizes)
+
+External systems were measured in `cmp9-20261224-v2-load` (`32/32` cells populated at `n=3–4`, `0` failures) and `cmp9-20261224-v5-interactions` (`32/32` ok, `n=2`); En Reve rows report the promoted `n=30` runs (`conf-20261224-en-reve-*`).
+
+| System | Version | JS gz KiB | JS br KiB | CSS br KiB | Desk Cold LCP ms | Desk Warm LCP ms | Mob Cold LCP ms | Mob Warm LCP ms | Desk INP ms | Mob INP ms |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fluent Web Components | 3.3.0 | 69.9 | 57.6 | 1.2 | 360.0 | 184.0 | 1340.0 | 778.0 | 68.0 | 188.0 |
+| En Reve (`f92f1058`, `n=30`) | 0.1.0 | 116.6 | 93.5 | 5.9 | 404.0 | 236.0 | 1830.0 | 1128.0 | 80.0 | 308.0 |
+| Web Awesome | 3.16.0 | 119.5 | 93.5 | 4.9 | 408.0 | 236.0 | 1842.0 | 1006.0 | 72.0 | 280.0 |
+| Fluent React | 9.75.3 | 224.2 | 177.7 | 1.0 | 480.0 | 232.0 | 1944.0 | 858.0 | 84.0 | 196.0 |
+| shadcn React (Base UI) | 1.10.0 | 177.2 | 149.3 | 10.8 | 506.0 | 214.0 | 1936.0 | 774.0 | 312.0 | 208.0 |
+| Spectrum WC (Gen2 + Gen1) | 2.0.0-b8 / 1.12.6 | 239.8 | 187.6 | 14.3 | 562.0 | 244.0 | 2370.0 | 1208.0 | 68.0 | 196.0 |
+| Radix React | 3.3.0 | 128.9 | 109.9 | 49.0 | 620.0 | 366.0 | 1790.0 | 794.0 | 456.0 | 348.0 |
+| Astryx React | 0.7.35 | 461.1 | 380.9 | 45.4 | 676.0 | 256.0 | 2668.0 | 1014.0 | 112.0 | 388.0 |
+| Spectrum React S2 | 1.9.0 | 294.9 | 227.7 | 11.3 | 776.0 | 428.0 | 3542.0 | 1762.0 | 104.0 | 328.0 |
+
