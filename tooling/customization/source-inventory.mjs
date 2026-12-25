@@ -129,7 +129,7 @@ export function inspectCustomizationSource(file, code) {
         }
         else if (file === 'packages/styles/src/internal/values.ts' && ['unsafeCSS(name)', 'unsafeCSS(sized)'].includes(text)) {
           dynamicInputs.push({ ...location(expression.getStart(source)), expression: text, reason: 'Shared token/override helper implementation; source call arguments are inventoried separately. Sized names are private implementation properties.' });
-        } else if (file === 'packages/styles/src/internal/token-values.ts' && ['name', 'sized'].includes(text)) {
+        } else if (file === 'packages/styles/src/internal/token-values.ts' && ['name', 'sized', 'entry.sized', 'entry.medium'].includes(text)) {
           dynamicInputs.push({ ...location(expression.getStart(source)), expression: text, reason: 'Shared token serializer; explicit TypeScript and CSS token call sites are inventoried separately.' });
         } else if (file === 'packages/elements/src/swatch/model.ts' && text === 'token') {
           dynamicInputs.push({ ...location(expression.getStart(source)), expression: text, reason: 'Swatch accepts an application-provided CSS property name. This open consumer API does not establish an additional library-owned hook.' });

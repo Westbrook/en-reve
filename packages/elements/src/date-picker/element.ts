@@ -382,7 +382,7 @@ export class EnDatePicker extends EnDateInput {
   protected override renderControlFrame() {
     if(this.selection === 'range')return html`<div class="en-date-picker-layout" part="picker-layout"><div part="range-summary">${this.rangeSummary}</div><en-button id="picker-trigger" variant="secondary" aria-label=${`${this.querySelector?.('[slot=label]')?.textContent?.trim() || this.label || this.pickerLabel}: ${this.rangeSummary}`} aria-describedby=${this.describedBy} aria-invalid=${this.controlAriaInvalid} ?disabled=${this.isDisabled || this.readOnly} exportparts="control:trigger">${this.pickerLabel}</en-button></div>`;
     return html`<div class="en-date-picker-layout" part="picker-layout">${super.renderControlFrame()}
-      <en-button size="inherit" id="picker-trigger" variant="secondary" icon-only ?disabled=${this.isDisabled || this.readOnly} exportparts="control:trigger"><en-icon slot="prefix" size="inherit" name="calendar"></en-icon><span class="en-sr-only">${this.pickerLabel}${this.value ? `, ${this.value}` : ''}</span></en-button>
+      <en-button size="inherit" id="picker-trigger" variant="secondary" icon-only ?disabled=${this.isDisabled || this.readOnly} exportparts="control:trigger"><en-icon slot="prefix" size="inherit" name="calendar"></en-icon><span slot="label">${this.pickerLabel}${this.value ? `, ${this.value}` : ''}</span></en-button>
     </div>${this.calendar !== 'gregory' ? html`<p part="edit-hint" id="calendar-edit-hint">${this.editLabel}</p>` : nothing}`;
   }
   protected override render() {

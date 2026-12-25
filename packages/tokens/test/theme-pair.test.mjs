@@ -67,7 +67,7 @@ test('non-color differences and same public aliases keep their existing CSS sema
   assert.match(css, /--en-button-radius: 4px;/);
   assert.match(css, /--en-button-radius: 12px;/);
   assert.doesNotMatch(enhancement(css), /--en-button-radius:/);
-  assert.equal(css.match(/--en-pairtest-alias: var\(--en-pairtest-base\);/g)?.length, 1);
+  assert.equal(css.match(/--en-pairtest-alias: var\(--en-pairtest-base\);/g)?.length, 3);
   assert.doesNotMatch(enhancement(css), /--en-pairtest-alias:/);
 });
 

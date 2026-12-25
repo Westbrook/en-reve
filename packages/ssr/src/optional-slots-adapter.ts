@@ -42,7 +42,7 @@ export function createOptionalSlotsSsrAdapter(): {
       const marker = `${MARKER_PREFIX}${nonce}:${records.size}`;
       const card = this.element instanceof EnCard;
       const composer = this.element instanceof EnChatComposer;
-      records.set(marker, composer ? {tagName:'en-chat-composer',names:['send'],fallback:true} : { tagName: card ? 'en-card' : 'en-alert', names: card ? ['header', 'footer'] : ['icon'] });
+      records.set(marker, composer ? {tagName:'en-chat-composer',names:['send'],fallback:true} : { tagName: card ? 'en-card' : 'en-alert', names: card ? ['header', 'content', 'footer'] : ['icon'] });
       return [`<!--${marker}-->`, ...rendered];
     }
   }
@@ -68,18 +68,20 @@ export function createOptionalSlotsSsrAdapter(): {
             if (attribute(child, 'shadowrootmode') !== 'open') throw new Error('Optional-slot SSR requires its original open DSD root.');
             if (attribute(node, OPTIONAL_SLOT_PRESENCE_ATTRIBUTE) !== undefined) throw new Error(`Optional-slot SSR reserves ${OPTIONAL_SLOT_PRESENCE_ATTRIBUTE}; omit authored metadata.`);
 
-            const slots = Object.fromEntries(record.names.map(name => [name, hasSlot(node, name, child)]));
+            const slotNameFor = (name: string) => record.tagName === 'en-card' && name === 'content' ? '' : name;
+            const slots = Object.fromEntries(record.names.map(name => [name, hasSlot(node, slotNameFor(name), child)]));
             const plan: OptionalSlotPresence = { version: 1, slots };
             edits.push(insertAttribute(markup, node, OPTIONAL_SLOT_PRESENCE_ATTRIBUTE, JSON.stringify(plan)));
             const location = marker.sourceCodeLocation;
             if (!location) throw new Error('Optional-slot SSR requires the original marker location.');
             edits.push({ start: location.startOffset, end: location.endOffset, replacement: '' });
             for (const name of record.names) {
+              const targetSlotName = slotNameFor(name);
               const named: TreeElement[] = [];
               // Do not enter nested template contents: those are another tree.
               walkLight(child.content, candidate => {
                 if (isElement(candidate) && candidate.namespaceURI === HTML_NAMESPACE
-                  && candidate.tagName === 'slot' && attribute(candidate, 'name') === name) named.push(candidate);
+                  && candidate.tagName === 'slot' && (attribute(candidate, 'name') ?? '') === targetSlotName) named.push(candidate);
               });
               const region = named[0]?.parentNode;
               if (named.length !== 1 || !region || !isElement(region)

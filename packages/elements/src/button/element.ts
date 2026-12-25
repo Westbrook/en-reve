@@ -41,10 +41,10 @@ import { HostDescriptions } from '../internal/host-descriptions.js';
  * @cssprop --en-control-min-size - Minimum control block size; also the inline floor in icon-only mode.
  * @cssprop --en-button-inline-padding - Text-button inline padding; takes precedence over shared control-inline-padding. Icon buttons retain their own geometry.
  * @cssprop --en-control-inline-padding - Shared horizontal control padding.
- * @slot - Default label content, used when no named label is supplied.
- * @slot label - Full accessible action label. Icon-only mode visually hides it without removing its name; keep it present while loading.
- * @slot prefix - Decorative content before the label.
- * @slot suffix - Decorative content after the label.
+ * @slot - Default label content, used when no named label is supplied. Visually hidden in `icon-only` mode; place visual icons in `slot="prefix"` or `slot="suffix"`.
+ * @slot label - Full accessible action label. Icon-only mode visually hides it (and default-slot text) without removing its name; no external `.sr-only` CSS is needed. Keep it present while loading.
+ * @slot prefix - Decorative content before the label (required for the visible icon in `icon-only` mode when `suffix` is unused; pass `size="inherit"` on `<en-icon>` to match button sizes).
+ * @slot suffix - Decorative content after the label (may hold the visible icon in `icon-only` mode when `prefix` is unused).
  * @attr {string} aria-pressed - Controlled persistent toggle semantics forwarded to the native button; does not enable automatic toggling.
  * @attr {string} aria-haspopup - Popup semantics forwarded to the native button.
  * @attr {string} aria-expanded - Expanded state forwarded to the native button.
@@ -79,7 +79,7 @@ export class EnButton<Events extends { [K in keyof Events]: Event } = {}> extend
   declare disabled: boolean;
   /** Marks the action busy and prevents repeated activation. */
   declare loading: boolean;
-  /** Square icon action with a visually hidden label. Supply one decorative prefix or suffix.
+  /** Square icon action with a visually hidden label. Place the visible icon in `slot="prefix"` or `slot="suffix"` (the default slot is visually hidden).
    * @default false
    */
   declare iconOnly: boolean;
@@ -91,6 +91,7 @@ export class EnButton<Events extends { [K in keyof Events]: Event } = {}> extend
   private declare labelSemantics: string | null;
   private declare descriptionIds: string | null;
   private tabStop = 0;
+  private warnedDefaultIcon = false;
   private readonly descriptions = new HostDescriptions(this, () => this.renderRoot?.querySelector('button') ?? null);
 
   constructor() {
@@ -162,6 +163,22 @@ export class EnButton<Events extends { [K in keyof Events]: Event } = {}> extend
         if (control.hasAttribute(attribute)) control.removeAttribute(attribute);
       } else if (control.getAttribute(attribute) !== value) {
         control.setAttribute(attribute, value);
+      }
+    }
+    if (this.iconOnly && !this.warnedDefaultIcon) {
+      const prefix = this.renderRoot.querySelector<HTMLSlotElement>('slot[name="prefix"]');
+      const suffix = this.renderRoot.querySelector<HTMLSlotElement>('slot[name="suffix"]');
+      const defaultSlot = this.renderRoot.querySelector<HTMLSlotElement>('slot:not([name])');
+      const hasVisualSlot = Boolean(
+        prefix?.assignedElements({ flatten: true }).length
+        || suffix?.assignedElements({ flatten: true }).length,
+      );
+      if (!hasVisualSlot && defaultSlot?.assignedElements({ flatten: true }).some(el => {
+        const tag = el.localName;
+        return tag === 'en-icon' || tag === 'svg';
+      })) {
+        this.warnedDefaultIcon = true;
+        console.warn('<en-button icon-only>: default slot content is visually hidden; move the icon to slot="prefix" or slot="suffix" (with size="inherit" on <en-icon> to match button sizes).', this);
       }
     }
   }

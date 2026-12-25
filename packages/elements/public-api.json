@@ -31,8 +31,8 @@
     "otherDeepImports": "Importable for staging compatibility; unsupported implementation details. No package export is removed by this policy."
   },
   "generatorDigest": "sha256:653b8ea8844aaf62e27fe630941e20e7ce70fa8c6d6ea8e783dacc04cb29dcaa:sha256:fb7c7a872e975328c4f45a302225cd8ecd5cc63e848347d1277ebbbe2807315f",
-  "manifestDigest": "sha256:19d8658b1acea9b775caecf908a2923552618b37e65fbe9a882ac433d29c24f7",
-  "typeDigest": "sha256:e5db1c546e297163f630937680292e266ef0d29cb78e321772606c209da6d639",
+  "manifestDigest": "sha256:b679e8e7d511f1e86b9a198c1b0e1867e578887496424579ea327141d616cab3",
+  "typeDigest": "sha256:f5fd31e3b748e9582fa6126ad91b6e5a672402a1a3f998b5a9bdddc8669b549d",
   "entrypoints": {
     "@en-reve/elements": {
       "source": "src/index.ts",
@@ -13130,7 +13130,7 @@
         {
           "kind": "field",
           "name": "iconOnly",
-          "description": "Square icon action with a visually hidden label. Supply one decorative prefix or suffix.",
+          "description": "Square icon action with a visually hidden label. Place the visible icon in `slot=\"prefix\"` or `slot=\"suffix\"` (the default slot is visually hidden).",
           "privacy": "public",
           "default": "false",
           "attribute": "icon-only",
@@ -13313,7 +13313,7 @@
         },
         {
           "name": "icon-only",
-          "description": "Square icon action with a visually hidden label. Supply one decorative prefix or suffix.",
+          "description": "Square icon action with a visually hidden label. Place the visible icon in `slot=\"prefix\"` or `slot=\"suffix\"` (the default slot is visually hidden).",
           "type": {
             "text": "boolean"
           },
@@ -13393,7 +13393,7 @@
       "slots": [
         {
           "name": "",
-          "description": "Default label content, used when no named label is supplied.",
+          "description": "Default label content, used when no named label is supplied. Visually hidden in `icon-only` mode; place visual icons in `slot=\"prefix\"` or `slot=\"suffix\"`.",
           "inheritedFrom": {
             "name": "EnButton",
             "module": "src/button/element.ts"
@@ -13401,7 +13401,7 @@
         },
         {
           "name": "label",
-          "description": "Full accessible action label. Icon-only mode visually hides it without removing its name; keep it present while loading.",
+          "description": "Full accessible action label. Icon-only mode visually hides it (and default-slot text) without removing its name; no external `.sr-only` CSS is needed. Keep it present while loading.",
           "inheritedFrom": {
             "name": "EnButton",
             "module": "src/button/element.ts"
@@ -13409,7 +13409,7 @@
         },
         {
           "name": "prefix",
-          "description": "Decorative content before the label.",
+          "description": "Decorative content before the label (required for the visible icon in `icon-only` mode when `suffix` is unused; pass `size=\"inherit\"` on `<en-icon>` to match button sizes).",
           "inheritedFrom": {
             "name": "EnButton",
             "module": "src/button/element.ts"
@@ -13417,7 +13417,7 @@
         },
         {
           "name": "suffix",
-          "description": "Decorative content after the label.",
+          "description": "Decorative content after the label (may hold the visible icon in `icon-only` mode when `prefix` is unused).",
           "inheritedFrom": {
             "name": "EnButton",
             "module": "src/button/element.ts"
@@ -25422,7 +25422,7 @@
         {
           "kind": "field",
           "name": "iconOnly",
-          "description": "Square icon action with a visually hidden label. Supply one decorative prefix or suffix.",
+          "description": "Square icon action with a visually hidden label. Place the visible icon in `slot=\"prefix\"` or `slot=\"suffix\"` (the default slot is visually hidden).",
           "privacy": "public",
           "default": "false",
           "attribute": "icon-only",
@@ -25550,7 +25550,7 @@
         },
         {
           "name": "icon-only",
-          "description": "Square icon action with a visually hidden label. Supply one decorative prefix or suffix.",
+          "description": "Square icon action with a visually hidden label. Place the visible icon in `slot=\"prefix\"` or `slot=\"suffix\"` (the default slot is visually hidden).",
           "type": {
             "text": "boolean"
           },
@@ -25596,19 +25596,19 @@
       "slots": [
         {
           "name": "",
-          "description": "Default label content, used when no named label is supplied."
+          "description": "Default label content, used when no named label is supplied. Visually hidden in `icon-only` mode; place visual icons in `slot=\"prefix\"` or `slot=\"suffix\"`."
         },
         {
           "name": "label",
-          "description": "Full accessible action label. Icon-only mode visually hides it without removing its name; keep it present while loading."
+          "description": "Full accessible action label. Icon-only mode visually hides it (and default-slot text) without removing its name; no external `.sr-only` CSS is needed. Keep it present while loading."
         },
         {
           "name": "prefix",
-          "description": "Decorative content before the label."
+          "description": "Decorative content before the label (required for the visible icon in `icon-only` mode when `suffix` is unused; pass `size=\"inherit\"` on `<en-icon>` to match button sizes)."
         },
         {
           "name": "suffix",
-          "description": "Decorative content after the label."
+          "description": "Decorative content after the label (may hold the visible icon in `icon-only` mode when `prefix` is unused)."
         }
       ],
       "parts": [
@@ -66170,7 +66170,7 @@
         "name": "EnCard",
         "source": "src/card/element.ts",
         "kind": "ClassDeclaration",
-        "declaration": "export declare class EnCard extends EnElement {\n    static properties: {\n        hasHeader: {\n            state: boolean;\n        };\n        hasFooter: {\n            state: boolean;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    constructor();\n    protected willUpdate(): void;\n    protected firstUpdated(): void;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
+        "declaration": "export declare class EnCard extends EnElement {\n    static properties: {\n        hasHeader: {\n            state: boolean;\n        };\n        hasContent: {\n            state: boolean;\n        };\n        hasFooter: {\n            state: boolean;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    constructor();\n    protected willUpdate(): void;\n    protected firstUpdated(): void;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
         "references": [
           "external:@lit/reactive-element/development/css-tag.d.ts#CSSResult",
           "external:lit-html/development/lit-html.d.ts#TemplateResult",
@@ -66191,7 +66191,7 @@
         "name": "CardView",
         "source": "src/card/template.ts",
         "kind": "InterfaceDeclaration",
-        "declaration": "export interface CardView {\n    hasHeader: boolean;\n    hasFooter: boolean;\n    onSlotChange: (event: Event) => void;\n}",
+        "declaration": "export interface CardView {\n    hasHeader: boolean;\n    hasContent: boolean;\n    hasFooter: boolean;\n    onSlotChange: (event: Event) => void;\n}",
         "references": [
           "external:@typescript/old/lib/lib.dom.d.ts#Event"
         ]

@@ -3855,7 +3855,7 @@
       "name": "EnCard",
       "source": "src/card/element.ts",
       "kind": "ClassDeclaration",
-      "declaration": "export declare class EnCard extends EnElement {\n    static properties: {\n        hasHeader: {\n            state: boolean;\n        };\n        hasFooter: {\n            state: boolean;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    constructor();\n    protected willUpdate(): void;\n    protected firstUpdated(): void;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
+      "declaration": "export declare class EnCard extends EnElement {\n    static properties: {\n        hasHeader: {\n            state: boolean;\n        };\n        hasContent: {\n            state: boolean;\n        };\n        hasFooter: {\n            state: boolean;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    constructor();\n    protected willUpdate(): void;\n    protected firstUpdated(): void;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
       "references": [
         "external:@lit/reactive-element/development/css-tag.d.ts#CSSResult",
         "external:lit-html/development/lit-html.d.ts#TemplateResult",
@@ -3876,7 +3876,7 @@
       "name": "CardView",
       "source": "src/card/template.ts",
       "kind": "InterfaceDeclaration",
-      "declaration": "export interface CardView {\n    hasHeader: boolean;\n    hasFooter: boolean;\n    onSlotChange: (event: Event) => void;\n}",
+      "declaration": "export interface CardView {\n    hasHeader: boolean;\n    hasContent: boolean;\n    hasFooter: boolean;\n    onSlotChange: (event: Event) => void;\n}",
       "references": [
         "external:@typescript/old/lib/lib.dom.d.ts#Event"
       ]

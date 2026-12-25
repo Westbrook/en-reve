@@ -28,7 +28,8 @@ test('all six generated named scopes fix their own scheme and retain their compl
     assert.equal((css.match(/color-scheme:/g)??[]).length,1);
     assert.ok(css.includes(`--en-size-control-min: ${theme.tokens['size.control-min'].cssExpression};`));
     assert.match(css,/--en-button-background: initial;/);
-    assert.doesNotMatch(css,/@media|light-dark\(|data-en-appearance/);
+    assert.match(css,/@media \(prefers-reduced-motion: reduce\)/);
+    assert.doesNotMatch(css,/@media \(prefers-color-scheme:|light-dark\(|data-en-appearance/);
   }
 });
 

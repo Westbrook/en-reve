@@ -27,11 +27,13 @@ import { cardTemplate } from './template.js';
 export class EnCard extends EnElement {
   static override properties = {
     hasHeader: { state: true },
+    hasContent: { state: true },
     hasFooter: { state: true },
   };
   static override styles = [foundationStyles, blockHostStyles, surfaceStyles];
 
   private declare hasHeader: boolean;
+  private declare hasContent: boolean;
   private declare hasFooter: boolean;
 
   constructor() {
@@ -39,14 +41,16 @@ export class EnCard extends EnElement {
     // The buffered SSR adapter determines optional regions from authored children.
     // Ordinary Lit rendering conservatively keeps supplied content visible.
     this.hasHeader = true;
+    this.hasContent = true;
     this.hasFooter = true;
   }
 
   protected override willUpdate(): void {
     if (this.hasUpdated) return;
-    const presence = recoverOptionalSlotPresence(this, ['header', 'footer']);
+    const presence = recoverOptionalSlotPresence(this, ['header', 'content', 'footer']);
     if (presence) {
       this.hasHeader = presence.header;
+      this.hasContent = presence.content;
       this.hasFooter = presence.footer;
     }
   }
@@ -55,7 +59,7 @@ export class EnCard extends EnElement {
     this.removeAttribute(OPTIONAL_SLOT_PRESENCE_ATTRIBUTE);
     // Empty slots need not emit slotchange, and SSR assignment can precede
     // hydration's listeners. Reconcile once the browser owns the rendered slots.
-    for (const slot of this.renderRoot.querySelectorAll<HTMLSlotElement>('slot[name]')) {
+    for (const slot of this.renderRoot.querySelectorAll<HTMLSlotElement>('slot')) {
       this.syncSlotPresence(slot);
     }
   }
@@ -65,18 +69,20 @@ export class EnCard extends EnElement {
       node.nodeType === 1 || Boolean(node.textContent?.trim()),
     );
     if (slot.name === 'header') this.hasHeader = present;
-    if (slot.name === 'footer') this.hasFooter = present;
+    else if (slot.name === 'footer') this.hasFooter = present;
+    else if (slot.name === '') this.hasContent = present;
   }
 
   private readonly onSlotChange = (event: Event) => {
     // A forwarded slotchange can target the consumer's differently named slot.
-    // Resolve presence for the receiving header/footer slot instead.
+    // Resolve presence for the receiving header/content/footer slot instead.
     this.syncSlotPresence(event.currentTarget as HTMLSlotElement);
   };
 
   protected override render() {
     return cardTemplate({
       hasHeader: this.hasHeader,
+      hasContent: this.hasContent,
       hasFooter: this.hasFooter,
       onSlotChange: this.onSlotChange,
     });

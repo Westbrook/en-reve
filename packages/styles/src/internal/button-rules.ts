@@ -116,6 +116,7 @@ export const buttonAppearanceStyles = css`
   .en-icon-button { padding-inline: ${t('--en-space-2')}; min-inline-size: max(${o('--en-control-min-size', t('--en-size-control-min'))}, ${t('--en-size-target-min')}); }
   /* Explicit button mode; existing stepper/overlay icon recipes retain their layout. */
   .en-button[data-icon-only] {
+    position: relative;
     --_en-icon-button-side: max(var(--_en-text-control-block-size), calc(max(${o('--en-icon-size', t('--en-size-icon'))}, ${t('--en-size-spinner')}) + 2 * ${t('--en-space-control-block')} + 2 * ${t('--en-border-width')}));
     min-inline-size: var(--_en-icon-button-side);
     min-block-size: var(--_en-icon-button-side);

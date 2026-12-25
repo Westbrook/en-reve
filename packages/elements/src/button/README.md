@@ -16,7 +16,7 @@ import '@en-reve/elements/define/icon.js';
 </en-button>
 ```
 
-The `iconOnly` boolean property reflects to `icon-only` and defaults to `false`. It declares an icon action explicitly; hiding a label with page CSS does not enable this mode. Supply one decorative icon through `prefix` or `suffix` and retain the full action label. The existing named label slot takes precedence over default label content. The component visually hides its label without removing it from the native button's accessible name.
+The `iconOnly` boolean property reflects to `icon-only` and defaults to `false`. It declares an icon action explicitly; hiding a label with page CSS does not enable this mode. Because `icon-only` visually hides both `slot="label"` and the default slot (so no external `.sr-only` CSS is needed), supply the visible icon through `slot="prefix"` or `slot="suffix"` (with `size="inherit"` on `<en-icon>` to match button sizes) and retain the full accessible action label. The existing named `label` slot takes precedence over default label content. The component visually hides its label without removing it from the native button's accessible name.
 
 The square uses the shared single-line text-button height minimum in the same theme and size scope, enlarged as needed for the icon/spinner and symmetric insets. It does not measure adjacent buttons. Missing `size` remains medium; `small`, explicit `medium`, `large` and `inherit` keep their shared meanings. Density, rhythm, enlarged text and coarse-pointer target floors apply in both axes. Icon-only geometry does not consume text-button inline-padding overrides. The existing button radius still applies: a pill radius produces a circle.
 
