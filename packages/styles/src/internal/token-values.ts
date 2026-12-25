@@ -7,9 +7,11 @@ export function rawTokenCSS(name: string): string {
   if (!value) throw new Error(`Missing stylesheet token default: ${name}`);
   return `var(${name}, ${value})`;
 }
-const sizedRoles = new Map<string, string>(sizingRoleCSS.map(({base, role}) => [base, `--_en-sized-${role.slice(5)}`]));
+const sizedRoles = new Map<string, { sized: string; medium: string }>(
+  sizingRoleCSS.map(({ base, role, variants }) => [base, { sized: `--_en-sized-${role.slice(5)}`, medium: variants.medium }]),
+);
 export function tokenCSS(name: string): string {
   const fallback = rawTokenCSS(name);
-  const sized = sizedRoles.get(name);
-  return sized ? `var(${sized}, ${fallback})` : fallback;
+  const entry = sizedRoles.get(name);
+  return entry ? `var(${entry.sized}, var(${entry.medium}, ${fallback}))` : fallback;
 }

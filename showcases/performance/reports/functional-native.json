@@ -1,6 +1,7 @@
 {
-  "at": "2026-09-20T17:42:56.053Z",
+  "at": "2026-12-25T00:36:21.062Z",
   "name": "native",
+  "engine": "chromium",
   "suites": [
     {
       "suite": "smoke",
@@ -82,7 +83,8 @@
               "pass": true
             }
           ],
-          "errors": []
+          "errors": [],
+          "browser": "153.0.8010.12"
         },
         {
           "name": "fluent-react",
@@ -160,7 +162,8 @@
               "pass": true
             }
           ],
-          "errors": []
+          "errors": [],
+          "browser": "153.0.8010.12"
         },
         {
           "name": "spectrum-react",
@@ -238,7 +241,8 @@
               "pass": true
             }
           ],
-          "errors": []
+          "errors": [],
+          "browser": "153.0.8010.12"
         },
         {
           "name": "astryx-react",
@@ -316,7 +320,8 @@
               "pass": true
             }
           ],
-          "errors": []
+          "errors": [],
+          "browser": "153.0.8010.12"
         },
         {
           "name": "shadcn-react",
@@ -394,7 +399,8 @@
               "pass": true
             }
           ],
-          "errors": []
+          "errors": [],
+          "browser": "153.0.8010.12"
         },
         {
           "name": "fluent-web-components",
@@ -472,7 +478,8 @@
               "pass": true
             }
           ],
-          "errors": []
+          "errors": [],
+          "browser": "153.0.8010.12"
         },
         {
           "name": "spectrum-web-components",
@@ -550,7 +557,8 @@
               "pass": true
             }
           ],
-          "errors": []
+          "errors": [],
+          "browser": "153.0.8010.12"
         },
         {
           "name": "en-reve",
@@ -628,7 +636,94 @@
               "pass": true
             }
           ],
-          "errors": []
+          "errors": [],
+          "browser": "153.0.8010.12"
+        },
+        {
+          "name": "web-awesome",
+          "checks": [
+            {
+              "name": "sixteen cards; no docs/theme controls",
+              "pass": true
+            },
+            {
+              "name": "native brief activation on first viewport exposure and tab return",
+              "pass": true
+            },
+            {
+              "name": "canvas changes artwork",
+              "pass": true
+            },
+            {
+              "name": "create dialog",
+              "pass": true
+            },
+            {
+              "name": "preview dialog",
+              "pass": true
+            },
+            {
+              "name": "commands dialog",
+              "pass": true
+            },
+            {
+              "name": "native action menu",
+              "pass": true
+            },
+            {
+              "name": "brief tabs",
+              "pass": true
+            },
+            {
+              "name": "checklist enables approval",
+              "pass": true
+            },
+            {
+              "name": "project creation",
+              "pass": true
+            },
+            {
+              "name": "output slider updates art",
+              "pass": true
+            },
+            {
+              "name": "export overlay",
+              "pass": true
+            },
+            {
+              "name": "review submission",
+              "pass": true
+            },
+            {
+              "name": "notification save",
+              "pass": true
+            },
+            {
+              "name": "chat response",
+              "pass": true
+            },
+            {
+              "name": "empty collection and reset",
+              "pass": true
+            },
+            {
+              "name": "reset preserves another card",
+              "pass": true
+            },
+            {
+              "name": "390px reflow",
+              "pass": true
+            },
+            {
+              "name": "progress return only when flagged",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "browser": "153.0.8010.12",
+          "vendorLimitations": [
+            "Web Awesome 3.13.0 renders the public dialog/drawer label as a heading but does not give the internal native dialog an accessible name. Qualification identifies the public host label, visible heading and native dialog; it does not repair vendor internals or certify accessible naming."
+          ]
         }
       ]
     },
@@ -656,7 +751,8 @@
               "pass": true
             }
           ],
-          "errors": []
+          "errors": [],
+          "browser": "153.0.8010.12"
         },
         {
           "name": "fluent-react",
@@ -678,7 +774,8 @@
               "pass": true
             }
           ],
-          "errors": []
+          "errors": [],
+          "browser": "153.0.8010.12"
         },
         {
           "name": "spectrum-react",
@@ -700,7 +797,8 @@
               "pass": true
             }
           ],
-          "errors": []
+          "errors": [],
+          "browser": "153.0.8010.12"
         },
         {
           "name": "astryx-react",
@@ -722,7 +820,8 @@
               "pass": true
             }
           ],
-          "errors": []
+          "errors": [],
+          "browser": "153.0.8010.12"
         },
         {
           "name": "shadcn-react",
@@ -744,7 +843,8 @@
               "pass": true
             }
           ],
-          "errors": []
+          "errors": [],
+          "browser": "153.0.8010.12"
         },
         {
           "name": "fluent-web-components",
@@ -766,7 +866,8 @@
               "pass": true
             }
           ],
-          "errors": []
+          "errors": [],
+          "browser": "153.0.8010.12"
         },
         {
           "name": "spectrum-web-components",
@@ -788,7 +889,8 @@
               "pass": true
             }
           ],
-          "errors": []
+          "errors": [],
+          "browser": "153.0.8010.12"
         },
         {
           "name": "en-reve",
@@ -810,10 +912,45 @@
               "pass": true
             }
           ],
-          "errors": []
+          "errors": [],
+          "browser": "153.0.8010.12"
+        },
+        {
+          "name": "web-awesome",
+          "checks": [
+            {
+              "name": "activity period updates data",
+              "pass": true
+            },
+            {
+              "name": "teammate invitation",
+              "pass": true
+            },
+            {
+              "name": "study popover",
+              "pass": true
+            },
+            {
+              "name": "tablet two columns",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "browser": "153.0.8010.12"
         }
       ]
     }
   ],
+  "fingerprints": {
+    "radix-react": "cd85856463396bf8f91639afe80c0239cf4b381b9f3812b3a094f9636773f3a4",
+    "fluent-react": "e177a315c21ce6f643b3fef67aa851d01c7f57f3ee4003bcdb0a3db37d813b11",
+    "spectrum-react": "3616e17063e25ebe8971d516e3fb50073a38187842036a49cb56add63eaf7c03",
+    "astryx-react": "40f9e044d4b7afeb687be98d792afab6756b055aa929da4492776d18e5fc234e",
+    "shadcn-react": "3d2f5cb83f6efdc077d7c243ef3f051ae2517daff04ab153e1d4d450c38c2468",
+    "fluent-web-components": "2f1e9f7381098b8b299d37ea12fa81daad665535a49645dea995ecf0dd31080a",
+    "spectrum-web-components": "a42695aebfbdbec027569a692384dd2670b68d497d6dd69918248e30bedffefa",
+    "en-reve": "683d823d13a31fd518145109c1629bd1654a0fc879160329fb8caf07246a756c",
+    "web-awesome": "5a1a8a03d3b99f47aca67342ddcbf4114053abc74df917890ec92fc9f529bb05"
+  },
   "passed": true
 }

@@ -34,9 +34,15 @@ export const foundationStyles = sizedStyles(css`
     -moz-osx-font-smoothing: grayscale;
   }
   @media (forced-colors: none) {
-    :host ::selection, .en-foundation ::selection {
+    :host::selection, .en-foundation::selection {
       background: ${t('--en-color-selection-background')};
       color: ${t('--en-color-text')};
+    }
+    @supports (-moz-appearance: none) {
+      :host ::selection, .en-foundation ::selection {
+        background: ${t('--en-color-selection-background')};
+        color: ${t('--en-color-text')};
+      }
     }
   }
   :host *, :host *::before, :host *::after,
