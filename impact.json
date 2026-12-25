@@ -21,7 +21,7 @@
   },
   "inputs": {
     "packages/tokens/dist/manifest.json": "sha256:2e7813658e01c27c890a02a4d759467e3d3d37d1ff0c4060efde5493089f6e41",
-    "packages/elements/public-api.json": "sha256:161700d1dda0e55859a4c54f7b1c79662474ee1a4e7cc5e749fc32c5d3bda182",
+    "packages/elements/public-api.json": "sha256:0c79f02e0c7b7f5dd6c3a75cb544a0c830ff9e2ba6079f05f04204c4e297a5ee",
     "packages/styles/css-authoring.json": "sha256:74705b57a2b8884996e3f4df005d9812f52fa95a775d0819838c412b975e3c58",
     "package-lock.json": "sha256:47c8163f076511e6271b6f1216f93143c4881c979d76592ae8196a94c79ab889",
     "tsconfig.base.json": "sha256:40adb4a43233b72907a9ca070deac2370dbb64f585c139dd914d60d52d5c5aed",
@@ -29,7 +29,7 @@
     "tooling/evidence/graph.ts": "sha256:823f149f31391fe066e4910bd6483caa09bf0ba891502af01ef8d3efecdbee07",
     "tooling/evidence/graph-core.ts": "sha256:029fcdbe287eca33c62e288a1d1bf44bd457f5971c56bc649c57c61a75f4b808",
     "tooling/evidence/impact-client.mjs": "sha256:1d68a1ca8570b6d0b33a73ca6d6aa742ce14be0be9f61d4ca752950d4aa3f7a3",
-    "tooling/customization/source-inventory.mjs": "sha256:f6f232ded9f91fb5ca13e66141658db4c91d0238e1cfc63f7875c049f9f131ff",
+    "tooling/customization/source-inventory.mjs": "sha256:a132d573bd1c983cf0ed5453929a72510c490fbc69fbc139c870e8b6f09d1f4a",
     "apps/docs/scripts/authored-specimen-sources.mjs": "sha256:5fbdffab1e99042798c86b8370323a6663e2c049c36ade295686eadf8896880f",
     "apps/docs/scripts/specimen-sources.mjs": "sha256:4451d782d66d6f554f65640bfe1503ad58ecb9b5427684835bc94f27f190ae29",
     "packages/tokens/package.json": "sha256:d7e3551b32fb4737026240de1893f83532d27d452c21bfe2417391d32fde66f3",
@@ -37,8 +37,8 @@
     "packages/primitives/package.json": "sha256:2503fdf1b3a9ff87d2bf63b7423b5a9da9407376b940012ee4ea2037a350cb15",
     "packages/elements/package.json": "sha256:fcd69e2f821124bd71b4b754e02255228f4a2ea8d741db3d701984be7bad7afc",
     "apps/docs/public/apple-touch-icon.png": "sha256:fba2da148bd7e1f4f9038dc11cbd3de5bbafd2cbb5003a500f1754caa2b1b804",
-    "apps/docs/public/custom-elements.json": "sha256:693facd68abe3d9524965463be4eb346effa57a2f13986be3da88ec953860f81",
-    "apps/docs/public/custom-elements.json.receipt.json": "sha256:517586c6f42a4a211a24b7a3105e2f40bb15be7ca0a8aead949179875d216b49",
+    "apps/docs/public/custom-elements.json": "sha256:a280bb7c31d707bc761a2324d3a9588de8cac65f7a477f94a066e3c0b82ad942",
+    "apps/docs/public/custom-elements.json.receipt.json": "sha256:4da58cc7565ac40fae56763bb688ea712c9ede770944a8f5d5164aa7fc195bc2",
     "apps/docs/public/favicon.png": "sha256:4e021419305abc8c74d49dc65632c5e5be77057033fa0cc398ec06277806b210",
     "apps/docs/public/favicon.svg": "sha256:2deb297924ff0beb27ccd62b1023dc73e4ebef95e3fe4ae87023a6a7b7a1abfc",
     "apps/docs/public/fonts/theme-references/Figtree-OFL.txt": "sha256:140d37233e7f3ce7313798befa9600893bcceaf41a55fa0fa5ad52f7f657a268",
@@ -48,7 +48,7 @@
     "apps/docs/public/fonts/theme-references/GeistMono-Variable.woff2": "sha256:afaacc4c5fbba89d2ebf7a02dc4070208540874592a5504d57175782fe893101",
     "apps/docs/public/fonts/theme-references/README.md": "sha256:12d4b0f7ca0e095c9de3ba6e6342c9ed750de63fc26e9dec7d51eaf9bfc44d2a",
     "apps/docs/public/fonts/theme-references/sources.json": "sha256:1287359f3dee877f83bce9a640cf54de55c9c9df96a6085684e738909c4fd233",
-    "apps/docs/public/guides/contract-index.json": "sha256:d410fd6a5d5ea34c56fe6c76121fc0122a0454a4a04014d36c9a7838983bdc75",
+    "apps/docs/public/guides/contract-index.json": "sha256:16856b5ebe0fa8f3fce1da065271e826a74572ed182653e2a3c055bffc1e80b7",
     "apps/docs/public/guides/skills/en-reve-accessibility/SKILL.md": "sha256:0bda9545bf5f26ff639777abbb2663e5d34c08aa6860a1de64805247abc5dd18",
     "apps/docs/public/guides/skills/en-reve-app/SKILL.md": "sha256:f96515990e595c827ebcf06ad1511bcfa83203bc33b8c20d8b2bace63363dcd5",
     "apps/docs/public/guides/skills/en-reve-component/SKILL.md": "sha256:f83c01571b0bcd772eaaa5faad4b8be74a2e033e7882c1069edb3eb3250400da",
@@ -61,8 +61,8 @@
     "apps/docs/public/icons/app-maskable-512.png": "sha256:7a46d9eaee525bcd2ff7350dcbda878dfda2e89ddbcda279f64fea0e915ffccb",
     "apps/docs/public/installed-app.css": "sha256:e957bde8edfddfad7a847f099c8149542c439eb2f210c54537e0a38f42986a5a",
     "apps/docs/public/manifest.json": "sha256:35213a6766cd3fdd79a3a633f9c9d6b8bd04dbc2122ae735b713c4b90018d42a",
-    "apps/docs/public/public-api.json": "sha256:161700d1dda0e55859a4c54f7b1c79662474ee1a4e7cc5e749fc32c5d3bda182",
-    "apps/docs/public/public-types.json": "sha256:ba690e007dbb556b8c2ceba923394cdce2e4095916edbdc7382cf259a7ff7757",
+    "apps/docs/public/public-api.json": "sha256:0c79f02e0c7b7f5dd6c3a75cb544a0c830ff9e2ba6079f05f04204c4e297a5ee",
+    "apps/docs/public/public-types.json": "sha256:c4196305b02464ece4bb83a1f12b4c67af39b41677c0cf99951c5de94c32297c",
     "apps/docs/public/reviews/api-normalization/README.md": "sha256:a292050e297ee41a260c80e3ed76d4949b32d395851d3c18c9c81cee920aa788",
     "apps/docs/public/reviews/api-normalization/api-01-events.md": "sha256:a77d38a2c7e64913ce377a219f773a174fa05bcda94980d3df665947305676ba",
     "apps/docs/public/reviews/api-normalization/api-02-transactions.md": "sha256:8346257bfd61bc5871f279d6b8f2e3281392c65c8f701b48c3cfa1499e800935",
@@ -103,8 +103,8 @@
     "apps/docs/public/reviews/theme-customization/component-gap-closure.md": "sha256:50d6b456ee6edb5b6ae1fda501876801aada7073e03337195fd2c44459a8db5b",
     "apps/docs/public/reviews/theme-customization/component-gap-implementation.md": "sha256:869c3c94b56da2956b8d6b57a985ff5ad6e1269d2012da92d6a647846eeb4a8c",
     "apps/docs/public/reviews/theme-customization/contract-guide.md": "sha256:a117b6d7355694abbfdd711b6beb9896a1c6d61fc5be626da88bcd4c7630c4ad",
-    "apps/docs/public/reviews/theme-customization/coverage.json": "sha256:dab3dc933e18951f877f8daa2fd44ffe70b514a0310a9cd3b98fdf0d141e4966",
-    "apps/docs/public/reviews/theme-customization/coverage.md": "sha256:7445d451835b30e94e1d5f5b20dc9977b1440e579f35af7a4b3dccf716b0d723",
+    "apps/docs/public/reviews/theme-customization/coverage.json": "sha256:46143316d12b9cfe73ff3c0f311a05afc284c05e7a4b1e62ab4ea3bb75dc7ff6",
+    "apps/docs/public/reviews/theme-customization/coverage.md": "sha256:88e0107d0fd98b6806ddb36076f62551d3e5d80d47399151a58e841cdbe68e01",
     "apps/docs/public/reviews/theme-customization/customization.json": "sha256:a40de08e0e2ee8f01c9e004ca6c09aa50d827f351d740f2c396243b7719fcb06",
     "apps/docs/public/reviews/theme-customization/spectrum-wc-gen2-migration.md": "sha256:19bd4f720e2ce9218f6286562b6f43b815a35bd8672c578b4b8a3929124e0b79",
     "apps/docs/public/reviews/theme-customization/theme-02-cascade-migration.md": "sha256:7ac6256837be7cd5d613446237b8a2407d8d1cfbe3685f582234542187ca38a0",
@@ -201,7 +201,7 @@
     "specimen:composable-chat": "sha256:98382961164f25dda91d0ea69c711f1aaee3a3c266b1b9847e41b1443291f972",
     "specimen:rich-text": "sha256:5038807dff6406a84156758378bce84169ec6a83aea86d90b85dccdfe7aa854b",
     "specimen:carousel": "sha256:8f49bc62136d4ab66e5791f760ee4c8d4226cf3d7cb9698de0e3159f655fd093",
-    "specimen:presence-activity": "sha256:6675f89b75dd30292eb7457dd409f38bf68795bf5f911931e27810ff6187d615",
+    "specimen:presence-activity": "sha256:3848ceb5785ce5ff1e8b424b9ac8406e035980d0b7c7b60f18d0dbc90dd86d20",
     "specimen:chat-patterns": "sha256:2c7852835d2845613f931a72be43677c9c60f2ab3b1f26530d05fb8b76c8bf4d",
     "specimen:toast": "sha256:beb043a4d2401303f1c57abd684e135ebacebf0b99ad6334c32ec1c0914428d8",
     "specimen:multi-step": "sha256:12c139ee145ee7e9ed6322c7536139375ee10238f69e5aa9ca573e124ffe7f69",
@@ -275,7 +275,7 @@
     "packages/elements/src/tree/element.ts": "sha256:89b9dd4bfab095dd0e6f23590ef1d1c28b9d9d630457540df32a9976deb9d079",
     "packages/elements/src/tree-item/element.ts": "sha256:57602f0bb8c3f02f6e2725daf5adc85c155db3fcacd83ae5b5823b075d0fa1db",
     "packages/elements/src/swatch/element.ts": "sha256:e72942bd518e9b53f937c331e7b1af5c18af19cb11f23ce3ed8cbd2d42ee95e6",
-    "packages/elements/src/button/element.ts": "sha256:065dcbc0a062bca3966e6c05f118804097da679ada155ee30c1aab7b7fe6abbe",
+    "packages/elements/src/button/element.ts": "sha256:33120b85e9378ecec71cb285610c1ceee2b1652048ced3febc37d78a7dea6bd6",
     "packages/elements/src/button-group/element.ts": "sha256:7df3aff991a06eed8ae11c60e47cd3565807136819ec4c48476cbc80f8cbdbb1",
     "packages/elements/src/toolbar/element.ts": "sha256:56fdfc74cce01b14dca7884c6a65b369f770dcac3c12d404d2a7284bb2b770be",
     "packages/elements/src/menu/element.ts": "sha256:4035214eedca8571fd59cee7a22c45f7f78bc7dcaec1dd023a898cb16dddca47",
@@ -286,7 +286,7 @@
     "packages/elements/src/breadcrumbs/element.ts": "sha256:7f89949de4f6ed1328401c418832a550cecb49c7c25c212e10a4dad42e4fed2f",
     "packages/elements/src/table/element.ts": "sha256:15117e3ac57360dcb59a9f946bec3b1020466eb509c36db6feb311652a183434",
     "packages/elements/src/pagination/element.ts": "sha256:3fbba7942e6edbe1c3e91b81599414ee04fdf210806061b8488eb2177e05a938",
-    "packages/elements/src/card/element.ts": "sha256:a8b813ac35e67f11b5f84ca43c022ad9da9b96ac4d02a1aa0f5e330676172b94",
+    "packages/elements/src/card/element.ts": "sha256:921b960a6321533724972b2231dad3aa5bcc9c706ba96ed4980efaf52ec8e877",
     "packages/elements/src/badge/element.ts": "sha256:d94e67f60acc1adf52b43999ef8aed60758a890b3ee0e5b2302edafa5a879112",
     "packages/elements/src/avatar/element.ts": "sha256:121e5ad2305609cf4635d81c918e463f8cbd1fe92d112c91f30183d36d241ee9",
     "packages/elements/src/icon/element.ts": "sha256:4c8f8f709c66433588ff9b994fa473ab41785c9ec5b270b69be0a1c1aabb20a4",
@@ -301,7 +301,7 @@
     "packages/elements/src/time-field/element.ts": "sha256:037aab45aa907446b4c9beec946457b3af35392ec8cb6b8696127cf23405fe3b",
     "packages/elements/src/date-input/element.ts": "sha256:9fe245baa2a279dd3122eced058f9a50bb99ea51c8e4a142fd46c5c9652f0359",
     "packages/elements/src/calendar/element.ts": "sha256:bb961f85b1c5a9b67f73109e59d86978a37a4dcb6f04ae2b3ffcd3aeb5a9c888",
-    "packages/elements/src/date-picker/element.ts": "sha256:3042ec1efbe4ba210c8b94f1be83e91825875e05ebbc4f3ff1ce7fab1580fa62",
+    "packages/elements/src/date-picker/element.ts": "sha256:964078268412a3e1d3ba775f2144bed753e608c804b931d97dde1d30eec7f130",
     "packages/elements/src/select/element.ts": "sha256:e4fdaf9ea89a7037985abc0eb93e6b99e1bead5e58a6d6465914314a85fb48b1",
     "packages/elements/src/select-option/element.ts": "sha256:9c49f32d28bd69b2741fde41981b018828d16b6a96aeae799d0e190326c72bea",
     "packages/elements/src/combobox/element.ts": "sha256:47a42fdff58786828742cfb4f06e08a40c3588d7f408fd9e3edb2f1dd17a6545",
@@ -479,7 +479,7 @@
     "packages/primitives/src/interactions/editing-controller.ts": "sha256:b14a0dcb9a9edec6dc50285eb75d5283ed52e7f6c5ac03768317b7e3db3b74e5",
     "packages/primitives/src/state/draft.ts": "sha256:df2e3e8869177fd482da605350f366615c0ed4e7a0a607f59984efee7d35a441",
     "packages/styles/src/pagination.ts": "sha256:1313e3169f593ff2d1bd560123c40a1b7de747a627e3f91568be5d427dd76ef1",
-    "packages/elements/src/card/template.ts": "sha256:6d8034e7e20a4db93abb95bae406510acc1689d5d3369bcff040642e271c9e19",
+    "packages/elements/src/card/template.ts": "sha256:f8664b1cf704e15bfcd70555a04def951f496a9cdd50cc4e4dc358839fd770d1",
     "packages/styles/src/surfaces.ts": "sha256:6952ebfaf8fc7a918df3659b3f22eeb5550b34b0c899173266451c7b8040b8d5",
     "packages/elements/src/badge/template.ts": "sha256:07b21b12b2fb5bb458a4aef783a15587f64d905dc612047d58d7227afcd843ff",
     "packages/elements/src/avatar/template.ts": "sha256:f1e47e9081bd5dece3091a25e98546da8a93ac34622c96d4db7a957ea8167526",
@@ -598,7 +598,7 @@
     "packages/elements/src/define/table.ts": "sha256:3862eee471c135663f139302d12a35132cca2e60bcbf28155f287d8b7517f350",
     "packages/elements/src/internal/registry-scope.ts": "sha256:e914d2550e0015f039a7ad180e5859efe2041271bb1394f7d923c18e013033a6",
     "packages/primitives/src/interactions/static-styles.ts": "sha256:0819ff6511737aa4f9056fe32ad33a9268a2595171200ab78ab870d514186ed8",
-    "packages/styles/src/internal/button-rules.ts": "sha256:b09e1b62ae864a831cd7d0dfb7ebb5db7bdd7facd2eeb644095baea97e38a8dc",
+    "packages/styles/src/internal/button-rules.ts": "sha256:d3ef1d21e44d94c6cc892968a6e38ecf02f4f6d8df6535ed57c3f83301577407",
     "packages/styles/src/internal/control-shared.ts": "sha256:843ed96f1ffd822f46c377da4946564218a9b22410141cc0f2a3d616f25b7176",
     "packages/styles/src/internal/inset-action.ts": "sha256:8a28fdbe04da461208a34fbd70ce948200a0a63b2914889e851b149033b154f0",
     "packages/styles/src/internal/focus-core.ts": "sha256:5632842fc0c9df423211bcb82b8d9c88ca32ff448e918b2de40d8ff48f86fc0f",
@@ -787,7 +787,7 @@
     "apps/docs/src/editor-color-extension.ts": "sha256:6cec0c4b47fd4bc2e2dc7ad4c40c42258a76d4300f163fb3fcbe463f247af3db",
     "packages/elements/src/definitions/editor-trigger.ts": "sha256:f2d9792068e0f19ca42daa3ef2c070c42d072dff5bbe849c0d9a16379d955818",
     "packages/elements/src/definitions/token-editor.ts": "sha256:cf55a01e64a368740ab1ad8b7c845680826b25bf92075a19ccbf03f952c8b3de",
-    "apps/docs/src/presence-activity-demo.ts": "sha256:de36f67960e2e62c7a36d4c00eca77afa75b853a0a1fe5cb0684716fbbf07608",
+    "apps/docs/src/presence-activity-demo.ts": "sha256:a8b8dbe5fbc6304c44ec4f2c84e8391d2fef1ab768922232f18eb898f1be2bf3",
     "packages/elements/src/switch.ts": "sha256:1b8c99c697dbe1a275628c30d10ab4619e7a2ceddfd3d88b6d2867577b01f8b5",
     "packages/elements/src/definitions/avatar.ts": "sha256:3600444e22f2badc7cc0533714ea12c699d7bc5f816926d177263a73464db6b1",
     "packages/elements/src/skeleton/index.ts": "sha256:030bb469527c9108317557a1051223d66e9f084311b3a7abfc4392ae73cf0d9c",
@@ -2607,12 +2607,6 @@
           "source:packages/elements/src/validation-summary/element.ts"
         ],
         "complete": true
-      },
-      {
-        "id": "coverage:gaps",
-        "kind": "config",
-        "dependencies": [],
-        "complete": false
       },
       {
         "id": "external:@lit-labs/ssr-client",
@@ -12955,6 +12949,8 @@
         "id": "source:packages/elements/src/button/element.ts",
         "kind": "module",
         "dependencies": [
+          "component:en-button",
+          "component:en-icon",
           "source:packages/elements/src/button/template.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/elements/src/internal/focus-participant.ts",
@@ -19486,7 +19482,7 @@
           "source:packages/tokens/dist/defaults.js",
           "source:packages/tokens/src/sizing.ts"
         ],
-        "complete": false
+        "complete": true
       },
       {
         "id": "source:packages/styles/src/internal/values.ts",
@@ -26257,10 +26253,7 @@
       "tags": []
     }
   ],
-  "gaps": [
-    "Unresolved CSS expression in packages/styles/src/internal/token-values.ts: entry.medium",
-    "Unresolved CSS expression in packages/styles/src/internal/token-values.ts: entry.sized"
-  ],
+  "gaps": [],
   "referenceEvidence": {
     "packages/elements/src/tag.ts": [],
     "packages/elements/src/media-viewer.ts": [
@@ -45829,7 +45822,7 @@
       {
         "cssName": "--en-icon-size",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 119,
+        "line": 120,
         "form": "override",
         "expression": "o('--en-icon-size', t('--en-size-icon'))",
         "fallback": "t('--en-size-icon')"
@@ -45837,7 +45830,7 @@
       {
         "cssName": "--en-size-icon",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 119,
+        "line": 120,
         "form": "token",
         "expression": "t('--en-size-icon')",
         "fallback": "defaultCSSValue(\"--en-size-icon\")"
@@ -45845,7 +45838,7 @@
       {
         "cssName": "--en-size-spinner",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 119,
+        "line": 120,
         "form": "token",
         "expression": "t('--en-size-spinner')",
         "fallback": "defaultCSSValue(\"--en-size-spinner\")"
@@ -45853,7 +45846,7 @@
       {
         "cssName": "--en-space-control-block",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 119,
+        "line": 120,
         "form": "token",
         "expression": "t('--en-space-control-block')",
         "fallback": "defaultCSSValue(\"--en-space-control-block\")"
@@ -45861,7 +45854,7 @@
       {
         "cssName": "--en-border-width",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 119,
+        "line": 120,
         "form": "token",
         "expression": "t('--en-border-width')",
         "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -45869,7 +45862,7 @@
       {
         "cssName": "--en-space-control-block",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 124,
+        "line": 125,
         "form": "token",
         "expression": "t('--en-space-control-block')",
         "fallback": "defaultCSSValue(\"--en-space-control-block\")"
@@ -45877,7 +45870,7 @@
       {
         "cssName": "--en-duration-hover-out",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 143,
+        "line": 144,
         "form": "token",
         "expression": "t('--en-duration-hover-out')",
         "fallback": "defaultCSSValue(\"--en-duration-hover-out\")"
@@ -45885,7 +45878,7 @@
       {
         "cssName": "--en-ease-standard",
         "file": "packages/styles/src/internal/button-rules.ts",
-        "line": 143,
+        "line": 144,
         "form": "token",
         "expression": "t('--en-ease-standard')",
         "fallback": "defaultCSSValue(\"--en-ease-standard\")"
@@ -53563,5 +53556,5 @@
     "packages/elements/src/select-option/index.ts": [],
     "packages/elements/src/avatar/index.ts": []
   },
-  "digest": "sha256:516faaa8c3f64900acd95404656899603b6d8e3b4b4970a2863e90817a68894f"
+  "digest": "sha256:d8b3687e5ca4514a21895f52e2daf4b24dcb8f3bd79b1dc2393baf21465e2cb8"
 }

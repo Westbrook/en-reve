@@ -5752,7 +5752,7 @@
             {
               "kind": "field",
               "name": "iconOnly",
-              "description": "Square icon action with a visually hidden label. Supply one decorative prefix or suffix.",
+              "description": "Square icon action with a visually hidden label. Place the visible icon in `slot=\"prefix\"` or `slot=\"suffix\"` (the default slot is visually hidden).",
               "privacy": "public",
               "default": "false",
               "attribute": "icon-only",
@@ -5874,6 +5874,15 @@
               "type": {
                 "text": "'primary' | 'secondary' | 'ghost' | 'danger'"
               }
+            },
+            {
+              "kind": "field",
+              "name": "warnedDefaultIcon",
+              "privacy": "private",
+              "default": "false",
+              "type": {
+                "text": "boolean"
+              }
             }
           ],
           "attributes": [
@@ -5951,7 +5960,7 @@
             },
             {
               "name": "icon-only",
-              "description": "Square icon action with a visually hidden label. Supply one decorative prefix or suffix.",
+              "description": "Square icon action with a visually hidden label. Place the visible icon in `slot=\"prefix\"` or `slot=\"suffix\"` (the default slot is visually hidden).",
               "type": {
                 "text": "boolean"
               },
@@ -5996,19 +6005,19 @@
           "slots": [
             {
               "name": "",
-              "description": "Default label content, used when no named label is supplied."
+              "description": "Default label content, used when no named label is supplied. Visually hidden in `icon-only` mode; place visual icons in `slot=\"prefix\"` or `slot=\"suffix\"`."
             },
             {
               "name": "label",
-              "description": "Full accessible action label. Icon-only mode visually hides it without removing its name; keep it present while loading."
+              "description": "Full accessible action label. Icon-only mode visually hides it (and default-slot text) without removing its name; no external `.sr-only` CSS is needed. Keep it present while loading."
             },
             {
               "name": "prefix",
-              "description": "Decorative content before the label."
+              "description": "Decorative content before the label (required for the visible icon in `icon-only` mode when `suffix` is unused; pass `size=\"inherit\"` on `<en-icon>` to match button sizes)."
             },
             {
               "name": "suffix",
-              "description": "Decorative content after the label."
+              "description": "Decorative content after the label (may hold the visible icon in `icon-only` mode when `prefix` is unused)."
             }
           ],
           "cssProperties": [
@@ -8423,6 +8432,15 @@
             },
             {
               "kind": "field",
+              "name": "hasContent",
+              "privacy": "private",
+              "default": "true",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
               "name": "hasFooter",
               "privacy": "private",
               "default": "true",
@@ -8444,7 +8462,7 @@
               "name": "onSlotChange",
               "privacy": "private",
               "readonly": true,
-              "default": "(event: Event) => {\n    // A forwarded slotchange can target the consumer's differently named slot.\n    // Resolve presence for the receiving header/footer slot instead.\n    this.syncSlotPresence(event.currentTarget as HTMLSlotElement);\n  }",
+              "default": "(event: Event) => {\n    // A forwarded slotchange can target the consumer's differently named slot.\n    // Resolve presence for the receiving header/content/footer slot instead.\n    this.syncSlotPresence(event.currentTarget as HTMLSlotElement);\n  }",
               "type": {
                 "text": "(event: Event) => void"
               }
@@ -114262,7 +114280,7 @@
             {
               "kind": "field",
               "name": "iconOnly",
-              "description": "Square icon action with a visually hidden label. Supply one decorative prefix or suffix.",
+              "description": "Square icon action with a visually hidden label. Place the visible icon in `slot=\"prefix\"` or `slot=\"suffix\"` (the default slot is visually hidden).",
               "privacy": "public",
               "default": "false",
               "attribute": "icon-only",
@@ -114449,6 +114467,19 @@
               "type": {
                 "text": "'primary' | 'secondary' | 'ghost' | 'danger'"
               }
+            },
+            {
+              "kind": "field",
+              "name": "warnedDefaultIcon",
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "EnButton",
+                "module": "src/button/element.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
             }
           ],
           "attributes": [
@@ -114558,7 +114589,7 @@
             },
             {
               "name": "icon-only",
-              "description": "Square icon action with a visually hidden label. Supply one decorative prefix or suffix.",
+              "description": "Square icon action with a visually hidden label. Place the visible icon in `slot=\"prefix\"` or `slot=\"suffix\"` (the default slot is visually hidden).",
               "type": {
                 "text": "boolean"
               },
@@ -114632,7 +114663,7 @@
           "slots": [
             {
               "name": "",
-              "description": "Default label content, used when no named label is supplied.",
+              "description": "Default label content, used when no named label is supplied. Visually hidden in `icon-only` mode; place visual icons in `slot=\"prefix\"` or `slot=\"suffix\"`.",
               "inheritedFrom": {
                 "name": "EnButton",
                 "module": "src/button/element.ts"
@@ -114640,7 +114671,7 @@
             },
             {
               "name": "label",
-              "description": "Full accessible action label. Icon-only mode visually hides it without removing its name; keep it present while loading.",
+              "description": "Full accessible action label. Icon-only mode visually hides it (and default-slot text) without removing its name; no external `.sr-only` CSS is needed. Keep it present while loading.",
               "inheritedFrom": {
                 "name": "EnButton",
                 "module": "src/button/element.ts"
@@ -114648,7 +114679,7 @@
             },
             {
               "name": "prefix",
-              "description": "Decorative content before the label.",
+              "description": "Decorative content before the label (required for the visible icon in `icon-only` mode when `suffix` is unused; pass `size=\"inherit\"` on `<en-icon>` to match button sizes).",
               "inheritedFrom": {
                 "name": "EnButton",
                 "module": "src/button/element.ts"
@@ -114656,7 +114687,7 @@
             },
             {
               "name": "suffix",
-              "description": "Decorative content after the label.",
+              "description": "Decorative content after the label (may hold the visible icon in `icon-only` mode when `prefix` is unused).",
               "inheritedFrom": {
                 "name": "EnButton",
                 "module": "src/button/element.ts"

@@ -1,1 +1,0 @@
-import{n as e,t}from"./pagination-DaalyuDb.js";t();export{e as paginationDefinition};

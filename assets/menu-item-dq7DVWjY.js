@@ -1,1 +1,0 @@
-import{t as e}from"./menu-item-D8KPTaZN.js";e();

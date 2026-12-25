@@ -1,2 +1,0 @@
-import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{a as t,o as n}from"./registration-DO-xSYBj.js";import{n as r,t as i}from"./split-view-BFDJo-W-.js";function a(){return(a=e((()=>{t(),i(),n(customElements,r)})))()}a();
-//# sourceMappingURL=split-view-DpoIQ54R.js.map

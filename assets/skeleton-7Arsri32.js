@@ -1,0 +1,1 @@
+import{t as e}from"./skeleton-B2bshIf_.js";e();

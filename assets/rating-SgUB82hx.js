@@ -1,2 +1,0 @@
-import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{a as t,o as n}from"./registration-DO-xSYBj.js";import{n as r,t as i}from"./rating-CU92G3m0.js";function a(){return(a=e((()=>{t(),i(),n(customElements,r)})))()}a();
-//# sourceMappingURL=rating-SgUB82hx.js.map

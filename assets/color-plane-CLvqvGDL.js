@@ -1,1 +1,0 @@
-import{n as e,t}from"./color-plane-D3XtgaFg.js";e();export{t as colorPlaneDefinition};

@@ -1,1 +1,0 @@
-import{t as e}from"./badge-Ms_YGitp.js";e();
