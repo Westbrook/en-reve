@@ -595,7 +595,7 @@ import '@en-reve/elements/define/dialog.js';
 						<h2 id="ecosystem-heading" class="site-h2">${COMPONENT_COUNT} custom elements across ${COMPONENT_CATEGORIES.length} families</h2>
 						<p>Pick any element below, or press <kbd class="site-kbd">⌘K</kbd> to jump straight to a tag, theme, or skill.</p>
 					</div>
-					<a class="site-cta-secondary" href=${this.href('/legacy/api-reference.html')}>Browse full API reference →</a>
+					<a class="site-cta-secondary" href=${this.href('/components/')}>Browse all ${COMPONENT_COUNT} components →</a>
 				</div>
 
 				<div class="site-grid-2">
@@ -624,8 +624,8 @@ import '@en-reve/elements/define/dialog.js';
 						${COMPONENT_COUNT} Lit and Signals custom elements with zero-CLS SSR, native form and dialog semantics, ${THEME_COUNT} compiled themes, and machine-readable contracts.
 					</p>
 					<div class="site-hero-actions">
-						<a class="site-cta-primary" href=${this.href('/guides/')}>Get started</a>
-						<a class="site-cta-secondary" href=${this.href('/legacy/api-reference.html')}>Explore ${COMPONENT_COUNT} components</a>
+						<a class="site-cta-primary" href=${this.href('/components/')}>Explore ${COMPONENT_COUNT} components</a>
+						<a class="site-cta-secondary" href=${this.href('/blocks/')}>Browse pattern blocks</a>
 					</div>
 
 					<div class="site-install-bar">

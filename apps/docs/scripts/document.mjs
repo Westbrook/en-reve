@@ -79,3 +79,15 @@ export function injectSiteAccessibility(shell, rendered) {
 export function injectSiteGuides(shell, rendered) {
   return injectApplication(shell, rendered, 'en-site-guides');
 }
+
+export function injectSiteComponents(shell, rendered) {
+  return injectApplication(shell, rendered, 'en-site-components');
+}
+
+export function injectSiteComponent(shell, rendered) {
+  return injectApplication(shell, rendered, 'en-site-component');
+}
+
+export function injectSiteBlocks(shell, rendered) {
+  return injectApplication(shell, rendered, 'en-site-blocks');
+}

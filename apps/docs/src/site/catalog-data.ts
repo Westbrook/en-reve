@@ -10,6 +10,9 @@ export interface SiteComponentEntry {
 	readonly definitionImport: string;
 	readonly classImport: string;
 	readonly className: string;
+	readonly attrCount: number;
+	readonly eventCount: number;
+	readonly partCount: number;
 	readonly href: string;
 }
 
@@ -68,8 +71,10 @@ export const SITE_COMPONENTS: readonly SiteComponentEntry[] = Object.freeze(
 			definitionImport: component.definitionImport,
 			classImport: component.classImport,
 			className: component.className,
-			// Milestone 2 promotes /components/<slug>/; Milestone 1 links cleanly to the live legacy API reference.
-			href: `/legacy/api-reference.html?component=${encodeURIComponent(component.tagName)}`,
+			attrCount: component.attrCount ?? 0,
+			eventCount: component.eventCount ?? 0,
+			partCount: component.partCount ?? 0,
+			href: `/components/${slug}/`,
 		};
 	}),
 );
