@@ -1,6 +1,7 @@
 import { isHTMLElement } from './internal/dom-kind.js';
 import {html,type PropertyValues} from 'lit';
 import {EnElement} from './internal/en-element.js';
+import {hasElementKind} from './internal/element-kind.js';
 import {foundationStyles,blockHostStyles} from '@en-reve/styles/foundations.js';
 import {collaborationStyles} from '@en-reve/styles/collaboration.js';
 import {dispatchChange} from '@en-reve/primitives/interactions/events.js';
@@ -38,7 +39,7 @@ export class EnPresenceGroup extends EnElement{
  protected override updated(_changes:PropertyValues){this.sync();}
  private sync(){
   if(!this.isConnected)return;
-  const items=Array.from(this.children).filter((el):el is HTMLElement=>isHTMLElement(el)&&el.localName==='en-presence'&&!el.hidden);
+  const items=Array.from(this.children).filter((el):el is HTMLElement=>isHTMLElement(el)&&hasElementKind(el,'presence')&&!el.hidden);
   for(const item of this.members)if(!items.includes(item)&&owners.get(item)===this){item.removeAttribute('data-en-presence-overflow');owners.delete(item);}
   this.members=items;
   const disclosure=this.renderRoot.querySelector<HTMLElement>('en-button');

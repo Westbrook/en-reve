@@ -3,6 +3,7 @@ import { NavigationDisclosure, type DisclosureEventMap } from './navigation/disc
 export type { DisclosureEventMap, DisclosureChangeEvent, DisclosureToggleEvent, DisclosureReason } from './navigation/disclosure.js';
 import { html, type PropertyValues } from 'lit';
 import { EnElement } from './internal/en-element.js';
+import { declareElementKind } from './internal/element-kind.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
 import { navigationHostStyles, navigationDisclosureStyles } from '@en-reve/styles/navigation.js';
 
@@ -66,4 +67,5 @@ export class EnNavigationGroup extends EnElement<DisclosureEventMap> {
     </details>`;
   }
 }
+declareElementKind(EnNavigationGroup, 'navigation-group');
 declare global { interface HTMLElementTagNameMap { 'en-navigation-group': EnNavigationGroup; } }

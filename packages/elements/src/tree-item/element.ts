@@ -1,4 +1,5 @@
 import { EnElement } from '../internal/en-element.js';
+import { declareElementKind } from '../internal/element-kind.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
 import { treeItemStyles } from '@en-reve/styles/tree.js';
 import { emptyTreeItemPresentation, recoverTreeItemPresentation, registerTreeItemPresentation,
@@ -158,4 +159,5 @@ export class EnTreeItem extends EnElement {
   }
 }
 
+declareElementKind(EnTreeItem, 'tree-item');
 declare global { interface HTMLElementTagNameMap { 'en-tree-item': EnTreeItem; } }

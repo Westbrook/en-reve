@@ -1,4 +1,5 @@
 import type { ReactiveController, ReactiveControllerHost } from 'lit';
+import { hasElementKind } from '../internal/element-kind.js';
 
 export interface MenuInteractionOptions {
   open(): boolean;
@@ -20,7 +21,7 @@ export class MenuInteractionController implements ReactiveController {
   hostDisconnected(): void { this.abort?.abort();this.abort=undefined;this.search='';this.lastKey=0; }
   private keyDown = (event: KeyboardEvent): void => {
     if (event.defaultPrevented || event.isComposing || !this.options.open()) return;
-    if (event.composedPath().find(node => ['en-menu','en-context-menu'].includes((node as Element).localName)) !== this.host) return;
+    if (event.composedPath().find(node => hasElementKind(node, 'menu')) !== this.host) return;
     if (event.key === 'Tab') { this.options.closeForTab(event); return; }
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (!this.options.presented() || event.key.length !== 1 || event.key === ' ') return;

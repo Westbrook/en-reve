@@ -2,6 +2,7 @@ import { ChildUpgrades } from '../internal/child-upgrades.js';
 import { applicationValidation, ValidationFeedback } from '../forms-private/validation-feedback.js';
 import { DefaultState } from '../forms-private/default-state.js';
 import { EnElement } from '../internal/en-element.js';
+import { hasElementKind } from '../internal/element-kind.js';
 import { createValueModel } from '@en-reve/primitives/state/value.js';
 import { SignalController } from '@en-reve/primitives/interactions/signal-controller.js';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
@@ -163,7 +164,7 @@ export class EnRadioGroup extends EnElement implements RadioOwner {
     const assigned = this.renderRoot.querySelector<HTMLSlotElement>('slot:not([name])')?.assignedElements({ flatten: true }) ?? [];
     this.upgrades.watch(assigned);
     const radios = assigned.filter((element): element is EnRadio =>
-      element.localName === 'en-radio' && element.matches(':defined') && typeof (element as EnRadio).setRadioOwner === 'function');
+      hasElementKind(element, 'radio') && typeof (element as EnRadio).setRadioOwner === 'function');
     for (const radio of this.radios) if (!radios.includes(radio)) radio.setRadioOwner(undefined, radio.checked, false, 0);
     this.radios = radios;
     this.syncRadios();

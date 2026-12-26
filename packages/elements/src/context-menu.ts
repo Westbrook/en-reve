@@ -3,6 +3,7 @@ import { connectionDocument } from './internal/element-registry.js';
 import { EnMenu } from './menu/element.js';
 import type { OverlayTrigger } from './popover/floating-surface.js';
 import { focusedElement } from './dialog/focus.js';
+import { declareElementKind, hasElementKind, isNativeButton } from './internal/element-kind.js';
 /** A context-invocation adapter over the existing menu engine.
  * The for target should be focusable and offer an ordinary menu-button fallback.
  * @tagname en-context-menu
@@ -25,7 +26,12 @@ export class EnContextMenu extends EnMenu {
     };
     /** The actual invocation target; useful for application-owned commands. */
     get contextTarget(): HTMLElement | null { return this.target; }
-    protected override get triggerAttributes():Readonly<Record<string,string>> {const attributes={...super.triggerAttributes};if(!this.trigger?.matches('button,en-button,[role="button"]'))delete attributes['aria-expanded'];return attributes;}
+    protected override get triggerAttributes():Readonly<Record<string,string>> {
+        const attributes={...super.triggerAttributes};
+        const t = this.trigger;
+        if(!t || (!isNativeButton(t) && !hasElementKind(t, 'button') && !t.matches('[role="button"]'))) delete attributes['aria-expanded'];
+        return attributes;
+    }
     protected override get positionAnchor(): HTMLElement | null { return this.pointAnchor ?? this.trigger; }
     protected override acceptsTrigger(element: Element): boolean { return isHTMLElement(element) && !element.matches('[disabled], [inert]'); }
     protected override connectTrigger(trigger: OverlayTrigger): void {
@@ -110,6 +116,7 @@ export class EnContextMenu extends EnMenu {
         clearTimeout(this.pendingPress.timer); this.pendingPress = undefined; };
     override disconnectedCallback(): void { this.cancelPress(); this.pointAnchor?.remove(); this.pointAnchor = undefined; this.target = null; super.disconnectedCallback(); }
 }
+declareElementKind(EnContextMenu, 'context-menu');
 declare global {
     interface HTMLElementTagNameMap {
         'en-context-menu': EnContextMenu;

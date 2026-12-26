@@ -1,6 +1,7 @@
 import type { OverlayEventMap } from './types.js';
 import { setNativeSurfaceOpen } from '../internal/native-surface.js';
 import { EnElement } from '../internal/en-element.js';
+import { declareElementKind } from '../internal/element-kind.js';
 import type { PropertyValues } from 'lit';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import type { ChangeOutcome } from '@en-reve/primitives/interactions/events.js';
@@ -427,4 +428,5 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
   protected override render() { return dialogTemplate(this.dialogView); }
 }
 
+declareElementKind(EnDialog, 'overlay');
 declare global { interface HTMLElementTagNameMap { 'en-dialog': EnDialog; } }

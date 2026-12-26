@@ -1,6 +1,7 @@
 import { ScopedContext } from './internal/context-consumer.js';
 import { html, nothing } from 'lit';
 import { EnElement } from './internal/en-element.js';
+import { declareElementKind } from './internal/element-kind.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
 import { carouselSlideStyles } from '@en-reve/styles/carousel.js';
 import { carouselContext, type CarouselSlideContext } from './internal/carousel-context.js';
@@ -39,6 +40,7 @@ export class EnCarouselSlide extends EnElement {
         return html `<div class="slide" part="base" role="group" aria-roledescription=${this.context?.description ?? 'slide'} aria-label=${[this.label, this.context?.position].filter(Boolean).join(', ') || nothing} ?inert=${this.context?.visible === false} aria-hidden=${this.context?.visible === false ? 'true' : nothing}><slot></slot></div>`;
     }
 }
+declareElementKind(EnCarouselSlide, 'carousel-slide');
 declare global {
     interface HTMLElementTagNameMap {
         'en-carousel-slide': EnCarouselSlide;

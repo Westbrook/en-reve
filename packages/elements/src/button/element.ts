@@ -5,6 +5,7 @@ import { activityStyles } from '@en-reve/styles/activity.js';
 import { buttonTemplate } from './template.js';
 import { registerFocusParticipant } from '../internal/focus-participant.js';
 import { HostDescriptions } from '../internal/host-descriptions.js';
+import { declareElementKind } from '../internal/element-kind.js';
 
 /**
  * An action button with native keyboard and disabled behavior.
@@ -184,5 +185,7 @@ export class EnButton<Events extends { [K in keyof Events]: Event } = {}> extend
     }
   }
 }
+
+declareElementKind(EnButton, 'button');
 
 declare global { interface HTMLElementTagNameMap { 'en-button': EnButton; } }

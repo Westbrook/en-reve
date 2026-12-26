@@ -1,6 +1,7 @@
 import { html } from 'lit';
 import { OPTIONAL_SLOT_PRESENCE_ATTRIBUTE, recoverOptionalSlotPresence } from '@en-reve/primitives/interactions/optional-slot-presence.js';
 import { EnElement } from '../internal/en-element.js';
+import { hasElementKind } from '../internal/element-kind.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
 import { chatStyles } from '@en-reve/styles/chat.js';
 import { dispatchAction } from '@en-reve/primitives/interactions/events.js';
@@ -47,7 +48,7 @@ export class EnChatComposer extends EnElement {
   for(const element of this.renderRoot.querySelector<HTMLSlotElement>('slot[name="editor"]')?.assignedElements({flatten:true})??[]) {
    const registered=getChatEditorAdapter(element);
    if(registered)return {element:element as HTMLElement,adapter:registered};
-   if(element.localName==='en-textarea'||element.localName==='textarea') {
+   if(hasElementKind(element,'textarea')||element.localName==='textarea') {
     const native=element as Editor;
     return {element:native,adapter:{get value(){return native.value;},get disabled(){return native.disabled;},get readOnly(){return native.readOnly;},focus:options=>native.focus(options),reportValidity:()=>native.reportValidity?.()??true,getSnapshot:()=>({value:native.value})}};
    }

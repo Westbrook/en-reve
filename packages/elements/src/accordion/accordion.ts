@@ -1,6 +1,7 @@
 import { ChildUpgrades } from '../internal/child-upgrades.js';
 import { accordionTemplate } from './template.js';
 import { EnElement } from '../internal/en-element.js';
+import { hasElementKind } from '../internal/element-kind.js';
 import { css, type PropertyValues } from 'lit';
 import { createSelectionModel } from '@en-reve/primitives/state/selection.js';
 import { dispatchChange, type ChangeOutcome } from '@en-reve/primitives/interactions/events.js';
@@ -98,7 +99,7 @@ export class EnAccordion extends EnElement implements AccordionOwner {
     const slot = this.renderRoot.querySelector('slot');
     const assigned = slot?.assignedElements({ flatten: true }) ?? [];
     this.upgrades.watch(assigned);
-    this.items = assigned.filter((item): item is EnAccordionItem => item.localName === 'en-accordion-item' && item.matches(':defined') && typeof (item as EnAccordionItem).setOwner === 'function' && 'open' in item);
+    this.items = assigned.filter((item): item is EnAccordionItem => hasElementKind(item, 'accordion-item') && typeof (item as EnAccordionItem).setOwner === 'function' && 'open' in item);
     const seen = new Set<string>();
     for (const item of this.items) {
       item.setOwner(this);

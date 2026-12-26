@@ -3,6 +3,7 @@ import type { ReactiveController, ReactiveControllerHost } from 'lit';
 import { deriveTreePresentations, emptyTreeItemPresentation, treeSnapshot, treeSelection, treeSelectedKeys, TreeSelectionAnchor,
   type TreeSource, type TreeSnapshot, type TreeItemPresentation } from '@en-reve/primitives/interactions/tree.js';
 import { ChildUpgrades } from '../internal/child-upgrades.js';
+import { hasElementKind } from '../internal/element-kind.js';
 import type { EnTreeItem, TreeItemOwner } from '../tree-item/element.js';
 
 export type Host = HTMLElement & ReactiveControllerHost;
@@ -78,6 +79,7 @@ export class TreeInteractionController implements ReactiveController, TreeItemOw
 
   private collect(): Collection {
     const records: Record[] = [];
+    const pending: Element[] = [];
     let ready = true;
     const read = (parent: Element, owner: EnTreeItem | null): TreeSource[] => {
       const receivingSlot = owner ? 'children' : '';
@@ -89,11 +91,17 @@ export class TreeInteractionController implements ReactiveController, TreeItemOw
         // DSD template elements are infrastructure, never structural children.
         if (child.localName === 'template') continue;
         const slot = child.getAttribute('slot') ?? '';
-        if (child.localName === 'en-tree-item' && slot !== receivingSlot) {
+        const isTreeItem = hasElementKind(child, 'tree-item');
+        if (!isTreeItem && child.localName.includes('-') && !child.matches(':defined')) {
+          ready = false;
+          pending.push(child);
+          continue;
+        }
+        if (isTreeItem && slot !== receivingSlot) {
           throw new TypeError(owner ? 'Nested tree items require slot="children".' : 'Root tree items use the default slot.');
         }
         if (slot !== receivingSlot) continue;
-        if (child.localName !== 'en-tree-item') throw new TypeError('Tree structure requires direct en-tree-item children; wrappers and slot forwarding are unsupported.');
+        if (!isTreeItem) throw new TypeError('Tree structure requires direct en-tree-item children; wrappers and slot forwarding are unsupported.');
         const item = child as EnTreeItem;
         if (child.getAttribute('hidden')?.toLowerCase() === 'until-found') throw new TypeError('Tree items do not support hidden="until-found".');
         if (['selected', 'expanded', 'checked'].some(name => child.hasAttribute(name))) throw new TypeError('Tree items do not own selected, expanded or checked state; set the parent value and expanded properties.');
@@ -121,7 +129,7 @@ export class TreeInteractionController implements ReactiveController, TreeItemOw
       return sources;
     };
     const sources = read(this.host, null);
-    this.upgrades.watch(records.map(record => record.item));
+    this.upgrades.watch([...records.map(record => record.item), ...pending]);
     return { sources, records, ready };
   }
 
@@ -227,7 +235,7 @@ export class TreeInteractionController implements ReactiveController, TreeItemOw
     return true;
   }
   private eventItem(event: Event): EnTreeItem | undefined {
-    const nearest = event.composedPath().find(node => node instanceof this.host.ownerDocument.defaultView!.Element && (node as Element).localName === 'en-tree-item');
+    const nearest = event.composedPath().find(node => hasElementKind(node, 'tree-item'));
     return this.records.find(record => record.item === nearest)?.item;
   }
   private allowedEvent(event: Event): boolean {

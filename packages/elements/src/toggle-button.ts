@@ -1,6 +1,7 @@
 import { patternStyles } from '@en-reve/styles/patterns.js';
 import { EnButton } from './button/element.js';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
+import { declareElementKind } from './internal/element-kind.js';
 /** A persistent toggle action. Native click covers pointer, Enter and Space.
  * @tagname en-toggle-button
  * @fires {import('@en-reve/primitives/interactions/events.js').ChangeEvent<boolean | 'mixed'>} en-change - Tentative pressed state; cancel to restore, author writes win.
@@ -40,6 +41,7 @@ export class EnToggleButton extends EnButton<{'en-change': import('@en-reve/prim
     }
     protected override get buttonPressed(): string { return String(this.pressed); }
 }
+declareElementKind(EnToggleButton, 'toggle-button');
 declare global {
     interface HTMLElementTagNameMap {
         'en-toggle-button': EnToggleButton;

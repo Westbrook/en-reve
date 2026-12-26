@@ -1,5 +1,6 @@
 import { isDOMElement, isHTMLElement } from '../internal/dom-kind.js';
 import { connectionDocument } from '../internal/element-registry.js';
+import { closestElementKind, hasElementKind } from '../internal/element-kind.js';
 import { treeDataKey } from '@en-reve/primitives/interactions/tree.js';
 import { html, nothing } from 'lit';
 import type { ReactiveController } from 'lit';
@@ -45,10 +46,10 @@ export class TreeMoveController implements ReactiveController {
     this.host.removeEventListener('lostpointercapture', this.cancelDrag);
     connectionDocument(this.host).removeEventListener('scroll', this.scrolled, true);
   }
-  private authored(): Map<string, EnTreeItem> { return new Map(Array.from(this.host.querySelectorAll('en-tree-item')).filter(item => item.closest('en-tree') === this.host).map(item => [item.value, item])); }
+  private authored(): Map<string, EnTreeItem> { return new Map([...this.host.querySelectorAll('*')].filter((item): item is EnTreeItem => hasElementKind(item, 'tree-item') && closestElementKind(item, 'tree') === this.host).map(item => [item.value, item])); }
   private hierarchy(): readonly TreeDataItem[] {
     if (this.host.items !== undefined) return this.host.items;
-    const read = (parent: Element): TreeDataItem[] => Array.from(parent.children ?? []).filter((node): node is EnTreeItem => node.localName === 'en-tree-item' && !node.matches('[hidden],[inert],[aria-hidden="true"]')).map(item => ({ value: item.value, label: item.treeLabel(), disabled: item.disabled, branch: item.branch, children: read(item) }));
+    const read = (parent: Element): TreeDataItem[] => Array.from(parent.children ?? []).filter((node): node is EnTreeItem => hasElementKind(node, 'tree-item') && !node.matches('[hidden],[inert],[aria-hidden="true"]')).map(item => ({ value: item.value, label: item.treeLabel(), disabled: item.disabled, branch: item.branch, children: read(item) }));
     return normalizeTreeData(read(this.host));
   }
   private say(message: string): void { this.message = message; this.host.requestUpdate(); }
@@ -94,7 +95,7 @@ export class TreeMoveController implements ReactiveController {
   private keyFromPath(event: Event): string | undefined {
     for (const node of event.composedPath()) if (isDOMElement(node)) {
       if (node.hasAttribute('data-en-tree-key')) return node.getAttribute('data-en-tree-key')!;
-      if (node.localName === 'en-tree-item') return (node as EnTreeItem).value;
+      if (hasElementKind(node, 'tree-item')) return (node as EnTreeItem).value;
     }
     return;
   }
@@ -120,7 +121,7 @@ export class TreeMoveController implements ReactiveController {
     this.suppressClick = false;
     if (!this.host.reorderable || event.defaultPrevented || event.button !== 0 || event.isPrimary === false) return;
     const path = event.composedPath();
-    if (path.find(node => isDOMElement(node) && node.localName === 'en-tree') !== this.host) return;
+    if (path.find(node => hasElementKind(node, 'tree')) !== this.host) return;
     const row = path.find(node => isHTMLElement(node) && node.classList.contains('en-tree-option')) as HTMLElement | undefined;
     const grip = path.find(node => isHTMLElement(node) && node.hasAttribute('data-tree-drag')) as HTMLElement | undefined;
     const key = this.keyFromPath(event); if (!row || !key) return;
@@ -147,7 +148,7 @@ export class TreeMoveController implements ReactiveController {
     const row = node?.closest<HTMLElement>('.en-tree-option');
     if (row) return row;
     // Keep the boundary active while crossing spacing between adjacent authored rows.
-    if (!(node && (this.host.contains(node) || node.getRootNode() === this.host.renderRoot || (node.getRootNode() as ShadowRoot).host?.closest('en-tree') === this.host))) return;
+    if (!(node && (this.host.contains(node) || node.getRootNode() === this.host.renderRoot || closestElementKind((node.getRootNode() as ShadowRoot).host, 'tree') === this.host))) return;
     const options = this.host.items !== undefined ? Array.from(this.host.renderRoot.querySelectorAll<HTMLElement>('.en-tree-option'))
       : [...this.authored().values()].flatMap(item => [...item.renderRoot.querySelectorAll<HTMLElement>('.en-tree-option')]);
     return options.map(option => ({ option, box: option.getBoundingClientRect() }))
@@ -186,7 +187,7 @@ export class TreeMoveController implements ReactiveController {
     const row = this.hit(x, y); if (!row) return;
     const root = row.getRootNode() as ShadowRoot;
     const owner = root.host;
-    if (owner !== this.host && owner?.closest('en-tree') !== this.host) return;
+    if (owner !== this.host && closestElementKind(owner, 'tree') !== this.host) return;
     const key = row.closest('[data-en-tree-key]')?.getAttribute('data-en-tree-key') ?? (owner as EnTreeItem)?.value;
     if (!key) return;
     const box = row.getBoundingClientRect(), fraction = (y - box.top) / box.height;

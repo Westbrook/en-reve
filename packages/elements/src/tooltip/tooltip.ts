@@ -11,6 +11,7 @@ import { tooltipTemplate } from './template.js';
 import { distanceToBounds, inHoverCorridor } from './hover-corridor.js';
 import type { Bounds, Point } from './hover-corridor.js';
 import { TooltipPositionController } from './position-controller.js';
+import { hasElementKind, isNativeButton } from '../internal/element-kind.js';
 export type { TooltipAxis } from './position-controller.js';
 
 let nextTooltipId = 0;
@@ -140,10 +141,9 @@ export class EnTooltip extends FloatingSurface {
 
   protected override get movesFocus(): boolean { return false; }
   protected override get triggerAttributes(): Readonly<Record<string, string>> { return {}; }
-  /** Tooltips also describe persistent toggle buttons without mixing popup/menu trigger semantics. */
+  /** Tooltips describe native buttons and any button capability holder (including toggle buttons and aliased subclasses). */
   protected override acceptsTrigger(element: Element): boolean {
-    return super.acceptsTrigger(element)
-      || (element.namespaceURI === 'http://www.w3.org/1999/xhtml' && element.localName === 'en-toggle-button');
+    return isNativeButton(element) || hasElementKind(element, 'button');
   }
 
   protected override startListening(): void {

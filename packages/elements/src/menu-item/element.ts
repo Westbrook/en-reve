@@ -6,6 +6,7 @@ import { dispatchAction, dispatchChange } from '@en-reve/primitives/interactions
 import { registerFocusParticipant } from '../internal/focus-participant.js';
 import { menuItemOwner, registerMenuCheckState } from '../internal/menu-owner.js';
 import { menuItemTemplate } from './template.js';
+import { declareElementKind } from '../internal/element-kind.js';
 
 /**
  * A command inside en-menu. Disabled commands remain discoverable by arrow keys.
@@ -147,4 +148,5 @@ export class EnMenuItem extends EnElement {
   protected override render() { return menuItemTemplate({ disabled: this.disabled || (this.type !== 'checkbox' && this.type !== 'radio' && !this.action && this.menuHasPopup !== 'menu'), type: this.type, checked: this.checked, hasPopup: this.menuHasPopup, expanded: this.menuExpanded, tabStop: this.tabStop, activate: this.activate }); }
 }
 
+declareElementKind(EnMenuItem, 'menu-item');
 declare global { interface HTMLElementTagNameMap { 'en-menu-item': EnMenuItem; } }

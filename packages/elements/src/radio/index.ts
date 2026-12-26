@@ -4,6 +4,7 @@ import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.j
 import { formStyles } from '@en-reve/styles/controls.js';
 import { radioStyles } from '@en-reve/styles/radio.js';
 import { ChoiceBase } from '../checkbox/choice-base.js';
+import { declareElementKind } from '../internal/element-kind.js';
 
 /** Internal composition adapter; consumers control a grouped selection through en-radio-group.value. */
 export interface RadioOwner {
@@ -85,4 +86,5 @@ export class EnRadio extends ChoiceBase {
   }
 }
 
+declareElementKind(EnRadio, 'radio');
 declare global { interface HTMLElementTagNameMap { 'en-radio': EnRadio; } }

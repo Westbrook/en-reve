@@ -31,8 +31,8 @@
     "otherDeepImports": "Importable for staging compatibility; unsupported implementation details. No package export is removed by this policy."
   },
   "generatorDigest": "sha256:653b8ea8844aaf62e27fe630941e20e7ce70fa8c6d6ea8e783dacc04cb29dcaa:sha256:fb7c7a872e975328c4f45a302225cd8ecd5cc63e848347d1277ebbbe2807315f",
-  "manifestDigest": "sha256:d15f81a43fb1ef708fecbf34eeb5d776037473f0260fc82d11b295f0348b43a4",
-  "typeDigest": "sha256:45fd4517618454e6479413526bd811d1c603f29e57bd3928baaa01b9ae0b8527",
+  "manifestDigest": "sha256:5e36cab50802142664263682815174a7dd6ac20cfcf2564f52617d12ff17e678",
+  "typeDigest": "sha256:3de27cd466b551d71a25557d60ebf61e087e54ad31694c94f50dc05d42a568f7",
   "entrypoints": {
     "@en-reve/elements": {
       "source": "src/index.ts",
@@ -1432,6 +1432,10 @@
     },
     "@en-reve/elements/internal/editor-popup.js": {
       "source": "src/internal/editor-popup.ts",
+      "supported": false
+    },
+    "@en-reve/elements/internal/element-kind.js": {
+      "source": "src/internal/element-kind.ts",
       "supported": false
     },
     "@en-reve/elements/internal/element-registry.js": {
@@ -62945,6 +62949,7 @@
       "@en-reve/elements/internal/dom-kind.js": "src/internal/dom-kind.ts",
       "@en-reve/elements/internal/editor-association.js": "src/internal/editor-association.ts",
       "@en-reve/elements/internal/editor-popup.js": "src/internal/editor-popup.ts",
+      "@en-reve/elements/internal/element-kind.js": "src/internal/element-kind.ts",
       "@en-reve/elements/internal/element-registry.js": "src/internal/element-registry.ts",
       "@en-reve/elements/internal/en-element.js": "src/internal/en-element.ts",
       "@en-reve/elements/internal/focus-participant.js": "src/internal/focus-participant.ts",
@@ -63859,6 +63864,11 @@
       "@en-reve/elements/internal/editor-popup.js#editorTriggerAnchor": "src/internal/editor-popup.ts#editorTriggerAnchor",
       "@en-reve/elements/internal/editor-popup.js#observeEditorPopup": "src/internal/editor-popup.ts#observeEditorPopup",
       "@en-reve/elements/internal/editor-popup.js#positionEditorPopup": "src/internal/editor-popup.ts#positionEditorPopup",
+      "@en-reve/elements/internal/element-kind.js#closestElementKind": "src/internal/element-kind.ts#closestElementKind",
+      "@en-reve/elements/internal/element-kind.js#declareElementKind": "src/internal/element-kind.ts#declareElementKind",
+      "@en-reve/elements/internal/element-kind.js#ElementKind": "src/internal/element-kind.ts#ElementKind",
+      "@en-reve/elements/internal/element-kind.js#hasElementKind": "src/internal/element-kind.ts#hasElementKind",
+      "@en-reve/elements/internal/element-kind.js#isNativeButton": "src/internal/element-kind.ts#isNativeButton",
       "@en-reve/elements/internal/element-registry.js#connectionDocument": "src/internal/element-registry.ts#connectionDocument",
       "@en-reve/elements/internal/element-registry.js#elementRegistry": "src/internal/element-registry.ts#elementRegistry",
       "@en-reve/elements/internal/element-registry.js#recordConnectionDocument": "src/internal/element-registry.ts#recordConnectionDocument",
@@ -65288,6 +65298,11 @@
       "@en-reve/elements/internal/editor-popup.js#editorTriggerAnchor": "value",
       "@en-reve/elements/internal/editor-popup.js#observeEditorPopup": "value",
       "@en-reve/elements/internal/editor-popup.js#positionEditorPopup": "value",
+      "@en-reve/elements/internal/element-kind.js#closestElementKind": "value",
+      "@en-reve/elements/internal/element-kind.js#declareElementKind": "value",
+      "@en-reve/elements/internal/element-kind.js#ElementKind": "type",
+      "@en-reve/elements/internal/element-kind.js#hasElementKind": "value",
+      "@en-reve/elements/internal/element-kind.js#isNativeButton": "value",
       "@en-reve/elements/internal/element-registry.js#connectionDocument": "value",
       "@en-reve/elements/internal/element-registry.js#elementRegistry": "value",
       "@en-reve/elements/internal/element-registry.js#recordConnectionDocument": "value",
@@ -69854,6 +69869,50 @@
         "references": [
           "external:@typescript/old/lib/lib.dom.d.ts#DOMRectReadOnly",
           "external:@typescript/old/lib/lib.dom.d.ts#HTMLElement"
+        ]
+      },
+      "src/internal/element-kind.ts#closestElementKind": {
+        "name": "closestElementKind",
+        "source": "src/internal/element-kind.ts",
+        "kind": "FunctionDeclaration",
+        "declaration": "export declare function closestElementKind<T extends Element = Element>(start: Element | null | undefined, kind: ElementKind): T | null;",
+        "references": [
+          "external:@typescript/old/lib/lib.dom.d.ts#Element",
+          "src/internal/element-kind.ts#ElementKind"
+        ]
+      },
+      "src/internal/element-kind.ts#declareElementKind": {
+        "name": "declareElementKind",
+        "source": "src/internal/element-kind.ts",
+        "kind": "FunctionDeclaration",
+        "declaration": "export declare function declareElementKind(ctor: {\n    prototype: object;\n}, kind: ElementKind): void;",
+        "references": [
+          "src/internal/element-kind.ts#ElementKind"
+        ]
+      },
+      "src/internal/element-kind.ts#ElementKind": {
+        "name": "ElementKind",
+        "source": "src/internal/element-kind.ts",
+        "kind": "TypeAliasDeclaration",
+        "declaration": "export type ElementKind = 'accordion-item' | 'button' | 'button-group' | 'carousel' | 'carousel-slide' | 'context-menu' | 'menu' | 'menu-item' | 'navigation' | 'navigation-group' | 'overlay' | 'presence' | 'radio' | 'swatch' | 'tab' | 'tab-panel' | 'textarea' | 'toast' | 'toggle-button' | 'tree' | 'tree-item';",
+        "references": []
+      },
+      "src/internal/element-kind.ts#hasElementKind": {
+        "name": "hasElementKind",
+        "source": "src/internal/element-kind.ts",
+        "kind": "FunctionDeclaration",
+        "declaration": "export declare function hasElementKind(value: unknown, kind: ElementKind): boolean;",
+        "references": [
+          "src/internal/element-kind.ts#ElementKind"
+        ]
+      },
+      "src/internal/element-kind.ts#isNativeButton": {
+        "name": "isNativeButton",
+        "source": "src/internal/element-kind.ts",
+        "kind": "FunctionDeclaration",
+        "declaration": "export declare function isNativeButton(value: unknown): value is HTMLButtonElement;",
+        "references": [
+          "external:@typescript/old/lib/lib.dom.d.ts#HTMLButtonElement"
         ]
       },
       "src/internal/element-registry.ts#connectionDocument": {

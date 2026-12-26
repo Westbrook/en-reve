@@ -601,3 +601,37 @@ test('en-tooltip binds to en-toggle-button, forwards aria-describedby, opens on 
 	await expect(page.locator('#tip-group-action')).not.toHaveAttribute('open');
 });
 
+test('en-tooltip binds to aliased EnButton and EnToggleButton subclasses under arbitrary tag names', async ({ page }) => {
+	await page.evaluate(async () => {
+		const load = (specifier: string): Promise<Record<string, CustomElementConstructor>> => import(/* @vite-ignore */ specifier);
+		const { EnButton } = await load('/packages/elements/dist/button/index.js');
+		const { EnToggleButton } = await load('/packages/elements/dist/toggle-button.js');
+		const { EnTooltip } = await load('/packages/elements/dist/tooltip/index.js');
+		if (!customElements.get('app-action-btn')) customElements.define('app-action-btn', class extends EnButton {});
+		if (!customElements.get('app-toggle-btn')) customElements.define('app-toggle-btn', class extends EnToggleButton {});
+		if (!customElements.get('app-help-tip')) customElements.define('app-help-tip', class extends EnTooltip {});
+
+		document.body.insertAdjacentHTML('afterbegin', `
+			<div id="aliased-wrap">
+				<app-action-btn id="aliased-action">Reset</app-action-btn>
+				<app-toggle-btn id="aliased-toggle">Bypass</app-toggle-btn>
+				<app-help-tip id="tip-aliased-action" for="aliased-action"><span slot="content">Reset gain</span></app-help-tip>
+				<app-help-tip id="tip-aliased-toggle" for="aliased-toggle"><span slot="content">Bypass processing</span></app-help-tip>
+			</div>
+		`);
+	});
+	await tick(page, 1);
+
+	const actionHost = page.locator('#aliased-action');
+	const toggleHost = page.locator('#aliased-toggle');
+	await expect(actionHost).toHaveAttribute('aria-describedby', /\S+/);
+	await expect(toggleHost).toHaveAttribute('aria-describedby', /\S+/);
+
+	await toggleHost.locator('button').focus();
+	await tick(page, 1);
+	await expect(page.locator('#tip-aliased-toggle')).toHaveAttribute('open', '');
+	await page.keyboard.press('Space');
+	await expect(toggleHost.locator('button')).toHaveAttribute('aria-pressed', 'true');
+});
+
+

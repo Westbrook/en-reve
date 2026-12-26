@@ -3,6 +3,7 @@ import { EnElement } from '../internal/en-element.js';
 import { foundationStyles } from '@en-reve/styles/foundations.js';
 import { buttonGroupStyles } from '@en-reve/styles/button-group.js';
 import { buttonGroupTemplate } from './template.js';
+import { declareElementKind, hasElementKind } from '../internal/element-kind.js';
 
 const GROUP_PROPS = [
   '--_en-group-radius-ss',
@@ -17,27 +18,16 @@ const GROUP_PROPS = [
   '--_en-group-pressed-scale',
 ] as const;
 
-const OVERLAY_HOSTS = new Set([
-  'en-tooltip',
-  'en-popover',
-  'en-menu',
-  'en-hover-card',
-  'en-context-menu',
-  'en-dialog',
-  'en-drawer',
-  'en-sheet',
-]);
-
 function isSeparator(element: Element): boolean {
   return element.localName === 'hr' || element.classList.contains('en-button-group-separator');
 }
 
 function isNestedGroup(element: Element): boolean {
-  return element.localName === 'en-button-group' || element.classList.contains('en-button-group');
+  return hasElementKind(element, 'button-group') || element.classList.contains('en-button-group');
 }
 
 function isOverlayHost(element: Element): boolean {
-  return OVERLAY_HOSTS.has(element.localName);
+  return hasElementKind(element, 'overlay');
 }
 
 function clearGroupProps(element: HTMLElement): void {
@@ -181,6 +171,8 @@ export class EnButtonGroup extends EnElement {
     }, () => this.syncChildren());
   }
 }
+
+declareElementKind(EnButtonGroup, 'button-group');
 
 declare global {
   interface HTMLElementTagNameMap {

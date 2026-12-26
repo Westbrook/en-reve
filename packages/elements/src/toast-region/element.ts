@@ -3,6 +3,7 @@ import { html, type PropertyValues } from 'lit';
 import { EnElement } from '../internal/en-element.js';
 import { createOwnedElement } from '../internal/create-owned-element.js';
 import { ChildUpgrades } from '../internal/child-upgrades.js';
+import { hasElementKind } from '../internal/element-kind.js';
 import type { EnToast } from '../toast.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
 import { normalizeToastMax, toastWindow, toastQueuedAttribute, toastCountAttribute, presentToast, releaseToast } from '@en-reve/primitives/interactions/toast-stack.js';
@@ -70,7 +71,7 @@ export class EnToastRegion extends EnElement {
 	private timer?:ReturnType<typeof setTimeout>;
 	private polite='';private urgent='';
 	constructor(){super();this.label='Notifications';this.placement='inline';this.stackLabel='Additional notifications are waiting.';this.history=false;this.historyLimit=20;this.historyLabel='Notification history';this.waitingLabel='Waiting';this.recentLabel='Recently closed';this.clearHistoryLabel='Clear recent history';}
-	private get toasts():EnToast[]{const slot=this.renderRoot?.querySelector<HTMLSlotElement>('slot');const children=slot?.assignedElements({flatten:true})??[];this.upgrades.watch(children);return children.filter((el):el is EnToast=>el.localName==='en-toast'&&el.matches(':defined')&&typeof (el as EnToast).dismiss==='function');}
+	private get toasts():EnToast[]{const slot=this.renderRoot?.querySelector<HTMLSlotElement>('slot');const children=slot?.assignedElements({flatten:true})??[];this.upgrades.watch(children);return children.filter((el):el is EnToast=>hasElementKind(el,'toast')&&typeof (el as EnToast).dismiss==='function');}
 	/** Add a plain-text message: prepend interruptions, append ordinary notifications. For rich content/actions, slot an authored en-toast instead. Returns the element immediately; insertion waits for the initial render. Pending additions participate in dismissAll; disconnect cancels insertion. */
 	notify(options:ToastOptions):EnToast {
 		const epoch=this.epoch;const toast=createOwnedElement(this,'en-toast');toast.textContent=options.message;toast.variant=options.variant??'info';toast.duration=options.duration??0;toast.priority=options.priority??'polite';toast.interrupt=options.interrupt??false;toast.swipe=options.swipe??false;if(options.dismissLabel)toast.dismissLabel=options.dismissLabel;
@@ -119,7 +120,7 @@ export class EnToastRegion extends EnElement {
 	private changed=()=>{queueMicrotask(()=>{if(this.isConnected)this.sync();});};
 	private viewport=()=>{const viewport=this.ownerDocument.defaultView?.visualViewport;const window=this.ownerDocument.defaultView;this.style.setProperty('--_en-toast-keyboard-inset',`${viewport&&window?Math.max(0,window.innerHeight-viewport.height-viewport.offsetTop):0}px`);};
 	private visibility=()=>{if(!this.ownerDocument.hidden)this.pump();};
-	private recover=(event:Event)=>{event.stopPropagation();const toast=event.composedPath().find(node=>(node as Element).localName==='en-toast') as EnToast|undefined;this.sync();const list=this.toasts;const index=toast?list.indexOf(toast):-1;const next=list.slice(index+1).find(item=>item.open&&!item.hidden&&!item.hasAttribute(toastQueuedAttribute))??list.find(item=>item.open&&!item.hidden&&!item.hasAttribute(toastQueuedAttribute));if(next)next.focus({preventScroll:true});else this.focus({preventScroll:true});};
+	private recover=(event:Event)=>{event.stopPropagation();const toast=event.composedPath().find(node=>hasElementKind(node,'toast')) as EnToast|undefined;this.sync();const list=this.toasts;const index=toast?list.indexOf(toast):-1;const next=list.slice(index+1).find(item=>item.open&&!item.hidden&&!item.hasAttribute(toastQueuedAttribute))??list.find(item=>item.open&&!item.hidden&&!item.hasAttribute(toastQueuedAttribute));if(next)next.focus({preventScroll:true});else this.focus({preventScroll:true});};
 	override connectedCallback(){super.connectedCallback();this.addEventListener('en-change',this.changed);this.addEventListener('focusout',this.changed);this.addEventListener('en-internal-toast-focus-return',this.recover);this.ownerDocument.addEventListener('visibilitychange',this.visibility);this.ownerDocument.defaultView?.visualViewport?.addEventListener('resize',this.viewport);this.ownerDocument.defaultView?.visualViewport?.addEventListener('scroll',this.viewport);this.viewport();if(this.hasUpdated){this.observe();this.ready=true;}}
 	private observe(){this.observer?.disconnect();this.observer=new MutationObserver(this.sync);this.observer.observe(this,{subtree:true,childList:true,attributes:true,attributeFilter:['open','hidden','interrupt']});this.sync();}
 	protected override updated(changed:PropertyValues){if(changed.has('max')||changed.has('history'))this.sync();if(changed.has('historyLimit')||changed.has('history')){this.recent=this.history?this.recent.slice(0,this.retention):[];this.requestUpdate();}}
