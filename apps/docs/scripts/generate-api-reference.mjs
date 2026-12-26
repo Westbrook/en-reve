@@ -138,6 +138,9 @@ async function renderAPIReference({workspaceRoot, outputRoot, publicRoot, manife
 			classImport: component.classImport,
 			definitionImport: component.definitionImport,
 			description: component.description || '',
+			attrCount: component.sections.attributes.length,
+			eventCount: component.sections.events.length,
+			partCount: component.sections.cssParts.length,
 		})),
 	};
 	const changedFiles = [];
@@ -147,7 +150,7 @@ async function renderAPIReference({workspaceRoot, outputRoot, publicRoot, manife
 		['api-reference.js', `// Generated from the verified Custom Elements Manifest; do not edit.\nexport default ${JSON.stringify(data)};\n`],
 		['api-reference.d.ts', "import type { APIReferenceData } from '../api-reference/model.js';\ndeclare const reference: APIReferenceData;\nexport default reference;\n"],
 		['site-catalog-index.js', `// Generated lightweight component catalog for site shell & search; do not edit.\nexport default ${JSON.stringify(catalogIndex)};\n`],
-		['site-catalog-index.d.ts', "export interface SiteCatalogComponentRecord {\n  readonly tagName: string;\n  readonly className: string;\n  readonly classImport: string;\n  readonly definitionImport: string;\n  readonly description: string;\n}\nexport interface SiteCatalogIndexData {\n  readonly packageName: string;\n  readonly packageVersion: string;\n  readonly manifestDigest: string;\n  readonly components: readonly SiteCatalogComponentRecord[];\n}\ndeclare const catalogIndex: SiteCatalogIndexData;\nexport default catalogIndex;\n"],
+		['site-catalog-index.d.ts', "export interface SiteCatalogComponentRecord {\n  readonly tagName: string;\n  readonly className: string;\n  readonly classImport: string;\n  readonly definitionImport: string;\n  readonly description: string;\n  readonly attrCount: number;\n  readonly eventCount: number;\n  readonly partCount: number;\n}\nexport interface SiteCatalogIndexData {\n  readonly packageName: string;\n  readonly packageVersion: string;\n  readonly manifestDigest: string;\n  readonly components: readonly SiteCatalogComponentRecord[];\n}\ndeclare const catalogIndex: SiteCatalogIndexData;\nexport default catalogIndex;\n"],
 	]) if (await writeChanged(join(outputRoot, name), contents)) changedFiles.push(join(outputRoot, name));
 	return { components: data.components.length, manifestDigest: data.manifestDigest, changedFiles };
 }

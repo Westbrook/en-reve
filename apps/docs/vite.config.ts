@@ -8,7 +8,7 @@ import { prepareDocs, prepareDocsPlugin } from './scripts/prepare-docs.mjs';
 import { siteThemeBootPlugin } from './scripts/site-theme-boot.mjs';
 
 export default defineConfig(async () => {
-  const { apiExamplePages, settingsScenarioPages } = await prepareDocs();
+  const { apiExamplePages, settingsScenarioPages, componentPages } = await prepareDocs();
   return {
   base: deploymentBase(process.env.EN_DOCS_BASE_PATH),
   plugins: [deploymentPaths(), siteThemeBootPlugin(), webAppPlugin(), prepareDocsPlugin(), litHighlighting(), minifyLitTemplates({
@@ -26,7 +26,10 @@ export default defineConfig(async () => {
       input: {
         ...Object.fromEntries(settingsScenarioPages.map(page => [`settings-${page.id}`, fileURLToPath(new URL(page.file, import.meta.url))])),
         ...Object.fromEntries(apiExamplePages.map(page => [`api-example-${page.id}`, fileURLToPath(new URL(page.file, import.meta.url))])),
+        ...Object.fromEntries(componentPages.map(page => [`component-${page.slug}`, fileURLToPath(new URL(page.file, import.meta.url))])),
         home: fileURLToPath(new URL('./index.html', import.meta.url)),
+        componentsIndex: fileURLToPath(new URL('./components/index.html', import.meta.url)),
+        blocks: fileURLToPath(new URL('./blocks/index.html', import.meta.url)),
         benchmarks: fileURLToPath(new URL('./benchmarks/index.html', import.meta.url)),
         accessibility: fileURLToPath(new URL('./accessibility/index.html', import.meta.url)),
         guidesNew: fileURLToPath(new URL('./guides/index.html', import.meta.url)),
