@@ -16,13 +16,13 @@ export type { TooltipAxis } from './position-controller.js';
 let nextTooltipId = 0;
 
 /**
- * Supplemental text for a native button or en-button, exposed on hover and keyboard focus.
+ * Supplemental text for a native button, en-button, or en-toggle-button, exposed on hover and keyboard focus.
  * `for` identifies an external trigger in this element's Document or ShadowRoot.
  * The trigger's aria-describedby references the real light-DOM content in that same tree.
  * Put required instructions in persistent content, not exclusively in a tooltip.
  * Content must be phrasing content without interactive descendants; use popover
- * for interactive content. en-button forwards the actual description elements to
- * its native semantic control; arbitrary custom-element triggers are unsupported.
+ * for interactive content. en-button and en-toggle-button forward the actual description
+ * elements to their native semantic control; arbitrary custom-element triggers are unsupported.
  *
  * @tag en-tooltip
  * @tagname en-tooltip
@@ -140,6 +140,11 @@ export class EnTooltip extends FloatingSurface {
 
   protected override get movesFocus(): boolean { return false; }
   protected override get triggerAttributes(): Readonly<Record<string, string>> { return {}; }
+  /** Tooltips also describe persistent toggle buttons without mixing popup/menu trigger semantics. */
+  protected override acceptsTrigger(element: Element): boolean {
+    return super.acceptsTrigger(element)
+      || (element.namespaceURI === 'http://www.w3.org/1999/xhtml' && element.localName === 'en-toggle-button');
+  }
 
   protected override startListening(): void {
     super.startListening();

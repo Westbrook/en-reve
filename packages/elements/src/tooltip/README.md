@@ -1,6 +1,6 @@
 # Tooltip
 
-`en-tooltip` provides supplemental, noninteractive text for a same-root native button or `en-button` identified by `for`. The trigger keeps its own accessible name; the real light-DOM content is its description. Required instructions belong in persistent content. For the complete relationship, cleanup and safe-pointer-transit contract, see [overlays](../dialog/README.md).
+`en-tooltip` provides supplemental, noninteractive text for a same-root native button, `en-button`, or `en-toggle-button` identified by `for`. The trigger keeps its own accessible name; the real light-DOM content is its description. Required instructions belong in persistent content. For the complete relationship, cleanup and safe-pointer-transit contract, see [overlays](../dialog/README.md).
 
 ```html
 <en-button id="history-help">History</en-button>

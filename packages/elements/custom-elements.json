@@ -120366,7 +120366,7 @@
           "kind": "class",
           "customElement": true,
           "name": "EnTooltip",
-          "description": "Supplemental text for a native button or en-button, exposed on hover and keyboard focus.\n`for` identifies an external trigger in this element's Document or ShadowRoot.\nThe trigger's aria-describedby references the real light-DOM content in that same tree.\nPut required instructions in persistent content, not exclusively in a tooltip.\nContent must be phrasing content without interactive descendants; use popover\nfor interactive content. en-button forwards the actual description elements to\nits native semantic control; arbitrary custom-element triggers are unsupported.",
+          "description": "Supplemental text for a native button, en-button, or en-toggle-button, exposed on hover and keyboard focus.\n`for` identifies an external trigger in this element's Document or ShadowRoot.\nThe trigger's aria-describedby references the real light-DOM content in that same tree.\nPut required instructions in persistent content, not exclusively in a tooltip.\nContent must be phrasing content without interactive descendants; use popover\nfor interactive content. en-button and en-toggle-button forward the actual description\nelements to their native semantic control; arbitrary custom-element triggers are unsupported.",
           "tagName": "en-tooltip",
           "superclass": {
             "name": "FloatingSurface",
@@ -121185,7 +121185,7 @@
             {
               "kind": "method",
               "name": "acceptsTrigger",
-              "description": "Specialized surfaces may accept additional encapsulated trigger components.",
+              "description": "Tooltips also describe persistent toggle buttons without mixing popup/menu trigger semantics.",
               "privacy": "protected",
               "parameters": [
                 {
@@ -121199,10 +121199,6 @@
                 "type": {
                   "text": "boolean"
                 }
-              },
-              "inheritedFrom": {
-                "name": "FloatingSurface",
-                "module": "src/popover/floating-surface.ts"
               }
             },
             {
