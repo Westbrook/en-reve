@@ -3,10 +3,11 @@ import { hydrate } from '@lit-labs/ssr-client';
 import type { CommandPaletteCommand } from '@en-reve/elements/command-palette.js';
 import { acceptValueChange } from '../change-consumption.js';
 import { isAppearance, type Appearance } from '../appearance.js';
-import { COMPONENT_COUNT, PACKAGE_VERSION, SITE_COMPONENTS, SITE_SKILLS, SITE_THEMES } from './catalog-data.js';
+import { COMPONENT_COUNT, PACKAGE_VERSION, SITE_COMPONENTS, SITE_SKILLS, SITE_THEMES, THEME_COUNT } from './catalog-data.js';
 import { SiteThemeController } from './theme-runtime.js';
+import type { WebMCPHostBridge, WebMCPRegistration } from './webmcp.js';
 
-export type SiteNavSection = 'home' | 'components' | 'blocks' | 'benchmarks' | 'accessibility' | 'guides';
+export type SiteNavSection = 'home' | 'components' | 'blocks' | 'themes' | 'agents' | 'benchmarks' | 'accessibility' | 'guides';
 
 const HAS_PERF_READER = import.meta.env.BASE_URL === '/en-reve/';
 
@@ -14,6 +15,9 @@ const STATIC_SEARCH_COMMANDS: readonly CommandPaletteCommand[] = [
 	{ action: '/', label: 'Home — Overview & interactive workspace', shortcut: 'Page', keywords: ['home', 'overview', 'start'] },
 	{ action: '/components/', label: `Components — All ${COMPONENT_COUNT} custom elements & playgrounds`, shortcut: 'Page', keywords: ['components', 'elements', 'api', 'playground', 'catalog'] },
 	{ action: '/blocks/', label: 'Blocks — Copy-pasteable multi-element workflow compositions', shortcut: 'Page', keywords: ['blocks', 'patterns', 'recipes', 'forms', 'toolbar', 'dialog'] },
+	{ action: '/themes/', label: `Themes — All ${THEME_COUNT} compiled themes & 3-tier theming guide`, shortcut: 'Page', keywords: ['themes', 'observatory', 'sleeve', 'swiss-grid', 'terminal', 'high-contrast'] },
+	{ action: '/themes/studio/', label: 'Theme Studio — Live token editor & CSS/JSON export', shortcut: 'Page', keywords: ['studio', 'editor', 'tokens', 'customize', 'export'] },
+	{ action: '/agents/', label: 'Agents & WebMCP — 7 skills, /llms.txt, and document.modelContext tools', shortcut: 'Page', keywords: ['agents', 'llm', 'skills', 'webmcp', 'modelcontext', 'markdown', 'mcp'] },
 	{ action: '/benchmarks/', label: 'Benchmarks — n=30 anchors & 9-system peer matrix', shortcut: 'Page', keywords: ['performance', 'lcp', 'inp', 'cls', 'bundle', 'brotli', 'speed'] },
 	{ action: '/accessibility/', label: 'Accessibility — FACE, referenceTarget, dialog, RTL labs', shortcut: 'Page', keywords: ['a11y', 'aria', 'keyboard', 'screen', 'reader', 'contrast', 'motion'] },
 	{ action: '/guides/', label: 'Guides & Handbook — Registration, SSR, en-change, frameworks', shortcut: 'Page', keywords: ['install', 'quickstart', 'ssr', 'react', 'vue', 'svelte', 'lit', 'tokens'] },
@@ -21,8 +25,8 @@ const STATIC_SEARCH_COMMANDS: readonly CommandPaletteCommand[] = [
 		? [{ action: '/performance/', label: 'Full Performance Report — 387-table benchmark reader', shortcut: 'Page', keywords: ['results', 'raw', 'tables', 'reader', 'evidence'] }]
 		: []),
 	{ action: '/legacy/', label: 'Legacy Sticker Sheet — 69-specimen engineering review', shortcut: 'Legacy', keywords: ['legacy', 'sticker', 'sheet'] },
-	{ action: '/legacy/theme-studies.html', label: 'Theme Studies — Bespoke theme reference apps', shortcut: 'Legacy', keywords: ['themes', 'observatory', 'sleeve', 'airbnb', 'spectrum', 'fluent'] },
-	{ action: '/legacy/theme-review.html', label: 'Theme Review Studio — Live token editor & CSS export', shortcut: 'Legacy', keywords: ['editor', 'customize', 'tokens', 'studio'] },
+	{ action: '/legacy/theme-studies.html', label: 'Theme Studies — Bespoke theme reference apps', shortcut: 'Legacy', keywords: ['studies', 'observatory', 'sleeve', 'airbnb', 'spectrum', 'fluent'] },
+	{ action: '/legacy/theme-review.html', label: 'Legacy Theme Review — Dual-iframe candidate verification', shortcut: 'Legacy', keywords: ['review', 'candidate', 'iframe'] },
 ];
 
 const SEARCH_COMMANDS: readonly CommandPaletteCommand[] = Object.freeze([
@@ -40,7 +44,7 @@ const SEARCH_COMMANDS: readonly CommandPaletteCommand[] = Object.freeze([
 		keywords: [theme.id, theme.label.toLowerCase(), theme.group, ...theme.tagline.toLowerCase().split(/\s+/).slice(0, 10)],
 	})),
 	...SITE_SKILLS.map(skill => ({
-		action: `/guides/#agents-${skill.id}`,
+		action: `/agents/#skill-tab-${skill.id}`,
 		label: `Skill: ${skill.id} — ${skill.name}`,
 		shortcut: 'Skill',
 		keywords: [skill.id, skill.name.toLowerCase(), ...skill.summary.toLowerCase().split(/\s+/).slice(0, 10)],
@@ -71,10 +75,33 @@ export abstract class EnSitePage extends LitElement {
 	protected progressReport = false;
 	private keyAbort?: AbortController;
 	private copyTimer?: number;
+	private webmcpReg?: WebMCPRegistration;
 
 	/** Shared /styles/tokens.css delivers the default theme without inline duplication. */
 	get previewCSS(): string {
 		return '';
+	}
+
+	protected createWebMCPBridge(): WebMCPHostBridge {
+		const maybePg = this as unknown as {
+			runPlaygroundCode?: WebMCPHostBridge['runPlaygroundCode'];
+		};
+		return {
+			applyTheme: async (themeId: string, appearance: Appearance) => {
+				await this.themeController.apply(themeId, appearance, () => this.requestUpdate());
+				return {
+					theme: this.themeController.state.theme,
+					appearance: this.themeController.state.appearance,
+				};
+			},
+			getThemeState: () => ({
+				theme: this.themeController.state.theme,
+				appearance: this.themeController.state.appearance,
+			}),
+			...(typeof maybePg.runPlaygroundCode === 'function'
+				? { runPlaygroundCode: maybePg.runPlaygroundCode.bind(this) }
+				: {}),
+		};
 	}
 
 	protected createRenderRoot() {
@@ -92,6 +119,8 @@ export abstract class EnSitePage extends LitElement {
 
 	disconnectedCallback() {
 		this.keyAbort?.abort();
+		this.webmcpReg?.dispose();
+		this.webmcpReg = undefined;
 		this.themeController.disconnect();
 		if (this.copyTimer !== undefined) clearTimeout(this.copyTimer);
 		super.disconnectedCallback();
@@ -121,10 +150,29 @@ export abstract class EnSitePage extends LitElement {
 				this.openSearch();
 			}
 		}, { signal: this.keyAbort.signal });
+
+		// Feature-gated WebMCP: load webmcp.js only when document.modelContext is present!
+		if (!this.webmcpReg && typeof document !== 'undefined') {
+			const candidate = (document as Document & {
+				modelContext?: { registerTool?: unknown; waitForToolsUntil?(promise: Promise<unknown>): void };
+			}).modelContext;
+			if (candidate && typeof candidate.registerTool === 'function') {
+				const ready = import('./webmcp.js').then(({ registerSiteWebMCP }) => {
+					if (!this.isConnected) return;
+					this.webmcpReg = registerSiteWebMCP(this.createWebMCPBridge());
+					this.requestUpdate();
+				});
+				candidate.waitForToolsUntil?.(ready);
+			}
+		}
 	}
 
 	protected get hasPerformanceReader(): boolean {
 		return HAS_PERF_READER;
+	}
+
+	protected get webMCPNativeSupported(): boolean {
+		return Boolean(this.webmcpReg?.nativeSupported);
 	}
 
 	protected href(path: string): string {
@@ -218,7 +266,8 @@ export abstract class EnSitePage extends LitElement {
 					<nav class="site-nav" aria-label="Primary navigation">
 						<a href=${this.href('/components/')} aria-current=${this.activeSection === 'components' ? 'page' : nothing}>Components</a>
 						<a href=${this.href('/blocks/')} aria-current=${this.activeSection === 'blocks' ? 'page' : nothing}>Blocks</a>
-						<a href=${this.href('/legacy/theme-studies.html')}>Themes</a>
+						<a href=${this.href('/themes/')} aria-current=${this.activeSection === 'themes' ? 'page' : nothing}>Themes</a>
+						<a href=${this.href('/agents/')} aria-current=${this.activeSection === 'agents' ? 'page' : nothing}>Agents</a>
 						<a href=${this.href('/benchmarks/')} aria-current=${this.activeSection === 'benchmarks' ? 'page' : nothing}>Benchmarks</a>
 						<a href=${this.href('/accessibility/')} aria-current=${this.activeSection === 'accessibility' ? 'page' : nothing}>Accessibility</a>
 						<a href=${this.href('/guides/')} aria-current=${this.activeSection === 'guides' ? 'page' : nothing}>Guides</a>
@@ -288,7 +337,9 @@ export abstract class EnSitePage extends LitElement {
 						<a href=${this.href('/')} aria-current=${this.activeSection === 'home' ? 'page' : nothing}>Home</a>
 						<a href=${this.href('/components/')} aria-current=${this.activeSection === 'components' ? 'page' : nothing}>Components (${COMPONENT_COUNT})</a>
 						<a href=${this.href('/blocks/')} aria-current=${this.activeSection === 'blocks' ? 'page' : nothing}>Pattern Blocks</a>
-						<a href=${this.href('/legacy/theme-studies.html')}>Themes</a>
+						<a href=${this.href('/themes/')} aria-current=${this.activeSection === 'themes' ? 'page' : nothing}>Themes (${THEME_COUNT})</a>
+						<a href=${this.href('/themes/studio/')}>Theme Studio</a>
+						<a href=${this.href('/agents/')} aria-current=${this.activeSection === 'agents' ? 'page' : nothing}>Agents &amp; WebMCP</a>
 						<a href=${this.href('/benchmarks/')} aria-current=${this.activeSection === 'benchmarks' ? 'page' : nothing}>Benchmarks</a>
 						<a href=${this.href('/accessibility/')} aria-current=${this.activeSection === 'accessibility' ? 'page' : nothing}>Accessibility</a>
 						<a href=${this.href('/guides/')} aria-current=${this.activeSection === 'guides' ? 'page' : nothing}>Guides</a>
@@ -327,13 +378,15 @@ export abstract class EnSitePage extends LitElement {
 							<span>en-reve</span>
 						</a>
 						<p class="site-footer-meta">
-							${COMPONENT_COUNT} Lit and Signals custom elements (${PACKAGE_VERSION}). Explicit registration, zero-CLS SSR/DSD, three-tier theming, and machine-readable contracts.
+							${COMPONENT_COUNT} Lit and Signals custom elements (${PACKAGE_VERSION}). Explicit registration, zero-CLS SSR/DSD, ${THEME_COUNT} compiled themes, and WebMCP agent contracts.
 						</p>
 					</div>
 					<div class="site-footer-col">
 						<h3>Documentation</h3>
 						<a href=${this.href('/components/')}>Components (${COMPONENT_COUNT})</a>
 						<a href=${this.href('/blocks/')}>Pattern blocks</a>
+						<a href=${this.href('/themes/')}>Themes (${THEME_COUNT})</a>
+						<a href=${this.href('/themes/studio/')}>Theme Studio</a>
 						<a href=${this.href('/guides/')}>Getting started</a>
 						<a href=${this.href('/benchmarks/')}>Benchmarks overview</a>
 						${HAS_PERF_READER ? html`<a href=${this.href('/performance/')}>Full performance report</a>` : nothing}
@@ -342,15 +395,17 @@ export abstract class EnSitePage extends LitElement {
 					<div class="site-footer-col">
 						<h3>Explore &amp; Legacy</h3>
 						<a href=${this.href('/legacy/theme-studies.html')}>Theme studies (${SITE_THEMES.length})</a>
-						<a href=${this.href('/legacy/theme-review.html')}>Theme Review studio</a>
+						<a href=${this.href('/legacy/theme-review.html')}>Legacy Theme Review</a>
 						<a href=${this.href('/legacy/api-reference.html')}>Legacy API reference</a>
 						<a href=${this.href('/legacy/')}>Legacy sticker sheet</a>
 					</div>
 					<div class="site-footer-col">
-						<h3>Machine Contracts</h3>
+						<h3>Agents &amp; Contracts</h3>
+						<a href=${this.href('/agents/')}>Agents &amp; WebMCP hub</a>
+						<a href="/llms.txt">llms.txt</a>
+						<a href="/llms-full.txt">llms-full.txt</a>
 						<a href="/custom-elements.json">custom-elements.json</a>
 						<a href="/public-api.json">public-api.json</a>
-						<a href="/public-types.json">public-types.json</a>
 						<a href="/guides/contract-index.json">contract-index.json</a>
 					</div>
 				</div>

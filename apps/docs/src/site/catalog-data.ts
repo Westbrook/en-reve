@@ -94,6 +94,9 @@ const THEME_TAGLINES: Record<string, { group: 'core' | 'original' | 'inspired'; 
 	vellum: { group: 'original', tagline: 'Warm archival paper, serif hierarchy, and quiet museum-grade surface contrast.' },
 	signal: { group: 'original', tagline: 'High-precision instrumentation with sharp telemetry accents and disciplined density.' },
 	kinetic: { group: 'original', tagline: 'Expressive spring timing, confident radius geometry, and lively interactive states.' },
+	'high-contrast': { group: 'original', tagline: 'WCAG AAA contrast ratios, unambiguous 2px structural borders, and 3px focus contours.' },
+	'swiss-grid': { group: 'original', tagline: 'International Typographic Style with 0px hairlines, uppercase tracking, and vermilion rules.' },
+	terminal: { group: 'original', tagline: 'Monospace phosphor CRT and teletype workbench with crisp 2px box framing.' },
 	'airbnb-inspired': { group: 'inspired', tagline: 'Hospitality-warm coral accents, soft pill controls, and generous card breathing room.' },
 	'spectrum-inspired': { group: 'inspired', tagline: 'Adobe Spectrum 2 proportions, quiet neutral ramps, and high-clarity toolbars.' },
 	'fluent-inspired': { group: 'inspired', tagline: 'Microsoft Fluent 2 elevation layers, bottom-accent inputs, and clean neutral chrome.' },
@@ -121,10 +124,11 @@ export const HERO_FEATURED_THEMES: readonly { id: string; label: string }[] = Ob
 	{ id: 'default', label: 'Default' },
 	{ id: 'observatory', label: 'Observatory' },
 	{ id: 'sleeve', label: 'Sleeve' },
-	{ id: 'vellum', label: 'Vellum' },
+	{ id: 'swiss-grid', label: 'Swiss Grid' },
+	{ id: 'terminal', label: 'Terminal' },
+	{ id: 'high-contrast', label: 'High Contrast' },
 	{ id: 'airbnb-inspired', label: 'Airbnb' },
 	{ id: 'spectrum-inspired', label: 'Spectrum' },
-	{ id: 'fluent-inspired', label: 'Fluent' },
 ]);
 
 export const SITE_SKILLS: readonly SiteSkillEntry[] = Object.freeze([
