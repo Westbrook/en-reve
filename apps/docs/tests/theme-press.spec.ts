@@ -1,7 +1,7 @@
 import {test,expect,type Locator} from '@playwright/test';
 async function frame(button:Locator){return button.evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,layoutWidth:(el as HTMLElement).offsetWidth,layoutHeight:(el as HTMLElement).offsetHeight,scale:s.scale,translate:s.translate,transition:s.transitionProperty,duration:s.transitionDuration};});}
 for(const theme of ['astryx-inspired','shadcn-inspired'])for(const appearance of ['light','dark'])test(`${theme} ${appearance}: Create and Preview transform their complete surfaces with source-specific popup behavior`,async({page},info)=>{
- await page.goto(`/showcase?theme=${theme}&appearance=${appearance}`);
+ await page.goto(`/legacy/showcase?theme=${theme}&appearance=${appearance}`);
  await expect(page.locator('html')).toHaveAttribute('data-en-theme',theme);
  await expect(page.getByRole('button',{name:'Download CSS',exact:true})).toBeEnabled();
  const create=page.locator('#showcase-create-trigger button');const preview=page.getByRole('button',{name:'Preview',exact:true});

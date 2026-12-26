@@ -5,7 +5,7 @@ import {resolveTheme,emitThemeCSS,colorFromHex,createReviewDraft} from '@en-reve
 const styles=(await Promise.all(['controls','selection','combobox','navigation','calendar','tree','buttons'].map(name=>readFile(new URL(`../../../packages/styles/dist/${name}.css`,import.meta.url),'utf8')))).join('\n')+tokenEditorStyles.cssText;
 const families=['segmented','accordion','tab','rating','combobox-trigger','navigation','editor-token','option','calendar','checkbox','radio','switch','select','number-step'];
 async function mount(page:Page,mode:'light'|'dark'='light'){
- await page.goto('/showcase');await expect(page.getByRole('button',{name:'Download JSON',exact:true})).toBeEnabled();
+ await page.goto('/legacy/showcase');await expect(page.getByRole('button',{name:'Download JSON',exact:true})).toBeEnabled();
  await page.evaluate(()=>{document.body.innerHTML=`<main class="en-foundation" data-en-theme="press-test" data-en-appearance="light" style="padding:40px;display:grid;gap:16px;max-width:650px">
  <en-segmented-control id="segments" label="View" value="one"><en-segmented-item value="one">One</en-segmented-item><en-segmented-item value="two">Two</en-segmented-item><en-segmented-item value="three" disabled>Disabled</en-segmented-item></en-segmented-control>
  <en-segmented-control id="items" label="Items"></en-segmented-control>
@@ -92,7 +92,7 @@ test('forced colors preserve system feedback and visible keyboard focus',async({
  await page.keyboard.press('Tab');await page.locator('#segments input').first().focus();expect((await geometry(option)).outline).not.toBe('none');
 });
 for(const theme of ['vellum','signal','kinetic'])for(const appearance of ['light','dark'])test(`${theme} ${appearance}: delivered presets have distinct family feedback`,async({page})=>{
- await page.goto(`/showcase?theme=${theme}&appearance=${appearance}`);await expect(page.getByRole('button',{name:'Download CSS',exact:true})).toBeEnabled();
+ await page.goto(`/legacy/showcase?theme=${theme}&appearance=${appearance}`);await expect(page.getByRole('button',{name:'Download CSS',exact:true})).toBeEnabled();
  if(theme==='kinetic'){
   const control=page.locator('en-switch input').first();await control.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));await control.hover();const before=await geometry(control);await page.mouse.down();
   await expect.poll(()=>control.evaluate(el=>getComputedStyle(el,'::before').width)).toBe('28px');expect((await geometry(control)).width).toBe(before.width);await page.mouse.up();

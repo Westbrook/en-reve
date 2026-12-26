@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 test('published field example connects its external label without changing native editing', async ({page,browserName}) => {
-  await page.goto('/api-examples/text-fields.html?progress-report');
+  await page.goto('/legacy/api-examples/text-fields.html?progress-report');
   const input = page.locator('#example-project-code input');
   await expect(input).toHaveValue('STUDIO');
   await page.locator('label[for="example-project-code"]').click();
@@ -17,7 +17,7 @@ test('published field example connects its external label without changing nativ
 
 
 test('published external choice label activates exactly one cancelable transaction', async ({page}) => {
-  await page.goto('/api-examples/checkboxes-switches.html?progress-report');
+  await page.goto('/legacy/api-examples/checkboxes-switches.html?progress-report');
   const host=page.locator('#example-include-drafts'),input=host.locator('input');
   await expect(input).not.toBeChecked();
   await host.evaluate(host=>{(window as any).choiceChanges=[];host.addEventListener('en-change',event=>(window as any).choiceChanges.push((event as CustomEvent).detail));});

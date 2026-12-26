@@ -19,21 +19,22 @@ test('writeServiceWorker hashes built files deterministically and filters precac
   const dir = await mkdtemp(join(tmpdir(), 'en-sw-test-'));
   try {
     await mkdir(join(dir, 'assets/dsd'), { recursive: true });
-    await writeFile(join(dir, 'index.html'), '<!doctype html><title>Sheet</title>');
+    await mkdir(join(dir, 'legacy'), { recursive: true });
+    await writeFile(join(dir, 'index.html'), '<!doctype html><title>En Reve</title>');
     await writeFile(join(dir, 'manifest.json'), '{"name":"En Reve"}');
-    await writeFile(join(dir, 'showcase.html'), '<!doctype html><title>Showcase</title>');
+    await writeFile(join(dir, 'legacy/showcase.html'), '<!doctype html><title>Showcase</title>');
     await writeFile(join(dir, 'assets/dsd/deadbeef1234.css'), ':host{display:block}');
 
     const first = await writeServiceWorker({ outputRoot: dir });
     const second = await writeServiceWorker({ outputRoot: dir });
     assert.equal(first.version, second.version);
     assert.equal(first.version.length, 12);
-    assert.equal(first.precacheCount, 3); // ./, manifest.json, showcase.html
+    assert.equal(first.precacheCount, 3); // ./, manifest.json, legacy/showcase.html
 
     const written = await readFile(join(dir, 'sw.js'), 'utf8');
     assert.match(written, new RegExp(`en-reve-docs-${first.version}`));
-    assert.match(written, /"showcase\.html"/);
-    assert.doesNotMatch(written, /"workflows\.html"/);
+    assert.match(written, /"legacy\/showcase\.html"/);
+    assert.doesNotMatch(written, /"legacy\/workflows\.html"/);
 
     // Mutating a built asset changes the deterministic cache version.
     await writeFile(join(dir, 'assets/dsd/deadbeef1234.css'), ':host{display:grid}');

@@ -6,7 +6,7 @@ export function paginationReference(href: (path: string) => string) {
 		<section class="api-section" id="api-pagination-guide" tabindex="-1" aria-labelledby="api-pagination-guide-title">
 			<h3 id="api-pagination-guide-title">Pagination layout and consumption</h3>
 			<p>The live example above includes wide, intermediate and mobile-width containers, independent page controls, alignment and icon customization, and an unknown total. The component owns page navigation; your application owns records, filtering, loading, request ordering, errors and result announcements. It does not fetch records, scroll the collection or turn page buttons into URL links.</p>
-			<p><a href=${href('/api-examples/pagination.html')}>Compare all pagination layouts in the isolated example</a> · <a href="#api-cssParts">CSS Parts reference</a> · <a href="#api-cssProperties">Theme token reference</a> · <a href="#api-slots">Content slots reference</a></p>
+			<p><a href=${href('/legacy/api-examples/pagination.html')}>Compare all pagination layouts in the isolated example</a> · <a href="#api-cssParts">CSS Parts reference</a> · <a href="#api-cssProperties">Theme token reference</a> · <a href="#api-slots">Content slots reference</a></p>
 
 			<h4>Three container layouts</h4>
 			<dl>

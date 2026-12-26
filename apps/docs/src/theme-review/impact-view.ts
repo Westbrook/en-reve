@@ -11,10 +11,10 @@ export function impactTemplate({selection,manifest,error,openCase,href}:{selecti
    <details class="review-details"><summary>Source-impact evidence</summary>
     <p>Candidate <code>${selection.candidate}</code></p><p>Base set <code>${selection.baseline}</code></p><p>Source map <code>${selection.impactDigest}</code></p>
     <p>${manifest?.policy}</p>
-    ${selection.components.length ? html`<ul>${selection.components.map(tag=>html`<li><a href=${href('/api-reference?component='+encodeURIComponent(tag))}>${tag}</a><ul>${(selection.reasons['component:'+tag]??[]).map(reason=>html`<li>${reason}</li>`)}</ul></li>`)}</ul>` : nothing}
+    ${selection.components.length ? html`<ul>${selection.components.map(tag=>html`<li><a href=${href('/legacy/api-reference?component='+encodeURIComponent(tag))}>${tag}</a><ul>${(selection.reasons['component:'+tag]??[]).map(reason=>html`<li>${reason}</li>`)}</ul></li>`)}</ul>` : nothing}
     ${selection.gaps.length ? html`<h4>Coverage gaps</h4><ul>${selection.gaps.map(gap=>html`<li>${gap}</li>`)}</ul>` : nothing}
    </details>`}
-  <p><a href=${href('/')}>Open the complete sticker sheet</a></p>
+  <p><a href=${href('/legacy/')}>Open the complete sticker sheet</a></p>
   <p class="review-help">Visual comparison: not run. Rendering a preview or selecting affected cases does not supply expected, actual or difference captures.</p>
  </section>`;
 }

@@ -8,7 +8,7 @@ export function deploymentBase(value = '/') {
 }
 // Only documentation routes/assets. Editor slash commands and arbitrary domain
 // strings must never become URL rewrites. The client and SSR use this same pass.
-const route = /^\/(?:index\.html|api-examples|api-reference|workflows|reviews|guides|showcase|conversation|theme-[\w-]+|component-patterns|rich-capabilities|document-scroll|review-build\.json|impact\.json|custom-elements\.json|public-api\.json|public-types\.json|favicon\.(?:png|svg)|fonts|styles|images|assets)(?=[/.?#]|$)/;
+const route = /^\/(?:index\.html|legacy|benchmarks|accessibility|components|blocks|themes|agents|performance|llms\.txt|llms-full\.txt|api-examples|api-reference|workflows|reviews|guides|showcase|conversation|theme-[\w-]+|component-patterns|rich-capabilities|document-scroll|review-build\.json|impact\.json|custom-elements\.json|public-api\.json|public-types\.json|manifest\.json|apple-touch-icon\.png|installed-app\.css|sw\.js|favicon\.(?:png|svg)|icons|fonts|styles|images|assets)(?=[/.?#]|$)/;
 export function deploymentURL(value, base) {
   if (base === '/' || value.startsWith(base)) return value;
   return route.test(value) || /^\/[?#]/.test(value) ? base + value.slice(1) : value;
@@ -32,7 +32,7 @@ export function deploymentSource(source, filename, base) {
       const parent = node.parent;
       const rootURL = node.text === '/' && (
         ts.isCallExpression(parent) && /(?:href|pageHref)$/.test(parent.expression.getText(ast)) ||
-        ts.isPropertyAssignment(parent) && parent.name.getText(ast) === 'path');
+        ts.isPropertyAssignment(parent) && ['path', 'href'].includes(parent.name.getText(ast)));
       if (rootURL) next = base;
       if (next !== node.text) output.overwrite(node.getStart(ast), node.end, JSON.stringify(next));
       return;

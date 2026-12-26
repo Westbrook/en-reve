@@ -4,7 +4,7 @@ for (const backend of ['token', 'rich']) {
   test(`${backend} plane edits preserve P3 and alpha with one Apply undo step`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto('/api-examples/color-picker.html');
+    await page.goto('/legacy/api-examples/color-picker.html');
     const editor = page.locator(`#color-${backend}-editor`);
     const box = editor.getByRole('textbox');
     await expect(box).toHaveAttribute('contenteditable', 'true');
@@ -43,7 +43,7 @@ for (const backend of ['token', 'rich']) {
 
   test(`${backend} plane popup fits narrow RTL and keeps invalid numeric drafts uncommitted`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/api-examples/color-picker.html');
+    await page.goto('/legacy/api-examples/color-picker.html');
     const editor = page.locator(`#color-${backend}-editor`);
     const box = editor.getByRole('textbox');
     await expect(box).toHaveAttribute('contenteditable', 'true');
@@ -72,7 +72,7 @@ for (const backend of ['token', 'rich']) {
 test('plane equivalents remain readable and fit across inspired themes', async ({ page }) => {
   test.setTimeout(60_000);
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/api-examples/color-picker.html');
+  await page.goto('/legacy/api-examples/color-picker.html');
   const picker=page.locator('#wide-picker');
   for(const theme of ['spectrum','fluent','astryx','shadcn','holotable']) {
     await page.getByRole('combobox',{name:'Inspired theme',exact:true}).selectOption(`${theme}-inspired`);

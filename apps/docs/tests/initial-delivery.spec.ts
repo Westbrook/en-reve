@@ -18,7 +18,7 @@ test('Showcase has its page styling and no empty card rows before JavaScript or 
 	try {
 		const page = await context.newPage();
 		await page.route('**/*', route => route.request().resourceType() === 'stylesheet' ? route.abort() : route.continue());
-		await page.goto('/showcase');
+		await page.goto('/legacy/showcase');
 		await expect(page.locator('en-showcase-app')).toHaveAttribute('data-ssr', '');
 		await expect(page.locator('head link[rel~="stylesheet"]')).toHaveCount(0);
 		const cards = page.locator('.showcase-card > en-card');
@@ -42,7 +42,7 @@ test('the isolated card keeps authored layout and tokens when external styleshee
 	try {
 		const page = await context.newPage();
 		await page.route('**/*', route => route.request().resourceType() === 'stylesheet' ? route.abort() : route.continue());
-		await page.goto('/api-examples/card.html');
+		await page.goto('/legacy/api-examples/card.html');
 		await expect(page.locator('head link[rel~="stylesheet"]')).toHaveCount(0);
 		const card = page.locator('[data-specimen="card"] en-card');
 		await expect(card.locator('[part="header"]')).toBeVisible();
@@ -61,7 +61,7 @@ test('focus scroll clearance arrives in SSR and survives stylesheet adoption', a
 	const gate = new Promise<void>(resolve => { release = resolve; });
 	await page.route('**/assets/*.js', async route => { await gate; await route.continue(); });
 	try {
-		await page.goto('/showcase', { waitUntil: 'commit' });
+		await page.goto('/legacy/showcase', { waitUntil: 'commit' });
 		const control = page.locator('en-button').getByRole('button').first();
 		await expect(control).toBeVisible();
 		await expect(control).toHaveCSS('scroll-margin-block-start', '16px');

@@ -8,7 +8,7 @@ test('SSR combobox preserves its native input, focus and early query without cha
 	const gate = new Promise<void>(resolve => { release = resolve; });
 	await page.route('**/assets/*.js', async route => { await gate; await route.continue(); });
 	try {
-		await page.goto('/', { waitUntil: 'commit' });
+		await page.goto('/legacy/', { waitUntil: 'commit' });
 		const host = page.locator('[data-specimen="combobox"] en-combobox');
 		const input = host.getByRole('combobox', { name: 'Project', exact: true });
 		await expect(input).toHaveValue('Studio North');
@@ -36,7 +36,7 @@ test('SSR combobox preserves its native input, focus and early query without cha
 });
 
 test('the project specimen selects and submits an ID, exposes states and resets', async ({ page }) => {
-	await page.goto('/?progress-report#fields');
+	await page.goto('/legacy/?progress-report#fields');
 	await expect(page.locator('en-sticker-app')).not.toHaveAttribute('data-ssr');
 	const specimen = page.locator('[data-specimen="combobox"]');
 	const input = specimen.getByRole('combobox', { name: 'Project', exact: true });
@@ -73,7 +73,7 @@ test('the project specimen selects and submits an ID, exposes states and resets'
 });
 
 test('the combobox inherits field geometry and remains usable in a narrow RTL sheet', async ({ page }) => {
-	await page.goto('/?progress-report#fields');
+	await page.goto('/legacy/?progress-report#fields');
 	await expect(page.locator('en-sticker-app')).not.toHaveAttribute('data-ssr');
 	const specimen = page.locator('[data-specimen="combobox"]');
 	const input = specimen.getByRole('combobox', { name: 'Project', exact: true });

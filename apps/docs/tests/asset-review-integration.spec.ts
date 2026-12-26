@@ -10,7 +10,7 @@ test.afterEach(async ({ page }) => { expect(errors.get(page), 'Review pages and 
 
 test('the API content recipe iframe owns appearance, density and reset without changing its parent or replacing active samples', async ({ page }) => {
 	await page.emulateMedia({ colorScheme: 'light' });
-	await page.goto('/api-reference?component=en-button&progress-report#api-content-recipes');
+	await page.goto('/legacy/api-reference?component=en-button&progress-report#api-content-recipes');
 	await expect(page.locator('en-api-reference-app')).not.toHaveAttribute('data-ssr');
 	const parentSearch = page.getByRole('searchbox', { name: 'Find a component', exact: true });
 	await parentSearch.fill('button');
@@ -19,7 +19,7 @@ test('the API content recipe iframe owns appearance, density and reset without c
 		appearance: document.documentElement.getAttribute('data-en-appearance'),
 	}));
 	const iframe = page.locator('#api-content-recipes iframe.api-content-demo');
-	await expect(iframe).toHaveAttribute('src', '/api-examples/content-recipes.html');
+	await expect(iframe).toHaveAttribute('src', '/legacy/api-examples/content-recipes.html');
 	await expect(iframe).toHaveAttribute('title', 'Layout and content recipes live example');
 	await iframe.scrollIntoViewIfNeeded();
 	const frame = page.frameLocator('#api-content-recipes iframe.api-content-demo');
@@ -71,7 +71,7 @@ test('the API content recipe iframe owns appearance, density and reset without c
 });
 
 test('Theme Review loads the assets case in two isolated frames and keeps candidate selection through token and direction changes', async ({ page }) => {
-	await page.goto('/theme-review?progress-report');
+	await page.goto('/legacy/theme-review?progress-report');
 	await expect(page.getByRole('button', { name: 'Export candidate', exact: true })).toBeEnabled();
 	const pageChoice = page.getByRole('combobox', { name: 'Preview page', exact: true });
 	await pageChoice.selectOption('assets'); await expect(pageChoice).toHaveValue('assets');
@@ -84,7 +84,7 @@ test('Theme Review loads the assets case in two isolated frames and keeps candid
 		await expect(frame.locator('[data-workflow="assets"]')).toBeVisible();
 		await expect(frame.getByRole('list', { name: 'Available assets', exact: true }).getByRole('listitem')).toHaveCount(9);
 	}
-	await expect(page.locator('iframe[title="Candidate preview"]')).toHaveAttribute('src', '/workflows/assets?theme-preview');
+	await expect(page.locator('iframe[title="Candidate preview"]')).toHaveAttribute('src', '/legacy/workflows/assets?theme-preview');
 	await expect(page.locator('.review-preview-status')).toContainText('candidate cases rendered');
 	const selected = candidate.getByRole('radio', { name: 'Campaign brief', exact: true });
 	await selected.focus(); await selected.press('Space'); await expect(selected).toBeChecked();

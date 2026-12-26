@@ -215,7 +215,7 @@ export class ShowcaseApp extends LitElement {
 		else this.patch({ accessStatus: 'Check the highlighted fields.' });
 	}
 	async copyLink() {
-		try { await navigator.clipboard.writeText(new URL(this.href('/showcase'), location.origin).href); this.patch({ shareStatus: 'Showcase link copied.' }); }
+		try { await navigator.clipboard.writeText(new URL(this.href('/legacy/showcase'), location.origin).href); this.patch({ shareStatus: 'Showcase link copied.' }); }
 		catch { this.patch({ shareStatus: 'Copy unavailable. Use the link above to copy the address.' }); }
 	}
 	reset(id: CardId) {
@@ -236,13 +236,14 @@ export class ShowcaseApp extends LitElement {
 				@dragenter=${this.intake.dragenter} @dragover=${this.intake.dragover} @dragleave=${this.intake.dragleave} @drop=${this.intake.drop} @dragend=${this.intake.dragend}>
 				${skipLinkTemplate({ href: '#showcase', label: 'Skip to showcase' })}
 				<header class="site-header">
-					<a class="wordmark" href=${this.href('/')} aria-label="en-reve sticker sheet"><span class="mark" aria-hidden="true">en</span><span>en-reve</span></a>
+					<a class="wordmark" href=${this.href('/legacy/')} aria-label="en-reve sticker sheet"><span class="mark" aria-hidden="true">en</span><span>en-reve</span></a>
 					<div class="header-context"><span>Design system</span><en-badge class="version">0.1.0 · design review</en-badge></div>
 					<nav class="header-context" aria-label="Documentation pages">
-						<a href=${this.href('/')}>Sticker sheet</a><a href=${this.href('/showcase')} aria-current="page">Showcase</a>
-						<a href=${this.href('/theme-studies.html')}>Theme Studies</a>
-						<a href=${this.href('/conversation.html')}>Conversation</a>
-						<a href=${this.href('/workflows')}>Workflows</a><a href=${this.href('/theme-review')}>Theme Review</a><a href=${this.href('/api-reference')}>API reference</a><a href=${this.href('/guides.html')}>Handbook</a>
+						<a href=${this.href('/')}>New docs</a>
+						<a href=${this.href('/legacy/')}>Sticker sheet</a><a href=${this.href('/legacy/showcase')} aria-current="page">Showcase</a>
+						<a href=${this.href('/legacy/theme-studies.html')}>Theme Studies</a>
+						<a href=${this.href('/legacy/conversation.html')}>Conversation</a>
+						<a href=${this.href('/legacy/workflows')}>Workflows</a><a href=${this.href('/legacy/theme-review')}>Theme Review</a><a href=${this.href('/legacy/api-reference')}>API reference</a><a href=${this.href('/legacy/guides.html')}>Handbook</a>
 					</nav>
 				</header>
 				<main id="showcase" tabindex="-1">
@@ -264,7 +265,7 @@ export class ShowcaseApp extends LitElement {
 						</div>
 						<p class="showcase-theme-status" role="status" aria-atomic="true">${this.themeStatus}${singleMode ? ' This file contains one fixed appearance.' : ''}</p>
 						${this.themeError ? html`<en-alert variant="danger" class="showcase-theme-error">${this.themeError}</en-alert>` : nothing}
-						<p><a href=${this.href('/component-patterns.html')}>Explore the new component patterns.</a> · <a href=${this.href(`/theme-studies.html${this.selectedTheme !== 'imported' ? `?theme=${encodeURIComponent(this.selectedTheme)}${this.appearance !== 'auto' ? `&appearance=${encodeURIComponent(this.appearance)}` : ''}` : ''}`)}>Open bespoke Theme Study →</a></p><details class="showcase-theme-help"><summary>About theme files</summary><p>Choose one of eight inspired themes or five original directions and download its current JSON. Files belong to this documentation checkpoint; earlier files retain their original review context. Use Theme Review to edit a candidate. Theme changes keep the examples’ values, selection, and open panels. JSON includes the trusted variant companion for this build; CSS combines both appearances and those variant rules.</p><p><a href=${this.href('/reviews/theme-customization/theme-refresh-report.md')}>Read the theme research and API recommendations.</a></p></details>
+						<p><a href=${this.href('/legacy/component-patterns.html')}>Explore the new component patterns.</a> · <a href=${this.href(`/legacy/theme-studies.html${this.selectedTheme !== 'imported' ? `?theme=${encodeURIComponent(this.selectedTheme)}${this.appearance !== 'auto' ? `&appearance=${encodeURIComponent(this.appearance)}` : ''}` : ''}`)}>Open bespoke Theme Study →</a></p><details class="showcase-theme-help"><summary>About theme files</summary><p>Choose one of eight inspired themes or five original directions and download its current JSON. Files belong to this documentation checkpoint; earlier files retain their original review context. Use Theme Review to edit a candidate. Theme changes keep the examples’ values, selection, and open panels. JSON includes the trusted variant companion for this build; CSS combines both appearances and those variant rules.</p><p><a href=${this.href('/reviews/theme-customization/theme-refresh-report.md')}>Read the theme research and API recommendations.</a></p></details>
 					</section>
 					${showcaseGrid(this)}
 					${scopeTemplate()}

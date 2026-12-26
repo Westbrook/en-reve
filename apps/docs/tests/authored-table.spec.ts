@@ -4,10 +4,10 @@ import { createReviewDraft } from '@en-reve/tokens';
 import { collectThemeCSSDeclarations } from '../../../packages/tokens/dist/css.js';
 import { AxeBuilder } from '@axe-core/playwright';
 
-const path = '/api-examples/authored-table.html?progress-report';
+const path = '/legacy/api-examples/authored-table.html?progress-report';
 
 test('API inspector exposes table label and size in the isolated live demo', async ({ page }) => {
-	await page.goto('/api-reference?component=en-table&progress-report');
+	await page.goto('/legacy/api-reference?component=en-table&progress-report');
 	await expect(page.getByRole('heading', { name: 'en-table', exact: true })).toBeVisible();
 	await page.locator('.api-demo-frame').scrollIntoViewIfNeeded();
 	await expect(page.locator('.api-demo-frame')).toHaveAttribute('data-example-ready', 'true');

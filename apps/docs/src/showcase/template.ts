@@ -82,7 +82,7 @@ function activityCard(app: ShowcaseApp) {
 		<figure class="showcase-chart"><div class="showcase-bars" aria-hidden="true">${rows.map(row => html`<div><div class="showcase-bar" style=${styleMap({ '--bar-size': `${row.value / maximum * 100}%` })}></div><span>${row.label}</span></div>`)}</div><figcaption>Contributions to studio projects · sample data</figcaption></figure>
 		<details><summary>View activity data</summary><table><caption>Contributions per period</caption><thead><tr><th scope="col">Period</th><th scope="col">Contributions</th></tr></thead><tbody>${rows.map(row => html`<tr><th scope="row">${row.label}</th><td>${row.value}</td></tr>`)}</tbody></table></details>
 		<div class="showcase-summary-pair"><div><span>Total contributions</span><strong>${rows.reduce((sum, row) => sum + row.value, 0)}</strong></div><div><span>Next review</span><strong>Friday</strong></div></div>
-		<a class="en-link" href=${app.href('/workflows/assets')}>Explore the asset workflow <span aria-hidden="true">↗</span></a>
+		<a class="en-link" href=${app.href('/legacy/workflows/assets')}>Explore the asset workflow <span aria-hidden="true">↗</span></a>
 	`);
 }
 
@@ -183,7 +183,7 @@ function chat(app: ShowcaseApp) {
 function share(app: ShowcaseApp) {
 	return card(app, 'share', 'Bring another screen', html`
 		<en-qr-code value="https://westbrook.github.io/en-reve/showcase" label="QR code to open the En Reve showcase">Scan to open on another screen</en-qr-code>
-		<a href=${app.href('/showcase')}>Open showcase</a>
+		<a href=${app.href('/legacy/showcase')}>Open showcase</a>
 		<en-button variant="secondary" @click=${() => app.copyLink()}>Copy showcase link</en-button>
 		<p class="showcase-caption">A localhost address opens only on the computer running this preview.</p>
 		<p class="showcase-status" role="status">${app.data.shareStatus}</p>

@@ -2,7 +2,7 @@ import { html } from 'lit';
 export function splitViewReference(href: (path: string) => string) {
   return html`<section class="api-section" id="api-split-view-guide" tabindex="-1">
     <h3>Pane sizing and visibility</h3>
-    <p>Try the <a href=${href('/api-examples/split-view')}>responsive navigation, content and inspector workspace</a> and its complete source. Slots keep the application’s content mounted through resizing, collapse and restore.</p>
+    <p>Try the <a href=${href('/legacy/api-examples/split-view')}>responsive navigation, content and inspector workspace</a> and its complete source. Slots keep the application’s content mounted through resizing, collapse and restore.</p>
     <pre><code>${`<en-split-view value="30" min="15" max="60"
   collapsible="primary" primary-label="Navigation" label="Resize navigation">
   <nav slot="primary">…</nav>

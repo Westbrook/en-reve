@@ -7,7 +7,7 @@ const input = (page: Page) => upload(page).locator('input[type="file"]');
 const names = (element: Locator) => element.evaluate((node: any) => Array.from(node.files as File[], file => file.name));
 
 async function fixture(page: Page, attributes = 'multiple accept=".txt,image/*" max-file-size="20"') {
-	await page.goto('/api-examples/file-upload.html');
+	await page.goto('/legacy/api-examples/file-upload.html');
 	await page.waitForFunction(() => Boolean(customElements.get('en-file-upload')));
 	await page.evaluate(attributes => {
 		document.body.innerHTML = `<form id="test-form"><button type="button" id="before">Before files</button><fieldset id="test-fieldset"><en-file-upload id="test-upload" name="attachments" label="Project files" description="Choose text or image files." ${attributes}></en-file-upload></fieldset><button type="reset">Reset files</button><button type="button" id="after">After files</button></form>`;
@@ -175,7 +175,7 @@ test('SSR exposes native labeled selection before scripts and preserves early fi
 	const gate = new Promise<void>(resolve => { release = resolve; });
 	await page.route('**/assets/*.js', async route => { await gate; await route.continue(); });
 	try {
-		await page.goto('/api-examples/file-upload.html', { waitUntil: 'commit' });
+		await page.goto('/legacy/api-examples/file-upload.html', { waitUntil: 'commit' });
 		const host = page.locator('#file-upload-choice');
 		const control = host.locator('input[type="file"]');
 		await expect(control).toHaveAccessibleName('Study files');
@@ -193,7 +193,7 @@ test('SSR exposes native labeled selection before scripts and preserves early fi
 });
 
 test('application-owned transfer demonstrates pending, failure, retry and completion', async ({ page }) => {
-	await page.goto('/api-examples/file-upload.html');
+	await page.goto('/legacy/api-examples/file-upload.html');
 	const host = page.locator('#file-upload-choice');
 	await host.locator('input[type="file"]').setInputFiles(file('study.png', 'image/png'));
 	await expect.poll(() => names(host)).toEqual(['study.png']);
@@ -212,7 +212,7 @@ test('application-owned transfer demonstrates pending, failure, retry and comple
 });
 
 test('canceling the app transfer retains local files for another attempt', async ({ page }) => {
-	await page.goto('/api-examples/file-upload.html');
+	await page.goto('/legacy/api-examples/file-upload.html');
 	const host = page.locator('#file-upload-choice');
 	await host.locator('input[type="file"]').setInputFiles(file('study.png', 'image/png'));
 	await page.getByRole('button', { name: 'Start simulated transfer', exact: true }).click();
@@ -224,7 +224,7 @@ test('canceling the app transfer retains local files for another attempt', async
 
 for (const theme of ['spectrum-inspired', 'fluent-inspired', 'astryx-inspired', 'shadcn-inspired', 'holotable-inspired']) {
 	test(`${theme} keeps file selection and long filenames usable in narrow RTL delivery`, async ({ page }, info) => {
-		await page.goto('/api-examples/file-upload.html');
+		await page.goto('/legacy/api-examples/file-upload.html');
 		await page.getByRole('combobox', { name: 'Inspired theme', exact: true }).selectOption(theme);
 		await expect(page.getByRole('status', { name: 'Theme result' })).toContainText('applied');
 		await page.setViewportSize({ width: 390, height: 844 });
@@ -248,7 +248,7 @@ for (const theme of ['spectrum-inspired', 'fluent-inspired', 'astryx-inspired', 
 }
 
 test('file-upload API includes the live selection demo and application ownership guidance', async ({ page }) => {
-	await page.goto('/api-reference?component=en-file-upload&progress-report');
+	await page.goto('/legacy/api-reference?component=en-file-upload&progress-report');
 	await expect(page.locator('#api-file-upload-guide')).toBeVisible();
 	await page.locator('.api-demo-frame').scrollIntoViewIfNeeded();
 	await expect(page.locator('.api-demo-frame')).toHaveAttribute('data-example-ready', 'true');
@@ -269,7 +269,7 @@ test('keyboard Tab reaches the native chooser and Space opens file selection wit
 });
 
 test('Assets intake keeps local selection through simulated transfer and its reset clears it', async ({ page }) => {
-	await page.goto('/workflows/assets?progress-report');
+	await page.goto('/legacy/workflows/assets?progress-report');
 	await page.getByText('Bring your own study files', { exact: true }).click();
 	const intake = page.locator('#assets-file-intake');
 	const host = intake.locator('en-file-upload');
@@ -359,7 +359,7 @@ test('explicit shadow target takes precedence; non-file and canceled drags are u
 });
 
 test('transfer progress increases, cancellation stops it and retry starts fresh', async ({ page }) => {
-  await page.goto('/api-examples/file-upload.html');
+  await page.goto('/legacy/api-examples/file-upload.html');
   await page.waitForFunction(() => Boolean(customElements.get('en-file-upload')));
   const demo=page.locator('.file-upload-demo');
   await demo.locator('input[type="file"]').setInputFiles(file('progress.png','image/png'));
@@ -401,7 +401,7 @@ test('late ID targets, shadow replacement, and reflected drag state track live a
 });
 
 test('simulation automatically completes and a reset prevents an old timer completing the next attempt', async ({ page }) => {
-  await page.goto('/api-examples/file-upload.html');
+  await page.goto('/legacy/api-examples/file-upload.html');
   await page.waitForFunction(() => Boolean(customElements.get('en-file-upload')));
   await page.clock.install();
   const demo=page.locator('.file-upload-demo');

@@ -24,7 +24,7 @@ async function ready(page: Page, id: string, title: string) {
 	await expect(demo(page).locator('en-api-example-app')).toHaveAttribute('data-example-ready', 'true');
 }
 async function open(page: Page, component: string, id: string, title: string) {
-	await page.goto(`/api-reference?component=${component}`);
+	await page.goto(`/legacy/api-reference?component=${component}`);
 	await expect(page.getByRole('heading', { name: component, exact: true })).toBeVisible();
 	await ready(page, id, title);
 }
@@ -107,7 +107,7 @@ test('component selection replaces only its exact example and registrations stay
 	}))).toEqual({ accordion: true, item: true, dialog: false, text: false, combobox: false });
 	await chooser(page).selectOption('en-text-field');
 	await ready(page, 'text-fields', 'Text fields');
-	await expect(frameElement(page)).toHaveAttribute('src', '/api-examples/text-fields.html');
+	await expect(frameElement(page)).toHaveAttribute('src', '/legacy/api-examples/text-fields.html');
 	await expect(demo(page).getByRole('textbox', { name: 'Project name', exact: true })).toHaveValue('Studio studies');
 	await expect(demo(page).locator('en-accordion')).toHaveCount(0);
 	expect(await demo(page).locator('html').evaluate(() => ({
@@ -116,7 +116,7 @@ test('component selection replaces only its exact example and registrations stay
 	await chooser(page).selectOption('en-accordion');
 	await ready(page, 'accordion', 'Accordion');
 	await expect(demo(page).getByRole('button', { name: 'Appearance', exact: true })).toHaveAttribute('aria-expanded', 'false');
-	const unavailable = await request.get('/api-examples/this-example-does-not-exist.html');
+	const unavailable = await request.get('/legacy/api-examples/this-example-does-not-exist.html');
 	expect(unavailable.status()).toBe(404);
 	await expect(frameElement(page)).toHaveAttribute('data-example-id', 'accordion');
 	expect(await page.evaluate(() => customElements.get('en-accordion') === undefined && customElements.get('en-text-field') !== undefined && customElements.get('en-checkbox') !== undefined)).toBe(true);
@@ -126,14 +126,14 @@ test('standalone example URLs contain the requested native SSR content before Ja
 	const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
 	try {
 		const page = await context.newPage();
-		await page.goto('/api-examples/accordion.html');
+		await page.goto('/legacy/api-examples/accordion.html');
 		await expect(page.locator('en-api-example-app')).toHaveAttribute('data-ssr', '');
 		await expect(page.locator('[data-specimen="accordion"]')).toBeVisible();
 		await expect(page.getByRole('button', { name: 'Layout', exact: true })).toHaveAttribute('aria-expanded', 'true');
 		await expect(page.getByRole('button', { name: 'Appearance', exact: true })).toHaveAttribute('aria-expanded', 'false');
 		await expect(page.getByText('Keep a predictable rhythm between related controls.', { exact: true })).toBeVisible();
 		await expect(page.locator('en-text-field')).toHaveCount(0);
-		await page.goto('/api-examples/text-fields.html');
+		await page.goto('/legacy/api-examples/text-fields.html');
 		await expect(page.locator('[data-specimen="text-fields"]')).toBeVisible();
 		await expect(page.getByRole('textbox', { name: 'Project name', exact: true })).toHaveValue('Studio studies');
 		await expect(page.getByLabel('Password', { exact: true })).toHaveAttribute('type', 'password');
@@ -150,7 +150,7 @@ test('delayed example hydration preserves an edited native input, shadow root, f
 		await route.continue();
 	});
 	try {
-		await page.goto('/api-examples/text-fields.html', { waitUntil: 'commit' });
+		await page.goto('/legacy/api-examples/text-fields.html', { waitUntil: 'commit' });
 		const project = page.getByRole('textbox', { name: 'Project name', exact: true });
 		await expect(project).toHaveValue('Studio studies');
 		await expect.poll(() => waiting).toBeGreaterThan(0);
@@ -249,7 +249,7 @@ test('Reset recovers the selected case after a native link navigates the iframe 
 	const link = demo(page).getByRole('link', { name: 'Review this field', exact: true });
 	// An author may replace the specimen link's destination. Exercise real native
 	// navigation rather than replacing the iframe document through the test driver.
-	await link.evaluate(element => (element as HTMLAnchorElement).href = '/api-examples/accordion.html');
+	await link.evaluate(element => (element as HTMLAnchorElement).href = '/legacy/api-examples/accordion.html');
 	await link.click();
 	await expect(demo(page).locator('[data-specimen="accordion"]')).toBeVisible();
 	await expect(page.getByRole('heading', { name: 'en-text-field', exact: true })).toBeVisible();
@@ -320,7 +320,7 @@ test('standalone Auto SSR examples use both system branches before JavaScript', 
 		const context = await browser.newContext({ baseURL, javaScriptEnabled: false, colorScheme });
 		try {
 			const page = await context.newPage();
-			await page.goto('/api-examples/text-fields.html');
+			await page.goto('/legacy/api-examples/text-fields.html');
 			await expect(page.locator('en-api-example-app')).toHaveAttribute('data-ssr', '');
 			await expect(page.locator('html')).toHaveAttribute('data-example-mode', 'auto');
 			await expect(page.locator('html')).toHaveAttribute('data-en-appearance', 'auto');

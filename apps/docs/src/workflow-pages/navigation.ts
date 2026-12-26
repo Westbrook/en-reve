@@ -8,12 +8,12 @@ export const initialPreview: Readonly<WorkflowPreview> = Object.freeze({ mode: '
 
 /** Public URLs are distinct from build filenames. No workflow controller or template is imported. */
 export const workflowPages = [
-	{ id: 'sso', label: 'Sign-in', path: '/workflows', file: 'workflows.html' },
-	{ id: 'settings', label: 'Settings', path: '/workflows/settings', file: 'workflows/settings.html' },
-	{ id: 'chat', label: 'Chat', path: '/workflows/chat', file: 'workflows/chat.html' },
-	{ id: 'selection', label: 'Selection', path: '/workflows/selection', file: 'workflows/selection.html' },
-	{ id: 'multi-step', label: 'Project brief', path: '/workflows/multi-step', file: 'workflows/multi-step.html' },
-	{ id: 'assets', label: 'Assets', path: '/workflows/assets', file: 'workflows/assets.html' },
+	{ id: 'sso', label: 'Sign-in', path: '/legacy/workflows', file: 'legacy/workflows.html' },
+	{ id: 'settings', label: 'Settings', path: '/legacy/workflows/settings', file: 'legacy/workflows/settings.html' },
+	{ id: 'chat', label: 'Chat', path: '/legacy/workflows/chat', file: 'legacy/workflows/chat.html' },
+	{ id: 'selection', label: 'Selection', path: '/legacy/workflows/selection', file: 'legacy/workflows/selection.html' },
+	{ id: 'multi-step', label: 'Project brief', path: '/legacy/workflows/multi-step', file: 'legacy/workflows/multi-step.html' },
+	{ id: 'assets', label: 'Assets', path: '/legacy/workflows/assets', file: 'legacy/workflows/assets.html' },
 ] as const;
 
 export function previewFromSearch(search: string): WorkflowPreview {
@@ -44,7 +44,7 @@ export function searchWithPreview(search: string, preview: WorkflowPreview): str
 
 /** Only the former combined page's two moved anchors are redirected. */
 export function legacyWorkflowTarget(current: URL): URL | undefined {
-	if (!['/workflows', '/workflows.html', '/workflows/'].includes(current.pathname)) return;
+	if (!['/legacy/workflows', '/legacy/workflows.html', '/legacy/workflows/', '/workflows', '/workflows.html', '/workflows/'].includes(current.pathname)) return;
 	let id: string;
 	try { id = decodeURIComponent(current.hash.slice(1)); } catch { return; }
 	if (id !== 'settings' && id !== 'chat') return;

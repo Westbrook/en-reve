@@ -6,7 +6,7 @@ export function tableCompositionReference(href: (path: string) => string) {
 		<section class="api-section" id="api-table-composition" aria-labelledby="api-table-composition-title">
 			<h3 id="api-table-composition-title">Choose a table API</h3>
             <p><code>en-data-table</code> accepts <code>items</code>, <code>columns</code> and <code>getKey</code> properties and owns the routine selection, sorting, pagination and virtual-row wiring. Start with its paginated default; opt into windowing and keep a reading alternative. Use <code>en-table</code> and the composed helpers below for application-owned markup, multi-row/spanning headers or framework-owned cells.</p>
-            <p><a href=${href('/api-examples/data-table')}>Compare both APIs with shared data and custom cells</a> · <a href="/reviews/data-table-api.md">Facade transactions, SSR, styling and ownership guide</a></p>
+            <p><a href=${href('/legacy/api-examples/data-table')}>Compare both APIs with shared data and custom cells</a> · <a href="/reviews/data-table-api.md">Facade transactions, SSR, styling and ownership guide</a></p>
 			<p>Keep authored native markup when you need full control. For repeated data tables, share column definitions and let the table helpers coordinate headers, cells, stable keys, page metadata and virtual scrolling.</p>
 			<pre dir="ltr"><code>import { TableModel } from '@en-reve/primitives/state/table.js';
 import { TableController } from '@en-reve/primitives/interactions/table.js';
@@ -18,7 +18,7 @@ import { tableColgroup, tableHeader, tableRows } from '@en-reve/primitives/templ
 				<dt>Delivery</dt><dd>TableController connects to en-table through its public scrollElement and sticky insets. TableModel supports virtual (legacy windowed), paginated and all rendering; the same cell callbacks apply to each. Use scrollToKey for keyed reveal and invalidateMeasurements after presentation changes that affect unseen rows.</dd>
 			</dl>
 			<p>Windowing omits records from the DOM. Row counts describe that omission; they do not make unmounted records available to screen-reader reading, browser Find or print. Offer a paginated reading path and application search.</p>
-			<p><a href="/reviews/table-api.md">Concise setup example and helper API guide</a> · <a href=${href('/api-examples/virtual-collection.html')}>Try the composed table and view its complete source</a> · <a href=${href('/workflows/assets')}>Review the Asset Browser integration</a> · <a href="/reviews/table-accessibility.md">Screen-reader and device review checklist</a></p>
+			<p><a href="/reviews/table-api.md">Concise setup example and helper API guide</a> · <a href=${href('/legacy/api-examples/virtual-collection.html')}>Try the composed table and view its complete source</a> · <a href=${href('/legacy/workflows/assets')}>Review the Asset Browser integration</a> · <a href="/reviews/table-accessibility.md">Screen-reader and device review checklist</a></p>
 		</section>
 	`;
 }
