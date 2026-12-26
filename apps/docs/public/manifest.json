@@ -2,13 +2,13 @@
   "id": "./",
   "name": "En Rêve",
   "short_name": "En Rêve",
-  "description": "A design system for creativity and collaboration. Explore components, themes and working interfaces.",
+  "description": "A design system for creativity and collaboration. Explore 98 components, 18 compiled themes, pattern blocks, and agent contracts.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#2457d6",
+  "background_color": "#fafaf9",
   "theme_color": "#2457d6",
   "categories": ["design", "developer tools", "productivity"],
   "prefer_related_applications": false,
@@ -18,9 +18,9 @@
     { "src": "icons/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Benchmarks", "description": "Explore 9-system performance benchmarks", "url": "./benchmarks/index.html" },
-    { "name": "Accessibility", "description": "Test interactive accessibility labs", "url": "./accessibility/index.html" },
-    { "name": "Guides", "description": "Read the developer and agent handbook", "url": "./guides/index.html" },
-    { "name": "Legacy Showcase", "description": "Explore preserved creative collaboration interfaces", "url": "./legacy/showcase.html" }
+    { "name": "Themes", "description": "Explore 18 compiled light and dark themes", "url": "./themes/index.html" },
+    { "name": "Pattern Blocks", "description": "Copy-pasteable multi-element workflow blocks", "url": "./blocks/index.html" },
+    { "name": "Agents & WebMCP", "description": "Agent skills, /llms.txt, and live WebMCP tools", "url": "./agents/index.html" },
+    { "name": "Guides", "description": "Read the developer and agent handbook", "url": "./guides/index.html" }
   ]
 }

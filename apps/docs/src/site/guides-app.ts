@@ -220,7 +220,7 @@ const markup = await renderToString(html\`<en-button variant="primary">Launch</e
 							</article>
 						</div>
 						<p>
-							Explore bespoke reference interfaces in <a href=${this.href('/legacy/theme-studies.html')}>Theme Studies</a> or customize tokens live in <a href=${this.href('/legacy/theme-review.html')}>Theme Review Studio</a>.
+							Explore all compiled themes in the <a href=${this.href('/themes/')}>Themes Gallery</a>, customize tokens live in <a href=${this.href('/themes/studio/')}>Theme Studio</a>, or inspect bespoke reference interfaces in <a href=${this.href('/legacy/theme-studies.html')}>Theme Studies</a>.
 						</p>
 					</section>
 

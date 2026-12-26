@@ -85,3 +85,28 @@ export function deploymentDocument(source, filename, base) {
     '<base href="https://westbrook.github.io'+base+'">');
   return output.toString();
 }
+
+/** Bind Markdown machine contracts (llms.txt, llms-full.txt, components/*.md) to a deployment subpath. */
+export function deploymentMarkdown(source, base, { filename = '' } = {}) {
+  if (base === '/') return source;
+  let next = source
+    .replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (all, label, href) => {
+      const bound = href === '/' ? base : deploymentURL(href, base);
+      const boundLabel = label.startsWith('/') ? (label === '/' ? base : deploymentURL(label, base)) : label;
+      return `[${boundLabel}](${bound})`;
+    })
+    .replace(/`(\/[^`\s]+)`/g, (all, href) => `\`${href === '/' ? base : deploymentURL(href, base)}\``);
+  if (filename === 'llms.txt' && base === '/en-reve/' && !next.includes('/en-reve/performance/')) {
+    next = next
+      .replace(
+        /(- \[Guides & Handbook\]\([^)]+\):[^\n]*)/,
+        `$1\n- [Full Performance Report](${base}performance/): 10-chapter auditable benchmark reader.`,
+      )
+      .replace(
+        /(- \[guides\/contract-index\.json\]\([^)]+\):[^\n]*)/,
+        `$1\n- [performance/results.md](${base}performance/results.md): Canonical dated performance benchmark report in Markdown.`,
+      );
+  }
+  return next;
+}
+

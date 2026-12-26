@@ -21,6 +21,13 @@ const build = {
 	pages: [{ id: 'sheet', path: '/', caseIds: ['catalogue-roundtrip'] }],
 };
 const definitions = JSON.parse(await readFile(new URL('./definitions.json', import.meta.url), 'utf8'));
+const cem = JSON.parse(await readFile(new URL('../../packages/elements/custom-elements.json', import.meta.url), 'utf8'));
+const cemParts = new Map();
+for (const mod of cem.modules ?? []) {
+	for (const decl of mod.declarations ?? []) {
+		if (decl.tagName) cemParts.set(decl.tagName, new Set((decl.cssParts ?? []).map(p => p.name)));
+	}
+}
 const modes = ['light', 'dark'];
 const metadata = { title: 'Baseline trust regression', rationale: 'Exercise valid exports with independently checked authoritative bases.' };
 
@@ -47,13 +54,14 @@ function pairFromBaselines(name, baseOptions) {
 	return pair;
 }
 
-test('the catalogue contains all nine inspired and five original pairs in canonical order', () => {
-	assert.equal(candidateIds.length, 14);
-	assert.equal(definitions.length * modes.length, 28);
+test('the catalogue contains all nine inspired and eight original pairs in canonical order', () => {
+	assert.equal(candidateIds.length, 17);
+	assert.equal(definitions.length * modes.length, 34);
 	assert.deepEqual(candidateIds, [
 		'spectrum-inspired', 'fluent-inspired', 'astryx-inspired', 'shadcn-inspired',
 		'radix-inspired', 'web-awesome-inspired', 'chakra-inspired', 'holotable-inspired',
 		'vellum', 'signal', 'kinetic', 'observatory', 'sleeve', 'airbnb-inspired',
+		'high-contrast', 'swiss-grid', 'terminal',
 	]);
 	assert.equal(validateCandidateDefinitions(definitions), definitions);
 });
@@ -148,6 +156,10 @@ for (const definition of definitions) {
 			for (const mode of modes) {
 				assert.ok(envelope.companion.css.includes(`[data-en-theme="${definition.id}"][data-en-appearance="${mode}"]`), `${definition.id}: companion targets explicit ${mode}`);
 				assert.ok(envelope.companion.css.includes(`prefers-color-scheme: ${mode}`), `${definition.id}: companion follows automatic ${mode}`);
+			}
+			for (const [, tagName, partName] of envelope.companion.css.matchAll(/\b(en-[a-z0-9-]+)(?:\[[^\]]*\])*::part\(([a-z0-9-]+)\)/g)) {
+				const allowed = cemParts.get(tagName);
+				assert.ok(allowed?.has(partName), `${definition.id}: unverified companion selector ${tagName}::part(${partName})`);
 			}
 			assert.equal(envelope.activeAppearance, activeAppearance);
 			assert.equal(envelope.draft.pairSourceHash, resolved.sourceHash);
