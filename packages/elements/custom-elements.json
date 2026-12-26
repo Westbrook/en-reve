@@ -17501,7 +17501,7 @@
               "kind": "field",
               "name": "#bind",
               "privacy": "private",
-              "default": "(element: Element | null): void => {\n    const trigger = this.#host.isConnected && element?.namespaceURI === 'http://www.w3.org/1999/xhtml'\n      && ['button', 'en-button', 'en-swatch'].includes(element.localName) ? element as PickerTrigger : null;\n    if (trigger === this.#trigger) return;\n    this.#trigger?.removeEventListener('click', this.#click);\n    this.#trigger = trigger;\n    trigger?.addEventListener('click', this.#click);\n  }",
+              "default": "(element: Element | null): void => {\n    const trigger = this.#host.isConnected && element && (\n      isNativeButton(element)\n      || (hasElementKind(element, 'button') && !hasElementKind(element, 'toggle-button'))\n      || hasElementKind(element, 'swatch')\n    ) ? element as PickerTrigger : null;\n    this.#upgrades.watch(this.#host.isConnected && element && !trigger ? [element] : []);\n    if (trigger === this.#trigger) return;\n    this.#trigger?.removeEventListener('click', this.#click);\n    this.#trigger = trigger;\n    trigger?.addEventListener('click', this.#click);\n  }",
               "type": {
                 "text": "(element: Element | null) => void"
               }
@@ -17579,6 +17579,15 @@
               "default": "null",
               "type": {
                 "text": "PickerTrigger | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#upgrades",
+              "privacy": "private",
+              "default": "new ChildUpgrades(host, () => {\n      if (this.#host.isConnected && this.#root && this.#id) this.#bind(this.#root.getElementById(this.#id));\n    })",
+              "type": {
+                "text": "ChildUpgrades"
               }
             },
             {
@@ -30740,6 +30749,19 @@
             },
             {
               "kind": "field",
+              "name": "#triggerUpgrades",
+              "privacy": "private",
+              "default": "new ChildUpgrades(this, () => {\n    if (this.isConnected && this.#referenceRoot && this.#referenceId) {\n      this.acceptTrigger(this.#referenceRoot.getElementById(this.#referenceId));\n    }\n  })",
+              "inheritedFrom": {
+                "name": "FloatingSurface",
+                "module": "src/popover/floating-surface.ts"
+              },
+              "type": {
+                "text": "ChildUpgrades"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#triggerWritten",
               "privacy": "private",
               "default": "{}",
@@ -30774,7 +30796,7 @@
               "kind": "field",
               "name": "acceptTrigger",
               "privacy": "protected",
-              "default": "(element: Element | null): void => {\n    if (!this.isConnected) return;\n    const trigger = element && this.acceptsTrigger(element) ? element as OverlayTrigger : null;\n    if (trigger === this.#trigger) return;\n    this.stopListening();\n    this.detachTrigger();\n    this.#trigger = trigger;\n    if (trigger) {\n      this.#triggerOriginal = Object.fromEntries(Object.keys(this.triggerAttributes).map(name => [name, trigger.getAttribute(name)]));\n      let surfaces = triggerSurfaces.get(trigger);\n      if (!surfaces) triggerSurfaces.set(trigger, surfaces = new Set());\n      surfaces.add(this);\n      this.connectTrigger(trigger);\n      this.syncTriggerAttributes();\n    }\n    // A visible surface stays usable when its anchor disappears; no state proposal is synthesized.\n    if (this.surface?.matches(':popover-open')) {\n      this.position();\n      this.startListening();\n    }\n    this.syncPopover();\n    this.triggerChanged();\n  }",
+              "default": "(element: Element | null): void => {\n    if (!this.isConnected) return;\n    const trigger = element && this.acceptsTrigger(element) ? element as OverlayTrigger : null;\n    this.#triggerUpgrades.watch(element && !trigger ? [element] : []);\n    if (trigger === this.#trigger) return;\n    this.stopListening();\n    this.detachTrigger();\n    this.#trigger = trigger;\n    if (trigger) {\n      this.#triggerOriginal = Object.fromEntries(Object.keys(this.triggerAttributes).map(name => [name, trigger.getAttribute(name)]));\n      let surfaces = triggerSurfaces.get(trigger);\n      if (!surfaces) triggerSurfaces.set(trigger, surfaces = new Set());\n      surfaces.add(this);\n      this.connectTrigger(trigger);\n      this.syncTriggerAttributes();\n    }\n    // A visible surface stays usable when its anchor disappears; no state proposal is synthesized.\n    if (this.surface?.matches(':popover-open')) {\n      this.position();\n      this.startListening();\n    }\n    this.syncPopover();\n    this.triggerChanged();\n  }",
               "inheritedFrom": {
                 "name": "FloatingSurface",
                 "module": "src/popover/floating-surface.ts"
@@ -31523,7 +31545,7 @@
               "name": "pointerDown",
               "privacy": "private",
               "readonly": true,
-              "default": "(event:PointerEvent):void=>{\n    if(event.composedPath().find(node=>['en-menu','en-context-menu'].includes((node as Element).localName))!==this)return;\n    this.lastPointerType=event.pointerType;\n  }",
+              "default": "(event:PointerEvent):void=>{\n    if(event.composedPath().find(node=>hasElementKind(node, 'menu'))!==this)return;\n    this.lastPointerType=event.pointerType;\n  }",
               "inheritedFrom": {
                 "name": "EnMenu",
                 "module": "src/menu/element.ts"
@@ -31577,7 +31599,7 @@
               "name": "pointerOver",
               "privacy": "private",
               "readonly": true,
-              "default": "(event:PointerEvent):void=>{\n    if(event.pointerType!=='mouse' || !this.open || !this.shown)return;\n    if(event.composedPath().find(node=>['en-menu','en-context-menu'].includes((node as Element).localName))!==this){this.clearHover();return;}\n    const item=event.composedPath().find(node=>this.items.includes(node as EnMenuItem)) as EnMenuItem|undefined;\n    if(!item)return;\n    if(isDOMNode(event.relatedTarget) && (item===event.relatedTarget || item.contains(event.relatedTarget)))return;\n    this.pointerPoint={x:event.clientX,y:event.clientY};\n    const branch=this.childMenus.find(menu=>menu.open);\n    if(branch?.trigger===item){this.clearHover();this.pointerOrigin=this.pointerPoint;return;}\n    this.clearHover();\n    if(branch && this.inSafeTriangle()){\n      this.pendingHover=item;\n      this.hoverTimer=setTimeout(()=>{if(this.pendingHover)this.activateHover(this.pendingHover);},350);\n    }else this.activateHover(item);\n  }",
+              "default": "(event:PointerEvent):void=>{\n    if(event.pointerType!=='mouse' || !this.open || !this.shown)return;\n    if(event.composedPath().find(node=>hasElementKind(node, 'menu'))!==this){this.clearHover();return;}\n    const item=event.composedPath().find(node=>this.items.includes(node as EnMenuItem)) as EnMenuItem|undefined;\n    if(!item)return;\n    if(isDOMNode(event.relatedTarget) && (item===event.relatedTarget || item.contains(event.relatedTarget)))return;\n    this.pointerPoint={x:event.clientX,y:event.clientY};\n    const branch=this.childMenus.find(menu=>menu.open);\n    if(branch?.trigger===item){this.clearHover();this.pointerOrigin=this.pointerPoint;return;}\n    this.clearHover();\n    if(branch && this.inSafeTriangle()){\n      this.pendingHover=item;\n      this.hoverTimer=setTimeout(()=>{if(this.pendingHover)this.activateHover(this.pendingHover);},350);\n    }else this.activateHover(item);\n  }",
               "inheritedFrom": {
                 "name": "EnMenu",
                 "module": "src/menu/element.ts"
@@ -31687,7 +31709,7 @@
               "name": "readChildren",
               "privacy": "private",
               "readonly": true,
-              "default": "():void=>{\n    const slot=this.renderRoot?.querySelector<HTMLSlotElement>('slot:not([name])');\n    this.upgrades.watch(slot?.assignedElements() ?? []);\n    const next=(slot?.assignedElements()??[]).filter((item):item is EnMenuItem=>item.localName==='en-menu-item' && 'action' in item);\n    for(const [item,release] of this.releases)if(!next.includes(item)){release();this.releases.delete(item);}\n    const added=next.filter(item=>!this.releases.has(item));\n    this.items=next;\n    for(const item of next)if(!this.releases.has(item))this.releases.set(item,ownMenuItem(item,this.owner));\n    for(const item of added)if(item.type==='radio' && item.checked)this.owner.radioSelected(item);\n    for(const child of this.childMenus)if(child.open && (!child.trigger?.isConnected || !next.includes(child.trigger as EnMenuItem) || child.trigger.disabled || child.trigger.hidden || child.trigger.inert)){child.open=false;child.syncPopover();}\n    this.surface?.toggleAttribute('data-replaced',this.childMenus.some(menu=>menu.open && menu.replacementMode && menu.shown));\n    this.roving.refresh();\n    this.placementController.sync();\n  }",
+              "default": "():void=>{\n    const slot=this.renderRoot?.querySelector<HTMLSlotElement>('slot:not([name])');\n    this.upgrades.watch(slot?.assignedElements() ?? []);\n    const next=(slot?.assignedElements()??[]).filter((item):item is EnMenuItem=>hasElementKind(item, 'menu-item') && 'action' in item);\n    for(const [item,release] of this.releases)if(!next.includes(item)){release();this.releases.delete(item);}\n    const added=next.filter(item=>!this.releases.has(item));\n    this.items=next;\n    for(const item of next)if(!this.releases.has(item))this.releases.set(item,ownMenuItem(item,this.owner));\n    for(const item of added)if(item.type==='radio' && item.checked)this.owner.radioSelected(item);\n    for(const child of this.childMenus)if(child.open && (!child.trigger?.isConnected || !next.includes(child.trigger as EnMenuItem) || child.trigger.disabled || child.trigger.hidden || child.trigger.inert)){child.open=false;child.syncPopover();}\n    this.surface?.toggleAttribute('data-replaced',this.childMenus.some(menu=>menu.open && menu.replacementMode && menu.shown));\n    this.roving.refresh();\n    this.placementController.sync();\n  }",
               "inheritedFrom": {
                 "name": "EnMenu",
                 "module": "src/menu/element.ts"
@@ -31960,7 +31982,7 @@
               "name": "submenuKeyDown",
               "privacy": "private",
               "readonly": true,
-              "default": "(event:KeyboardEvent):void=>{\n    if(event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || !this.open)return;\n    if(event.composedPath().find(node=>['en-menu','en-context-menu'].includes((node as Element).localName))!==this)return;\n    const reverse=this.ownerDocument.defaultView?.getComputedStyle(this).direction==='rtl'?'ArrowRight':'ArrowLeft';\n    if(this.parentMenu && event.key===reverse){event.preventDefault();this.hide('back');}\n  }",
+              "default": "(event:KeyboardEvent):void=>{\n    if(event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || !this.open)return;\n    if(event.composedPath().find(node=>hasElementKind(node, 'menu'))!==this)return;\n    const reverse=this.ownerDocument.defaultView?.getComputedStyle(this).direction==='rtl'?'ArrowRight':'ArrowLeft';\n    if(this.parentMenu && event.key===reverse){event.preventDefault();this.hide('back');}\n  }",
               "inheritedFrom": {
                 "name": "EnMenu",
                 "module": "src/menu/element.ts"
@@ -44022,6 +44044,15 @@
             },
             {
               "kind": "field",
+              "name": "#upgrades",
+              "privacy": "private",
+              "default": "new ChildUpgrades(host, () => {\n\t\t\tif (this.host.isConnected && this.#root && this.#id) this.accept(this.#root.getElementById(this.#id));\n\t\t})",
+              "type": {
+                "text": "ChildUpgrades"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#written",
               "privacy": "private",
               "default": "{}",
@@ -44034,7 +44065,7 @@
               "name": "accept",
               "privacy": "private",
               "readonly": true,
-              "default": "(element: Element | null): void => {\n\t\tconst trigger = this.host.isConnected && element?.namespaceURI === 'http://www.w3.org/1999/xhtml'\n\t\t\t&& (element.localName === 'button' || element.localName === 'en-button') ? element as Trigger : null;\n\t\tif (trigger === this.#trigger) return;\n\t\tthis.detach(); this.#trigger = trigger;\n\t\tif (!trigger) return;\n\t\tthis.#original = Object.fromEntries(['aria-haspopup', 'aria-expanded'].map(name => [name, trigger.getAttribute(name)]));\n\t\ttrigger.addEventListener('click', this.click); this.sync();\n\t}",
+              "default": "(element: Element | null): void => {\n\t\tconst trigger = this.host.isConnected && element && (\n\t\t\tisNativeButton(element)\n\t\t\t|| (hasElementKind(element, 'button') && !hasElementKind(element, 'toggle-button'))\n\t\t) ? element as Trigger : null;\n\t\tthis.#upgrades.watch(this.host.isConnected && element && !trigger ? [element] : []);\n\t\tif (trigger === this.#trigger) return;\n\t\tthis.detach(); this.#trigger = trigger;\n\t\tif (!trigger) return;\n\t\tthis.#original = Object.fromEntries(['aria-haspopup', 'aria-expanded'].map(name => [name, trigger.getAttribute(name)]));\n\t\ttrigger.addEventListener('click', this.click); this.sync();\n\t}",
               "type": {
                 "text": "(element: Element | null) => void"
               }
@@ -51887,6 +51918,19 @@
             },
             {
               "kind": "field",
+              "name": "#triggerUpgrades",
+              "privacy": "private",
+              "default": "new ChildUpgrades(this, () => {\n    if (this.isConnected && this.#referenceRoot && this.#referenceId) {\n      this.acceptTrigger(this.#referenceRoot.getElementById(this.#referenceId));\n    }\n  })",
+              "inheritedFrom": {
+                "name": "FloatingSurface",
+                "module": "src/popover/floating-surface.ts"
+              },
+              "type": {
+                "text": "ChildUpgrades"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#triggerWritten",
               "privacy": "private",
               "default": "{}",
@@ -51925,7 +51969,7 @@
               "kind": "field",
               "name": "acceptTrigger",
               "privacy": "protected",
-              "default": "(element: Element | null): void => {\n    if (!this.isConnected) return;\n    const trigger = element && this.acceptsTrigger(element) ? element as OverlayTrigger : null;\n    if (trigger === this.#trigger) return;\n    this.stopListening();\n    this.detachTrigger();\n    this.#trigger = trigger;\n    if (trigger) {\n      this.#triggerOriginal = Object.fromEntries(Object.keys(this.triggerAttributes).map(name => [name, trigger.getAttribute(name)]));\n      let surfaces = triggerSurfaces.get(trigger);\n      if (!surfaces) triggerSurfaces.set(trigger, surfaces = new Set());\n      surfaces.add(this);\n      this.connectTrigger(trigger);\n      this.syncTriggerAttributes();\n    }\n    // A visible surface stays usable when its anchor disappears; no state proposal is synthesized.\n    if (this.surface?.matches(':popover-open')) {\n      this.position();\n      this.startListening();\n    }\n    this.syncPopover();\n    this.triggerChanged();\n  }",
+              "default": "(element: Element | null): void => {\n    if (!this.isConnected) return;\n    const trigger = element && this.acceptsTrigger(element) ? element as OverlayTrigger : null;\n    this.#triggerUpgrades.watch(element && !trigger ? [element] : []);\n    if (trigger === this.#trigger) return;\n    this.stopListening();\n    this.detachTrigger();\n    this.#trigger = trigger;\n    if (trigger) {\n      this.#triggerOriginal = Object.fromEntries(Object.keys(this.triggerAttributes).map(name => [name, trigger.getAttribute(name)]));\n      let surfaces = triggerSurfaces.get(trigger);\n      if (!surfaces) triggerSurfaces.set(trigger, surfaces = new Set());\n      surfaces.add(this);\n      this.connectTrigger(trigger);\n      this.syncTriggerAttributes();\n    }\n    // A visible surface stays usable when its anchor disappears; no state proposal is synthesized.\n    if (this.surface?.matches(':popover-open')) {\n      this.position();\n      this.startListening();\n    }\n    this.syncPopover();\n    this.triggerChanged();\n  }",
               "inheritedFrom": {
                 "name": "FloatingSurface",
                 "module": "src/popover/floating-surface.ts"
@@ -56990,6 +57034,137 @@
         }
       ],
       "source": "src/internal/editor-popup.ts"
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/internal/element-kind.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "closestElementKind",
+          "parameters": [
+            {
+              "name": "start",
+              "type": {
+                "text": "Element | null | undefined"
+              }
+            },
+            {
+              "name": "kind",
+              "type": {
+                "text": "ElementKind"
+              }
+            }
+          ],
+          "return": {
+            "type": {
+              "text": "T | null"
+            }
+          },
+          "description": "Walks ancestors in the same tree (mirroring `Element.prototype.closest()`)\nand returns the nearest element carrying `kind`, without matching tag names."
+        },
+        {
+          "kind": "function",
+          "name": "declareElementKind",
+          "parameters": [
+            {
+              "name": "ctor",
+              "type": {
+                "text": "{ prototype: object }"
+              }
+            },
+            {
+              "name": "kind",
+              "type": {
+                "text": "ElementKind"
+              }
+            }
+          ],
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "description": "Declares a capability kind on a custom element class prototype, inheriting\nany kinds declared on superclass prototypes without copying or coupling\nconsumers to subclass constructors."
+        },
+        {
+          "kind": "function",
+          "name": "hasElementKind",
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              }
+            },
+            {
+              "name": "kind",
+              "type": {
+                "text": "ElementKind"
+              }
+            }
+          ],
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "description": "Returns true when `value` (typically an upgraded DOM element) implements the\nrequested En Reve capability kind, directly or via prototype inheritance."
+        },
+        {
+          "kind": "function",
+          "name": "isNativeButton",
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ],
+          "return": {
+            "type": {
+              "text": "value is HTMLButtonElement"
+            }
+          },
+          "description": "Returns true for native XHTML `<button>` elements (tag name is immutable)."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "closestElementKind",
+          "declaration": {
+            "name": "closestElementKind",
+            "module": "src/internal/element-kind.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "declareElementKind",
+          "declaration": {
+            "name": "declareElementKind",
+            "module": "src/internal/element-kind.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "hasElementKind",
+          "declaration": {
+            "name": "hasElementKind",
+            "module": "src/internal/element-kind.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isNativeButton",
+          "declaration": {
+            "name": "isNativeButton",
+            "module": "src/internal/element-kind.ts"
+          }
+        }
+      ],
+      "source": "src/internal/element-kind.ts"
     },
     {
       "kind": "javascript-module",
@@ -63897,6 +64072,19 @@
             },
             {
               "kind": "field",
+              "name": "#triggerUpgrades",
+              "privacy": "private",
+              "default": "new ChildUpgrades(this, () => {\n    if (this.isConnected && this.#referenceRoot && this.#referenceId) {\n      this.acceptTrigger(this.#referenceRoot.getElementById(this.#referenceId));\n    }\n  })",
+              "inheritedFrom": {
+                "name": "FloatingSurface",
+                "module": "src/popover/floating-surface.ts"
+              },
+              "type": {
+                "text": "ChildUpgrades"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#triggerWritten",
               "privacy": "private",
               "default": "{}",
@@ -63931,7 +64119,7 @@
               "kind": "field",
               "name": "acceptTrigger",
               "privacy": "protected",
-              "default": "(element: Element | null): void => {\n    if (!this.isConnected) return;\n    const trigger = element && this.acceptsTrigger(element) ? element as OverlayTrigger : null;\n    if (trigger === this.#trigger) return;\n    this.stopListening();\n    this.detachTrigger();\n    this.#trigger = trigger;\n    if (trigger) {\n      this.#triggerOriginal = Object.fromEntries(Object.keys(this.triggerAttributes).map(name => [name, trigger.getAttribute(name)]));\n      let surfaces = triggerSurfaces.get(trigger);\n      if (!surfaces) triggerSurfaces.set(trigger, surfaces = new Set());\n      surfaces.add(this);\n      this.connectTrigger(trigger);\n      this.syncTriggerAttributes();\n    }\n    // A visible surface stays usable when its anchor disappears; no state proposal is synthesized.\n    if (this.surface?.matches(':popover-open')) {\n      this.position();\n      this.startListening();\n    }\n    this.syncPopover();\n    this.triggerChanged();\n  }",
+              "default": "(element: Element | null): void => {\n    if (!this.isConnected) return;\n    const trigger = element && this.acceptsTrigger(element) ? element as OverlayTrigger : null;\n    this.#triggerUpgrades.watch(element && !trigger ? [element] : []);\n    if (trigger === this.#trigger) return;\n    this.stopListening();\n    this.detachTrigger();\n    this.#trigger = trigger;\n    if (trigger) {\n      this.#triggerOriginal = Object.fromEntries(Object.keys(this.triggerAttributes).map(name => [name, trigger.getAttribute(name)]));\n      let surfaces = triggerSurfaces.get(trigger);\n      if (!surfaces) triggerSurfaces.set(trigger, surfaces = new Set());\n      surfaces.add(this);\n      this.connectTrigger(trigger);\n      this.syncTriggerAttributes();\n    }\n    // A visible surface stays usable when its anchor disappears; no state proposal is synthesized.\n    if (this.surface?.matches(':popover-open')) {\n      this.position();\n      this.startListening();\n    }\n    this.syncPopover();\n    this.triggerChanged();\n  }",
               "inheritedFrom": {
                 "name": "FloatingSurface",
                 "module": "src/popover/floating-surface.ts"
@@ -64512,7 +64700,7 @@
               "name": "pointerDown",
               "privacy": "private",
               "readonly": true,
-              "default": "(event:PointerEvent):void=>{\n    if(event.composedPath().find(node=>['en-menu','en-context-menu'].includes((node as Element).localName))!==this)return;\n    this.lastPointerType=event.pointerType;\n  }",
+              "default": "(event:PointerEvent):void=>{\n    if(event.composedPath().find(node=>hasElementKind(node, 'menu'))!==this)return;\n    this.lastPointerType=event.pointerType;\n  }",
               "type": {
                 "text": "(event: PointerEvent) => void"
               }
@@ -64550,7 +64738,7 @@
               "name": "pointerOver",
               "privacy": "private",
               "readonly": true,
-              "default": "(event:PointerEvent):void=>{\n    if(event.pointerType!=='mouse' || !this.open || !this.shown)return;\n    if(event.composedPath().find(node=>['en-menu','en-context-menu'].includes((node as Element).localName))!==this){this.clearHover();return;}\n    const item=event.composedPath().find(node=>this.items.includes(node as EnMenuItem)) as EnMenuItem|undefined;\n    if(!item)return;\n    if(isDOMNode(event.relatedTarget) && (item===event.relatedTarget || item.contains(event.relatedTarget)))return;\n    this.pointerPoint={x:event.clientX,y:event.clientY};\n    const branch=this.childMenus.find(menu=>menu.open);\n    if(branch?.trigger===item){this.clearHover();this.pointerOrigin=this.pointerPoint;return;}\n    this.clearHover();\n    if(branch && this.inSafeTriangle()){\n      this.pendingHover=item;\n      this.hoverTimer=setTimeout(()=>{if(this.pendingHover)this.activateHover(this.pendingHover);},350);\n    }else this.activateHover(item);\n  }",
+              "default": "(event:PointerEvent):void=>{\n    if(event.pointerType!=='mouse' || !this.open || !this.shown)return;\n    if(event.composedPath().find(node=>hasElementKind(node, 'menu'))!==this){this.clearHover();return;}\n    const item=event.composedPath().find(node=>this.items.includes(node as EnMenuItem)) as EnMenuItem|undefined;\n    if(!item)return;\n    if(isDOMNode(event.relatedTarget) && (item===event.relatedTarget || item.contains(event.relatedTarget)))return;\n    this.pointerPoint={x:event.clientX,y:event.clientY};\n    const branch=this.childMenus.find(menu=>menu.open);\n    if(branch?.trigger===item){this.clearHover();this.pointerOrigin=this.pointerPoint;return;}\n    this.clearHover();\n    if(branch && this.inSafeTriangle()){\n      this.pendingHover=item;\n      this.hoverTimer=setTimeout(()=>{if(this.pendingHover)this.activateHover(this.pendingHover);},350);\n    }else this.activateHover(item);\n  }",
               "type": {
                 "text": "(event: PointerEvent) => void"
               }
@@ -64627,7 +64815,7 @@
               "name": "readChildren",
               "privacy": "private",
               "readonly": true,
-              "default": "():void=>{\n    const slot=this.renderRoot?.querySelector<HTMLSlotElement>('slot:not([name])');\n    this.upgrades.watch(slot?.assignedElements() ?? []);\n    const next=(slot?.assignedElements()??[]).filter((item):item is EnMenuItem=>item.localName==='en-menu-item' && 'action' in item);\n    for(const [item,release] of this.releases)if(!next.includes(item)){release();this.releases.delete(item);}\n    const added=next.filter(item=>!this.releases.has(item));\n    this.items=next;\n    for(const item of next)if(!this.releases.has(item))this.releases.set(item,ownMenuItem(item,this.owner));\n    for(const item of added)if(item.type==='radio' && item.checked)this.owner.radioSelected(item);\n    for(const child of this.childMenus)if(child.open && (!child.trigger?.isConnected || !next.includes(child.trigger as EnMenuItem) || child.trigger.disabled || child.trigger.hidden || child.trigger.inert)){child.open=false;child.syncPopover();}\n    this.surface?.toggleAttribute('data-replaced',this.childMenus.some(menu=>menu.open && menu.replacementMode && menu.shown));\n    this.roving.refresh();\n    this.placementController.sync();\n  }",
+              "default": "():void=>{\n    const slot=this.renderRoot?.querySelector<HTMLSlotElement>('slot:not([name])');\n    this.upgrades.watch(slot?.assignedElements() ?? []);\n    const next=(slot?.assignedElements()??[]).filter((item):item is EnMenuItem=>hasElementKind(item, 'menu-item') && 'action' in item);\n    for(const [item,release] of this.releases)if(!next.includes(item)){release();this.releases.delete(item);}\n    const added=next.filter(item=>!this.releases.has(item));\n    this.items=next;\n    for(const item of next)if(!this.releases.has(item))this.releases.set(item,ownMenuItem(item,this.owner));\n    for(const item of added)if(item.type==='radio' && item.checked)this.owner.radioSelected(item);\n    for(const child of this.childMenus)if(child.open && (!child.trigger?.isConnected || !next.includes(child.trigger as EnMenuItem) || child.trigger.disabled || child.trigger.hidden || child.trigger.inert)){child.open=false;child.syncPopover();}\n    this.surface?.toggleAttribute('data-replaced',this.childMenus.some(menu=>menu.open && menu.replacementMode && menu.shown));\n    this.roving.refresh();\n    this.placementController.sync();\n  }",
               "type": {
                 "text": "() => void"
               }
@@ -64838,7 +65026,7 @@
               "name": "submenuKeyDown",
               "privacy": "private",
               "readonly": true,
-              "default": "(event:KeyboardEvent):void=>{\n    if(event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || !this.open)return;\n    if(event.composedPath().find(node=>['en-menu','en-context-menu'].includes((node as Element).localName))!==this)return;\n    const reverse=this.ownerDocument.defaultView?.getComputedStyle(this).direction==='rtl'?'ArrowRight':'ArrowLeft';\n    if(this.parentMenu && event.key===reverse){event.preventDefault();this.hide('back');}\n  }",
+              "default": "(event:KeyboardEvent):void=>{\n    if(event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || !this.open)return;\n    if(event.composedPath().find(node=>hasElementKind(node, 'menu'))!==this)return;\n    const reverse=this.ownerDocument.defaultView?.getComputedStyle(this).direction==='rtl'?'ArrowRight':'ArrowLeft';\n    if(this.parentMenu && event.key===reverse){event.preventDefault();this.hide('back');}\n  }",
               "type": {
                 "text": "(event: KeyboardEvent) => void"
               }
@@ -65687,7 +65875,7 @@
               "kind": "field",
               "name": "keyDown",
               "privacy": "private",
-              "default": "(event: KeyboardEvent): void => {\n    if (event.defaultPrevented || event.isComposing || !this.options.open()) return;\n    if (event.composedPath().find(node => ['en-menu','en-context-menu'].includes((node as Element).localName)) !== this.host) return;\n    if (event.key === 'Tab') { this.options.closeForTab(event); return; }\n    if (event.altKey || event.ctrlKey || event.metaKey) return;\n    if (!this.options.presented() || event.key.length !== 1 || event.key === ' ') return;\n    const items = this.options.items();\n    const current = items.find(item=>event.composedPath().includes(item));\n    if (!current || !items.length) return;\n    const key = event.key.toLocaleLowerCase();\n    this.search = event.timeStamp-this.lastKey > 700 ? key : this.search+key;this.lastKey=event.timeStamp;\n    const needle = [...this.search].every(char=>char===key) ? key : this.search;\n    const start=items.indexOf(current);\n    const ordered=[...items.slice(start+1),...items.slice(0,start+1)];\n    const next=ordered.find(item=>{\n      // Decorative named slots and shortcut text do not change the typed label.\n      const label=[...item.childNodes].filter(node=>node.nodeType!==1 || !(node as Element).hasAttribute('slot')).map(node=>node.textContent??'').join('').trim().toLocaleLowerCase();\n      return label.startsWith(needle);\n    });\n    if (next) { event.preventDefault();this.options.focus(next); }\n  }",
+              "default": "(event: KeyboardEvent): void => {\n    if (event.defaultPrevented || event.isComposing || !this.options.open()) return;\n    if (event.composedPath().find(node => hasElementKind(node, 'menu')) !== this.host) return;\n    if (event.key === 'Tab') { this.options.closeForTab(event); return; }\n    if (event.altKey || event.ctrlKey || event.metaKey) return;\n    if (!this.options.presented() || event.key.length !== 1 || event.key === ' ') return;\n    const items = this.options.items();\n    const current = items.find(item=>event.composedPath().includes(item));\n    if (!current || !items.length) return;\n    const key = event.key.toLocaleLowerCase();\n    this.search = event.timeStamp-this.lastKey > 700 ? key : this.search+key;this.lastKey=event.timeStamp;\n    const needle = [...this.search].every(char=>char===key) ? key : this.search;\n    const start=items.indexOf(current);\n    const ordered=[...items.slice(start+1),...items.slice(0,start+1)];\n    const next=ordered.find(item=>{\n      // Decorative named slots and shortcut text do not change the typed label.\n      const label=[...item.childNodes].filter(node=>node.nodeType!==1 || !(node as Element).hasAttribute('slot')).map(node=>node.textContent??'').join('').trim().toLocaleLowerCase();\n      return label.startsWith(needle);\n    });\n    if (next) { event.preventDefault();this.options.focus(next); }\n  }",
               "type": {
                 "text": "(event: KeyboardEvent) => void"
               }
@@ -68484,7 +68672,7 @@
               "kind": "field",
               "name": "resize",
               "privacy": "private",
-              "default": "() => {\n    const compact = this.media?.matches ?? false;\n    const summary = this.summary();\n    const summaryFocused = !!summary && this.shadowRoot?.activeElement === summary;\n    if (compact && !this.compact && this.contains(this.ownerDocument.activeElement)) this.open = true;\n    this.compact = compact;\n    if (!compact && summaryFocused) void this.updateComplete.then(() => {\n      this.revealCurrent();\n      // Group updates may need a frame before a previously collapsed current link is visible.\n      requestAnimationFrame(() => {\n        const candidates = [this.current(), ...this.querySelectorAll<HTMLElement>('a[href], en-navigation-group')];\n        for (const candidate of candidates) {\n          const target = candidate?.localName === 'en-navigation-group' ? candidate.shadowRoot?.querySelector<HTMLElement>('summary') : candidate as HTMLElement;\n          if (target?.getClientRects().length) { target.focus(); break; }\n        }\n      });\n    });\n  }",
+              "default": "() => {\n    const compact = this.media?.matches ?? false;\n    const summary = this.summary();\n    const summaryFocused = !!summary && this.shadowRoot?.activeElement === summary;\n    if (compact && !this.compact && this.contains(this.ownerDocument.activeElement)) this.open = true;\n    this.compact = compact;\n    if (!compact && summaryFocused) void this.updateComplete.then(() => {\n      this.revealCurrent();\n      // Group updates may need a frame before a previously collapsed current link is visible.\n      requestAnimationFrame(() => {\n        const candidates = [this.current(), ...[...this.querySelectorAll<HTMLElement>('*')].filter(el => el.matches('a[href]') || hasElementKind(el, 'navigation-group'))];\n        for (const candidate of candidates) {\n          const target = hasElementKind(candidate, 'navigation-group') ? candidate?.shadowRoot?.querySelector<HTMLElement>('summary') : candidate as HTMLElement;\n          if (target?.getClientRects().length) { target.focus(); break; }\n        }\n      });\n    });\n  }",
               "type": {
                 "text": "() => void"
               }
@@ -74809,6 +74997,15 @@
             },
             {
               "kind": "field",
+              "name": "#triggerUpgrades",
+              "privacy": "private",
+              "default": "new ChildUpgrades(this, () => {\n    if (this.isConnected && this.#referenceRoot && this.#referenceId) {\n      this.acceptTrigger(this.#referenceRoot.getElementById(this.#referenceId));\n    }\n  })",
+              "type": {
+                "text": "ChildUpgrades"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#triggerWritten",
               "privacy": "private",
               "default": "{}",
@@ -74839,7 +75036,7 @@
               "kind": "field",
               "name": "acceptTrigger",
               "privacy": "protected",
-              "default": "(element: Element | null): void => {\n    if (!this.isConnected) return;\n    const trigger = element && this.acceptsTrigger(element) ? element as OverlayTrigger : null;\n    if (trigger === this.#trigger) return;\n    this.stopListening();\n    this.detachTrigger();\n    this.#trigger = trigger;\n    if (trigger) {\n      this.#triggerOriginal = Object.fromEntries(Object.keys(this.triggerAttributes).map(name => [name, trigger.getAttribute(name)]));\n      let surfaces = triggerSurfaces.get(trigger);\n      if (!surfaces) triggerSurfaces.set(trigger, surfaces = new Set());\n      surfaces.add(this);\n      this.connectTrigger(trigger);\n      this.syncTriggerAttributes();\n    }\n    // A visible surface stays usable when its anchor disappears; no state proposal is synthesized.\n    if (this.surface?.matches(':popover-open')) {\n      this.position();\n      this.startListening();\n    }\n    this.syncPopover();\n    this.triggerChanged();\n  }",
+              "default": "(element: Element | null): void => {\n    if (!this.isConnected) return;\n    const trigger = element && this.acceptsTrigger(element) ? element as OverlayTrigger : null;\n    this.#triggerUpgrades.watch(element && !trigger ? [element] : []);\n    if (trigger === this.#trigger) return;\n    this.stopListening();\n    this.detachTrigger();\n    this.#trigger = trigger;\n    if (trigger) {\n      this.#triggerOriginal = Object.fromEntries(Object.keys(this.triggerAttributes).map(name => [name, trigger.getAttribute(name)]));\n      let surfaces = triggerSurfaces.get(trigger);\n      if (!surfaces) triggerSurfaces.set(trigger, surfaces = new Set());\n      surfaces.add(this);\n      this.connectTrigger(trigger);\n      this.syncTriggerAttributes();\n    }\n    // A visible surface stays usable when its anchor disappears; no state proposal is synthesized.\n    if (this.surface?.matches(':popover-open')) {\n      this.position();\n      this.startListening();\n    }\n    this.syncPopover();\n    this.triggerChanged();\n  }",
               "type": {
                 "text": "(element: Element | null) => void"
               }
@@ -75739,6 +75936,19 @@
             },
             {
               "kind": "field",
+              "name": "#triggerUpgrades",
+              "privacy": "private",
+              "default": "new ChildUpgrades(this, () => {\n    if (this.isConnected && this.#referenceRoot && this.#referenceId) {\n      this.acceptTrigger(this.#referenceRoot.getElementById(this.#referenceId));\n    }\n  })",
+              "inheritedFrom": {
+                "name": "FloatingSurface",
+                "module": "src/popover/floating-surface.ts"
+              },
+              "type": {
+                "text": "ChildUpgrades"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#triggerWritten",
               "privacy": "private",
               "default": "{}",
@@ -75777,7 +75987,7 @@
               "kind": "field",
               "name": "acceptTrigger",
               "privacy": "protected",
-              "default": "(element: Element | null): void => {\n    if (!this.isConnected) return;\n    const trigger = element && this.acceptsTrigger(element) ? element as OverlayTrigger : null;\n    if (trigger === this.#trigger) return;\n    this.stopListening();\n    this.detachTrigger();\n    this.#trigger = trigger;\n    if (trigger) {\n      this.#triggerOriginal = Object.fromEntries(Object.keys(this.triggerAttributes).map(name => [name, trigger.getAttribute(name)]));\n      let surfaces = triggerSurfaces.get(trigger);\n      if (!surfaces) triggerSurfaces.set(trigger, surfaces = new Set());\n      surfaces.add(this);\n      this.connectTrigger(trigger);\n      this.syncTriggerAttributes();\n    }\n    // A visible surface stays usable when its anchor disappears; no state proposal is synthesized.\n    if (this.surface?.matches(':popover-open')) {\n      this.position();\n      this.startListening();\n    }\n    this.syncPopover();\n    this.triggerChanged();\n  }",
+              "default": "(element: Element | null): void => {\n    if (!this.isConnected) return;\n    const trigger = element && this.acceptsTrigger(element) ? element as OverlayTrigger : null;\n    this.#triggerUpgrades.watch(element && !trigger ? [element] : []);\n    if (trigger === this.#trigger) return;\n    this.stopListening();\n    this.detachTrigger();\n    this.#trigger = trigger;\n    if (trigger) {\n      this.#triggerOriginal = Object.fromEntries(Object.keys(this.triggerAttributes).map(name => [name, trigger.getAttribute(name)]));\n      let surfaces = triggerSurfaces.get(trigger);\n      if (!surfaces) triggerSurfaces.set(trigger, surfaces = new Set());\n      surfaces.add(this);\n      this.connectTrigger(trigger);\n      this.syncTriggerAttributes();\n    }\n    // A visible surface stays usable when its anchor disappears; no state proposal is synthesized.\n    if (this.surface?.matches(':popover-open')) {\n      this.position();\n      this.startListening();\n    }\n    this.syncPopover();\n    this.triggerChanged();\n  }",
               "inheritedFrom": {
                 "name": "FloatingSurface",
                 "module": "src/popover/floating-surface.ts"
@@ -80881,7 +81091,7 @@
               "kind": "field",
               "name": "collectRadios",
               "privacy": "private",
-              "default": "(): void => {\n    const assigned = this.renderRoot.querySelector<HTMLSlotElement>('slot:not([name])')?.assignedElements({ flatten: true }) ?? [];\n    this.upgrades.watch(assigned);\n    const radios = assigned.filter((element): element is EnRadio =>\n      element.localName === 'en-radio' && element.matches(':defined') && typeof (element as EnRadio).setRadioOwner === 'function');\n    for (const radio of this.radios) if (!radios.includes(radio)) radio.setRadioOwner(undefined, radio.checked, false, 0);\n    this.radios = radios;\n    this.syncRadios();\n    this.syncForm();\n  }",
+              "default": "(): void => {\n    const assigned = this.renderRoot.querySelector<HTMLSlotElement>('slot:not([name])')?.assignedElements({ flatten: true }) ?? [];\n    this.upgrades.watch(assigned);\n    const radios = assigned.filter((element): element is EnRadio =>\n      hasElementKind(element, 'radio') && typeof (element as EnRadio).setRadioOwner === 'function');\n    for (const radio of this.radios) if (!radios.includes(radio)) radio.setRadioOwner(undefined, radio.checked, false, 0);\n    this.radios = radios;\n    this.syncRadios();\n    this.syncForm();\n  }",
               "type": {
                 "text": "() => void"
               }
@@ -112950,7 +113160,7 @@
               "kind": "field",
               "name": "recover",
               "privacy": "private",
-              "default": "(event:Event)=>{event.stopPropagation();const toast=event.composedPath().find(node=>(node as Element).localName==='en-toast') as EnToast|undefined;this.sync();const list=this.toasts;const index=toast?list.indexOf(toast):-1;const next=list.slice(index+1).find(item=>item.open&&!item.hidden&&!item.hasAttribute(toastQueuedAttribute))??list.find(item=>item.open&&!item.hidden&&!item.hasAttribute(toastQueuedAttribute));if(next)next.focus({preventScroll:true});else this.focus({preventScroll:true});}",
+              "default": "(event:Event)=>{event.stopPropagation();const toast=event.composedPath().find(node=>hasElementKind(node,'toast')) as EnToast|undefined;this.sync();const list=this.toasts;const index=toast?list.indexOf(toast):-1;const next=list.slice(index+1).find(item=>item.open&&!item.hidden&&!item.hasAttribute(toastQueuedAttribute))??list.find(item=>item.open&&!item.hidden&&!item.hasAttribute(toastQueuedAttribute));if(next)next.focus({preventScroll:true});else this.focus({preventScroll:true});}",
               "type": {
                 "text": "(event: Event) => void"
               }
@@ -113843,7 +114053,7 @@
               "kind": "field",
               "name": "swipeStart",
               "privacy": "private",
-              "default": "(event:PointerEvent)=>{\n\t\tif(!this.swipe||!event.isPrimary||event.button!==0||this.matches(':focus-within')||event.composedPath().some(node=>isDOMElement(node)&&node.matches('button,a,input,select,textarea,en-button,[contenteditable],slot[name=actions]')))return;\n\t\tconst surface=event.currentTarget as HTMLElement;this.gesture={id:event.pointerId,x:event.clientX,y:event.clientY,dx:0,horizontal:false,surface};try{surface.setPointerCapture(event.pointerId);}catch{/* Synthetic pointers need no capture. */}this.pause();\n\t}",
+              "default": "(event:PointerEvent)=>{\n\t\tif(!this.swipe||!event.isPrimary||event.button!==0||this.matches(':focus-within')||event.composedPath().some(node=>isDOMElement(node)&&(node.matches('button,a,input,select,textarea,[contenteditable],slot[name=actions]')||hasElementKind(node,'button'))))return;\n\t\tconst surface=event.currentTarget as HTMLElement;this.gesture={id:event.pointerId,x:event.clientX,y:event.clientY,dx:0,horizontal:false,surface};try{surface.setPointerCapture(event.pointerId);}catch{/* Synthetic pointers need no capture. */}this.pause();\n\t}",
               "type": {
                 "text": "(event: PointerEvent) => void"
               }
@@ -120366,7 +120576,7 @@
           "kind": "class",
           "customElement": true,
           "name": "EnTooltip",
-          "description": "Supplemental text for a native button or en-button, exposed on hover and keyboard focus.\n`for` identifies an external trigger in this element's Document or ShadowRoot.\nThe trigger's aria-describedby references the real light-DOM content in that same tree.\nPut required instructions in persistent content, not exclusively in a tooltip.\nContent must be phrasing content without interactive descendants; use popover\nfor interactive content. en-button forwards the actual description elements to\nits native semantic control; arbitrary custom-element triggers are unsupported.",
+          "description": "Supplemental text for a native button, en-button, or en-toggle-button, exposed on hover and keyboard focus.\n`for` identifies an external trigger in this element's Document or ShadowRoot.\nThe trigger's aria-describedby references the real light-DOM content in that same tree.\nPut required instructions in persistent content, not exclusively in a tooltip.\nContent must be phrasing content without interactive descendants; use popover\nfor interactive content. en-button and en-toggle-button forward the actual description\nelements to their native semantic control; arbitrary custom-element triggers are unsupported.",
           "tagName": "en-tooltip",
           "superclass": {
             "name": "FloatingSurface",
@@ -121162,6 +121372,19 @@
             },
             {
               "kind": "field",
+              "name": "#triggerUpgrades",
+              "privacy": "private",
+              "default": "new ChildUpgrades(this, () => {\n    if (this.isConnected && this.#referenceRoot && this.#referenceId) {\n      this.acceptTrigger(this.#referenceRoot.getElementById(this.#referenceId));\n    }\n  })",
+              "inheritedFrom": {
+                "name": "FloatingSurface",
+                "module": "src/popover/floating-surface.ts"
+              },
+              "type": {
+                "text": "ChildUpgrades"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#triggerWritten",
               "privacy": "private",
               "default": "{}",
@@ -121185,7 +121408,7 @@
             {
               "kind": "method",
               "name": "acceptsTrigger",
-              "description": "Specialized surfaces may accept additional encapsulated trigger components.",
+              "description": "Tooltips describe native buttons and any button capability holder (including toggle buttons and aliased subclasses).",
               "privacy": "protected",
               "parameters": [
                 {
@@ -121199,17 +121422,13 @@
                 "type": {
                   "text": "boolean"
                 }
-              },
-              "inheritedFrom": {
-                "name": "FloatingSurface",
-                "module": "src/popover/floating-surface.ts"
               }
             },
             {
               "kind": "field",
               "name": "acceptTrigger",
               "privacy": "protected",
-              "default": "(element: Element | null): void => {\n    if (!this.isConnected) return;\n    const trigger = element && this.acceptsTrigger(element) ? element as OverlayTrigger : null;\n    if (trigger === this.#trigger) return;\n    this.stopListening();\n    this.detachTrigger();\n    this.#trigger = trigger;\n    if (trigger) {\n      this.#triggerOriginal = Object.fromEntries(Object.keys(this.triggerAttributes).map(name => [name, trigger.getAttribute(name)]));\n      let surfaces = triggerSurfaces.get(trigger);\n      if (!surfaces) triggerSurfaces.set(trigger, surfaces = new Set());\n      surfaces.add(this);\n      this.connectTrigger(trigger);\n      this.syncTriggerAttributes();\n    }\n    // A visible surface stays usable when its anchor disappears; no state proposal is synthesized.\n    if (this.surface?.matches(':popover-open')) {\n      this.position();\n      this.startListening();\n    }\n    this.syncPopover();\n    this.triggerChanged();\n  }",
+              "default": "(element: Element | null): void => {\n    if (!this.isConnected) return;\n    const trigger = element && this.acceptsTrigger(element) ? element as OverlayTrigger : null;\n    this.#triggerUpgrades.watch(element && !trigger ? [element] : []);\n    if (trigger === this.#trigger) return;\n    this.stopListening();\n    this.detachTrigger();\n    this.#trigger = trigger;\n    if (trigger) {\n      this.#triggerOriginal = Object.fromEntries(Object.keys(this.triggerAttributes).map(name => [name, trigger.getAttribute(name)]));\n      let surfaces = triggerSurfaces.get(trigger);\n      if (!surfaces) triggerSurfaces.set(trigger, surfaces = new Set());\n      surfaces.add(this);\n      this.connectTrigger(trigger);\n      this.syncTriggerAttributes();\n    }\n    // A visible surface stays usable when its anchor disappears; no state proposal is synthesized.\n    if (this.surface?.matches(':popover-open')) {\n      this.position();\n      this.startListening();\n    }\n    this.syncPopover();\n    this.triggerChanged();\n  }",
               "inheritedFrom": {
                 "name": "FloatingSurface",
                 "module": "src/popover/floating-surface.ts"
@@ -126182,7 +126401,7 @@
               "kind": "field",
               "name": "down",
               "privacy": "private",
-              "default": "(event: PointerEvent): void => {\n    this.suppressClick = false;\n    if (!this.host.reorderable || event.defaultPrevented || event.button !== 0 || event.isPrimary === false) return;\n    const path = event.composedPath();\n    if (path.find(node => isDOMElement(node) && node.localName === 'en-tree') !== this.host) return;\n    const row = path.find(node => isHTMLElement(node) && node.classList.contains('en-tree-option')) as HTMLElement | undefined;\n    const grip = path.find(node => isHTMLElement(node) && node.hasAttribute('data-tree-drag')) as HTMLElement | undefined;\n    const key = this.keyFromPath(event); if (!row || !key) return;\n    // Touch keeps its dedicated grip so ordinary row gestures can scroll the tree.\n    if (!grip && event.pointerType !== 'mouse') return;\n    if (path.slice(0, path.indexOf(row)).some(node => isDOMElement(node) && node.matches('.en-tree-indicator, a, button, input, select, textarea, [contenteditable]:not([contenteditable=\"false\"])'))) return;\n    const item = treeIndex(this.hierarchy()).get(key)?.item; if (!item || item.disabled) return;\n    if (grip) event.preventDefault();\n    void this.focus(key);\n    this.drag = { id: event.pointerId, grip: grip ?? row, row, label: item.label, keys: this.movingKeys(key), x: event.clientX, y: event.clientY, moved: false };\n    (grip ?? row).setPointerCapture(event.pointerId);\n  }",
+              "default": "(event: PointerEvent): void => {\n    this.suppressClick = false;\n    if (!this.host.reorderable || event.defaultPrevented || event.button !== 0 || event.isPrimary === false) return;\n    const path = event.composedPath();\n    if (path.find(node => hasElementKind(node, 'tree')) !== this.host) return;\n    const row = path.find(node => isHTMLElement(node) && node.classList.contains('en-tree-option')) as HTMLElement | undefined;\n    const grip = path.find(node => isHTMLElement(node) && node.hasAttribute('data-tree-drag')) as HTMLElement | undefined;\n    const key = this.keyFromPath(event); if (!row || !key) return;\n    // Touch keeps its dedicated grip so ordinary row gestures can scroll the tree.\n    if (!grip && event.pointerType !== 'mouse') return;\n    if (path.slice(0, path.indexOf(row)).some(node => isDOMElement(node) && node.matches('.en-tree-indicator, a, button, input, select, textarea, [contenteditable]:not([contenteditable=\"false\"])'))) return;\n    const item = treeIndex(this.hierarchy()).get(key)?.item; if (!item || item.disabled) return;\n    if (grip) event.preventDefault();\n    void this.focus(key);\n    this.drag = { id: event.pointerId, grip: grip ?? row, row, label: item.label, keys: this.movingKeys(key), x: event.clientX, y: event.clientY, moved: false };\n    (grip ?? row).setPointerCapture(event.pointerId);\n  }",
               "type": {
                 "text": "(event: PointerEvent) => void"
               }

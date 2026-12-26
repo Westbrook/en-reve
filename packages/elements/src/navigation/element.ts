@@ -2,6 +2,7 @@ import type { ChangeOutcome } from '@en-reve/primitives/interactions/events.js';
 import { NavigationDisclosure, type DisclosureEventMap } from './disclosure.js';
 export type { DisclosureEventMap, DisclosureChangeEvent, DisclosureToggleEvent, DisclosureReason } from './disclosure.js';
 import { EnElement } from '../internal/en-element.js';
+import { closestElementKind, declareElementKind, hasElementKind } from '../internal/element-kind.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
 import { sectionNavigationStyles, navigationHostStyles, navigationDisclosureStyles } from '@en-reve/styles/navigation.js';
 import { slottedNavigationTemplate } from '@en-reve/primitives/templates/slotted-navigation.js';
@@ -103,7 +104,7 @@ export class EnNavigation extends EnElement<DisclosureEventMap> {
   private summary() { return this.renderRoot.querySelector<HTMLElement>('summary'); }
   private current() {
     return [...this.querySelectorAll('a[aria-current]:not([aria-current="false"])')]
-      .find(link => link.closest('en-navigation') === this && !link.closest('[hidden]'));
+      .find(link => closestElementKind(link, 'navigation') === this && !link.closest('[hidden]'));
   }
   private syncCurrent() {
     const current = this.current();
@@ -113,7 +114,7 @@ export class EnNavigation extends EnElement<DisclosureEventMap> {
   revealCurrent(): void {
     const current = this.current();
     for (let parent = current?.parentElement; parent && parent !== this; parent = parent.parentElement) {
-      if (parent.localName === 'en-navigation-group') {
+      if (hasElementKind(parent, 'navigation-group')) {
         parent.setAttribute('open', ''); (parent as EnNavigationGroup).open = true;
       }
     }
@@ -133,9 +134,9 @@ export class EnNavigation extends EnElement<DisclosureEventMap> {
       this.revealCurrent();
       // Group updates may need a frame before a previously collapsed current link is visible.
       requestAnimationFrame(() => {
-        const candidates = [this.current(), ...this.querySelectorAll<HTMLElement>('a[href], en-navigation-group')];
+        const candidates = [this.current(), ...[...this.querySelectorAll<HTMLElement>('*')].filter(el => el.matches('a[href]') || hasElementKind(el, 'navigation-group'))];
         for (const candidate of candidates) {
-          const target = candidate?.localName === 'en-navigation-group' ? candidate.shadowRoot?.querySelector<HTMLElement>('summary') : candidate as HTMLElement;
+          const target = hasElementKind(candidate, 'navigation-group') ? candidate?.shadowRoot?.querySelector<HTMLElement>('summary') : candidate as HTMLElement;
           if (target?.getClientRects().length) { target.focus(); break; }
         }
       });
@@ -172,6 +173,8 @@ export class EnNavigation extends EnElement<DisclosureEventMap> {
     return slottedNavigationTemplate({ label: this.label });
   }
 }
+
+declareElementKind(EnNavigation, 'navigation');
 
 declare global {
   interface HTMLElementTagNameMap {

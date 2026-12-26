@@ -5,6 +5,7 @@ import { EnDialog } from './dialog/dialog.js';
 import { dialogTemplate } from './dialog/template.js';
 import { ScopedSubtreeController } from './internal/scoped-subtree.js';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
+import { hasElementKind } from './internal/element-kind.js';
 import type { CarouselItem } from './carousel.js';
 
 const mediaCarouselLoaders = Object.freeze({
@@ -82,7 +83,7 @@ export class EnMediaViewer extends EnDialog<{'en-change': import('@en-reve/primi
         const view = this.dialogView;
         if (!view.mounted) return dialogTemplate({ ...view, body: html `${nothing}` });
         const item = this.items.find(i => i.key === this.activeKey);
-        return dialogTemplate({ ...view, body: html `${item ? html `<en-carousel label="Images" navigation="thumbnails" controls="always" .index=${Math.max(0, this.items.findIndex(i => i.key === this.activeKey))} @en-change=${(event: CustomEvent) => { if ((event.target as Element)?.localName !== 'en-carousel')
+        return dialogTemplate({ ...view, body: html `${item ? html `<en-carousel label="Images" navigation="thumbnails" controls="always" .index=${Math.max(0, this.items.findIndex(i => i.key === this.activeKey))} @en-change=${(event: CustomEvent) => { if (!hasElementKind(event.target, 'carousel'))
             return; event.stopPropagation(); const next = this.items[event.detail.proposed]; if (!next || !['committed', 'unchanged'].includes(this.select(next.key)))
             event.preventDefault(); }}>${repeat(this.items, i => i.key, i => html `<en-carousel-slide label=${i.caption ?? i.alt} thumbnail=${i.thumbnail ?? i.src}>${this.image({ key: i.key, label: i.alt })}</en-carousel-slide>`)}</en-carousel><div class="tools" role="group" aria-label="Image view"><label>Zoom<input type="range" min="1" max="4" step=".25" .value=${String(this.zoom)} @input=${(event: Event) => { this.zoom = Number((event.target as HTMLInputElement).value); this.pan(0, 0); this.requestUpdate(); }}></label><output>${Math.round(this.zoom * 100)}%</output><button class="en-button" data-variant="secondary" type="button" @click=${() => this.resetView()}>Fit image</button>${[['Left', 40, 0], ['Right', -40, 0], ['Up', 0, 40], ['Down', 0, -40]].map(([name, x, y]) => html `<button class="en-button" data-variant="ghost" type="button" ?disabled=${this.zoom === 1} @click=${() => this.pan(Number(x), Number(y))}>${name}</button>`)}<a class="en-link" href=${item.src} target="_blank" rel="noopener">Open original image</a></div>` : html `<p>No media available.</p>`}` });
     }

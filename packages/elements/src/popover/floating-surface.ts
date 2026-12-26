@@ -12,8 +12,10 @@ import { focusedElement, restoreFocus } from '../dialog/focus.js';
 import type { OverlayReason } from '../dialog/types.js';
 import { observeIdReference, referenceRoot } from '../internal/id-reference.js';
 import type { ReferenceRoot } from '../internal/id-reference.js';
+import { ChildUpgrades } from '../internal/child-upgrades.js';
+import { declareElementKind, hasElementKind, isNativeButton } from '../internal/element-kind.js';
 
-/** Supported public trigger surface; en-button forwards ARIA attributes to its native semantic control. */
+/** Supported public trigger surface; button capability holders forward ARIA attributes to their native semantic control. */
 export type OverlayTrigger = HTMLElement & { disabled?: boolean; loading?: boolean };
 
 const triggerSurfaces = new WeakMap<OverlayTrigger, Set<FloatingSurface>>();
@@ -47,6 +49,11 @@ export class FloatingSurface extends EnElement<OverlayEventMap> {
   #referenceRoot: ReferenceRoot | null = null;
   #referenceId = '';
   #releaseReference: (() => void) | null = null;
+  #triggerUpgrades = new ChildUpgrades(this, () => {
+    if (this.isConnected && this.#referenceRoot && this.#referenceId) {
+      this.acceptTrigger(this.#referenceRoot.getElementById(this.#referenceId));
+    }
+  });
   #listeners: AbortController | null = null;
   #opener: HTMLElement | null = null;
   #closeReason: OverlayReason = 'programmatic';
@@ -211,13 +218,14 @@ export class FloatingSurface extends EnElement<OverlayEventMap> {
 
   /** Specialized surfaces may accept additional encapsulated trigger components. */
   protected acceptsTrigger(element: Element): boolean {
-    return element.namespaceURI === 'http://www.w3.org/1999/xhtml'
-      && (element.localName === 'button' || element.localName === 'en-button');
+    return isNativeButton(element)
+      || (hasElementKind(element, 'button') && !hasElementKind(element, 'toggle-button'));
   }
 
   protected acceptTrigger = (element: Element | null): void => {
     if (!this.isConnected) return;
     const trigger = element && this.acceptsTrigger(element) ? element as OverlayTrigger : null;
+    this.#triggerUpgrades.watch(element && !trigger ? [element] : []);
     if (trigger === this.#trigger) return;
     this.stopListening();
     this.detachTrigger();
@@ -404,3 +412,5 @@ export class FloatingSurface extends EnElement<OverlayEventMap> {
   }
 
 }
+
+declareElementKind(FloatingSurface, 'overlay');

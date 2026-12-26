@@ -1,5 +1,6 @@
 import { ChildUpgrades } from '../internal/child-upgrades.js';
 import { EnElement } from '../internal/en-element.js';
+import { hasElementKind, isNativeButton } from '../internal/element-kind.js';
 import { foundationStyles } from '@en-reve/styles/foundations.js';
 import { toolbarStyles } from '@en-reve/styles/commands.js';
 import { RovingFocusController } from '@en-reve/primitives/interactions/roving-focus.js';
@@ -72,7 +73,7 @@ export class EnToolbar extends EnElement {
     return Array.from(this.children).some(child => {
       if (child.getAttribute('slot')) return false;
       // Supported direct buttons own their encapsulated label/icon content.
-      if (child.localName === 'button' || ['en-button', 'en-toggle-button'].includes(child.localName)) return false;
+      if (isNativeButton(child) || hasElementKind(child, 'button')) return false;
       // Unknown custom children may own a private interactive tree. Never assume
       // they are decorative or reach through that tree to take its tab stops.
       return [child, ...child.querySelectorAll('*')].some(node =>
@@ -92,9 +93,9 @@ export class EnToolbar extends EnElement {
     // Establish the initial composite only once its authored custom controls
     // can participate, otherwise an intervening native button would become the
     // remembered entry before an earlier custom button finishes upgrading.
-    if (!this.initialized && Array.from(this.children).some(child => !child.getAttribute('slot') && ['en-button', 'en-toggle-button'].includes(child.localName) && !('updateComplete' in child))) return [];
+    if (!this.initialized && Array.from(this.children).some(child => !child.getAttribute('slot') && child.localName.includes('-') && !child.matches(':defined'))) return [];
     const items = Array.from(this.children).filter((child): child is HTMLElement =>
-      !child.getAttribute('slot') && (child.localName === 'button' || ['en-button', 'en-toggle-button'].includes(child.localName) && 'updateComplete' in child));
+      !child.getAttribute('slot') && (isNativeButton(child) || (hasElementKind(child, 'button') && 'updateComplete' in child)));
     if (items.length) this.initialized = true;
     return items;
   }
@@ -135,7 +136,7 @@ export class EnToolbar extends EnElement {
   };
 
   private observeButtonUpgrade(): void {
-    this.upgrades.watch(Array.from(this.children).filter(item => ['en-button', 'en-toggle-button'].includes(item.localName)));
+    this.upgrades.watch(Array.from(this.children).filter(item => item.localName.includes('-')));
   }
 
   override disconnectedCallback(): void {

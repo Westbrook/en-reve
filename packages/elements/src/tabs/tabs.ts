@@ -2,6 +2,7 @@ import { ChildUpgrades } from '../internal/child-upgrades.js';
 import { interactionAvailable } from '../internal/interaction-availability.js';
 import { tabsTemplate } from './template.js';
 import { EnElement } from '../internal/en-element.js';
+import { hasElementKind } from '../internal/element-kind.js';
 import { css, type PropertyValues } from 'lit';
 import { createValueModel } from '@en-reve/primitives/state/value.js';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
@@ -124,8 +125,8 @@ export class EnTabs extends EnElement {
     const tabs = tabSlot?.assignedElements({ flatten: true }) ?? [];
     const panels = panelSlot?.assignedElements({ flatten: true }) ?? [];
     this.upgrades.watch([...tabs, ...panels]);
-    this.tabs = tabs.filter((element): element is EnTab => element.localName === 'en-tab' && element.matches(':defined') && 'disabled' in element && 'value' in element);
-    this.panels = panels.filter((element): element is EnTabPanel => element.localName === 'en-tab-panel' && element.matches(':defined') && 'value' in element);
+    this.tabs = tabs.filter((element): element is EnTab => hasElementKind(element, 'tab') && 'disabled' in element && 'value' in element);
+    this.panels = panels.filter((element): element is EnTabPanel => hasElementKind(element, 'tab-panel') && 'value' in element);
     // Generated IDs are a client convenience; consumer IDs remain the SSR identity contract.
     if (!this.idPrefix && this.tabs.length) this.idPrefix = this.id || `en-tabs-${this.ownerDocument.defaultView?.crypto.randomUUID() ?? Math.random().toString(36).slice(2)}`;
     this.tabs.forEach((tab, index) => { if (!tab.id) tab.id = `${this.idPrefix}-tab-${index + 1}`; });

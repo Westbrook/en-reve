@@ -1,6 +1,7 @@
 import { tabTemplate } from './template.js';
 import { css } from 'lit';
 import { EnElement } from '../internal/en-element.js';
+import { declareElementKind } from '../internal/element-kind.js';
 import type { PropertyValues } from 'lit';
 import { foundationStyles } from '@en-reve/styles/foundations.js';
 import { tabSelectionStyles } from '@en-reve/styles/selection.js';
@@ -60,4 +61,5 @@ export class EnTab extends EnElement {
   }
 }
 
+declareElementKind(EnTab, 'tab');
 declare global { interface HTMLElementTagNameMap { 'en-tab': EnTab; } }

@@ -4,6 +4,7 @@ import { swatchStyles } from '@en-reve/styles/feedback.js';
 import { dispatchAction } from '@en-reve/primitives/interactions/events.js';
 import { swatchColor } from './model.js';
 import { swatchTemplate } from './template.js';
+import { declareElementKind } from '../internal/element-kind.js';
 
 /**
  * A color-sample button with consumer-owned activation behavior.
@@ -73,4 +74,5 @@ export class EnSwatch extends EnElement {
   }
 }
 
+declareElementKind(EnSwatch, 'swatch');
 declare global { interface HTMLElementTagNameMap { 'en-swatch': EnSwatch; } }

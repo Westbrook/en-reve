@@ -1,6 +1,8 @@
 import type { ReactiveController, ReactiveControllerHost } from 'lit';
 import { observeIdReference, referenceRoot } from '../internal/id-reference.js';
 import type { ReferenceRoot } from '../internal/id-reference.js';
+import { ChildUpgrades } from '../internal/child-upgrades.js';
+import { hasElementKind, isNativeButton } from '../internal/element-kind.js';
 
 export type PickerHost = HTMLElement & ReactiveControllerHost & { for: string };
 type PickerTrigger = HTMLElement & { disabled?: boolean; loading?: boolean };
@@ -18,11 +20,15 @@ export class ColorPickerController implements ReactiveController {
   #id = '';
   #release: (() => void) | null = null;
   #trigger: PickerTrigger | null = null;
+  #upgrades: ChildUpgrades;
 
   constructor(host: PickerHost, options: PickerOptions) {
     this.#host = host;
     this.#options = options;
     host.addController(this);
+    this.#upgrades = new ChildUpgrades(host, () => {
+      if (this.#host.isConnected && this.#root && this.#id) this.#bind(this.#root.getElementById(this.#id));
+    });
   }
 
   hostConnected(): void { this.#observe(); }
@@ -50,8 +56,12 @@ export class ColorPickerController implements ReactiveController {
   }
 
   #bind = (element: Element | null): void => {
-    const trigger = this.#host.isConnected && element?.namespaceURI === 'http://www.w3.org/1999/xhtml'
-      && ['button', 'en-button', 'en-swatch'].includes(element.localName) ? element as PickerTrigger : null;
+    const trigger = this.#host.isConnected && element && (
+      isNativeButton(element)
+      || (hasElementKind(element, 'button') && !hasElementKind(element, 'toggle-button'))
+      || hasElementKind(element, 'swatch')
+    ) ? element as PickerTrigger : null;
+    this.#upgrades.watch(this.#host.isConnected && element && !trigger ? [element] : []);
     if (trigger === this.#trigger) return;
     this.#trigger?.removeEventListener('click', this.#click);
     this.#trigger = trigger;

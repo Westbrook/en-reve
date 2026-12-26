@@ -1,5 +1,6 @@
 import { isDOMElement } from '../internal/dom-kind.js';
 import { connectionDocument } from '../internal/element-registry.js';
+import { declareElementKind, hasElementKind } from '../internal/element-kind.js';
 import { html, css, type PropertyValues } from 'lit';
 import { EnElement } from '../internal/en-element.js';
 import { foundationStyles } from '@en-reve/styles/foundations.js';
@@ -121,7 +122,7 @@ export class EnToast extends EnElement {
 		this.visibility();
 	};
 	private swipeStart=(event:PointerEvent)=>{
-		if(!this.swipe||!event.isPrimary||event.button!==0||this.matches(':focus-within')||event.composedPath().some(node=>isDOMElement(node)&&node.matches('button,a,input,select,textarea,en-button,[contenteditable],slot[name=actions]')))return;
+		if(!this.swipe||!event.isPrimary||event.button!==0||this.matches(':focus-within')||event.composedPath().some(node=>isDOMElement(node)&&(node.matches('button,a,input,select,textarea,[contenteditable],slot[name=actions]')||hasElementKind(node,'button'))))return;
 		const surface=event.currentTarget as HTMLElement;this.gesture={id:event.pointerId,x:event.clientX,y:event.clientY,dx:0,horizontal:false,surface};try{surface.setPointerCapture(event.pointerId);}catch{/* Synthetic pointers need no capture. */}this.pause();
 	};
 	private swipeMove=(event:PointerEvent)=>{const gesture=this.gesture;if(!gesture||event.pointerId!==gesture.id)return;const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;if(!gesture.horizontal){if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){this.swipeCancel();return;}if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy)*1.5)return;gesture.horizontal=true;try{gesture.surface.setPointerCapture(event.pointerId);}catch{/* Synthetic pointers need no capture. */}}gesture.dx=dx;gesture.surface.style.setProperty('--_en-toast-swipe-offset',`${dx}px`);event.preventDefault();};
@@ -145,4 +146,5 @@ export class EnToast extends EnElement {
 		<en-button class="en-toast__close" variant="ghost" icon-only size="inherit" exportparts="control:close" @click=${()=>this.dismiss()}><en-icon slot="prefix" name="close" aria-hidden="true"></en-icon><span slot="label">${this.dismissLabel}</span></en-button>
 	</article>`;}
 }
+declareElementKind(EnToast, 'toast');
 declare global { interface HTMLElementTagNameMap { 'en-toast':EnToast; } }

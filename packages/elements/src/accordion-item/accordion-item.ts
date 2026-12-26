@@ -1,5 +1,6 @@
 import { accordionItemTemplate } from './template.js';
 import { EnElement } from '../internal/en-element.js';
+import { declareElementKind } from '../internal/element-kind.js';
 import type { PropertyValues } from 'lit';
 import { createDisclosureModel } from '@en-reve/primitives/state/disclosure.js';
 import { dispatchChange, type ChangeOutcome } from '@en-reve/primitives/interactions/events.js';
@@ -133,4 +134,5 @@ export class EnAccordionItem extends EnElement {
   }
 }
 
+declareElementKind(EnAccordionItem, 'accordion-item');
 declare global { interface HTMLElementTagNameMap { 'en-accordion-item': EnAccordionItem; } }

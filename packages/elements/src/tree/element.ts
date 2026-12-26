@@ -1,6 +1,8 @@
 import { html, nothing } from 'lit';
 import { buttonStyles } from '@en-reve/styles/buttons.js';
 import { EnElement } from '../internal/en-element.js';
+import { closestElementKind, declareElementKind, hasElementKind } from '../internal/element-kind.js';
+import type { EnTreeItem } from '../tree-item/element.js';
 import { createValueModel } from '@en-reve/primitives/state/value.js';
 import { SignalController } from '@en-reve/primitives/interactions/signal-controller.js';
 import { dispatchChange, type ChangeEvent, type LoadStateChangeEvent } from '@en-reve/primitives/interactions/events.js';
@@ -146,10 +148,10 @@ export class EnTree extends EnElement<TreeEventMap> {
     else {
       await this.updateComplete;
       this.interaction.refresh();
-      const items = Array.from(this.querySelectorAll('en-tree-item')).filter(item => item.closest('en-tree') === this);
+      const items = [...this.querySelectorAll('*')].filter((item): item is EnTreeItem => hasElementKind(item, 'tree-item') && closestElementKind(item, 'tree') === this);
       // A move can expand a new parent: its child slot must be visible before focusing.
       await Promise.all(items.map(item => item.updateComplete));
-      if (this.isConnected && this.items === undefined) items.find(item => item.value === key && item.closest('en-tree') === this)?.focus();
+      if (this.isConnected && this.items === undefined) items.find(item => item.value === key && closestElementKind(item, 'tree') === this)?.focus();
     }
   }
   /** Complete immutable hierarchy. Undefined uses slotted items; an array selects data mode. */
@@ -286,4 +288,5 @@ export class EnTree extends EnElement<TreeEventMap> {
   }
 }
 
+declareElementKind(EnTree, 'tree');
 declare global { interface HTMLElementTagNameMap { 'en-tree': EnTree; } }

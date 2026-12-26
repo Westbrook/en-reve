@@ -1,6 +1,7 @@
 import { tabPanelTemplate } from './template.js';
 import { css } from 'lit';
 import { EnElement } from '../internal/en-element.js';
+import { declareElementKind } from '../internal/element-kind.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
 
 /**
@@ -34,4 +35,5 @@ export class EnTabPanel extends EnElement {
   }
 }
 
+declareElementKind(EnTabPanel, 'tab-panel');
 declare global { interface HTMLElementTagNameMap { 'en-tab-panel': EnTabPanel; } }

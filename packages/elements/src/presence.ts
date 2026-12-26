@@ -1,5 +1,6 @@
 import { html, nothing } from 'lit';
 import { EnElement } from './internal/en-element.js';
+import { declareElementKind } from './internal/element-kind.js';
 import { foundationStyles, inlineHostStyles } from '@en-reve/styles/foundations.js';
 import { collaborationStyles } from '@en-reve/styles/collaboration.js';
 /**
@@ -43,4 +44,5 @@ export class EnPresence extends EnElement{
   <div class="identity"><div class="name" part="name"><slot name="name">${this.name||nothing}</slot></div><div class="status" part="status" data-status=${status}><span class="dot" part="indicator" aria-hidden="true"></span><slot name="status">${this.statusLabel||(({online:'Available',away:'Away',busy:'Busy',offline:'Offline'} as Record<string,string>)[status])}</slot></div></div>
   `;return this.href?.trim()?html`<a class="presence" part="base link" href=${this.href} target=${this.target||nothing} rel=${this.rel||nothing}>${content}</a>`:html`<div class="presence" part="base">${content}</div>`;}
 }
+declareElementKind(EnPresence, 'presence');
 declare global{interface HTMLElementTagNameMap{'en-presence':EnPresence;}}

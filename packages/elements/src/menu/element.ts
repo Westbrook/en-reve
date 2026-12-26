@@ -1,5 +1,6 @@
 import { isDOMNode } from '../internal/dom-kind.js';
 import { ChildUpgrades } from '../internal/child-upgrades.js';
+import { declareElementKind, hasElementKind } from '../internal/element-kind.js';
 import { admitOverlayClick, eligibleOverlayTrigger } from '../internal/overlay-trigger.js';
 import type { PropertyValues } from 'lit';
 import { FloatingSurface, type OverlayTrigger } from '../popover/floating-surface.js';
@@ -151,16 +152,16 @@ export class EnMenu extends FloatingSurface {
   /** Submenus remain siblings of their trigger inside the parent menu's slot. */
   private get parentMenu(): EnMenu | null {
     const parent=this.parentElement;
-    return (parent?.localName==='en-menu' || parent?.localName==='en-context-menu') && 'show' in parent && this.trigger?.parentElement===parent ? parent as EnMenu : null;
+    return hasElementKind(parent, 'menu') && 'show' in parent! && this.trigger?.parentElement===parent ? parent as EnMenu : null;
   }
   private get childMenus(): EnMenu[] {
-    return [...(this.children??[])].filter((child):child is EnMenu=>child.localName==='en-menu' && 'hide' in child);
+    return [...(this.children??[])].filter((child):child is EnMenu=>hasElementKind(child, 'menu') && 'hide' in child);
   }
   /** Specialized invocation may position at a point while retaining the real trigger. */
   protected get positionAnchor(): HTMLElement | null { return this.trigger; }
   protected override acceptsTrigger(element: Element): boolean {
-    return super.acceptsTrigger(element) || (element.localName==='en-menu-item'
-      && element.parentElement===this.parentElement && (this.parentElement?.localName==='en-menu' || this.parentElement?.localName==='en-context-menu'));
+    return super.acceptsTrigger(element) || (hasElementKind(element, 'menu-item')
+      && element.parentElement===this.parentElement && hasElementKind(this.parentElement, 'menu'));
   }
   protected override requestOpen(proposed: boolean, reason: OverlayReason) {
     if(proposed && !this.open)this.readPresentationMode();
@@ -181,7 +182,7 @@ export class EnMenu extends FloatingSurface {
   }
   private readonly submenuKeyDown=(event:KeyboardEvent):void=>{
     if(event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || !this.open)return;
-    if(event.composedPath().find(node=>['en-menu','en-context-menu'].includes((node as Element).localName))!==this)return;
+    if(event.composedPath().find(node=>hasElementKind(node, 'menu'))!==this)return;
     const reverse=this.ownerDocument.defaultView?.getComputedStyle(this).direction==='rtl'?'ArrowRight':'ArrowLeft';
     if(this.parentMenu && event.key===reverse){event.preventDefault();this.hide('back');}
   };
@@ -323,7 +324,7 @@ export class EnMenu extends FloatingSurface {
   private readonly readChildren=():void=>{
     const slot=this.renderRoot?.querySelector<HTMLSlotElement>('slot:not([name])');
     this.upgrades.watch(slot?.assignedElements() ?? []);
-    const next=(slot?.assignedElements()??[]).filter((item):item is EnMenuItem=>item.localName==='en-menu-item' && 'action' in item);
+    const next=(slot?.assignedElements()??[]).filter((item):item is EnMenuItem=>hasElementKind(item, 'menu-item') && 'action' in item);
     for(const [item,release] of this.releases)if(!next.includes(item)){release();this.releases.delete(item);}
     const added=next.filter(item=>!this.releases.has(item));
     this.items=next;
@@ -377,7 +378,7 @@ export class EnMenu extends FloatingSurface {
   }
   private readonly back=():void=>{this.hide('back');};
   private readonly pointerDown=(event:PointerEvent):void=>{
-    if(event.composedPath().find(node=>['en-menu','en-context-menu'].includes((node as Element).localName))!==this)return;
+    if(event.composedPath().find(node=>hasElementKind(node, 'menu'))!==this)return;
     this.lastPointerType=event.pointerType;
   };
   private clearHover():void{if(this.hoverTimer)clearTimeout(this.hoverTimer);this.hoverTimer=undefined;this.pendingHover=undefined;}
@@ -407,7 +408,7 @@ export class EnMenu extends FloatingSurface {
   };
   private readonly pointerOver=(event:PointerEvent):void=>{
     if(event.pointerType!=='mouse' || !this.open || !this.shown)return;
-    if(event.composedPath().find(node=>['en-menu','en-context-menu'].includes((node as Element).localName))!==this){this.clearHover();return;}
+    if(event.composedPath().find(node=>hasElementKind(node, 'menu'))!==this){this.clearHover();return;}
     const item=event.composedPath().find(node=>this.items.includes(node as EnMenuItem)) as EnMenuItem|undefined;
     if(!item)return;
     if(isDOMNode(event.relatedTarget) && (item===event.relatedTarget || item.contains(event.relatedTarget)))return;
@@ -444,6 +445,7 @@ export class EnMenu extends FloatingSurface {
     nativeToggle:this.nativeToggle,childrenChanged:this.readChildren});}
 }
 
+declareElementKind(EnMenu, 'menu');
 declare global { interface HTMLElementTagNameMap { 'en-menu': EnMenu; } }
 
-function triggerIsItem(trigger: OverlayTrigger | null): boolean { return trigger?.localName === 'en-menu-item'; }
+function triggerIsItem(trigger: OverlayTrigger | null): boolean { return hasElementKind(trigger, 'menu-item'); }

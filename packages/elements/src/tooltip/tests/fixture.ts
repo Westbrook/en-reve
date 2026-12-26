@@ -1,8 +1,10 @@
 import { EnTooltip } from '../index.js';
 import { EnToolbar } from '../../toolbar/index.js';
 import { EnButton } from '../../button/index.js';
+import { EnToggleButton } from '../../toggle-button.js';
 import { ContextProvider, tooltipWarmupContext, createTooltipWarmupGroup, type TooltipWarmupGroup } from '../../context.js';
 customElements.define('en-button', EnButton);
+customElements.define('en-toggle-button', EnToggleButton);
 customElements.define('en-toolbar', EnToolbar);
 customElements.define('en-tooltip', EnTooltip);
 

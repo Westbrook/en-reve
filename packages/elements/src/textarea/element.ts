@@ -1,5 +1,6 @@
 import { html, nothing } from 'lit';
 import { EditableFieldElement } from '../forms-private/editable-field.js';
+import { declareElementKind } from '../internal/element-kind.js';
 
 /**
  * A labeled native multiline editor. Drafts remain native during composition and application updates.
@@ -65,4 +66,5 @@ export class EnTextarea extends EditableFieldElement {
   }
 }
 
+declareElementKind(EnTextarea, 'textarea');
 declare global { interface HTMLElementTagNameMap { 'en-textarea': EnTextarea; } }

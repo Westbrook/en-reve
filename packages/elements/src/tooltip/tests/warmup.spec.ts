@@ -544,3 +544,94 @@ test('entry alone does not establish interest and movement does not restart the 
 	await page.mouse.move(bounds!.x + bounds!.width / 2 + 1, bounds!.y + bounds!.height / 2);
 	await tick(page, 100); await shown(page, 'one');
 });
+
+test('en-tooltip binds to en-toggle-button, forwards aria-describedby, opens on focus/hover, and toggles cleanly', async ({ page }) => {
+	await page.evaluate(() => document.body.insertAdjacentHTML('afterbegin', `
+		<div id="toggle-group" style="display:flex;gap:12px;">
+			<en-button id="group-action" size="small" variant="secondary">Clear</en-button>
+			<en-toggle-button id="trails-btn" size="small" variant="secondary">Trails</en-toggle-button>
+		</div>
+		<en-tooltip id="tip-group-action" for="group-action" warmup-group="toggle-group"><span slot="content">Clear buffer</span></en-tooltip>
+		<en-tooltip id="tip-trails" for="trails-btn" warmup-group="toggle-group" arrow><span slot="content">Bypassing stops new input while existing tails decay naturally</span></en-tooltip>
+	`));
+	await tick(page, 1);
+
+	const host = page.locator('#trails-btn');
+	const nativeButton = host.locator('button');
+
+	// Verify aria-describedby is attached to the host and forwarded to the native button
+	await expect(host).toHaveAttribute('aria-describedby', /\S+/);
+	const forwarded = await page.evaluate(() => {
+		const toggle = document.querySelector<HTMLElement>('#trails-btn')!;
+		const tip = document.querySelector<HTMLElement>('#tip-trails')!;
+		const content = tip.querySelector<HTMLElement>('[slot="content"]')!;
+		const native = toggle.shadowRoot!.querySelector('button') as HTMLButtonElement & { ariaDescribedByElements?: Element[] | null };
+		return {
+			ariaDescribedBy: toggle.getAttribute('aria-describedby'),
+			contentId: content.id,
+			forwardedMatches: Array.isArray(native.ariaDescribedByElements) ? native.ariaDescribedByElements.includes(content) : null,
+		};
+	});
+	expect(forwarded.ariaDescribedBy).toBe(forwarded.contentId);
+	if (forwarded.forwardedMatches !== null) expect(forwarded.forwardedMatches).toBe(true);
+
+	// Focus opens tooltip immediately; Space toggles pressed state cleanly
+	await nativeButton.focus();
+	await tick(page, 1);
+	await expect(page.locator('#tip-trails')).toHaveAttribute('open', '');
+	await page.keyboard.press('Space');
+	await expect(nativeButton).toHaveAttribute('aria-pressed', 'true');
+	await expect(host).toHaveAttribute('pressed', 'true');
+	await expect(nativeButton).toBeFocused();
+
+	// Escape closes tooltip and blur clears focus
+	await page.keyboard.press('Escape');
+	await tick(page, 1);
+	await expect(page.locator('#tip-trails')).not.toHaveAttribute('open');
+	await page.locator('#before').focus();
+	await tick(page, 1);
+
+	// Hover opens tooltip and participates in warmup-group handoff from sibling en-button
+	await page.locator('#group-action').hover();
+	await tick(page, 310);
+	await expect(page.locator('#tip-group-action')).toHaveAttribute('open', '');
+	await host.hover();
+	await tick(page, 1);
+	await expect(page.locator('#tip-trails')).toHaveAttribute('open', '');
+	await expect(page.locator('#tip-group-action')).not.toHaveAttribute('open');
+});
+
+test('en-tooltip binds to aliased EnButton and EnToggleButton subclasses under arbitrary tag names', async ({ page }) => {
+	await page.evaluate(async () => {
+		const load = (specifier: string): Promise<Record<string, CustomElementConstructor>> => import(/* @vite-ignore */ specifier);
+		const { EnButton } = await load('/packages/elements/dist/button/index.js');
+		const { EnToggleButton } = await load('/packages/elements/dist/toggle-button.js');
+		const { EnTooltip } = await load('/packages/elements/dist/tooltip/index.js');
+		if (!customElements.get('app-action-btn')) customElements.define('app-action-btn', class extends EnButton {});
+		if (!customElements.get('app-toggle-btn')) customElements.define('app-toggle-btn', class extends EnToggleButton {});
+		if (!customElements.get('app-help-tip')) customElements.define('app-help-tip', class extends EnTooltip {});
+
+		document.body.insertAdjacentHTML('afterbegin', `
+			<div id="aliased-wrap">
+				<app-action-btn id="aliased-action">Reset</app-action-btn>
+				<app-toggle-btn id="aliased-toggle">Bypass</app-toggle-btn>
+				<app-help-tip id="tip-aliased-action" for="aliased-action"><span slot="content">Reset gain</span></app-help-tip>
+				<app-help-tip id="tip-aliased-toggle" for="aliased-toggle"><span slot="content">Bypass processing</span></app-help-tip>
+			</div>
+		`);
+	});
+	await tick(page, 1);
+
+	const actionHost = page.locator('#aliased-action');
+	const toggleHost = page.locator('#aliased-toggle');
+	await expect(actionHost).toHaveAttribute('aria-describedby', /\S+/);
+	await expect(toggleHost).toHaveAttribute('aria-describedby', /\S+/);
+
+	await toggleHost.locator('button').focus();
+	await tick(page, 1);
+	await expect(page.locator('#tip-aliased-toggle')).toHaveAttribute('open', '');
+	await page.keyboard.press('Space');
+	await expect(toggleHost.locator('button')).toHaveAttribute('aria-pressed', 'true');
+});
+
+

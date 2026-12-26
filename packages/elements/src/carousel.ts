@@ -1,6 +1,7 @@
 import { isHTMLElement } from './internal/dom-kind.js';
 import { connectionDocument } from './internal/element-registry.js';
 import { ChildUpgrades } from './internal/child-upgrades.js';
+import { declareElementKind, hasElementKind } from './internal/element-kind.js';
 import { isCollectionKey } from '@en-reve/primitives/state/collection.js';
 import { html, nothing, type PropertyValues } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
@@ -384,7 +385,7 @@ export class EnCarousel extends EnElement {
         const focused = this.renderRoot.querySelector<HTMLButtonElement>('.picker-button:focus');
         const focusedSlide = focused ? this.focusedPickerSlide : undefined;
         this.upgrades.watch(this.children);
-        const items = Array.from(this.children).filter((el): el is EnCarouselSlide => el.localName === 'en-carousel-slide' && !el.hasAttribute('slot') && !el.hasAttribute('hidden'));
+        const items = Array.from(this.children).filter((el): el is EnCarouselSlide => hasElementKind(el, 'carousel-slide') && !el.hasAttribute('slot') && !el.hasAttribute('hidden'));
         for (const slide of previous)
             if (!items.includes(slide)) {
                 this.slideContexts.set(slide, null);
@@ -743,6 +744,7 @@ export class EnCarousel extends EnElement {
  </section>`;
     }
 }
+declareElementKind(EnCarousel, 'carousel');
 declare global {
     interface HTMLElementTagNameMap {
         'en-carousel': EnCarousel;

@@ -1,6 +1,8 @@
 import { admitOverlayClick, eligibleOverlayTrigger } from '../internal/overlay-trigger.js';
 import type { ReactiveController, ReactiveControllerHost } from 'lit';
 import { observeIdReference, referenceRoot, type ReferenceRoot } from '../internal/id-reference.js';
+import { ChildUpgrades } from '../internal/child-upgrades.js';
+import { hasElementKind, isNativeButton } from '../internal/element-kind.js';
 
 type Trigger = HTMLElement & { disabled?: boolean; loading?: boolean };
 export interface TriggerOptions { id(): string; open(): boolean; activate(trigger: HTMLElement, valid: () => boolean): void; }
@@ -13,7 +15,13 @@ export class ModalTriggerController implements ReactiveController {
 	#trigger: Trigger | null = null;
 	#original: Record<string, string | null> = {};
 	#written: Record<string, string> = {};
-	constructor(private readonly host: ReactiveControllerHost & HTMLElement, private readonly options: TriggerOptions) { host.addController(this); }
+	#upgrades: ChildUpgrades;
+	constructor(private readonly host: ReactiveControllerHost & HTMLElement, private readonly options: TriggerOptions) {
+		host.addController(this);
+		this.#upgrades = new ChildUpgrades(host, () => {
+			if (this.host.isConnected && this.#root && this.#id) this.accept(this.#root.getElementById(this.#id));
+		});
+	}
 	hostConnected(): void { this.hostUpdated(); }
 	hostUpdated(): void {
 		if (!this.host.isConnected) return;
@@ -27,8 +35,11 @@ export class ModalTriggerController implements ReactiveController {
 	}
 	hostDisconnected(): void { this.#release?.(); this.#release = undefined; this.#root = null; this.#id = ''; this.detach(); }
 	private readonly accept = (element: Element | null): void => {
-		const trigger = this.host.isConnected && element?.namespaceURI === 'http://www.w3.org/1999/xhtml'
-			&& (element.localName === 'button' || element.localName === 'en-button') ? element as Trigger : null;
+		const trigger = this.host.isConnected && element && (
+			isNativeButton(element)
+			|| (hasElementKind(element, 'button') && !hasElementKind(element, 'toggle-button'))
+		) ? element as Trigger : null;
+		this.#upgrades.watch(this.host.isConnected && element && !trigger ? [element] : []);
 		if (trigger === this.#trigger) return;
 		this.detach(); this.#trigger = trigger;
 		if (!trigger) return;
