@@ -2414,8 +2414,150 @@ en-button.home-stamp-demo::part(control) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
 	.theme-gallery-card,
-	.agents-endpoint-card {
+	.agents-endpoint-card,
+	.comp-dir-card,
+	.site-cta-primary,
+	.site-cta-secondary,
+	.site-copy-btn,
+	.site-search-btn,
+	.hero-theme-pill {
+		transition-property: color, background-color, border-color, opacity;
 		transition-duration: 0ms !important;
 	}
+
+	.comp-dir-card:hover,
+	.agents-endpoint-card:hover {
+		transform: none;
+	}
 }
+
+/* Cross-document MPA view transitions & tactile press feedback gated on motion preference */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+
+	.site-cta-primary:not(:disabled):active,
+	.site-cta-secondary:not(:disabled):active,
+	.site-copy-btn:not(:disabled):active,
+	.site-search-btn:not(:disabled):active,
+	.hero-theme-pill:not(:disabled):active {
+		transform: scale(0.97);
+	}
+}
+
+/* Mobile touch responsiveness & inner-scroll containment (mobile-native & fix-layout-shift) */
+.site-cta-primary,
+.site-cta-secondary,
+.site-copy-btn,
+.site-search-btn,
+.hero-theme-pill,
+.site-nav-links a,
+.comp-dir-card,
+.theme-gallery-card,
+.agents-endpoint-card {
+	touch-action: manipulation;
+}
+
+/* Inline breadcrumbs sit on transparent canvas rather than filled nav pills (e.g. Kinetic dark) */
+en-breadcrumbs {
+	--en-navigation-current-color: var(--en-color-text);
+}
+
+.comp-sidebar-desktop {
+	scrollbar-gutter: stable;
+}
+
+.comp-sidebar-desktop,
+.agents-schema-details pre,
+.agents-output-pane pre,
+.site-code-box pre,
+.pg-code-textarea,
+.pg-console-list {
+	overscroll-behavior: contain;
+}
+
+/* Defer offscreen layout/paint across large below-the-fold card galleries (modern-web-guidance) */
+.comp-dir-card,
+.theme-gallery-card {
+	content-visibility: auto;
+	contain-intrinsic-size: auto none auto 160px;
+}
+
+/* Forced-colors / Windows High Contrast mode boundaries */
+@media (forced-colors: active) {
+	.site-topbar {
+		background: Canvas;
+		border-block-end: 1px solid CanvasText;
+	}
+
+	.site-card,
+	.comp-dir-card,
+	.theme-gallery-card,
+	.agents-endpoint-card,
+	.pg-shell,
+	.site-code-box,
+	.comp-guide-card {
+		border: 1px solid ButtonBorder;
+		background: Canvas;
+		color: CanvasText;
+	}
+
+	.comp-dir-card:hover,
+	.theme-gallery-card.is-selected,
+	.agents-endpoint-card:hover {
+		border-color: Highlight;
+	}
+
+	.site-cta-primary {
+		border: 2px solid ButtonText;
+		background: ButtonFace;
+		color: ButtonText;
+	}
+
+	.site-cta-secondary,
+	.site-copy-btn,
+	.site-search-btn {
+		border: 1px solid ButtonBorder;
+	}
+}
+
+/* Clean developer print / PDF stylesheet */
+@media print {
+	.site-topbar,
+	.site-footer,
+	.comp-sidebar-desktop,
+	.comp-mobile-drawer-row,
+	.pg-controls-col,
+	.site-copy-btn,
+	.site-skip {
+		display: none !important;
+	}
+
+	.comp-layout {
+		display: block;
+	}
+
+	.site-band {
+		padding-block: 1rem;
+		border-block-end: 1px solid #ccc;
+	}
+
+	.site-code-box pre {
+		white-space: pre-wrap;
+		word-break: break-word;
+		max-block-size: none;
+	}
+
+	.comp-api-table,
+	.comp-guide-card,
+	.site-card {
+		break-inside: avoid;
+	}
+}
+
