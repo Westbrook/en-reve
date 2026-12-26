@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { build } from 'vite';
 import { deploymentBase, deploymentPaths, deploymentDocument, deploymentURL } from './deployment-paths.mjs';
-import { injectStickerSheet, injectWorkflows, injectThemeReview, injectShowcase, injectConversation, injectAPIReference, injectAPIExample, injectReviewBuild, injectSiteHome, injectSiteBenchmarks, injectSiteAccessibility, injectSiteGuides } from './document.mjs';
+import { injectStickerSheet, injectWorkflows, injectThemeReview, injectShowcase, injectConversation, injectAPIReference, injectAPIExample, injectReviewBuild, injectSiteHome, injectSiteBenchmarks, injectSiteAccessibility, injectSiteGuides, injectSiteComponents, injectSiteComponent, injectSiteBlocks } from './document.mjs';
 import { createDocumentStylesInliner } from './document-styles.mjs';
 import { createDSDStylesExternalizer } from './dsd-styles.mjs';
 import { writeServiceWorker } from './service-worker.mjs';
@@ -50,7 +50,7 @@ async function finalizeDocument(source, options) {
   };
 }
 
-const { apiExamplePages, settingsScenarioPages } = await prepareDocs();
+const { apiExamplePages, settingsScenarioPages, componentPages } = await prepareDocs();
 await build({ root: docsRoot, configFile: resolve(docsRoot, 'vite.config.ts') });
 await build({
   root: docsRoot,
@@ -76,13 +76,15 @@ await build({
 });
 // The shim must be installed before evaluating component classes. A static
 // import in this bootstrap would allow dependency evaluation to run too early.
-const { renderSiteHome, renderSiteBenchmarks, renderSiteAccessibility, renderSiteGuides, renderStickerSheet, renderWorkflows, workflowPages, renderThemeReview, renderShowcase, renderConversation, renderAPIReference, renderAPIExample, reviewCaseIds } = await import(pathToFileURL(resolve(serverOutput, 'render-entry.mjs')).href);
+const { renderSiteHome, renderSiteBenchmarks, renderSiteAccessibility, renderSiteGuides, renderSiteComponents, renderSiteComponent, renderSiteBlocks, renderStickerSheet, renderWorkflows, workflowPages, renderThemeReview, renderShowcase, renderConversation, renderAPIReference, renderAPIExample, reviewCaseIds } = await import(pathToFileURL(resolve(serverOutput, 'render-entry.mjs')).href);
 
 await mkdir(resolve(outputRoot, 'evidence'), { recursive: true });
 
 // Render the new En Reve site pages at root (external cacheable stylesheets across MPA routes).
 const siteDocuments = [
   { file: 'index.html', receipt: 'site-home-ssr.json', label: 'Site home', render: renderSiteHome, inject: injectSiteHome },
+  { file: 'components/index.html', receipt: 'site-components-ssr.json', label: 'Components directory', render: renderSiteComponents, inject: injectSiteComponents },
+  { file: 'blocks/index.html', receipt: 'site-blocks-ssr.json', label: 'Pattern blocks', render: renderSiteBlocks, inject: injectSiteBlocks },
   { file: 'benchmarks/index.html', receipt: 'site-benchmarks-ssr.json', label: 'Benchmarks', render: renderSiteBenchmarks, inject: injectSiteBenchmarks },
   { file: 'accessibility/index.html', receipt: 'site-accessibility-ssr.json', label: 'Accessibility', render: renderSiteAccessibility, inject: injectSiteAccessibility },
   { file: 'guides/index.html', receipt: 'site-guides-ssr.json', label: 'Guides', render: renderSiteGuides, inject: injectSiteGuides },
@@ -97,6 +99,18 @@ for (const page of siteDocuments) {
   await writeFile(resolve(outputRoot, 'evidence', page.receipt), JSON.stringify({ mode: 'build-time', page: page.file, bytes: Buffer.byteLength(pageDoc), minification: report, customElementTags: renderedPage.tags }, null, 2) + '\n');
   console.log(`Rendered ${page.label} at build time: ${renderedPage.tags.length} custom element types, ${Buffer.byteLength(pageDoc)} HTML bytes.`);
 }
+
+// Render all 98 /components/<slug>/ pages at build time with externalized shared stylesheets.
+const componentSummary = [];
+for (const page of componentPages) {
+  const renderedComponent = await renderSiteComponent(page.slug);
+  const pagePath = resolve(outputRoot, page.file);
+  const { html: pageDoc } = await finalizeDocument(injectSiteComponent(await readFile(pagePath, 'utf8'), renderedComponent), { filename: page.file, externalDocumentStyles: true });
+  await writeFile(pagePath, pageDoc);
+  componentSummary.push({ slug: page.slug, tagName: page.tagName, file: page.file, bytes: Buffer.byteLength(pageDoc) });
+}
+await writeFile(resolve(outputRoot, 'evidence/site-component-pages-ssr.json'), JSON.stringify({ mode: 'build-time', count: componentSummary.length, pages: componentSummary }, null, 2) + '\n');
+console.log(`Rendered ${componentSummary.length} component pages at build time.`);
 
 // Render preserved legacy documentation under /legacy/.
 const rendered = await renderStickerSheet();

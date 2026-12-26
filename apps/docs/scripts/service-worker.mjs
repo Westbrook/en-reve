@@ -12,6 +12,8 @@ export const CORE_PRECACHE_PATHS = Object.freeze([
   'icons/app-512.png',
   'icons/app-maskable-512.png',
   'styles/tokens.css',
+  'components/index.html',
+  'blocks/index.html',
   'benchmarks/index.html',
   'accessibility/index.html',
   'guides/index.html',

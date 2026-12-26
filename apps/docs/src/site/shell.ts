@@ -6,12 +6,14 @@ import { isAppearance, type Appearance } from '../appearance.js';
 import { COMPONENT_COUNT, PACKAGE_VERSION, SITE_COMPONENTS, SITE_SKILLS, SITE_THEMES } from './catalog-data.js';
 import { SiteThemeController } from './theme-runtime.js';
 
-export type SiteNavSection = 'home' | 'benchmarks' | 'accessibility' | 'guides';
+export type SiteNavSection = 'home' | 'components' | 'blocks' | 'benchmarks' | 'accessibility' | 'guides';
 
 const HAS_PERF_READER = import.meta.env.BASE_URL === '/en-reve/';
 
 const STATIC_SEARCH_COMMANDS: readonly CommandPaletteCommand[] = [
 	{ action: '/', label: 'Home — Overview & interactive workspace', shortcut: 'Page', keywords: ['home', 'overview', 'start'] },
+	{ action: '/components/', label: `Components — All ${COMPONENT_COUNT} custom elements & playgrounds`, shortcut: 'Page', keywords: ['components', 'elements', 'api', 'playground', 'catalog'] },
+	{ action: '/blocks/', label: 'Blocks — Copy-pasteable multi-element workflow compositions', shortcut: 'Page', keywords: ['blocks', 'patterns', 'recipes', 'forms', 'toolbar', 'dialog'] },
 	{ action: '/benchmarks/', label: 'Benchmarks — n=30 anchors & 9-system peer matrix', shortcut: 'Page', keywords: ['performance', 'lcp', 'inp', 'cls', 'bundle', 'brotli', 'speed'] },
 	{ action: '/accessibility/', label: 'Accessibility — FACE, referenceTarget, dialog, RTL labs', shortcut: 'Page', keywords: ['a11y', 'aria', 'keyboard', 'screen', 'reader', 'contrast', 'motion'] },
 	{ action: '/guides/', label: 'Guides & Handbook — Registration, SSR, en-change, frameworks', shortcut: 'Page', keywords: ['install', 'quickstart', 'ssr', 'react', 'vue', 'svelte', 'lit', 'tokens'] },
@@ -214,7 +216,8 @@ export abstract class EnSitePage extends LitElement {
 						<span>en-reve</span>
 					</a>
 					<nav class="site-nav" aria-label="Primary navigation">
-						<a href=${this.href('/legacy/api-reference.html')}>Components</a>
+						<a href=${this.href('/components/')} aria-current=${this.activeSection === 'components' ? 'page' : nothing}>Components</a>
+						<a href=${this.href('/blocks/')} aria-current=${this.activeSection === 'blocks' ? 'page' : nothing}>Blocks</a>
 						<a href=${this.href('/legacy/theme-studies.html')}>Themes</a>
 						<a href=${this.href('/benchmarks/')} aria-current=${this.activeSection === 'benchmarks' ? 'page' : nothing}>Benchmarks</a>
 						<a href=${this.href('/accessibility/')} aria-current=${this.activeSection === 'accessibility' ? 'page' : nothing}>Accessibility</a>
@@ -283,7 +286,8 @@ export abstract class EnSitePage extends LitElement {
 				<div class="site-drawer-stack">
 					<en-navigation label="Mobile site sections" layout="sidebar">
 						<a href=${this.href('/')} aria-current=${this.activeSection === 'home' ? 'page' : nothing}>Home</a>
-						<a href=${this.href('/legacy/api-reference.html')}>Components</a>
+						<a href=${this.href('/components/')} aria-current=${this.activeSection === 'components' ? 'page' : nothing}>Components (${COMPONENT_COUNT})</a>
+						<a href=${this.href('/blocks/')} aria-current=${this.activeSection === 'blocks' ? 'page' : nothing}>Pattern Blocks</a>
 						<a href=${this.href('/legacy/theme-studies.html')}>Themes</a>
 						<a href=${this.href('/benchmarks/')} aria-current=${this.activeSection === 'benchmarks' ? 'page' : nothing}>Benchmarks</a>
 						<a href=${this.href('/accessibility/')} aria-current=${this.activeSection === 'accessibility' ? 'page' : nothing}>Accessibility</a>
@@ -328,6 +332,8 @@ export abstract class EnSitePage extends LitElement {
 					</div>
 					<div class="site-footer-col">
 						<h3>Documentation</h3>
+						<a href=${this.href('/components/')}>Components (${COMPONENT_COUNT})</a>
+						<a href=${this.href('/blocks/')}>Pattern blocks</a>
 						<a href=${this.href('/guides/')}>Getting started</a>
 						<a href=${this.href('/benchmarks/')}>Benchmarks overview</a>
 						${HAS_PERF_READER ? html`<a href=${this.href('/performance/')}>Full performance report</a>` : nothing}
@@ -335,9 +341,9 @@ export abstract class EnSitePage extends LitElement {
 					</div>
 					<div class="site-footer-col">
 						<h3>Explore &amp; Legacy</h3>
-						<a href=${this.href('/legacy/api-reference.html')}>API reference (${COMPONENT_COUNT})</a>
 						<a href=${this.href('/legacy/theme-studies.html')}>Theme studies (${SITE_THEMES.length})</a>
 						<a href=${this.href('/legacy/theme-review.html')}>Theme Review studio</a>
+						<a href=${this.href('/legacy/api-reference.html')}>Legacy API reference</a>
 						<a href=${this.href('/legacy/')}>Legacy sticker sheet</a>
 					</div>
 					<div class="site-footer-col">
