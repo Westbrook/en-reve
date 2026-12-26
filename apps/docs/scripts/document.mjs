@@ -91,3 +91,15 @@ export function injectSiteComponent(shell, rendered) {
 export function injectSiteBlocks(shell, rendered) {
   return injectApplication(shell, rendered, 'en-site-blocks');
 }
+
+export function injectSiteThemes(shell, rendered) {
+  return injectApplication(shell, rendered, 'en-site-themes');
+}
+
+export function injectSiteThemeStudio(shell, rendered) {
+  return injectApplication(shell, rendered, 'en-site-theme-studio');
+}
+
+export function injectSiteAgents(shell, rendered) {
+  return injectApplication(shell, rendered, 'en-site-agents');
+}

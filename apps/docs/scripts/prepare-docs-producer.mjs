@@ -8,6 +8,7 @@ import { prepareGuides } from './prepare-guides.mjs';
 import { generateAPIReference } from './generate-api-reference.mjs';
 import { generateAPIExamples } from './generate-api-examples.mjs';
 import { generateComponentPages } from './generate-component-pages.mjs';
+import { generateMachineDocs } from './generate-machine-docs.mjs';
 import { prepareSettingsScenarios, settingsScenarioPages } from './settings-scenario-pages.mjs';
 import { validateCandidateDefinitions } from '../../../tooling/theme-candidates/catalogue.mjs';
 
@@ -158,8 +159,9 @@ export async function prepareDocs() {
   await prepareGuides(resolve(docsRoot, '../..'), publicRoot);
   const apiExamples = await generateAPIExamples({ workspaceRoot: resolve(docsRoot, '../..'), docsRoot });
   const componentPagesResult = await generateComponentPages({ workspaceRoot: resolve(docsRoot, '../..'), docsRoot });
+  const machineDocsResult = await generateMachineDocs({ workspaceRoot: resolve(docsRoot, '../..'), docsRoot });
   return { settingsScenarioPages, apiExamplePages: apiExamples.pages, componentPages: componentPagesResult.pages, specimens: Object.keys(sourceCatalog).length, workflows: workflows.length,
-    stylesheets: cssInputs.map(asset => asset.href), changedFiles: writes.filter(Boolean).length + apiReference.changedFiles.length + apiExamples.changedFiles.length + componentPagesResult.changedFiles.length };
+    stylesheets: cssInputs.map(asset => asset.href), changedFiles: writes.filter(Boolean).length + apiReference.changedFiles.length + apiExamples.changedFiles.length + componentPagesResult.changedFiles.length + machineDocsResult.changedFiles.length };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
