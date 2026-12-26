@@ -13,7 +13,7 @@ const root = fileURLToPath(new URL('../../../', import.meta.url));
 const cache = resolve(process.env.EN_DOCS_PREPARATION_CACHE ?? resolve(root, 'node_modules/.cache/docs-preparation'));
 const receiptPath = resolve(cache, 'receipt.json');
 const outputs = ['apps/docs/src/generated', 'apps/docs/public/reviews', 'apps/docs/public/guides', 'apps/docs/public/styles',
-  'apps/docs/legacy/api-examples', 'apps/docs/legacy/api-examples.html', 'apps/docs/legacy/workflows/settings',
+  'apps/docs/legacy/api-examples', 'apps/docs/legacy/api-examples.html', 'apps/docs/legacy/workflows/settings', 'apps/docs/components',
   ...['custom-elements.json', 'custom-elements.json.receipt.json', 'public-api.json', 'public-types.json'].map(name => `apps/docs/public/${name}`)];
 const roots = ['skills', 'packages', 'apps/docs', 'tooling', 'plans', 'probes/framework-consumption/README.md', 'package.json', 'package-lock.json', 'tsconfig.base.json', 'node_modules'];
 const ignored = name => outputs.some(output => name === output || name.startsWith(output + '/')) ||
@@ -28,7 +28,7 @@ export async function preparationInputs() {
 
 function validResult(result) {
   return result && typeof result === 'object' && !Array.isArray(result)
-    && ['settingsScenarioPages','apiExamplePages','stylesheets'].every(key => Array.isArray(result[key]))
+    && ['settingsScenarioPages','apiExamplePages','componentPages','stylesheets'].every(key => Array.isArray(result[key]))
     && ['specimens','workflows','changedFiles'].every(key => Number.isInteger(result[key]) && result[key] >= 0);
 }
 
@@ -142,6 +142,6 @@ export function prepareDocsPlugin() {
   };
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const { apiExamplePages, settingsScenarioPages, ...summary } = await prepareDocs();
-  console.log(JSON.stringify({ ...summary, apiExamples: apiExamplePages.length, settingsScenarios: settingsScenarioPages.length }));
+  const { apiExamplePages, settingsScenarioPages, componentPages, ...summary } = await prepareDocs();
+  console.log(JSON.stringify({ ...summary, apiExamples: apiExamplePages.length, settingsScenarios: settingsScenarioPages.length, componentPages: componentPages.length }));
 }

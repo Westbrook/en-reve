@@ -19,6 +19,11 @@ import { SiteHomeApp } from '../src/site/home-app.js';
 import { SiteBenchmarksApp } from '../src/site/benchmarks-app.js';
 import { SiteAccessibilityApp } from '../src/site/accessibility-app.js';
 import { SiteGuidesApp } from '../src/site/guides-app.js';
+import reference from '../src/generated/api-reference.js';
+import elementControls from '../src/generated/api-element-controls.js';
+import { SiteComponentsIndexApp } from '../src/site/components-index-app.js';
+import { SiteComponentPageApp } from '../src/site/component-page-app.js';
+import { SiteBlocksApp } from '../src/site/blocks-app.js';
 import type { WorkflowId } from '../src/workflow-pages/navigation.js';
 export { workflowPages } from '../src/workflow-pages/navigation.js';
 
@@ -36,6 +41,19 @@ export const renderSiteHome = () => renderSitePage(SiteHomeApp);
 export const renderSiteBenchmarks = () => renderSitePage(SiteBenchmarksApp);
 export const renderSiteAccessibility = () => renderSitePage(SiteAccessibilityApp);
 export const renderSiteGuides = () => renderSitePage(SiteGuidesApp);
+export const renderSiteComponents = () => renderSitePage(SiteComponentsIndexApp);
+export const renderSiteBlocks = () => renderSitePage(SiteBlocksApp);
+
+const SSR_CEM_BY_SLUG = new Map(reference.components.map(comp => [comp.tagName.replace(/^en-/, ''), comp]));
+
+export async function renderSiteComponent(slug: string) {
+  const comp = SSR_CEM_BY_SLUG.get(slug) ?? reference.components[0];
+  const precomputed = (elementControls as Record<string, { controls?: readonly import('../src/api-example/controls.js').APIControlDescriptor[] }>)[comp.tagName]?.controls;
+  const app = new SiteComponentPageApp(slug, comp, precomputed);
+  const tags = new Set<string>();
+  const markup = await renderToString(app.render(), { onCustomElementRendered: tag => tags.add(tag) });
+  return { markup, css: app.previewCSS, tags: [...tags].sort() };
+}
 
 export async function renderShowcase() {
   const app = new ShowcaseApp();
