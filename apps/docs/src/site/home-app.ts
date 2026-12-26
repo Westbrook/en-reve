@@ -487,8 +487,8 @@ export class SiteHomeApp extends EnSitePage {
 						<p>Switch full design languages (Observatory, Sleeve, Spectrum, Fluent, Radix, shadcn, Airbnb), override individual tokens, or style documented CSS parts.</p>
 					</div>
 					<div class="site-hero-actions" style="margin-block-start:0">
-						<a class="site-cta-secondary" href=${this.href('/legacy/theme-studies.html')}>Explore ${THEME_COUNT} theme studies</a>
-						<a class="site-cta-secondary" href=${this.href('/legacy/theme-review.html')}>Open Theme Studio</a>
+						<a class="site-cta-secondary" href=${this.href('/themes/')}>Explore ${THEME_COUNT} themes</a>
+						<a class="site-cta-secondary" href=${this.href('/themes/studio/')}>Open Theme Studio</a>
 					</div>
 				</div>
 
@@ -556,19 +556,19 @@ import '@en-reve/elements/define/dialog.js';
 		const agentSnippet = `npx skills add Westbrook/en-reve
 
 # Machine-verified contracts served from this build:
+# /llms.txt               (concise index + 98 .md contracts)
+# /llms-full.txt          (single-file consolidated reference)
 # /custom-elements.json   (CEM + SHA-256 receipt)
-# /public-api.json        (verified entry points)
-# /public-types.json      (TypeScript API snapshot)
-# /guides/contract-index.json`;
+# /public-api.json        (verified entry points)`;
 
 		return html`
 			<section id="agent-quickstart" class="site-band" aria-labelledby="audience-heading">
 				<div class="site-section-head">
 					<div>
 						<h2 id="audience-heading" class="site-h2">Built for developers and coding agents</h2>
-						<p>Import only the elements you render, or point an agent at our skills and SHA-256 manifests.</p>
+						<p>Import only the elements you render, or point an agent at our skills, <code>/llms.txt</code>, and WebMCP tools.</p>
 					</div>
-					<a class="site-cta-secondary" href=${this.href('/guides/#agents')}>Read agent &amp; skill guide →</a>
+					<a class="site-cta-secondary" href=${this.href('/agents/')}>Open Agents &amp; WebMCP hub →</a>
 				</div>
 
 				<div class="site-grid-2">

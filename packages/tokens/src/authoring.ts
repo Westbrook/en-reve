@@ -22,6 +22,9 @@ import { sourceAlertTargets, sourceAlertPresentations } from './companion/source
 import { observatoryTargets, observatoryPresentations } from './companion/observatory.js';
 import { sleeveTargets, sleevePresentations } from './companion/sleeve.js';
 import { airbnbTargets, airbnbPresentations } from './companion/airbnb.js';
+import { highContrastTargets, highContrastPresentations } from './companion/high-contrast.js';
+import { swissGridTargets, swissGridPresentations } from './companion/swiss-grid.js';
+import { terminalTargets, terminalPresentations } from './companion/terminal.js';
 
 /** Opt-in: application-owned component tokens remain legal. Warnings don't affect identity. */
 export function unknownComponentHooks(theme: Pick<ResolvedTheme, 'tokens'>): readonly ThemeDiagnostic[] {
@@ -65,12 +68,14 @@ const targets = {
   ...navigationTargets, ...collectionsTargets, ...specializedTargets, ...typographyTargets,
   ...spectrumTargets, ...spectrumTabsTargets, ...fluentTargets, ...astryxTargets, ...sourceShapeTargets, ...radixTargets, ...sliderTargets, ...webAwesomeDetailsTargets, ...sourceAlertTargets,
   ...observatoryTargets, ...sleeveTargets, ...airbnbTargets,
+  ...highContrastTargets, ...swissGridTargets, ...terminalTargets,
 } as const;
 const presentations = {
   ...controlPresentations, ...displayPresentations, ...feedbackPresentations,
   ...navigationPresentations, ...collectionsPresentations, ...specializedPresentations, ...typographyPresentations,
   ...spectrumPresentations, ...spectrumTabsPresentations, ...fluentPresentations, ...astryxPresentations, ...sourceShapePresentations, ...radixPresentations, ...sliderPresentations, ...webAwesomeDetailsPresentations, ...sourceAlertPresentations,
   ...observatoryPresentations, ...sleevePresentations, ...airbnbPresentations,
+  ...highContrastPresentations, ...swissGridPresentations, ...terminalPresentations,
 } as const satisfies CompanionPresentationRegistry;
 type PresentationNames<Registry> = { [Target in keyof Registry]: keyof Registry[Target] }[keyof Registry] & string;
 export interface ThemeCompanionRule {
