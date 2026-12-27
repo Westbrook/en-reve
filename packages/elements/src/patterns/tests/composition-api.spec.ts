@@ -118,3 +118,28 @@ test('arrow theme size, shape and system colors remain customizable',async({page
  await expect.poll(async()=>{const s=await host.locator('[part="surface"]').boundingBox(),t=await page.locator('#trigger').boundingBox();return s!.y-t!.y-t!.height;}).toBeCloseTo(22,0);
  await page.emulateMedia({forcedColors:'active'});expect(await arrow.evaluate(el=>getComputedStyle(el).fill)).toBe(await host.locator('[part="surface"]').evaluate(el=>getComputedStyle(el).backgroundColor));
 });
+test('arrow bridge seals the surface border seam across border widths and sides',async({page})=>{
+ await page.setViewportSize({width:640,height:480});
+ await mount(page,'<button id="trigger" style="position:fixed;top:120px;left:220px;width:96px;height:36px;background:rgb(245,176,48);border:0;border-radius:8px">Help</button><en-tooltip id="tip" arrow for="trigger" style="--en-overlay-background:rgb(22,30,44);--en-overlay-color:rgb(240,244,248);--en-overlay-border-color:rgb(68,84,108);--en-overlay-arrow-size:8px"><span slot="content">Audio preview or falls back</span></en-tooltip><style>en-tooltip::part(surface){border-width:2px;border-style:solid;}en-tooltip::part(arrow){stroke-width:2px;}</style>');
+ const host=page.locator('#tip'),arrow=host.locator('[part="arrow"]'),bridge=arrow.locator('.en-overlay-arrow-bridge');
+ await host.evaluate((el:any)=>el.show());
+ await expect(arrow).toHaveAttribute('data-side','top');
+ await expect(bridge).toHaveAttribute('stroke','none');
+ const bridgeTop=await bridge.evaluate(el=>({y:parseFloat(el.getAttribute('y')||'0'),height:parseFloat(el.getAttribute('height')||'0'),fill:getComputedStyle(el).fill}));
+ expect(bridgeTop.fill).toBe('rgb(22, 30, 44)');
+ expect(bridgeTop.y).toBeLessThan(-1);
+ expect(bridgeTop.height).toBeGreaterThan(1.5);
+ const surfaceBox=await host.locator('[part="surface"]').boundingBox();
+ await page.screenshot({path:test.info().outputPath('en-tooltip-arrow-bridge-2px.png'),clip:{x:Math.max(0,surfaceBox!.x-12),y:Math.max(0,surfaceBox!.y-24),width:surfaceBox!.width+24,height:surfaceBox!.height+36}});
+ // Borderless surface collapses the bridge.
+ await page.addStyleTag({content:'#tip::part(surface){border-width:0px;}'});
+ await page.evaluate(()=>window.dispatchEvent(new Event('resize')));
+ await expect.poll(()=>bridge.evaluate(el=>parseFloat(el.getAttribute('height')||'0'))).toBe(0);
+ // Non-uniform bottom border uses bottom width on bottom side.
+ await page.addStyleTag({content:'#tip::part(surface){border-top-width:1px;border-bottom-width:4px;}'});
+ await page.locator('#trigger').evaluate(el=>el.style.top='420px');
+ await page.evaluate(()=>window.dispatchEvent(new Event('resize')));
+ await expect(arrow).toHaveAttribute('data-side','bottom');
+ await expect.poll(()=>bridge.evaluate(el=>parseFloat(el.getAttribute('height')||'0'))).toBeGreaterThan(2.5);
+});
+

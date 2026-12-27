@@ -54,7 +54,7 @@ Core internal base classes, DOM/focus/ID-reference coordination helpers, Lit con
 - `[interaction-availability.ts:interactionAvailable]` Returns `false` if disconnected, empty client rects, or any ancestor across `assignedSlot`, `parentElement`, and `ShadowRoot.host` has `hidden`/`inert` or computed `display:none`/`visibility:hidden|collapse`.
 - `[multiple-choice.ts:MultipleChoice.toggle]` Enforces unique nonempty choice values, blocks changes when disabled/readOnly/hidden or `!proposed.length && !allowEmpty`, stages/rolls back transactionally via `dispatchChange`, and collapses `expanded` when disabled/readOnly.
 - `[native-surface.ts:nativeSurfaceBeforeToggle]` Ignores bubbled toggle events (`event.target !== surface`) and reconciles final `inert` state in a microtask against live `dialog.open` or `:popover-open`.
-- `[overlay-arrow.ts:positionOverlayArrow]` Arrow SVG is decorative (`aria-hidden="true"`, `focusable="false"`); hides arrow when no non-overlapping side matches, arrow height is 0, surface edge is too short, or clamped center falls outside trigger span.
+- `[overlay-arrow.ts:positionOverlayArrow]` Arrow SVG is decorative (`aria-hidden="true"`, `focusable="false"`); reads per-side border widths, sizes a fill-only `.en-overlay-arrow-bridge` rect to cover the inner half of the surface border plus 0.5px overlap, and hides arrow when no non-overlapping side matches, arrow height is 0, surface edge is too short, or clamped center falls outside trigger span.
 - `[overlay-trigger.ts:admitOverlayClick]` Admits clicks only when `eligibleOverlayTrigger` holds and `!event.defaultPrevented`.
 - `[popup-measurement.ts:PopupMeasurement.schedule]` Coalesces concurrent triggers to one rAF; `calibratedOrigin` uses 0.5px hysteresis; `popupFit` requires `!widthChanged`, `!heightChanged`, intersection, positive dimensions, and available height within 0.5px of `minimumHeight` for `'visible'`.
 - `[time.ts:timeError]` Validates `precision`, integer `step` in `[1, 86400]`, bounds, `wrap`, and step alignment; `[time.ts:timePresentation]` throws `RangeError` for unsupported locales or hour cycles.
@@ -78,7 +78,7 @@ Core internal base classes, DOM/focus/ID-reference coordination helpers, Lit con
 - `[menu-owner.ts:owners]` Mutates module-level `WeakMaps` (`owners`, `checks`).
 - `[multiple-choice.ts:MultipleChoice]` Attaches `ElementInternals`, `FormController`, `SelectionChildrenController`, `DefaultState`, document capture `pointerdown` listener, dispatches cancelable `'en-change'` events, and mutates shadow checkbox `.checked`, `#choices.scrollTop`, and focus.
 - `[native-surface.ts:setNativeSurfaceOpen]` Mutates `surface.inert` and schedules microtask reconciliation.
-- `[overlay-arrow.ts:positionOverlayArrow]` Mutates `.en-overlay-arrow` `dataset.side` and inline style properties.
+- `[overlay-arrow.ts:positionOverlayArrow]` Mutates `.en-overlay-arrow` `dataset.side`, inline style properties, and `.en-overlay-arrow-bridge` `y`/`height` attributes.
 - `[overlay-trigger.ts:admitOverlayClick]` Calls `event.preventDefault()`.
 - `[popup-measurement.ts:PopupMeasurement]` Registers window/`visualViewport`/shadow-root scroll & resize listeners, `ResizeObserver`, and `requestAnimationFrame`/`cancelAnimationFrame`.
 - `[selection-item.ts:SelectionItemElement]` Attaches `StaticStylesController` and mutates host `value`, `disabled`, and `label` attributes.
