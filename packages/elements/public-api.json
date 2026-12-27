@@ -31,8 +31,8 @@
     "otherDeepImports": "Importable for staging compatibility; unsupported implementation details. No package export is removed by this policy."
   },
   "generatorDigest": "sha256:653b8ea8844aaf62e27fe630941e20e7ce70fa8c6d6ea8e783dacc04cb29dcaa:sha256:fb7c7a872e975328c4f45a302225cd8ecd5cc63e848347d1277ebbbe2807315f",
-  "manifestDigest": "sha256:5e36cab50802142664263682815174a7dd6ac20cfcf2564f52617d12ff17e678",
-  "typeDigest": "sha256:3de27cd466b551d71a25557d60ebf61e087e54ad31694c94f50dc05d42a568f7",
+  "manifestDigest": "sha256:e16115950bbe424f0945a274d69102e318f6c68f229b4e53fb0e329b645d22c3",
+  "typeDigest": "sha256:4df7b1d895af8aac1c0c3eac9ef15516ceb2796fd8c4c5db5fa32b827f8c71cf",
   "entrypoints": {
     "@en-reve/elements": {
       "source": "src/index.ts",
@@ -1236,6 +1236,10 @@
     },
     "@en-reve/elements/dialog/index.js": {
       "source": "src/dialog/index.ts",
+      "supported": false
+    },
+    "@en-reve/elements/dialog/scroll-lock.js": {
+      "source": "src/dialog/scroll-lock.ts",
       "supported": false
     },
     "@en-reve/elements/dialog/template.js": {
@@ -62900,6 +62904,7 @@
       "@en-reve/elements/dialog/dialog.js": "src/dialog/dialog.ts",
       "@en-reve/elements/dialog/focus.js": "src/dialog/focus.ts",
       "@en-reve/elements/dialog/index.js": "src/dialog/index.ts",
+      "@en-reve/elements/dialog/scroll-lock.js": "src/dialog/scroll-lock.ts",
       "@en-reve/elements/dialog/template.js": "src/dialog/template.ts",
       "@en-reve/elements/dialog/trigger-controller.js": "src/dialog/trigger-controller.ts",
       "@en-reve/elements/dialog/types.js": "src/dialog/types.ts",
@@ -63508,6 +63513,8 @@
       "@en-reve/elements/dialog/index.js#DialogClosedBy": "src/dialog/types.ts#DialogClosedBy",
       "@en-reve/elements/dialog/index.js#EnDialog": "src/dialog/dialog.ts#EnDialog",
       "@en-reve/elements/dialog/index.js#OverlayReason": "src/dialog/types.ts#OverlayReason",
+      "@en-reve/elements/dialog/scroll-lock.js#releaseModalScrollLock": "src/dialog/scroll-lock.ts#releaseModalScrollLock",
+      "@en-reve/elements/dialog/scroll-lock.js#retainModalScrollLock": "src/dialog/scroll-lock.ts#retainModalScrollLock",
       "@en-reve/elements/dialog/template.js#dialogTemplate": "src/dialog/template.ts#dialogTemplate",
       "@en-reve/elements/dialog/template.js#DialogView": "src/dialog/template.ts#DialogView",
       "@en-reve/elements/dialog/trigger-controller.js#ModalTriggerController": "src/dialog/trigger-controller.ts#ModalTriggerController",
@@ -64942,6 +64949,8 @@
       "@en-reve/elements/dialog/index.js#DialogClosedBy": "type",
       "@en-reve/elements/dialog/index.js#EnDialog": "value",
       "@en-reve/elements/dialog/index.js#OverlayReason": "type",
+      "@en-reve/elements/dialog/scroll-lock.js#releaseModalScrollLock": "value",
+      "@en-reve/elements/dialog/scroll-lock.js#retainModalScrollLock": "value",
       "@en-reve/elements/dialog/template.js#dialogTemplate": "value",
       "@en-reve/elements/dialog/template.js#DialogView": "type",
       "@en-reve/elements/dialog/trigger-controller.js#ModalTriggerController": "value",
@@ -68682,6 +68691,24 @@
         "declaration": "export declare function restoreFocus(element: HTMLElement | null): void;",
         "references": [
           "external:@typescript/old/lib/lib.dom.d.ts#HTMLElement"
+        ]
+      },
+      "src/dialog/scroll-lock.ts#releaseModalScrollLock": {
+        "name": "releaseModalScrollLock",
+        "source": "src/dialog/scroll-lock.ts",
+        "kind": "FunctionDeclaration",
+        "declaration": "export declare function releaseModalScrollLock(dialog: HTMLDialogElement): void;",
+        "references": [
+          "external:@typescript/old/lib/lib.dom.d.ts#HTMLDialogElement"
+        ]
+      },
+      "src/dialog/scroll-lock.ts#retainModalScrollLock": {
+        "name": "retainModalScrollLock",
+        "source": "src/dialog/scroll-lock.ts",
+        "kind": "FunctionDeclaration",
+        "declaration": "export declare function retainModalScrollLock(dialog: HTMLDialogElement): void;",
+        "references": [
+          "external:@typescript/old/lib/lib.dom.d.ts#HTMLDialogElement"
         ]
       },
       "src/dialog/template.ts#dialogTemplate": {

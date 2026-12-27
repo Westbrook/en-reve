@@ -43954,6 +43954,67 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/dialog/scroll-lock.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "releaseModalScrollLock",
+          "parameters": [
+            {
+              "name": "dialog",
+              "type": {
+                "text": "HTMLDialogElement"
+              }
+            }
+          ],
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "description": "Releases a modal dialog's scroll lock lease and restores prior inline styles when the last modal closes."
+        },
+        {
+          "kind": "function",
+          "name": "retainModalScrollLock",
+          "parameters": [
+            {
+              "name": "dialog",
+              "type": {
+                "text": "HTMLDialogElement"
+              }
+            }
+          ],
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "description": "Ref-counted per-Document background scroll lock for open modal dialogs/drawers.\nPrevents desktop wheel scrolling over `dialog::backdrop` (and non-scrollable\nmodal surfaces) with `overflow: hidden` + scrollbar-width compensation (skipped\nwhen `scrollbar-gutter: stable` is active), and blocks iOS Safari touch-drag\nscrolling on `::backdrop` or outside active modals without interfering with\ninner scrollable bodies, sliders, or touch gestures inside dialog content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "releaseModalScrollLock",
+          "declaration": {
+            "name": "releaseModalScrollLock",
+            "module": "src/dialog/scroll-lock.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "retainModalScrollLock",
+          "declaration": {
+            "name": "retainModalScrollLock",
+            "module": "src/dialog/scroll-lock.ts"
+          }
+        }
+      ],
+      "source": "src/dialog/scroll-lock.ts"
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/dialog/template.ts",
       "declarations": [
         {

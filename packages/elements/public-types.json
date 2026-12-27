@@ -325,6 +325,7 @@
     "@en-reve/elements/dialog/dialog.js": "src/dialog/dialog.ts",
     "@en-reve/elements/dialog/focus.js": "src/dialog/focus.ts",
     "@en-reve/elements/dialog/index.js": "src/dialog/index.ts",
+    "@en-reve/elements/dialog/scroll-lock.js": "src/dialog/scroll-lock.ts",
     "@en-reve/elements/dialog/template.js": "src/dialog/template.ts",
     "@en-reve/elements/dialog/trigger-controller.js": "src/dialog/trigger-controller.ts",
     "@en-reve/elements/dialog/types.js": "src/dialog/types.ts",
@@ -933,6 +934,8 @@
     "@en-reve/elements/dialog/index.js#DialogClosedBy": "src/dialog/types.ts#DialogClosedBy",
     "@en-reve/elements/dialog/index.js#EnDialog": "src/dialog/dialog.ts#EnDialog",
     "@en-reve/elements/dialog/index.js#OverlayReason": "src/dialog/types.ts#OverlayReason",
+    "@en-reve/elements/dialog/scroll-lock.js#releaseModalScrollLock": "src/dialog/scroll-lock.ts#releaseModalScrollLock",
+    "@en-reve/elements/dialog/scroll-lock.js#retainModalScrollLock": "src/dialog/scroll-lock.ts#retainModalScrollLock",
     "@en-reve/elements/dialog/template.js#dialogTemplate": "src/dialog/template.ts#dialogTemplate",
     "@en-reve/elements/dialog/template.js#DialogView": "src/dialog/template.ts#DialogView",
     "@en-reve/elements/dialog/trigger-controller.js#ModalTriggerController": "src/dialog/trigger-controller.ts#ModalTriggerController",
@@ -2367,6 +2370,8 @@
     "@en-reve/elements/dialog/index.js#DialogClosedBy": "type",
     "@en-reve/elements/dialog/index.js#EnDialog": "value",
     "@en-reve/elements/dialog/index.js#OverlayReason": "type",
+    "@en-reve/elements/dialog/scroll-lock.js#releaseModalScrollLock": "value",
+    "@en-reve/elements/dialog/scroll-lock.js#retainModalScrollLock": "value",
     "@en-reve/elements/dialog/template.js#dialogTemplate": "value",
     "@en-reve/elements/dialog/template.js#DialogView": "type",
     "@en-reve/elements/dialog/trigger-controller.js#ModalTriggerController": "value",
@@ -6107,6 +6112,24 @@
       "declaration": "export declare function restoreFocus(element: HTMLElement | null): void;",
       "references": [
         "external:@typescript/old/lib/lib.dom.d.ts#HTMLElement"
+      ]
+    },
+    "src/dialog/scroll-lock.ts#releaseModalScrollLock": {
+      "name": "releaseModalScrollLock",
+      "source": "src/dialog/scroll-lock.ts",
+      "kind": "FunctionDeclaration",
+      "declaration": "export declare function releaseModalScrollLock(dialog: HTMLDialogElement): void;",
+      "references": [
+        "external:@typescript/old/lib/lib.dom.d.ts#HTMLDialogElement"
+      ]
+    },
+    "src/dialog/scroll-lock.ts#retainModalScrollLock": {
+      "name": "retainModalScrollLock",
+      "source": "src/dialog/scroll-lock.ts",
+      "kind": "FunctionDeclaration",
+      "declaration": "export declare function retainModalScrollLock(dialog: HTMLDialogElement): void;",
+      "references": [
+        "external:@typescript/old/lib/lib.dom.d.ts#HTMLDialogElement"
       ]
     },
     "src/dialog/template.ts#dialogTemplate": {
