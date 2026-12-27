@@ -35,7 +35,7 @@ import {
 import { EnSitePage, type SiteNavSection } from './shell.js';
 import { compileScopedTheme } from './theme-runtime.js';
 
-type PlaygroundTab = 'controls' | 'code' | 'frameworks' | 'events';
+type PlaygroundTab = 'intro' | 'controls' | 'code' | 'frameworks' | 'events';
 type PlaygroundSize = 'inherit' | 'small' | 'medium' | 'large';
 type PlaygroundAppearance = 'auto' | 'light' | 'dark';
 
@@ -266,7 +266,7 @@ export class SiteComponentPageApp extends EnSitePage {
 	private pgForcedColors = false;
 
 	// Playground workbench tabs & code state
-	private activeTab: PlaygroundTab = 'controls';
+	private activeTab: PlaygroundTab = 'intro';
 	private activeFramework: FrameworkSnippetId = 'html';
 	private initializedSlug = '';
 	private starter!: ComponentStarter;
@@ -880,7 +880,7 @@ export class SiteComponentPageApp extends EnSitePage {
 						.value=${this.activeTab}
 						@en-change=${(event: CustomEvent<{ proposed: string }>) => {
 							acceptValueChange<string>(event, next => {
-								if (next === 'controls' || next === 'code' || next === 'frameworks' || next === 'events') {
+								if (next === 'intro' || next === 'controls' || next === 'code' || next === 'frameworks' || next === 'events') {
 									this.activeTab = next;
 									this.requestUpdate();
 								}
@@ -888,11 +888,17 @@ export class SiteComponentPageApp extends EnSitePage {
 							});
 						}}
 					>
+						<en-tab id="pg-tab-intro" slot="tab" value="intro">Intro</en-tab>
 						<en-tab id="pg-tab-controls" slot="tab" value="controls">Controls (${this.controls.length})</en-tab>
 						<en-tab id="pg-tab-code" slot="tab" value="code">Live Code</en-tab>
 						<en-tab id="pg-tab-frameworks" slot="tab" value="frameworks">Framework Code</en-tab>
 						<en-tab id="pg-tab-events" slot="tab" value="events">Events (${this.eventLog.length})</en-tab>
 
+						<en-tab-panel id="pg-panel-intro" slot="panel" value="intro">
+							<div class="pg-panel">
+								${this.renderIntroTab(comp)}
+							</div>
+						</en-tab-panel>
 						<en-tab-panel id="pg-panel-controls" slot="panel" value="controls">
 							<div class="pg-panel">
 								${this.renderControlsTab(comp)}
@@ -916,6 +922,26 @@ export class SiteComponentPageApp extends EnSitePage {
 					</en-tabs>
 				</div>
 			</section>
+		`;
+	}
+
+	private renderIntroTab(comp: APIComponent): TemplateResult {
+		const jumpTo = (tab: PlaygroundTab) => {
+			this.activeTab = tab;
+			this.requestUpdate();
+		};
+		return html`
+			<div class="pg-intro">
+				<p class="pg-empty-note">
+					Explore <code>&lt;${comp.tagName}&gt;</code> above, then open a tab to adjust ${this.controls.length} ${this.controls.length === 1 ? 'property' : 'properties'}, edit markup, copy framework code, or inspect events.
+				</p>
+				<div class="pg-intro-actions">
+					<button type="button" class="site-copy-btn" @click=${() => jumpTo('controls')}>Controls (${this.controls.length})</button>
+					<button type="button" class="site-copy-btn" @click=${() => jumpTo('code')}>Live Code</button>
+					<button type="button" class="site-copy-btn" @click=${() => jumpTo('frameworks')}>Framework Code</button>
+					<button type="button" class="site-copy-btn" @click=${() => jumpTo('events')}>Events (${this.eventLog.length})</button>
+				</div>
+			</div>
 		`;
 	}
 

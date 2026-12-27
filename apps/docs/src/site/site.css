@@ -1710,8 +1710,10 @@ en-button.home-stamp-demo::part(control) {
 
 /* Milestone 2: Interactive Playground */
 .pg-shell {
+	--pg-shell-pad: 0.75rem;
+	--pg-inner-radius: var(--en-radius-control, 0.5rem);
 	border: 1px solid var(--en-color-line, light-dark(#dfe3eb, #2b313e));
-	border-radius: var(--en-radius-container, 0.85rem);
+	border-radius: calc(var(--pg-inner-radius) + clamp(0px, var(--pg-shell-pad), var(--en-radius-container, 0.85rem)));
 	background: var(--en-color-surface, light-dark(#ffffff, #151921));
 	overflow: hidden;
 	display: grid;
@@ -1724,7 +1726,7 @@ en-button.home-stamp-demo::part(control) {
 	justify-content: space-between;
 	gap: 0.65rem;
 	flex-wrap: wrap;
-	padding: 0.7rem 0.95rem;
+	padding: var(--pg-shell-pad);
 	background: var(--en-color-surface-subtle, light-dark(#f6f7fa, #171b24));
 	border-block-end: 1px solid var(--en-color-line, light-dark(#e4e7ef, #262b36));
 }
@@ -1742,11 +1744,11 @@ en-button.home-stamp-demo::part(control) {
 }
 
 #pg-appearance-select {
-	inline-size: 5.5rem;
+	inline-size: 6rem;
 }
 
 #pg-size-select {
-	inline-size: 6.25rem;
+	inline-size: 6.75rem;
 }
 
 .pg-toolbar-toggles {
@@ -1778,13 +1780,28 @@ en-button.home-stamp-demo::part(control) {
 }
 
 .pg-workbench {
-	padding: 0.65rem 1rem 1.15rem;
+	padding: 0.65rem var(--pg-shell-pad) var(--pg-shell-pad);
 	min-inline-size: 0;
 }
 
 .pg-panel {
 	padding-block-start: 0.9rem;
 	min-inline-size: 0;
+}
+
+.pg-intro {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 1.25rem;
+	flex-wrap: wrap;
+}
+
+.pg-intro-actions {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	flex-wrap: wrap;
 }
 
 .pg-empty-note {
@@ -1805,7 +1822,7 @@ en-button.home-stamp-demo::part(control) {
 	align-content: start;
 	padding: 0.75rem;
 	border: 1px solid var(--en-color-line, light-dark(#e7e9ee, #262b36));
-	border-radius: var(--en-radius-control, 0.5rem);
+	border-radius: var(--pg-inner-radius);
 	background: var(--en-color-surface-subtle, light-dark(#fafbfc, #171b24));
 	min-inline-size: 0;
 }
