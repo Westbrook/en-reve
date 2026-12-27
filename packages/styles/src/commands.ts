@@ -227,15 +227,36 @@ export const commandPaletteStyles = sizedStyles(css`
   ${rowGeometry(css`.en-command-option`, o('--en-option-radius', css`max(0px, ${listRadius} - ${listPadding})`))}
   .en-command-option { flex: none; }
   ${commandPaint(css`.en-command-option`, css`.en-command-option:not([aria-disabled='true'])[data-active]`)}
-  .en-command-label { flex: 1 1 auto; min-inline-size: 0; }
-  .en-command-shortcut { flex: 0 1 auto; min-inline-size: 0; margin-inline-start: auto; font-family: ${t('--en-font-code-family')}; }
+  .en-command-label { flex: 1 1 auto; min-inline-size: 0; overflow-wrap: break-word; }
+  .en-command-shortcut {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    padding-inline-start: ${t('--en-space-2')};
+    white-space: nowrap;
+    overflow-wrap: normal;
+    text-align: end;
+    font-family: ${t('--en-font-code-family')};
+    font-size: 0.875em;
+    color: ${t('--en-color-text-muted')};
+  }
+  .en-command-option:not([aria-disabled='true'])[data-active] .en-command-shortcut { color: inherit; }
   .en-command-shortcut:empty { display: none; }
   .en-command-option[aria-disabled='true'] { cursor: default; }
   .en-command-status { flex: none; margin: 0; color: ${t('--en-color-text-muted')}; line-height: ${t('--en-font-body-line-height')}; overflow-wrap: anywhere; }
   .en-command-status:empty { display: none; }
+  @media (max-width: 24rem) {
+    .en-command-option { flex-wrap: wrap; }
+    .en-command-shortcut {
+      white-space: normal;
+      overflow-wrap: break-word;
+      margin-inline-start: 0;
+      padding-inline-start: 0;
+      text-align: start;
+    }
+  }
   @media (forced-colors: active) {
     .en-command-list, .en-command-option { color: CanvasText; background: Canvas; }
-    .en-command-status { color: CanvasText; }
+    .en-command-shortcut, .en-command-status { color: CanvasText; }
     .en-command-option[aria-disabled='true'] { color: GrayText; }
   }
   ${commandFocus(css`.en-command-option:not([aria-disabled='true'])[data-active]`,css`.en-command-option`)}
