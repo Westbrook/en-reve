@@ -11,6 +11,7 @@ import { dialogTemplate, type DialogView } from './template.js';
 
 import { ModalTriggerController } from './trigger-controller.js';
 import { composedContains, focusedElement, restoreFocus } from './focus.js';
+import { releaseModalScrollLock, retainModalScrollLock } from './scroll-lock.js';
 import type { ScopedSubtreeController } from '../internal/scoped-subtree.js';
 import type { DialogClosedBy, OverlayReason } from './types.js';
 export type { DialogClosedBy, OverlayReason } from './types.js';
@@ -233,7 +234,10 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
 
   override disconnectedCallback(): void {
     this.#nativeOpen = false;
-    this.dialog?.close();
+    if (this.dialog) {
+      releaseModalScrollLock(this.dialog);
+      this.dialog.close();
+    }
     this.#opener = null;
     this.#nativeOpener = null;
     this.#requestedOpener = null;
@@ -333,6 +337,7 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
         ? requested.element : this.#nativeOpener;
       setNativeSurfaceOpen(dialog, true);
       dialog.showModal();
+      retainModalScrollLock(dialog);
       let target: HTMLElement | null = null;
       if (this.initialFocus) {
         const escape = this.ownerDocument.defaultView?.CSS?.escape;
@@ -347,6 +352,7 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
       const shouldRestore = active === this || composedContains(dialog, active);
       this.#nativeOpen = false;
       dialog.close();
+      releaseModalScrollLock(dialog);
       setNativeSurfaceOpen(dialog, false);
       if (shouldRestore) restoreFocus(this.#opener);
       this.#opener = null;
@@ -374,7 +380,10 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
     // a terminal notification, not a cancelable proposal that can be rolled back.
     // Use hide() to intercept closing, or cancel a method="dialog" form's submit.
     this.#nativeOpen = false;
-    if (this.dialog) setNativeSurfaceOpen(this.dialog, false);
+    if (this.dialog) {
+      releaseModalScrollLock(this.dialog);
+      setNativeSurfaceOpen(this.dialog, false);
+    }
     this.open = false;
     const active = focusedElement(this.ownerDocument);
     if (active === this.#nativeOpener || active === this.ownerDocument.body || active === this.dialog) {

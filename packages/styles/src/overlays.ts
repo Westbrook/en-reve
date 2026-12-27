@@ -33,7 +33,7 @@ export const overlayStyles = /*#__PURE__*/ (() => sizedStyles(css`
   ${nativeSurfaceMotion(css`.en-tooltip[popover]`, css`.en-tooltip:popover-open`, css`.en-tooltip[popover]:not(:popover-open)`, 'fade')}
   ${modalSurfaceMotion}
   .en-dialog { position: fixed; inset: 0; margin: auto; box-shadow: ${t('--en-shadow-dialog')}; }
-  dialog.en-dialog, dialog.en-drawer { flex-direction: column; gap: ${t('--en-space-4')}; }
+  dialog.en-dialog, dialog.en-drawer { flex-direction: column; gap: ${t('--en-space-4')}; overflow: hidden; overflow: clip; }
   dialog.en-dialog[open], dialog.en-drawer[open] { display: flex; }
   dialog.en-dialog:not([open]), dialog.en-drawer:not([open]) { display: none; }
   .en-dialog::backdrop, .en-drawer::backdrop { background: ${t('--en-color-scrim')}; }
@@ -49,6 +49,8 @@ export const overlayStyles = /*#__PURE__*/ (() => sizedStyles(css`
   .en-overlay-header > slot, .en-overlay-footer > slot { display: contents; }
   .en-overlay-body {
     --_en-overlay-focus-clearance: ${focusClearance};
+    position: relative;
+    flex: 1 1 auto;
     min-inline-size: 0;
     min-block-size: 0;
     /* Expand the scrollport without moving content or changing the surrounding gaps. */
@@ -125,7 +127,9 @@ export const dialogOverlayStyles = /*#__PURE__*/ sizedStyles(css`
     color: ${o('--en-overlay-color', t('--en-color-text'))};
     font: inherit;
     text-align: start;
-    overflow: auto;
+    overflow: hidden;
+    overflow: clip;
+    overscroll-behavior: contain;
     box-shadow: ${t('--en-shadow-overlay')};
   }
   ${modalSurfaceMotion}
@@ -144,12 +148,15 @@ export const dialogOverlayStyles = /*#__PURE__*/ sizedStyles(css`
   .en-overlay-header > slot, .en-overlay-footer > slot { display: contents; }
   .en-overlay-body {
     --_en-overlay-focus-clearance: ${focusClearance};
+    position: relative;
+    flex: 1 1 auto;
     min-inline-size: 0;
     min-block-size: 0;
     margin: calc(0px - var(--_en-overlay-focus-clearance));
     padding: var(--_en-overlay-focus-clearance);
     scroll-padding: var(--_en-overlay-focus-clearance);
     overflow: auto;
+    overscroll-behavior: contain;
   }
   .en-overlay-close { margin-inline-start: auto; }
   :where(.en-drawer) { outline: ${t('--en-border-width')} solid ${o('--en-overlay-border-color', t('--en-color-boundary'))}; outline-offset: 0; }
@@ -197,6 +204,7 @@ export const popoverOverlayStyles = /*#__PURE__*/ sizedStyles(css`
     font: inherit;
     text-align: start;
     overflow: auto;
+    overscroll-behavior: contain;
     box-shadow: ${t('--en-shadow-overlay')};
   }
   ${nativeSurfaceMotion(css`.en-popover[popover]`, css`.en-popover:popover-open`, css`.en-popover[popover]:not(:popover-open)`, 'fade')}

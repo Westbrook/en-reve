@@ -300,9 +300,10 @@
     "packages/elements/src/delivery-profiles.ts": "a065f3cd00022f4687cac91bce72fddc3eead67b2aa2d1da8cebe63af0cd5d9d",
     "packages/elements/src/delivery.ts": "2d26afcdb921dd6a8e541d2c9586f1e3329675b12b85a4cc4827d8c51d17791c",
     "packages/elements/src/dialog.ts": "4e1d8a28c98c2860a912a145002f8c82e9e34b11bb4c827ca7ec5a0ca497b0aa",
-    "packages/elements/src/dialog/dialog.ts": "90b820dab133a6846cddc466f483a271e862f9b113c33628c7f5d7309046dd07",
+    "packages/elements/src/dialog/dialog.ts": "933808b97bf29ef6dcce13f364a6c9148736955e628c49cad8485bf55756d937",
     "packages/elements/src/dialog/focus.ts": "668a4f4a58a3c5bbceec968dd34bf3b9badfcc19224df4bda7ab59e0f86c9ed8",
     "packages/elements/src/dialog/index.ts": "54f575a6b04cdb73c9ff74b55f513dff7c2e0d20b62c60b6f6617a6d8c4257af",
+    "packages/elements/src/dialog/scroll-lock.ts": "31d303eaa66829288a05a7a34e3570af8ba21b4088d57f2b4bec35c7c66e1096",
     "packages/elements/src/dialog/template.ts": "5278aea7be55af94b099947f80b66691080e1ff6878c641a0cc0ba0171fe7393",
     "packages/elements/src/dialog/trigger-controller.ts": "6b4d6f38cee5fab0a4831fcd90d7b0b24b0576d1354db6eedda3b42b709cea95",
     "packages/elements/src/dialog/types.ts": "6ca276196a34913e7d9e7c04b7935636ea135dcbef32ad489366974e39c40b80",
@@ -604,7 +605,7 @@
     "packages/styles/src/links.ts": "ee10c358bee73a5677b3adfaeebffb28c62f22fa652afae0ea813a2454f92138",
     "packages/styles/src/metadata.ts": "ad9141714e19d3f98326debfbaa09e438e3eea323d9571f65117f85b165214ea",
     "packages/styles/src/navigation.ts": "e9a3a491d75a3aadd6a76407a998855e763859a8325ac71ec0078e854215bb5e",
-    "packages/styles/src/overlays.ts": "5a314849ec0a8b8fd40ddfc3f31d7644bea8cee3778c1295f081ce940f3e0c04",
+    "packages/styles/src/overlays.ts": "c42bcbd81cda569e94d90fd5681fa5227177dc2f39398982e7e7baec96f88e99",
     "packages/styles/src/pagination.ts": "becd01190a4f95878fa7a28526a994276cf3528465bb9f3dc29913154dfa8d01",
     "packages/styles/src/patterns.ts": "fcda5ddfc16368da5c1fa847524791e3325ac7a9526ced61ddcdcbcbe499e172",
     "packages/styles/src/radio.ts": "95d073cca188f45cbc5e163527b4efaac19fc5fb26d23b1ceba7d9fad46dbd57",
@@ -626,7 +627,7 @@
     "Registry semantic tokens may be graph-only inputs with no direct CSS consumer. Unsupported names and unwired hooks remain visible as reviewed findings."
   ],
   "summary": {
-    "productionFiles": 615,
+    "productionFiles": 616,
     "registryContracts": 793,
     "discoveredNames": 722,
     "sourceReferences": 2747,
@@ -6412,7 +6413,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/overlays.ts",
-          "line": 78,
+          "line": 80,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6420,7 +6421,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/overlays.ts",
-          "line": 83,
+          "line": 85,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6428,7 +6429,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/overlays.ts",
-          "line": 122,
+          "line": 124,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6436,7 +6437,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/overlays.ts",
-          "line": 155,
+          "line": 162,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6444,7 +6445,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/overlays.ts",
-          "line": 193,
+          "line": 200,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6452,7 +6453,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/overlays.ts",
-          "line": 220,
+          "line": 228,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -16288,7 +16289,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/overlays.ts",
-          "line": 78,
+          "line": 80,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -16296,7 +16297,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/overlays.ts",
-          "line": 83,
+          "line": 85,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -16304,7 +16305,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/overlays.ts",
-          "line": 122,
+          "line": 124,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -16312,7 +16313,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/overlays.ts",
-          "line": 155,
+          "line": 162,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -16320,7 +16321,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/overlays.ts",
-          "line": 193,
+          "line": 200,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -16328,7 +16329,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/overlays.ts",
-          "line": 220,
+          "line": 228,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -18869,7 +18870,7 @@
         {
           "cssName": "--en-color-scrim",
           "file": "packages/styles/src/overlays.ts",
-          "line": 136,
+          "line": 140,
           "form": "token",
           "expression": "t('--en-color-scrim')",
           "fallback": "defaultCSSValue(\"--en-color-scrim\")"
@@ -20409,7 +20410,7 @@
         {
           "cssName": "--en-color-surface-raised",
           "file": "packages/styles/src/overlays.ts",
-          "line": 77,
+          "line": 79,
           "form": "token",
           "expression": "t('--en-color-surface-raised')",
           "fallback": "defaultCSSValue(\"--en-color-surface-raised\")"
@@ -20417,7 +20418,7 @@
         {
           "cssName": "--en-color-surface-raised",
           "file": "packages/styles/src/overlays.ts",
-          "line": 124,
+          "line": 126,
           "form": "token",
           "expression": "t('--en-color-surface-raised')",
           "fallback": "defaultCSSValue(\"--en-color-surface-raised\")"
@@ -20425,7 +20426,7 @@
         {
           "cssName": "--en-color-surface-raised",
           "file": "packages/styles/src/overlays.ts",
-          "line": 195,
+          "line": 202,
           "form": "token",
           "expression": "t('--en-color-surface-raised')",
           "fallback": "defaultCSSValue(\"--en-color-surface-raised\")"
@@ -20433,7 +20434,7 @@
         {
           "cssName": "--en-color-surface-raised",
           "file": "packages/styles/src/overlays.ts",
-          "line": 219,
+          "line": 227,
           "form": "token",
           "expression": "t('--en-color-surface-raised')",
           "fallback": "defaultCSSValue(\"--en-color-surface-raised\")"
@@ -21347,7 +21348,7 @@
         {
           "cssName": "--en-color-text",
           "file": "packages/styles/src/overlays.ts",
-          "line": 125,
+          "line": 127,
           "form": "token",
           "expression": "t('--en-color-text')",
           "fallback": "defaultCSSValue(\"--en-color-text\")"
@@ -21355,7 +21356,7 @@
         {
           "cssName": "--en-color-text",
           "file": "packages/styles/src/overlays.ts",
-          "line": 196,
+          "line": 203,
           "form": "token",
           "expression": "t('--en-color-text')",
           "fallback": "defaultCSSValue(\"--en-color-text\")"
@@ -25741,7 +25742,7 @@
         {
           "cssName": "--en-dialog-enter-duration",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 29,
+          "line": 30,
           "description": "Optional family presentation; see the customization registry."
         },
         {
@@ -25928,7 +25929,7 @@
         {
           "cssName": "--en-dialog-enter-ease",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 30,
+          "line": 31,
           "description": "Optional family presentation; see the customization registry."
         },
         {
@@ -26115,7 +26116,7 @@
         {
           "cssName": "--en-dialog-exit-duration",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 31,
+          "line": 32,
           "description": "Optional family presentation; see the customization registry."
         },
         {
@@ -26302,7 +26303,7 @@
         {
           "cssName": "--en-dialog-exit-ease",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 32,
+          "line": 33,
           "description": "Optional family presentation; see the customization registry."
         },
         {
@@ -26640,7 +26641,7 @@
         {
           "cssName": "--en-duration-enter",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 33,
+          "line": 34,
           "description": "Optional native surface entry paint duration (0–500ms)."
         },
         {
@@ -26978,7 +26979,7 @@
         {
           "cssName": "--en-duration-exit",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 34,
+          "line": 35,
           "description": "Optional native surface exit paint duration (0–500ms); never delays state or focus."
         },
         {
@@ -27533,7 +27534,7 @@
         {
           "cssName": "--en-duration-focus-enter",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 46,
+          "line": 47,
           "description": "Supplemental halo and field-accent entry duration."
         },
         {
@@ -28153,7 +28154,7 @@
         {
           "cssName": "--en-duration-focus-exit",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 47,
+          "line": 48,
           "description": "Supplemental halo and field-accent exit duration."
         },
         {
@@ -30015,7 +30016,7 @@
         {
           "cssName": "--en-ease-enter",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 35,
+          "line": 36,
           "description": "Native surface entry easing."
         },
         {
@@ -30352,7 +30353,7 @@
         {
           "cssName": "--en-ease-exit",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 36,
+          "line": 37,
           "description": "Native surface exit easing."
         },
         {
@@ -30713,7 +30714,7 @@
         {
           "cssName": "--en-ease-focus-enter",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 48,
+          "line": 49,
           "description": "Supplemental focus entry timing function."
         },
         {
@@ -31332,7 +31333,7 @@
         {
           "cssName": "--en-ease-focus-exit",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 49,
+          "line": 50,
           "description": "Supplemental focus exit timing function."
         },
         {
@@ -49427,7 +49428,7 @@
         {
           "cssName": "--en-layout-form-max",
           "file": "packages/styles/src/overlays.ts",
-          "line": 92,
+          "line": 94,
           "form": "token",
           "expression": "t('--en-layout-form-max')",
           "fallback": "defaultCSSValue(\"--en-layout-form-max\")"
@@ -49435,7 +49436,7 @@
         {
           "cssName": "--en-layout-form-max",
           "file": "packages/styles/src/overlays.ts",
-          "line": 119,
+          "line": 121,
           "form": "token",
           "expression": "t('--en-layout-form-max')",
           "fallback": "defaultCSSValue(\"--en-layout-form-max\")"
@@ -49443,7 +49444,7 @@
         {
           "cssName": "--en-layout-form-max",
           "file": "packages/styles/src/overlays.ts",
-          "line": 163,
+          "line": 170,
           "form": "token",
           "expression": "t('--en-layout-form-max')",
           "fallback": "defaultCSSValue(\"--en-layout-form-max\")"
@@ -49451,7 +49452,7 @@
         {
           "cssName": "--en-layout-form-max",
           "file": "packages/styles/src/overlays.ts",
-          "line": 190,
+          "line": 197,
           "form": "token",
           "expression": "t('--en-layout-form-max')",
           "fallback": "defaultCSSValue(\"--en-layout-form-max\")"
@@ -51038,7 +51039,7 @@
         {
           "cssName": "--en-motion-surface-offset",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 37,
+          "line": 38,
           "description": "Optional modal travel, constrained to 0–8px."
         },
         {
@@ -51218,7 +51219,7 @@
         {
           "cssName": "--en-motion-surface-scale",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 38,
+          "line": 39,
           "description": "Optional modal scale, constrained to .95–1."
         }
       ],
@@ -62226,7 +62227,7 @@
         {
           "cssName": "--en-overlay-arrow-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 74,
+          "line": 76,
           "form": "override",
           "expression": "o('--en-overlay-arrow-size', t('--en-space-2'))",
           "fallback": "t('--en-space-2')"
@@ -62234,7 +62235,7 @@
         {
           "cssName": "--en-overlay-arrow-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 75,
+          "line": 77,
           "form": "override",
           "expression": "o('--en-overlay-arrow-size', t('--en-space-2'))",
           "fallback": "t('--en-space-2')"
@@ -62242,7 +62243,7 @@
         {
           "cssName": "--en-overlay-arrow-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 216,
+          "line": 224,
           "form": "override",
           "expression": "o('--en-overlay-arrow-size', t('--en-space-2'))",
           "fallback": "t('--en-space-2')"
@@ -62250,7 +62251,7 @@
         {
           "cssName": "--en-overlay-arrow-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 217,
+          "line": 225,
           "form": "override",
           "expression": "o('--en-overlay-arrow-size', t('--en-space-2'))",
           "fallback": "t('--en-space-2')"
@@ -62410,7 +62411,7 @@
         {
           "cssName": "--en-overlay-background",
           "file": "packages/styles/src/overlays.ts",
-          "line": 77,
+          "line": 79,
           "form": "override",
           "expression": "o('--en-overlay-background', t('--en-color-surface-raised'))",
           "fallback": "t('--en-color-surface-raised')"
@@ -62418,7 +62419,7 @@
         {
           "cssName": "--en-overlay-background",
           "file": "packages/styles/src/overlays.ts",
-          "line": 124,
+          "line": 126,
           "form": "override",
           "expression": "o('--en-overlay-background', t('--en-color-surface-raised'))",
           "fallback": "t('--en-color-surface-raised')"
@@ -62426,7 +62427,7 @@
         {
           "cssName": "--en-overlay-background",
           "file": "packages/styles/src/overlays.ts",
-          "line": 195,
+          "line": 202,
           "form": "override",
           "expression": "o('--en-overlay-background', t('--en-color-surface-raised'))",
           "fallback": "t('--en-color-surface-raised')"
@@ -62434,7 +62435,7 @@
         {
           "cssName": "--en-overlay-background",
           "file": "packages/styles/src/overlays.ts",
-          "line": 219,
+          "line": 227,
           "form": "override",
           "expression": "o('--en-overlay-background', t('--en-color-surface-raised'))",
           "fallback": "t('--en-color-surface-raised')"
@@ -62459,7 +62460,7 @@
         {
           "cssName": "--en-overlay-background",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 66,
+          "line": 67,
           "description": "Surface background."
         },
         {
@@ -62788,7 +62789,7 @@
         {
           "cssName": "--en-overlay-border-color",
           "file": "packages/styles/src/overlays.ts",
-          "line": 78,
+          "line": 80,
           "form": "override",
           "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
           "fallback": "t('--en-color-boundary')"
@@ -62796,7 +62797,7 @@
         {
           "cssName": "--en-overlay-border-color",
           "file": "packages/styles/src/overlays.ts",
-          "line": 83,
+          "line": 85,
           "form": "override",
           "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
           "fallback": "t('--en-color-boundary')"
@@ -62804,7 +62805,7 @@
         {
           "cssName": "--en-overlay-border-color",
           "file": "packages/styles/src/overlays.ts",
-          "line": 122,
+          "line": 124,
           "form": "override",
           "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
           "fallback": "t('--en-color-boundary')"
@@ -62812,7 +62813,7 @@
         {
           "cssName": "--en-overlay-border-color",
           "file": "packages/styles/src/overlays.ts",
-          "line": 155,
+          "line": 162,
           "form": "override",
           "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
           "fallback": "t('--en-color-boundary')"
@@ -62820,7 +62821,7 @@
         {
           "cssName": "--en-overlay-border-color",
           "file": "packages/styles/src/overlays.ts",
-          "line": 193,
+          "line": 200,
           "form": "override",
           "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
           "fallback": "t('--en-color-boundary')"
@@ -62828,7 +62829,7 @@
         {
           "cssName": "--en-overlay-border-color",
           "file": "packages/styles/src/overlays.ts",
-          "line": 220,
+          "line": 228,
           "form": "override",
           "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
           "fallback": "t('--en-color-boundary')"
@@ -62853,7 +62854,7 @@
         {
           "cssName": "--en-overlay-border-color",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 68,
+          "line": 69,
           "description": "Surface border."
         },
         {
@@ -63190,7 +63191,7 @@
         {
           "cssName": "--en-overlay-color",
           "file": "packages/styles/src/overlays.ts",
-          "line": 125,
+          "line": 127,
           "form": "override",
           "expression": "o('--en-overlay-color', t('--en-color-text'))",
           "fallback": "t('--en-color-text')"
@@ -63198,7 +63199,7 @@
         {
           "cssName": "--en-overlay-color",
           "file": "packages/styles/src/overlays.ts",
-          "line": 196,
+          "line": 203,
           "form": "override",
           "expression": "o('--en-overlay-color', t('--en-color-text'))",
           "fallback": "t('--en-color-text')"
@@ -63231,7 +63232,7 @@
         {
           "cssName": "--en-overlay-color",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 67,
+          "line": 68,
           "description": "Surface foreground."
         },
         {
@@ -63556,7 +63557,7 @@
         {
           "cssName": "--en-overlay-focus-color",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 42,
+          "line": 43,
           "description": "Immediate primary focus contour color."
         },
         {
@@ -63830,7 +63831,7 @@
         {
           "cssName": "--en-overlay-focus-halo-color",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 45,
+          "line": 46,
           "description": "Supplemental focus halo color; alpha is supported."
         },
         {
@@ -64104,7 +64105,7 @@
         {
           "cssName": "--en-overlay-focus-halo-width",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 44,
+          "line": 45,
           "description": "Supplemental outer focus halo width."
         },
         {
@@ -64378,7 +64379,7 @@
         {
           "cssName": "--en-overlay-focus-offset",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 43,
+          "line": 44,
           "description": "Signed primary focus contour offset."
         },
         {
@@ -64652,7 +64653,7 @@
         {
           "cssName": "--en-overlay-focus-width",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 41,
+          "line": 42,
           "description": "Immediate primary focus contour width."
         },
         {
@@ -64938,7 +64939,7 @@
         {
           "cssName": "--en-overlay-max-block-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 103,
+          "line": 105,
           "form": "override",
           "expression": "o('--en-overlay-max-block-size', css`calc(100dvh - ${t('--en-space-8')})`)",
           "fallback": "css`calc(100dvh - ${t('--en-space-8')})`"
@@ -64946,7 +64947,7 @@
         {
           "cssName": "--en-overlay-max-block-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 120,
+          "line": 122,
           "form": "override",
           "expression": "o('--en-overlay-max-block-size', css`calc(100dvh - ${t('--en-space-8')})`)",
           "fallback": "css`calc(100dvh - ${t('--en-space-8')})`"
@@ -64954,7 +64955,7 @@
         {
           "cssName": "--en-overlay-max-block-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 174,
+          "line": 181,
           "form": "override",
           "expression": "o('--en-overlay-max-block-size', css`calc(100dvh - ${t('--en-space-8')})`)",
           "fallback": "css`calc(100dvh - ${t('--en-space-8')})`"
@@ -64962,7 +64963,7 @@
         {
           "cssName": "--en-overlay-max-block-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 191,
+          "line": 198,
           "form": "override",
           "expression": "o('--en-overlay-max-block-size', css`calc(100dvh - ${t('--en-space-8')})`)",
           "fallback": "css`calc(100dvh - ${t('--en-space-8')})`"
@@ -64979,7 +64980,7 @@
         {
           "cssName": "--en-overlay-max-block-size",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 63,
+          "line": 64,
           "description": "Maximum surface block size."
         },
         {
@@ -65297,7 +65298,7 @@
         {
           "cssName": "--en-overlay-max-inline-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 92,
+          "line": 94,
           "form": "override",
           "expression": "o('--en-overlay-max-inline-size', t('--en-layout-form-max'))",
           "fallback": "t('--en-layout-form-max')"
@@ -65305,7 +65306,7 @@
         {
           "cssName": "--en-overlay-max-inline-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 119,
+          "line": 121,
           "form": "override",
           "expression": "o('--en-overlay-max-inline-size', css`var(--_en-source-overlay-max-inline-size, ${t('--en-layout-form-max')})`)",
           "fallback": "css`var(--_en-source-overlay-max-inline-size, ${t('--en-layout-form-max')})`"
@@ -65313,7 +65314,7 @@
         {
           "cssName": "--en-overlay-max-inline-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 163,
+          "line": 170,
           "form": "override",
           "expression": "o('--en-overlay-max-inline-size', t('--en-layout-form-max'))",
           "fallback": "t('--en-layout-form-max')"
@@ -65321,7 +65322,7 @@
         {
           "cssName": "--en-overlay-max-inline-size",
           "file": "packages/styles/src/overlays.ts",
-          "line": 190,
+          "line": 197,
           "form": "override",
           "expression": "o('--en-overlay-max-inline-size', css`var(--_en-source-overlay-max-inline-size, ${t('--en-layout-form-max')})`)",
           "fallback": "css`var(--_en-source-overlay-max-inline-size, ${t('--en-layout-form-max')})`"
@@ -65339,7 +65340,7 @@
         {
           "cssName": "--en-overlay-max-inline-size",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 62,
+          "line": 63,
           "description": "Maximum surface inline size."
         },
         {
@@ -65604,47 +65605,23 @@
         {
           "cssName": "--en-overlay-padding",
           "file": "packages/styles/src/overlays.ts",
-          "line": 64,
+          "line": 66,
           "form": "override",
           "expression": "o('--en-overlay-padding', t('--en-space-2'))",
           "fallback": "t('--en-space-2')"
-        },
-        {
-          "cssName": "--en-overlay-padding",
-          "file": "packages/styles/src/overlays.ts",
-          "line": 70,
-          "form": "override",
-          "expression": "o('--en-overlay-padding', t('--en-space-panel'))",
-          "fallback": "t('--en-space-panel')"
         },
         {
           "cssName": "--en-overlay-padding",
           "file": "packages/styles/src/overlays.ts",
           "line": 72,
           "form": "override",
-          "expression": "o('--en-overlay-padding', t('--en-space-2'))",
-          "fallback": "t('--en-space-2')"
-        },
-        {
-          "cssName": "--en-overlay-padding",
-          "file": "packages/styles/src/overlays.ts",
-          "line": 121,
-          "form": "override",
           "expression": "o('--en-overlay-padding', t('--en-space-panel'))",
           "fallback": "t('--en-space-panel')"
         },
         {
           "cssName": "--en-overlay-padding",
           "file": "packages/styles/src/overlays.ts",
-          "line": 192,
-          "form": "override",
-          "expression": "o('--en-overlay-padding', t('--en-space-panel'))",
-          "fallback": "t('--en-space-panel')"
-        },
-        {
-          "cssName": "--en-overlay-padding",
-          "file": "packages/styles/src/overlays.ts",
-          "line": 206,
+          "line": 74,
           "form": "override",
           "expression": "o('--en-overlay-padding', t('--en-space-2'))",
           "fallback": "t('--en-space-2')"
@@ -65652,7 +65629,15 @@
         {
           "cssName": "--en-overlay-padding",
           "file": "packages/styles/src/overlays.ts",
-          "line": 212,
+          "line": 123,
+          "form": "override",
+          "expression": "o('--en-overlay-padding', t('--en-space-panel'))",
+          "fallback": "t('--en-space-panel')"
+        },
+        {
+          "cssName": "--en-overlay-padding",
+          "file": "packages/styles/src/overlays.ts",
+          "line": 199,
           "form": "override",
           "expression": "o('--en-overlay-padding', t('--en-space-panel'))",
           "fallback": "t('--en-space-panel')"
@@ -65661,6 +65646,22 @@
           "cssName": "--en-overlay-padding",
           "file": "packages/styles/src/overlays.ts",
           "line": 214,
+          "form": "override",
+          "expression": "o('--en-overlay-padding', t('--en-space-2'))",
+          "fallback": "t('--en-space-2')"
+        },
+        {
+          "cssName": "--en-overlay-padding",
+          "file": "packages/styles/src/overlays.ts",
+          "line": 220,
+          "form": "override",
+          "expression": "o('--en-overlay-padding', t('--en-space-panel'))",
+          "fallback": "t('--en-space-panel')"
+        },
+        {
+          "cssName": "--en-overlay-padding",
+          "file": "packages/styles/src/overlays.ts",
+          "line": 222,
           "form": "override",
           "expression": "o('--en-overlay-padding', t('--en-space-2'))",
           "fallback": "t('--en-space-2')"
@@ -65693,7 +65694,7 @@
         {
           "cssName": "--en-overlay-padding",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 64,
+          "line": 65,
           "description": "Surface content spacing."
         },
         {
@@ -66025,7 +66026,7 @@
         {
           "cssName": "--en-overlay-radius",
           "file": "packages/styles/src/overlays.ts",
-          "line": 62,
+          "line": 64,
           "form": "override",
           "expression": "o('--en-overlay-radius', t('--en-radius-container'))",
           "fallback": "t('--en-radius-container')"
@@ -66033,7 +66034,7 @@
         {
           "cssName": "--en-overlay-radius",
           "file": "packages/styles/src/overlays.ts",
-          "line": 64,
+          "line": 66,
           "form": "override",
           "expression": "o('--en-overlay-radius', t('--en-radius-control'))",
           "fallback": "t('--en-radius-control')"
@@ -66041,7 +66042,7 @@
         {
           "cssName": "--en-overlay-radius",
           "file": "packages/styles/src/overlays.ts",
-          "line": 123,
+          "line": 125,
           "form": "override",
           "expression": "o('--en-overlay-radius', t('--en-radius-dialog'))",
           "fallback": "t('--en-radius-dialog')"
@@ -66049,7 +66050,7 @@
         {
           "cssName": "--en-overlay-radius",
           "file": "packages/styles/src/overlays.ts",
-          "line": 194,
+          "line": 201,
           "form": "override",
           "expression": "o('--en-overlay-radius', t('--en-radius-dialog'))",
           "fallback": "t('--en-radius-dialog')"
@@ -66057,7 +66058,7 @@
         {
           "cssName": "--en-overlay-radius",
           "file": "packages/styles/src/overlays.ts",
-          "line": 204,
+          "line": 212,
           "form": "override",
           "expression": "o('--en-overlay-radius', t('--en-radius-container'))",
           "fallback": "t('--en-radius-container')"
@@ -66065,7 +66066,7 @@
         {
           "cssName": "--en-overlay-radius",
           "file": "packages/styles/src/overlays.ts",
-          "line": 206,
+          "line": 214,
           "form": "override",
           "expression": "o('--en-overlay-radius', t('--en-radius-control'))",
           "fallback": "t('--en-radius-control')"
@@ -66098,7 +66099,7 @@
         {
           "cssName": "--en-overlay-radius",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 65,
+          "line": 66,
           "description": "Surface corner radius."
         },
         {
@@ -66397,7 +66398,7 @@
         {
           "cssName": "--en-overlay-transform-origin",
           "file": "packages/styles/src/overlays.ts",
-          "line": 62,
+          "line": 64,
           "form": "var",
           "expression": "var(--en-overlay-transform-origin, var(--_en-overlay-transform-origin, center))",
           "fallback": "var(--_en-overlay-transform-origin, center)"
@@ -66405,7 +66406,7 @@
         {
           "cssName": "--en-overlay-transform-origin",
           "file": "packages/styles/src/overlays.ts",
-          "line": 64,
+          "line": 66,
           "form": "var",
           "expression": "var(--en-overlay-transform-origin, var(--_en-overlay-transform-origin, center))",
           "fallback": "var(--_en-overlay-transform-origin, center)"
@@ -71162,7 +71163,7 @@
         {
           "cssName": "--en-radius-container",
           "file": "packages/styles/src/overlays.ts",
-          "line": 62,
+          "line": 64,
           "form": "token",
           "expression": "t('--en-radius-container')",
           "fallback": "defaultCSSValue(\"--en-radius-container\")"
@@ -71170,7 +71171,7 @@
         {
           "cssName": "--en-radius-container",
           "file": "packages/styles/src/overlays.ts",
-          "line": 204,
+          "line": 212,
           "form": "token",
           "expression": "t('--en-radius-container')",
           "fallback": "defaultCSSValue(\"--en-radius-container\")"
@@ -71772,7 +71773,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/overlays.ts",
-          "line": 64,
+          "line": 66,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -71780,7 +71781,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/overlays.ts",
-          "line": 206,
+          "line": 214,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -72238,7 +72239,7 @@
         {
           "cssName": "--en-radius-dialog",
           "file": "packages/styles/src/overlays.ts",
-          "line": 123,
+          "line": 125,
           "form": "token",
           "expression": "t('--en-radius-dialog')",
           "fallback": "defaultCSSValue(\"--en-radius-dialog\")"
@@ -72246,7 +72247,7 @@
         {
           "cssName": "--en-radius-dialog",
           "file": "packages/styles/src/overlays.ts",
-          "line": 194,
+          "line": 201,
           "form": "token",
           "expression": "t('--en-radius-dialog')",
           "fallback": "defaultCSSValue(\"--en-radius-dialog\")"
@@ -75138,7 +75139,7 @@
         {
           "cssName": "--en-shadow-dialog",
           "file": "packages/styles/src/overlays.ts",
-          "line": 84,
+          "line": 86,
           "form": "token",
           "expression": "t('--en-shadow-dialog')",
           "fallback": "defaultCSSValue(\"--en-shadow-dialog\")"
@@ -75146,7 +75147,7 @@
         {
           "cssName": "--en-shadow-dialog",
           "file": "packages/styles/src/overlays.ts",
-          "line": 98,
+          "line": 100,
           "form": "token",
           "expression": "t('--en-shadow-dialog')",
           "fallback": "defaultCSSValue(\"--en-shadow-dialog\")"
@@ -75154,7 +75155,7 @@
         {
           "cssName": "--en-shadow-dialog",
           "file": "packages/styles/src/overlays.ts",
-          "line": 132,
+          "line": 136,
           "form": "token",
           "expression": "t('--en-shadow-dialog')",
           "fallback": "defaultCSSValue(\"--en-shadow-dialog\")"
@@ -75162,7 +75163,7 @@
         {
           "cssName": "--en-shadow-dialog",
           "file": "packages/styles/src/overlays.ts",
-          "line": 156,
+          "line": 163,
           "form": "token",
           "expression": "t('--en-shadow-dialog')",
           "fallback": "defaultCSSValue(\"--en-shadow-dialog\")"
@@ -75170,7 +75171,7 @@
         {
           "cssName": "--en-shadow-dialog",
           "file": "packages/styles/src/overlays.ts",
-          "line": 169,
+          "line": 176,
           "form": "token",
           "expression": "t('--en-shadow-dialog')",
           "fallback": "defaultCSSValue(\"--en-shadow-dialog\")"
@@ -75337,7 +75338,7 @@
         {
           "cssName": "--en-shadow-overlay",
           "file": "packages/styles/src/overlays.ts",
-          "line": 85,
+          "line": 87,
           "form": "token",
           "expression": "t('--en-shadow-overlay')",
           "fallback": "defaultCSSValue(\"--en-shadow-overlay\")"
@@ -75345,7 +75346,7 @@
         {
           "cssName": "--en-shadow-overlay",
           "file": "packages/styles/src/overlays.ts",
-          "line": 129,
+          "line": 133,
           "form": "token",
           "expression": "t('--en-shadow-overlay')",
           "fallback": "defaultCSSValue(\"--en-shadow-overlay\")"
@@ -75353,7 +75354,7 @@
         {
           "cssName": "--en-shadow-overlay",
           "file": "packages/styles/src/overlays.ts",
-          "line": 200,
+          "line": 208,
           "form": "token",
           "expression": "t('--en-shadow-overlay')",
           "fallback": "defaultCSSValue(\"--en-shadow-overlay\")"
@@ -75361,7 +75362,7 @@
         {
           "cssName": "--en-shadow-overlay",
           "file": "packages/styles/src/overlays.ts",
-          "line": 223,
+          "line": 231,
           "form": "token",
           "expression": "t('--en-shadow-overlay')",
           "fallback": "defaultCSSValue(\"--en-shadow-overlay\")"
@@ -88678,15 +88679,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/overlays.ts",
-          "line": 64,
-          "form": "token",
-          "expression": "t('--en-space-2')",
-          "fallback": "defaultCSSValue(\"--en-space-2\")"
-        },
-        {
-          "cssName": "--en-space-2",
-          "file": "packages/styles/src/overlays.ts",
-          "line": 72,
+          "line": 66,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -88702,7 +88695,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/overlays.ts",
-          "line": 75,
+          "line": 76,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -88710,7 +88703,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/overlays.ts",
-          "line": 206,
+          "line": 77,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -88726,7 +88719,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/overlays.ts",
-          "line": 216,
+          "line": 222,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -88734,7 +88727,15 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/overlays.ts",
-          "line": 217,
+          "line": 224,
+          "form": "token",
+          "expression": "t('--en-space-2')",
+          "fallback": "defaultCSSValue(\"--en-space-2\")"
+        },
+        {
+          "cssName": "--en-space-2",
+          "file": "packages/styles/src/overlays.ts",
+          "line": 225,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -89345,7 +89346,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/overlays.ts",
-          "line": 141,
+          "line": 145,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -89687,7 +89688,7 @@
         {
           "cssName": "--en-space-4",
           "file": "packages/styles/src/overlays.ts",
-          "line": 62,
+          "line": 64,
           "form": "token",
           "expression": "t('--en-space-4')",
           "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -89695,7 +89696,7 @@
         {
           "cssName": "--en-space-4",
           "file": "packages/styles/src/overlays.ts",
-          "line": 133,
+          "line": 137,
           "form": "token",
           "expression": "t('--en-space-4')",
           "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -89703,7 +89704,7 @@
         {
           "cssName": "--en-space-4",
           "file": "packages/styles/src/overlays.ts",
-          "line": 204,
+          "line": 212,
           "form": "token",
           "expression": "t('--en-space-4')",
           "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -90204,7 +90205,7 @@
         {
           "cssName": "--en-space-8",
           "file": "packages/styles/src/overlays.ts",
-          "line": 103,
+          "line": 105,
           "form": "token",
           "expression": "t('--en-space-8')",
           "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -90212,7 +90213,7 @@
         {
           "cssName": "--en-space-8",
           "file": "packages/styles/src/overlays.ts",
-          "line": 119,
+          "line": 121,
           "form": "token",
           "expression": "t('--en-space-8')",
           "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -90220,7 +90221,7 @@
         {
           "cssName": "--en-space-8",
           "file": "packages/styles/src/overlays.ts",
-          "line": 120,
+          "line": 122,
           "form": "token",
           "expression": "t('--en-space-8')",
           "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -90228,7 +90229,7 @@
         {
           "cssName": "--en-space-8",
           "file": "packages/styles/src/overlays.ts",
-          "line": 174,
+          "line": 181,
           "form": "token",
           "expression": "t('--en-space-8')",
           "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -90236,7 +90237,7 @@
         {
           "cssName": "--en-space-8",
           "file": "packages/styles/src/overlays.ts",
-          "line": 190,
+          "line": 197,
           "form": "token",
           "expression": "t('--en-space-8')",
           "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -90244,7 +90245,7 @@
         {
           "cssName": "--en-space-8",
           "file": "packages/styles/src/overlays.ts",
-          "line": 191,
+          "line": 198,
           "form": "token",
           "expression": "t('--en-space-8')",
           "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -90386,7 +90387,7 @@
         {
           "cssName": "--en-space-actions",
           "file": "packages/styles/src/overlays.ts",
-          "line": 143,
+          "line": 147,
           "form": "token",
           "expression": "t('--en-space-actions')",
           "fallback": "defaultCSSValue(\"--en-space-actions\")"
@@ -93852,7 +93853,7 @@
         {
           "cssName": "--en-space-panel",
           "file": "packages/styles/src/overlays.ts",
-          "line": 70,
+          "line": 72,
           "form": "token",
           "expression": "t('--en-space-panel')",
           "fallback": "defaultCSSValue(\"--en-space-panel\")"
@@ -93860,7 +93861,7 @@
         {
           "cssName": "--en-space-panel",
           "file": "packages/styles/src/overlays.ts",
-          "line": 121,
+          "line": 123,
           "form": "token",
           "expression": "t('--en-space-panel')",
           "fallback": "defaultCSSValue(\"--en-space-panel\")"
@@ -93868,7 +93869,7 @@
         {
           "cssName": "--en-space-panel",
           "file": "packages/styles/src/overlays.ts",
-          "line": 192,
+          "line": 199,
           "form": "token",
           "expression": "t('--en-space-panel')",
           "fallback": "defaultCSSValue(\"--en-space-panel\")"
@@ -93876,7 +93877,7 @@
         {
           "cssName": "--en-space-panel",
           "file": "packages/styles/src/overlays.ts",
-          "line": 212,
+          "line": 220,
           "form": "token",
           "expression": "t('--en-space-panel')",
           "fallback": "defaultCSSValue(\"--en-space-panel\")"
