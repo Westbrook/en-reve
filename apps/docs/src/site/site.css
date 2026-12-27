@@ -35,6 +35,7 @@ body {
 	min-block-size: 100dvh;
 	background: var(--en-color-canvas, light-dark(#fafaf9, #111317));
 	color: var(--en-color-text, light-dark(#151922, #eef1f6));
+	padding-block-start: calc(var(--site-header-height) + var(--site-safe-top));
 	padding-inline-start: var(--site-safe-left);
 	padding-inline-end: var(--site-safe-right);
 	padding-block-end: var(--site-safe-bottom);
@@ -102,8 +103,9 @@ button, summary, [role="tab"] {
 
 /* Compact single-row sticky header */
 .site-topbar {
-	position: sticky;
+	position: fixed;
 	inset-block-start: 0;
+	inset-inline: 0;
 	z-index: 50;
 	background: color-mix(in oklab, var(--en-color-surface, light-dark(#fafaf9, #111317)) 90%, transparent);
 	backdrop-filter: blur(12px);
@@ -270,7 +272,7 @@ en-select.site-compact-select::part(label) {
 }
 
 #site-global-appearance {
-	inline-size: 5.75rem;
+	inline-size: 6rem;
 }
 
 .site-mobile-menu-trigger {
