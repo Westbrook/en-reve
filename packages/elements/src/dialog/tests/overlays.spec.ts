@@ -777,3 +777,99 @@ for (const kind of ['dialog', 'popover'] as const) {
     expect(await page.evaluate(() => (window as any).overlayEvents.length)).toBe(before);
   });
 }
+
+test('dialog: contains overscroll, locks background scrolling while open, and restores styles ref-counted (#34)', async ({ page }) => {
+  await page.evaluate(() => {
+    const spacer = document.createElement('div');
+    spacer.id = 'scroll-spacer';
+    spacer.style.height = '2400px';
+    document.body.appendChild(spacer);
+    window.scrollTo(0, 0);
+  });
+  const host = page.locator('#dialog');
+  const drawer = page.locator('#drawer');
+  await page.getByRole('button', { name: 'Open dialog', exact: true }).click();
+  await expect(host.locator('dialog')).toBeVisible();
+
+  const styles = await host.evaluate((el: any) => {
+    const surface = el.shadowRoot.querySelector('dialog');
+    const body = el.shadowRoot.querySelector('.en-overlay-body');
+    return {
+      surfaceOverscroll: getComputedStyle(surface).overscrollBehaviorY,
+      bodyOverscroll: getComputedStyle(body).overscrollBehaviorY,
+      htmlOverflow: document.documentElement.style.overflow,
+    };
+  });
+  expect(styles.surfaceOverscroll).toBe('contain');
+  expect(styles.bodyOverscroll).toBe('contain');
+  expect(styles.htmlOverflow).toBe('hidden');
+
+  // Wheel scrolling over the backdrop must not scroll the underlying document.
+  await page.mouse.move(4, 4);
+  await page.mouse.wheel(0, 300);
+  await page.waitForTimeout(100);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+  // Touchmove directly on the modal backdrop is canceled; touchmove inside the body is allowed.
+  const touchResults = await host.evaluate((el: any) => {
+    const surface = el.shadowRoot.querySelector('dialog');
+    const body = el.shadowRoot.querySelector('.en-overlay-body');
+    const backdropEvent = new Event('touchmove', { bubbles: true, cancelable: true, composed: true });
+    surface.dispatchEvent(backdropEvent);
+    const bodyEvent = new Event('touchmove', { bubbles: true, cancelable: true, composed: true });
+    body.dispatchEvent(bodyEvent);
+    return { backdropPrevented: backdropEvent.defaultPrevented, bodyPrevented: bodyEvent.defaultPrevented };
+  });
+  expect(touchResults.backdropPrevented).toBe(true);
+  expect(touchResults.bodyPrevented).toBe(false);
+
+  // Opening a second modal keeps the document locked until both close.
+  await drawer.evaluate((el: any) => { el.open = true; });
+  await expect(drawer.locator('dialog')).toBeVisible();
+  await host.evaluate((el: any) => { el.open = false; });
+  await expect(host.locator('dialog')).not.toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('hidden');
+
+  await drawer.evaluate((el: any) => { el.open = false; });
+  await expect(drawer.locator('dialog')).not.toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
+});
+
+test('dialog: .en-overlay-body contains absolute slotted descendants with a single scrollport (#35)', async ({ page }) => {
+  const host = page.locator('#dialog');
+  await host.evaluate((el: any) => {
+    const tall = document.createElement('div');
+    tall.style.height = '1800px';
+    const abs = document.createElement('span');
+    abs.textContent = 'Anchored helper';
+    abs.style.position = 'absolute';
+    abs.style.top = '1500px';
+    abs.style.left = '0';
+    tall.appendChild(abs);
+    el.appendChild(tall);
+  });
+  await page.getByRole('button', { name: 'Open dialog', exact: true }).click();
+  await expect(host.locator('dialog')).toBeVisible();
+
+  const metrics = await host.evaluate((el: any) => {
+    const surface = el.shadowRoot.querySelector('dialog');
+    const body = el.shadowRoot.querySelector('.en-overlay-body');
+    const surfaceStyle = getComputedStyle(surface);
+    const bodyStyle = getComputedStyle(body);
+    return {
+      surfaceOverflowY: surfaceStyle.overflowY,
+      bodyPosition: bodyStyle.position,
+      bodyFlexGrow: bodyStyle.flexGrow,
+      surfaceScrollHeight: surface.scrollHeight,
+      surfaceClientHeight: surface.clientHeight,
+      bodyScrollHeight: body.scrollHeight,
+      bodyClientHeight: body.clientHeight,
+    };
+  });
+  expect(metrics.surfaceOverflowY).toBe('clip');
+  expect(metrics.bodyPosition).toBe('relative');
+  expect(metrics.bodyFlexGrow).toBe('1');
+  expect(metrics.bodyScrollHeight).toBeGreaterThan(metrics.bodyClientHeight);
+  expect(metrics.surfaceScrollHeight).toBeLessThanOrEqual(metrics.surfaceClientHeight + 1);
+});
+
