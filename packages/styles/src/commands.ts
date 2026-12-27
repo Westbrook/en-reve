@@ -222,6 +222,7 @@ export const commandPaletteStyles = sizedStyles(css`
     overflow: auto;
     overscroll-behavior: contain;
     scroll-behavior: auto;
+    container-type: inline-size;
   }
   .en-command-list:empty { display: none; }
   ${rowGeometry(css`.en-command-option`, o('--en-option-radius', css`max(0px, ${listRadius} - ${listPadding})`))}
@@ -244,9 +245,19 @@ export const commandPaletteStyles = sizedStyles(css`
   .en-command-option[aria-disabled='true'] { cursor: default; }
   .en-command-status { flex: none; margin: 0; color: ${t('--en-color-text-muted')}; line-height: ${t('--en-font-body-line-height')}; overflow-wrap: anywhere; }
   .en-command-status:empty { display: none; }
-  @media (max-width: 24rem) {
-    .en-command-option { flex-wrap: wrap; }
+  @container (inline-size < 34rem) {
+    .en-command-option {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: ${t('--en-space-1')};
+    }
+    .en-command-label {
+      flex: 0 0 auto;
+      inline-size: 100%;
+    }
     .en-command-shortcut {
+      flex: 0 0 auto;
+      max-inline-size: 100%;
       white-space: normal;
       overflow-wrap: break-word;
       margin-inline-start: 0;
