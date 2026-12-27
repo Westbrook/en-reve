@@ -568,7 +568,7 @@
     "packages/styles/src/color-slider.ts": "085c7f8dd780ca939ff92955e3ba71f0200923e399259e8d6ed2a94ba31ea2a7",
     "packages/styles/src/color-wheel.ts": "65f5e6520c1151d3941e6c453ccf7ab0ae27f937a98668ae2770f41b1fcf6a77",
     "packages/styles/src/combobox.ts": "e2fe2377d4defe0ae1914774ba76290ee159e9e32cd116f7782d1bd2f1b2272c",
-    "packages/styles/src/commands.ts": "164a6a7a628ee3e707240c0bd4cf9fc53b4b42a4b1f905d9dd6f51aeb14ba783",
+    "packages/styles/src/commands.ts": "5536cbad5ee06ebb316cb25421ef5945446aac0eb1a42b518a07ee1eee186975",
     "packages/styles/src/content.ts": "0489f5963b5b336351c52f2aee6520fa93822f0c6a993fe9f5a61816b9c3121a",
     "packages/styles/src/controls.ts": "6ab77cb35dcb28f0768b94d8b790e95e15edba194885d8d4bd938bfc390d5bad",
     "packages/styles/src/css/recipes.css": "41f13688cd0fe227d7481ceae8a9f2a709f165f9d1205ad52b3fda8e4a72f462",
@@ -630,7 +630,7 @@
     "productionFiles": 616,
     "registryContracts": 793,
     "discoveredNames": 722,
-    "sourceReferences": 2747,
+    "sourceReferences": 2749,
     "authoredAnnotations": 1015,
     "cemAssociations": 1257,
     "reviewedFindings": 16,
@@ -21831,7 +21831,15 @@
         {
           "cssName": "--en-color-text-muted",
           "file": "packages/styles/src/commands.ts",
-          "line": 234,
+          "line": 240,
+          "form": "token",
+          "expression": "t('--en-color-text-muted')",
+          "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
+        },
+        {
+          "cssName": "--en-color-text-muted",
+          "file": "packages/styles/src/commands.ts",
+          "line": 245,
           "form": "token",
           "expression": "t('--en-color-text-muted')",
           "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
@@ -35862,7 +35870,7 @@
         {
           "cssName": "--en-font-body-line-height",
           "file": "packages/styles/src/commands.ts",
-          "line": 234,
+          "line": 245,
           "form": "token",
           "expression": "t('--en-font-body-line-height')",
           "fallback": "defaultCSSValue(\"--en-font-body-line-height\")"
@@ -36510,7 +36518,7 @@
         {
           "cssName": "--en-font-code-family",
           "file": "packages/styles/src/commands.ts",
-          "line": 231,
+          "line": 238,
           "form": "token",
           "expression": "t('--en-font-code-family')",
           "fallback": "defaultCSSValue(\"--en-font-code-family\")"
@@ -88483,6 +88491,14 @@
           "form": "var",
           "expression": "var(--en-space-2,.5rem)",
           "fallback": ".5rem"
+        },
+        {
+          "cssName": "--en-space-2",
+          "file": "packages/styles/src/commands.ts",
+          "line": 234,
+          "form": "token",
+          "expression": "t('--en-space-2')",
+          "fallback": "defaultCSSValue(\"--en-space-2\")"
         },
         {
           "cssName": "--en-space-2",
