@@ -35,7 +35,6 @@ body {
 	min-block-size: 100dvh;
 	background: var(--en-color-canvas, light-dark(#fafaf9, #111317));
 	color: var(--en-color-text, light-dark(#151922, #eef1f6));
-	padding-block-start: calc(var(--site-header-height) + var(--site-safe-top));
 	padding-inline-start: var(--site-safe-left);
 	padding-inline-end: var(--site-safe-right);
 	padding-block-end: var(--site-safe-bottom);
@@ -346,6 +345,7 @@ en-select.site-compact-select::part(label) {
 	max-inline-size: var(--site-max-width);
 	margin-inline: auto;
 	padding-inline: var(--site-gutter);
+	padding-block-start: calc(var(--site-header-height) + var(--site-safe-top) + 1px);
 }
 
 .site-band {
