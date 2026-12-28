@@ -849,11 +849,11 @@ export class SiteComponentPageApp extends EnSitePage {
 								this.requestUpdate();
 							}}
 						>High contrast</button>
-						<button
-							type="button"
-							class="site-copy-btn"
+						<en-button
+							size="small"
+							variant="secondary"
 							@click=${() => void this.resetPlayground()}
-						>Reset</button>
+						>Reset</en-button>
 					</div>
 				</div>
 

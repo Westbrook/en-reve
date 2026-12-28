@@ -1784,6 +1784,10 @@ en-button.home-stamp-demo::part(control) {
 	min-inline-size: 0;
 }
 
+#pg-workbench-tabs en-tab-panel::part(base) {
+	padding-block-end: 0;
+}
+
 .pg-panel {
 	padding-block-start: 0.9rem;
 	min-inline-size: 0;
@@ -1905,13 +1909,18 @@ en-button.home-stamp-demo::part(control) {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 	gap: 0.9rem;
+	align-items: stretch;
 }
 
 .pg-editor-pane {
-	display: grid;
+	display: flex;
+	flex-direction: column;
 	gap: 0.35rem;
-	align-content: start;
 	min-inline-size: 0;
+}
+
+#pg-edit-html {
+	flex: 1 1 auto;
 }
 
 .pg-editor-label {
