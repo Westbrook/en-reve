@@ -219,9 +219,6 @@ const markup = await renderToString(html\`<en-button variant="primary">Launch</e
 								<p>Style documented <code>::part()</code> surfaces, slots, and native <code>@en-reve/styles/*</code> helpers without touching shadow internals.</p>
 							</article>
 						</div>
-						<p>
-							Explore bespoke reference interfaces in <a href=${this.href('/legacy/theme-studies.html')}>Theme Studies</a> or customize tokens live in <a href=${this.href('/legacy/theme-review.html')}>Theme Review Studio</a>.
-						</p>
 					</section>
 
 					<section id="frameworks" class="site-doc-section" aria-labelledby="fw-title">
@@ -266,7 +263,6 @@ const markup = await renderToString(html\`<en-button variant="primary">Launch</e
 							<a href="/public-api.json"><code>public-api.json</code></a> ·
 							<a href="/public-types.json"><code>public-types.json</code></a> ·
 							<a href="/guides/contract-index.json"><code>/guides/contract-index.json</code></a>.
-							The legacy handbook remains at <a href=${this.href('/legacy/guides.html')}><code>/legacy/guides.html</code></a>.
 						</div>
 					</section>
 				</article>

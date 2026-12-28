@@ -25,9 +25,6 @@ const STATIC_SEARCH_COMMANDS: readonly CommandPaletteCommand[] = [
 	...(HAS_PERF_READER
 		? [{ action: '/performance/', label: 'Full Performance Report', shortcut: 'Page', keywords: ['performance', 'report', '387', 'results', 'raw', 'tables', 'reader', 'evidence'] }]
 		: []),
-	{ action: '/legacy/', label: 'Sticker Sheet', shortcut: 'Legacy', keywords: ['legacy', 'sticker', 'sheet', '69', 'specimen', 'review'] },
-	{ action: '/legacy/theme-studies.html', label: 'Theme Studies', shortcut: 'Legacy', keywords: ['legacy', 'themes', 'studies', 'observatory', 'sleeve', 'airbnb', 'spectrum', 'fluent'] },
-	{ action: '/legacy/theme-review.html', label: 'Theme Review Studio', shortcut: 'Legacy', keywords: ['legacy', 'review', 'studio', 'editor', 'customize', 'tokens', 'candidate', 'iframe'] },
 ];
 
 const SEARCH_COMMANDS: readonly CommandPaletteCommand[] = Object.freeze([
@@ -384,13 +381,6 @@ export abstract class EnSitePage extends LitElement {
 						<a href=${this.href('/benchmarks/')}>Benchmarks overview</a>
 						${HAS_PERF_READER ? html`<a href=${this.href('/performance/')}>Full performance report</a>` : nothing}
 						<a href=${this.href('/accessibility/')}>Accessibility architecture</a>
-					</div>
-					<div class="site-footer-col">
-						<h3>Explore &amp; Legacy</h3>
-						<a href=${this.href('/legacy/api-reference.html')}>API reference (${COMPONENT_COUNT})</a>
-						<a href=${this.href('/legacy/theme-studies.html')}>Theme studies (${SITE_THEMES.length})</a>
-						<a href=${this.href('/legacy/theme-review.html')}>Theme Review studio</a>
-						<a href=${this.href('/legacy/')}>Legacy sticker sheet</a>
 					</div>
 					<div class="site-footer-col">
 						<h3>Machine Contracts</h3>
