@@ -1,5 +1,5 @@
 import { html, nothing, type TemplateResult } from 'lit';
-import { acceptValueChange } from '../change-consumption.js';
+import { acceptPropertyChange, acceptValueChange } from '../change-consumption.js';
 import { isAppearance, type Appearance } from '../appearance.js';
 import {
 	INSPIRED_THEME_COUNT,
@@ -316,9 +316,9 @@ export class SiteThemesApp extends EnSitePage {
 								></en-slider>
 								<en-switch
 									label="Follow system color scheme"
-									?checked=${this.previewSwitch}
+									.checked=${this.previewSwitch}
 									@en-change=${(e: CustomEvent<{ proposed: boolean }>) => {
-										acceptValueChange<boolean>(e, v => {
+										acceptPropertyChange<boolean>(e, 'checked', v => {
 											this.previewSwitch = v;
 											this.requestUpdate();
 											return this.previewSwitch;
