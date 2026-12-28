@@ -711,6 +711,138 @@ const airbnbStudy = (): TemplateResult => html`
 	</div>
 `;
 
+const highContrastStudy = (): TemplateResult => html`
+	<div class="study-shell" data-study="high-contrast">
+		<div class="study-split-main">
+			<en-card>
+				<div class="study-stack">
+					<div class="study-row-between">
+						<h3 class="study-card-title">WCAG AAA Contrast Verification</h3>
+						<en-badge variant="success">21:1 text</en-badge>
+					</div>
+					<en-tabs label="Compliance views" value="contrast">
+						<en-tab slot="tab" value="contrast">Contrast</en-tab>
+						<en-tab slot="tab" value="focus">Focus rings</en-tab>
+						<en-tab slot="tab" value="borders">Borders</en-tab>
+						<en-tab-panel slot="panel" value="contrast">
+							<p class="study-muted">All opaque text, muted captions, and status labels meet or exceed 7:1 WCAG AAA contrast in both light and dark modes.</p>
+						</en-tab-panel>
+						<en-tab-panel slot="panel" value="focus">
+							<p class="study-muted">Double-ring 3px focus indicators remain unmistakable across every button, field, and tab stop.</p>
+						</en-tab-panel>
+						<en-tab-panel slot="panel" value="borders">
+							<p class="study-muted">2px structural borders eliminate low-contrast ambiguity without relying on drop shadows or transparency.</p>
+						</en-tab-panel>
+					</en-tabs>
+					<div class="study-row">
+						<en-button variant="primary">Confirm policy</en-button>
+						<en-button variant="secondary">Inspect tokens</en-button>
+						<en-button variant="danger">Revoke token</en-button>
+					</div>
+				</div>
+			</en-card>
+			<en-card>
+				<div class="study-stack">
+					<en-text-field label="Audit owner" value="accessibility-team@studio.org"></en-text-field>
+					<en-checkbox ?checked=${true}>Require 7:1 body contrast</en-checkbox>
+					<en-switch ?checked=${true}>Underlined inline links</en-switch>
+					<en-alert variant="info">Forced-colors mode overrides author paint cleanly when requested by the OS.</en-alert>
+				</div>
+			</en-card>
+		</div>
+	</div>
+`;
+
+const swissGridStudy = (): TemplateResult => html`
+	<div class="study-shell" data-study="swiss-grid">
+		<div class="study-split-main">
+			<en-card>
+				<div class="study-stack">
+					<div class="study-row-between">
+						<h3 class="study-card-title">04 / KUNSTHALLE ZÜRICH · MONOGRAPH</h3>
+						<en-badge variant="accent">EDITION 2026</en-badge>
+					</div>
+					<en-tabs label="Monograph sections" value="plates">
+						<en-tab slot="tab" value="plates">PLATES</en-tab>
+						<en-tab slot="tab" value="grid">GRID SYSTEM</en-tab>
+						<en-tab slot="tab" value="colophon">COLOPHON</en-tab>
+						<en-tab-panel slot="panel" value="plates">
+							<p class="study-muted">0px corner radius, exposed 1px hairlines, disciplined vermilion signal emphasis, and zero drop-shadow ornament.</p>
+						</en-tab-panel>
+						<en-tab-panel slot="panel" value="grid">
+							<p class="study-muted">12-column mathematical baseline grid with tabular numerals and uppercase structural labels.</p>
+						</en-tab-panel>
+						<en-tab-panel slot="panel" value="colophon">
+							<p class="study-muted">Set in Helvetica Neue / Inter and JetBrains Mono through typed En Reve token layers.</p>
+						</en-tab-panel>
+					</en-tabs>
+					<div class="study-row">
+						<en-button variant="primary">PUBLISH PLATE</en-button>
+						<en-button variant="secondary">EXPORT PDF</en-button>
+						<en-button variant="ghost">ARCHIVE</en-button>
+					</div>
+				</div>
+			</en-card>
+			<en-card>
+				<div class="study-stack">
+					<en-text-field label="Catalogue index" value="SG-2026-041"></en-text-field>
+					<en-segmented-control
+						label="Column rhythm"
+						value="12col"
+						.items=${[
+							{ value: '6col', label: '6 COL' },
+							{ value: '12col', label: '12 COL' },
+							{ value: '16col', label: '16 COL' },
+						]}
+					></en-segmented-control>
+					<en-switch ?checked=${true}>Expose baseline rules</en-switch>
+				</div>
+			</en-card>
+		</div>
+	</div>
+`;
+
+const terminalStudy = (): TemplateResult => html`
+	<div class="study-shell" data-study="terminal">
+		<div class="study-split-main">
+			<en-card>
+				<div class="study-stack">
+					<div class="study-row-between">
+						<h3 class="study-card-title">en-reve@prod:~/cluster-04$</h3>
+						<en-badge variant="success">ONLINE · 12ms</en-badge>
+					</div>
+					<en-tabs label="Console panes" value="logs">
+						<en-tab slot="tab" value="logs">stdout</en-tab>
+						<en-tab slot="tab" value="metrics">telemetry</en-tab>
+						<en-tab slot="tab" value="env">env</en-tab>
+						<en-tab-panel slot="panel" value="logs">
+							<p class="study-muted">[12:58:02] hydration_parity=ok · lcp=145.6ms · cls=0.000 · registered=98</p>
+						</en-tab-panel>
+						<en-tab-panel slot="panel" value="metrics">
+							<p class="study-muted">Compact density, 2px terminal box borders, full monospace hierarchy, and 80ms stepped transitions.</p>
+						</en-tab-panel>
+						<en-tab-panel slot="panel" value="env">
+							<p class="study-muted">EN_THEME=terminal · COLOR_SCHEME=auto · REDUCED_MOTION=respect</p>
+						</en-tab-panel>
+					</en-tabs>
+					<div class="study-row">
+						<en-button variant="primary">run deploy</en-button>
+						<en-button variant="secondary">tail -f</en-button>
+						<en-button variant="danger">kill -9</en-button>
+					</div>
+				</div>
+			</en-card>
+			<en-card>
+				<div class="study-stack">
+					<en-text-field label="Command filter" value="service:docs status:200"></en-text-field>
+					<en-checkbox ?checked=${true}>Follow live stream</en-checkbox>
+					<en-switch ?checked=${true}>Emit structured JSON</en-switch>
+				</div>
+			</en-card>
+		</div>
+	</div>
+`;
+
 export const themeStudies: readonly ThemeStudyMeta[] = [
 	{
 		id: 'default',
@@ -831,6 +963,30 @@ export const themeStudies: readonly ThemeStudyMeta[] = [
 		title: 'Stay Listing & Reservation Card',
 		summary: 'Pure white canvas, contrast-adapted Rausch CTA (#e00b41), soft 14px cards with single-tier hover shadow, pill search, 2px ink focus, and monochrome ink stars.',
 		render: airbnbStudy,
+	},
+	{
+		id: 'high-contrast',
+		name: 'High Contrast',
+		kicker: 'Original · WCAG AAA reference starter',
+		title: 'WCAG AAA Accessibility & Audit Console',
+		summary: '21:1 ink, >= 7:1 muted and status text, 2px borders, underlined links, and 3px double-ring focus indicators.',
+		render: highContrastStudy,
+	},
+	{
+		id: 'swiss-grid',
+		name: 'Swiss Grid',
+		kicker: 'Original · International Typographic Style',
+		title: 'Archival Exhibition Monograph',
+		summary: 'Strict 0px corners, flat exposed 1px hairlines, disciplined Swiss vermilion signal rules, and tabular rhythm.',
+		render: swissGridStudy,
+	},
+	{
+		id: 'terminal',
+		name: 'Terminal',
+		kicker: 'Original · Monospace phosphor workbench',
+		title: 'Cluster Telemetry & Log Console',
+		summary: 'Full monospace typography, compact density, 2px terminal frames, zero drop-shadow blur, and snappy 80ms motion.',
+		render: terminalStudy,
 	},
 ];
 

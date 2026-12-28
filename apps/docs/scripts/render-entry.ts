@@ -24,6 +24,9 @@ import elementControls from '../src/generated/api-element-controls.js';
 import { SiteComponentsIndexApp } from '../src/site/components-index-app.js';
 import { SiteComponentPageApp } from '../src/site/component-page-app.js';
 import { SiteBlocksApp } from '../src/site/blocks-app.js';
+import { SiteThemesApp } from '../src/site/themes-app.js';
+import { SiteThemeStudioApp } from '../src/site/theme-studio-app.js';
+import { SiteAgentsApp } from '../src/site/agents-app.js';
 import type { WorkflowId } from '../src/workflow-pages/navigation.js';
 export { workflowPages } from '../src/workflow-pages/navigation.js';
 
@@ -43,6 +46,9 @@ export const renderSiteAccessibility = () => renderSitePage(SiteAccessibilityApp
 export const renderSiteGuides = () => renderSitePage(SiteGuidesApp);
 export const renderSiteComponents = () => renderSitePage(SiteComponentsIndexApp);
 export const renderSiteBlocks = () => renderSitePage(SiteBlocksApp);
+export const renderSiteThemes = () => renderSitePage(SiteThemesApp);
+export const renderSiteThemeStudio = () => renderSitePage(SiteThemeStudioApp);
+export const renderSiteAgents = () => renderSitePage(SiteAgentsApp);
 
 const SSR_CEM_BY_SLUG = new Map(reference.components.map(comp => [comp.tagName.replace(/^en-/, ''), comp]));
 

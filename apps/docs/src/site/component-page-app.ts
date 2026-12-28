@@ -1499,6 +1499,7 @@ export class SiteComponentPageApp extends EnSitePage {
 							})()}
 							<div class="comp-install-links">
 								<span>Class: <code>${comp.className}</code> from <code>${comp.classImport}</code></span>
+								<a href=${`/components/${slug}.md`}>Markdown contract (.md)</a>
 							</div>
 						</div>
 					</header>

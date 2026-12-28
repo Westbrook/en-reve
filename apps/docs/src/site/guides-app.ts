@@ -219,6 +219,9 @@ const markup = await renderToString(html\`<en-button variant="primary">Launch</e
 								<p>Style documented <code>::part()</code> surfaces, slots, and native <code>@en-reve/styles/*</code> helpers without touching shadow internals.</p>
 							</article>
 						</div>
+						<p>
+							Explore all compiled themes in the <a href=${this.href('/themes/')}>Themes Gallery</a> or customize tokens live in <a href=${this.href('/themes/studio/')}>Theme Studio</a>.
+						</p>
 					</section>
 
 					<section id="frameworks" class="site-doc-section" aria-labelledby="fw-title">

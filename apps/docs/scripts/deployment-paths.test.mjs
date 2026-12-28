@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {deploymentBase,deploymentSource,deploymentMarkup,deploymentDocument} from './deployment-paths.mjs';
+import {deploymentBase,deploymentURL,deploymentSource,deploymentMarkup,deploymentDocument,deploymentMarkdown} from './deployment-paths.mjs';
 import {buildPerformanceResults} from './performance-results.mjs';
 const base='/en-reve/';
 test('root documentation does not require the independent reader installation',async()=>{
@@ -21,6 +21,9 @@ test('runtime fetch, route templates and native markup use the same subpath with
  assert.match(result,/href\("\/en-reve\/"\)/);assert.match(result,/path:"\/en-reve\/"/);assert.match(result,/href:"\/en-reve\/"/);
  assert.match(result,/href="\/en-reve\/guides"/);
  assert.equal(deploymentSource(result,'app.ts',base),null);
+ for (const asset of ['/llms.txt', '/llms-full.txt', '/sw.js', '/components/button/', '/components/button.md', '/themes/studio/', '/agents/', '/blocks/']) {
+   assert.equal(deploymentURL(asset, base), `/en-reve${asset}`);
+ }
 });
 test('HTML binding preserves templates and text, localizes fragments and places exactly one base first',()=>{
  const input='<html><head><title>Example</title></head><body><a href="#details">Details</a><template shadowrootmode="open"><a href="/guides">Guide</a></template><pre>&lt;a href="/guides"&gt;</pre></body></html>';
@@ -32,3 +35,23 @@ test('HTML binding preserves templates and text, localizes fragments and places 
  assert.throws(()=>deploymentDocument(result,'test.html',base),/Base is owned/);
  assert.equal(deploymentMarkup('<a href="https://example.com/">x</a>',base),'<a href="https://example.com/">x</a>');
 });
+test('Markdown contracts bind links and code-span routes idempotently and gate /en-reve/performance/ on project-site base',()=>{
+ const sample = [
+   '- [Home](/): Landing',
+   '- [Components](/components/): Directory',
+   '- [Guides & Handbook](/guides/): Handbook',
+   '- [guides/contract-index.json](/guides/contract-index.json): Digest',
+   '- **HTML playground**: [/components/button/](/components/button/) | `/components/button.md`',
+ ].join('\n');
+ assert.equal(deploymentMarkdown(sample, '/', { filename: 'llms.txt' }), sample);
+ const bound = deploymentMarkdown(sample, base, { filename: 'llms.txt' });
+ assert.match(bound, /\[Home\]\(\/en-reve\/\)/);
+ assert.match(bound, /\[Components\]\(\/en-reve\/components\/\)/);
+ assert.match(bound, /\[\/en-reve\/components\/button\/\]\(\/en-reve\/components\/button\/\)/);
+ assert.match(bound, /`\/en-reve\/components\/button\.md`/);
+ assert.match(bound, /\[Full Performance Report\]\(\/en-reve\/performance\/\)/);
+ assert.match(bound, /\[performance\/results\.md\]\(\/en-reve\/performance\/results\.md\)/);
+ // Idempotent on second pass
+ assert.equal(deploymentMarkdown(bound, base, { filename: 'llms.txt' }), bound);
+});
+

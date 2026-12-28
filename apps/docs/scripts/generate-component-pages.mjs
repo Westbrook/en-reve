@@ -113,6 +113,7 @@ export async function generateComponentPages({ workspaceRoot, docsRoot = resolve
 \t\t<title>${escapeHTML(title)} (${escapeHTML(component.tagName)}) · En Reve</title>
 \t\t<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
 \t\t<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+\t\t<link rel="alternate" type="text/markdown" href="/components/${escapeHTML(slug)}.md" />
 \t\t<link rel="stylesheet" href="/styles/tokens.css" />
 \t\t<link rel="stylesheet" href="/styles/table.css" />
 \t\t<link rel="stylesheet" href="/styles/typography.css" />

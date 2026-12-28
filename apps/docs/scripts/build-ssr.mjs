@@ -4,8 +4,8 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { build } from 'vite';
-import { deploymentBase, deploymentPaths, deploymentDocument, deploymentURL } from './deployment-paths.mjs';
-import { injectStickerSheet, injectWorkflows, injectThemeReview, injectShowcase, injectConversation, injectAPIReference, injectAPIExample, injectReviewBuild, injectSiteHome, injectSiteBenchmarks, injectSiteAccessibility, injectSiteGuides, injectSiteComponents, injectSiteComponent, injectSiteBlocks } from './document.mjs';
+import { deploymentBase, deploymentPaths, deploymentDocument, deploymentMarkdown, deploymentURL } from './deployment-paths.mjs';
+import { injectStickerSheet, injectWorkflows, injectThemeReview, injectShowcase, injectConversation, injectAPIReference, injectAPIExample, injectReviewBuild, injectSiteHome, injectSiteBenchmarks, injectSiteAccessibility, injectSiteGuides, injectSiteComponents, injectSiteComponent, injectSiteBlocks, injectSiteThemes, injectSiteThemeStudio, injectSiteAgents } from './document.mjs';
 import { createDocumentStylesInliner } from './document-styles.mjs';
 import { createDSDStylesExternalizer } from './dsd-styles.mjs';
 import { writeServiceWorker } from './service-worker.mjs';
@@ -76,7 +76,7 @@ await build({
 });
 // The shim must be installed before evaluating component classes. A static
 // import in this bootstrap would allow dependency evaluation to run too early.
-const { renderSiteHome, renderSiteBenchmarks, renderSiteAccessibility, renderSiteGuides, renderSiteComponents, renderSiteComponent, renderSiteBlocks, renderStickerSheet, renderWorkflows, workflowPages, renderThemeReview, renderShowcase, renderConversation, renderAPIReference, renderAPIExample, reviewCaseIds } = await import(pathToFileURL(resolve(serverOutput, 'render-entry.mjs')).href);
+const { renderSiteHome, renderSiteBenchmarks, renderSiteAccessibility, renderSiteGuides, renderSiteComponents, renderSiteComponent, renderSiteBlocks, renderSiteThemes, renderSiteThemeStudio, renderSiteAgents, renderStickerSheet, renderWorkflows, workflowPages, renderThemeReview, renderShowcase, renderConversation, renderAPIReference, renderAPIExample, reviewCaseIds } = await import(pathToFileURL(resolve(serverOutput, 'render-entry.mjs')).href);
 
 await mkdir(resolve(outputRoot, 'evidence'), { recursive: true });
 
@@ -85,6 +85,9 @@ const siteDocuments = [
   { file: 'index.html', receipt: 'site-home-ssr.json', label: 'Site home', render: renderSiteHome, inject: injectSiteHome },
   { file: 'components/index.html', receipt: 'site-components-ssr.json', label: 'Components directory', render: renderSiteComponents, inject: injectSiteComponents },
   { file: 'blocks/index.html', receipt: 'site-blocks-ssr.json', label: 'Pattern blocks', render: renderSiteBlocks, inject: injectSiteBlocks },
+  { file: 'themes/index.html', receipt: 'site-themes-ssr.json', label: 'Themes gallery', render: renderSiteThemes, inject: injectSiteThemes },
+  { file: 'themes/studio/index.html', receipt: 'site-theme-studio-ssr.json', label: 'Theme studio', render: renderSiteThemeStudio, inject: injectSiteThemeStudio },
+  { file: 'agents/index.html', receipt: 'site-agents-ssr.json', label: 'Agents & WebMCP hub', render: renderSiteAgents, inject: injectSiteAgents },
   { file: 'benchmarks/index.html', receipt: 'site-benchmarks-ssr.json', label: 'Benchmarks', render: renderSiteBenchmarks, inject: injectSiteBenchmarks },
   { file: 'accessibility/index.html', receipt: 'site-accessibility-ssr.json', label: 'Accessibility', render: renderSiteAccessibility, inject: injectSiteAccessibility },
   { file: 'guides/index.html', receipt: 'site-guides-ssr.json', label: 'Guides', render: renderSiteGuides, inject: injectSiteGuides },
@@ -192,6 +195,17 @@ if (base !== '/') {
   const index = JSON.parse(await readFile(path, 'utf8'));
   for (const artifact of [...index.artifacts, ...index.skills]) artifact.href = deploymentURL(artifact.href, base);
   await writeFile(path, JSON.stringify(index, null, 2) + '\n');
+  for (const textFile of ['llms.txt', 'llms-full.txt']) {
+    const filePath = resolve(outputRoot, textFile);
+    await writeFile(filePath, deploymentMarkdown(await readFile(filePath, 'utf8'), base, { filename: textFile }));
+  }
+  const mdDir = resolve(outputRoot, 'components');
+  for (const entry of await readdir(mdDir, { withFileTypes: true })) {
+    if (entry.isFile() && entry.name.endsWith('.md')) {
+      const mdPath = resolve(mdDir, entry.name);
+      await writeFile(mdPath, deploymentMarkdown(await readFile(mdPath, 'utf8'), base, { filename: `components/${entry.name}` }));
+    }
+  }
 }
 
 const sw = await writeServiceWorker({ outputRoot });
