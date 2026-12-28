@@ -1459,6 +1459,24 @@ export class SiteComponentPageApp extends EnSitePage {
 								<span>Class: <code>${comp.className}</code> from <code>${comp.classImport}</code></span>
 								<a href=${this.href(`/legacy/api-reference.html?component=${encodeURIComponent(comp.tagName)}`)}>Legacy API view</a>
 							</div>
+							<details class="comp-scoped-details">
+								<summary>Scoped registry (non-global)</summary>
+								<p class="comp-scoped-note">
+									<code>define/*.js</code> registers globally. For a scoped <code>CustomElementRegistry</code>, import the pure definition entry and register it explicitly via <code>createElementScope</code> (dependencies first):
+								</p>
+								${(() => {
+									const defName = `${slug.replace(/-([a-z])/g, (_, ch: string) => ch.toUpperCase())}Definition`;
+									const scopedSnippet = `import { createElementScope } from '@en-reve/elements/element-scope.js';\nimport { ${defName} } from '@en-reve/elements/definitions/${slug}.js';\n\nconst scope = createElementScope({ document });\nscope.register([${defName}]);`;
+									return html`
+										<div class="site-cmd-row">
+											<code style="white-space:pre-wrap;word-break:break-word">${scopedSnippet}</code>
+											<button type="button" class="site-copy-btn" @click=${() => void this.copyText('comp-scoped-reg', scopedSnippet)}>
+												${this.copiedKey === 'comp-scoped-reg' ? 'Copied' : 'Copy'}
+											</button>
+										</div>
+									`;
+								})()}
+							</details>
 						</div>
 					</header>
 
