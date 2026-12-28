@@ -1632,31 +1632,6 @@ en-button.home-stamp-demo::part(control) {
 	color: var(--en-color-text-muted, light-dark(#525b6d, #9ea8bc));
 }
 
-.comp-scoped-details {
-	border: 1px solid var(--en-color-line, light-dark(#dfe3eb, #2b313e));
-	border-radius: var(--en-radius-control, 0.5rem);
-	background: var(--en-color-surface-subtle, light-dark(#f6f7fa, #161a22));
-	padding: 0.45rem 0.75rem;
-	font-size: 0.82rem;
-	min-inline-size: 0;
-}
-
-.comp-scoped-details summary {
-	cursor: pointer;
-	font-weight: 500;
-	color: var(--en-color-text-muted, light-dark(#525b6d, #9ea8bc));
-}
-
-.comp-scoped-details[open] summary {
-	margin-block-end: 0.5rem;
-	color: var(--en-color-text, light-dark(#151922, #eef1f6));
-}
-
-.comp-scoped-note {
-	margin: 0 0 0.5rem;
-	color: var(--en-color-text-muted, light-dark(#525b6d, #9ea8bc));
-}
-
 .comp-install-links a {
 	color: var(--en-color-link, var(--en-color-action-text, light-dark(#1d4ed8, #93c5fd)));
 	text-decoration: none;

@@ -38,6 +38,13 @@ import { compileScopedTheme } from './theme-runtime.js';
 type PlaygroundTab = 'intro' | 'controls' | 'code' | 'frameworks' | 'events';
 type PlaygroundSize = 'inherit' | 'small' | 'medium' | 'large';
 type PlaygroundAppearance = 'auto' | 'light' | 'dark';
+type RegistrationViewMode = 'register' | 'scope' | 'customize';
+
+const REGISTRATION_VIEW_ITEMS = Object.freeze([
+	{ value: 'register', label: 'Register' },
+	{ value: 'scope', label: 'Scope' },
+	{ value: 'customize', label: 'Customize' },
+]);
 
 interface EventLogEntry {
 	readonly id: number;
@@ -267,6 +274,7 @@ export class SiteComponentPageApp extends EnSitePage {
 
 	// Playground workbench tabs & code state
 	private activeTab: PlaygroundTab = 'intro';
+	private regViewMode: RegistrationViewMode = 'register';
 	private activeFramework: FrameworkSnippetId = 'html';
 	private initializedSlug = '';
 	private starter!: ComponentStarter;
@@ -1446,37 +1454,53 @@ export class SiteComponentPageApp extends EnSitePage {
 						<p class="site-lede">${comp.description || `${comp.tagName} custom element.`}</p>
 
 						<div class="comp-install-strip">
-							<div class="site-cmd-row">
-								<div style="display:flex;align-items:center;min-inline-size:0;gap:0.35rem;flex-wrap:wrap">
-									<span class="site-cmd-label">Register</span>
-									<code style="white-space:pre-wrap;word-break:break-word">${regImport}</code>
-								</div>
-								<button type="button" class="site-copy-btn" @click=${() => void this.copyText('comp-reg', regImport)}>
-									${this.copiedKey === 'comp-reg' ? 'Copied' : 'Copy'}
-								</button>
-							</div>
+							${(() => {
+								const defName = `${slug.replace(/-([a-z])/g, (_, ch: string) => ch.toUpperCase())}Definition`;
+								const regTitle = this.regViewMode === 'scope'
+									? 'Scoped registry'
+									: this.regViewMode === 'customize'
+										? 'Scoped registry (custom tag name)'
+										: 'Global registration';
+								const regCode = this.regViewMode === 'scope'
+									? `import { createElementScope } from '@en-reve/elements/element-scope.js';\nimport { ${defName} } from '@en-reve/elements/definitions/${slug}.js';\n\nconst scope = createElementScope({ document });\nscope.register([${defName}]);`
+									: this.regViewMode === 'customize'
+										? `import { createElementScope } from '@en-reve/elements/element-scope.js';\nimport { ${defName} } from '@en-reve/elements/definitions/${slug}.js';\n\nconst scope = createElementScope({ document });\nscope.register([{ ...${defName}, tagName: 'my-${slug}' }]);\n// Generated child dependencies keep their canonical en-* tags.`
+										: regImport;
+								const copyId = `comp-reg-${this.regViewMode}`;
+								return html`
+									<div class="site-code-box">
+										<div class="site-code-head">
+											<span>${regTitle}</span>
+											<div class="site-code-head-actions">
+												<en-segmented-control
+													class="site-sr-label-control"
+													label="Registration mode"
+													size="small"
+													.items=${REGISTRATION_VIEW_ITEMS}
+													.value=${this.regViewMode}
+													@en-change=${(event: CustomEvent<{ proposed: string }>) => {
+														acceptValueChange<string>(event, next => {
+															if (next === 'register' || next === 'scope' || next === 'customize') {
+																this.regViewMode = next;
+																this.requestUpdate();
+															}
+															return next;
+														});
+													}}
+												></en-segmented-control>
+												<button type="button" class="site-copy-btn" @click=${() => void this.copyText(copyId, regCode)}>
+													${this.copiedKey === copyId ? 'Copied' : 'Copy'}
+												</button>
+											</div>
+										</div>
+										<pre><code>${regCode}</code></pre>
+									</div>
+								`;
+							})()}
 							<div class="comp-install-links">
 								<span>Class: <code>${comp.className}</code> from <code>${comp.classImport}</code></span>
 								<a href=${this.href(`/legacy/api-reference.html?component=${encodeURIComponent(comp.tagName)}`)}>Legacy API view</a>
 							</div>
-							<details class="comp-scoped-details">
-								<summary>Scoped registry (non-global)</summary>
-								<p class="comp-scoped-note">
-									<code>define/*.js</code> registers globally. For a scoped <code>CustomElementRegistry</code>, import the pure definition entry and register it explicitly via <code>createElementScope</code> (dependencies first):
-								</p>
-								${(() => {
-									const defName = `${slug.replace(/-([a-z])/g, (_, ch: string) => ch.toUpperCase())}Definition`;
-									const scopedSnippet = `import { createElementScope } from '@en-reve/elements/element-scope.js';\nimport { ${defName} } from '@en-reve/elements/definitions/${slug}.js';\n\nconst scope = createElementScope({ document });\nscope.register([${defName}]);`;
-									return html`
-										<div class="site-cmd-row">
-											<code style="white-space:pre-wrap;word-break:break-word">${scopedSnippet}</code>
-											<button type="button" class="site-copy-btn" @click=${() => void this.copyText('comp-scoped-reg', scopedSnippet)}>
-												${this.copiedKey === 'comp-scoped-reg' ? 'Copied' : 'Copy'}
-											</button>
-										</div>
-									`;
-								})()}
-							</details>
 						</div>
 					</header>
 
