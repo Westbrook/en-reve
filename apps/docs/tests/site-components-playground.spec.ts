@@ -64,7 +64,7 @@ for (const sample of [
 		await expect(page.locator('#api-reference')).toContainText(sample.tag);
 
 		// Valid .html legacy link in component install strip
-		await expect(page.locator('.comp-install-links a[href*="/legacy/api-reference.html"]')).toBeVisible();
+		await expect(page.locator('.comp-install-links a[href*="/legacy/"]')).toHaveCount(0);
 
 		const axe = await new AxeBuilder({ page }).analyze();
 		expect(axe.violations, JSON.stringify(axe.violations, null, 2)).toEqual([]);

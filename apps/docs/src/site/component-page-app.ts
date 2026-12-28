@@ -1499,7 +1499,6 @@ export class SiteComponentPageApp extends EnSitePage {
 							})()}
 							<div class="comp-install-links">
 								<span>Class: <code>${comp.className}</code> from <code>${comp.classImport}</code></span>
-								<a href=${this.href(`/legacy/api-reference.html?component=${encodeURIComponent(comp.tagName)}`)}>Legacy API view</a>
 							</div>
 						</div>
 					</header>
