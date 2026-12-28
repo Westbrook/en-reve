@@ -1,5 +1,5 @@
 import { html, nothing, type TemplateResult } from 'lit';
-import { acceptValueChange } from '../change-consumption.js';
+import { acceptPropertyChange, acceptValueChange } from '../change-consumption.js';
 import { HERO_FEATURED_THEMES } from './catalog-data.js';
 import { buildCodeSampleFormats } from './code-sample.js';
 import { EnSitePage, type SiteNavSection } from './shell.js';
@@ -296,15 +296,15 @@ export class SiteBlocksApp extends EnSitePage {
 							<en-switch
 								name="autoSync"
 								label="Sync tokens on save"
-								?checked=${this.formSync}
-								@en-change=${(e: CustomEvent<{ proposed: boolean }>) => acceptValueChange<boolean>(e, v => { this.formSync = v; this.requestUpdate(); return v; })}
+								.checked=${this.formSync}
+								@en-change=${(e: CustomEvent<{ proposed: boolean }>) => acceptPropertyChange<boolean>(e, 'checked', v => { this.formSync = v; this.requestUpdate(); return v; })}
 							></en-switch>
 							<en-checkbox
 								name="embedA11y"
 								value="yes"
 								label="Embed accessibility metadata"
-								?checked=${this.formMeta}
-								@en-change=${(e: CustomEvent<{ proposed: boolean }>) => acceptValueChange<boolean>(e, v => { this.formMeta = v; this.requestUpdate(); return v; })}
+								.checked=${this.formMeta}
+								@en-change=${(e: CustomEvent<{ proposed: boolean }>) => acceptPropertyChange<boolean>(e, 'checked', v => { this.formMeta = v; this.requestUpdate(); return v; })}
 							></en-checkbox>
 						</div>
 						<div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap">
@@ -356,8 +356,8 @@ export class SiteBlocksApp extends EnSitePage {
 								@en-change=${(e: CustomEvent<{ proposed: string }>) => acceptValueChange<string>(e, v => { this.filterView = v; this.requestUpdate(); return v; })}
 							></en-segmented-control>
 							<en-button-group label="Status filters" joined size="small">
-								<en-toggle-button variant="secondary" ?pressed=${this.filterQualified} @en-change=${(e: CustomEvent<{ proposed: boolean }>) => acceptValueChange<boolean>(e, v => { this.filterQualified = v; this.requestUpdate(); return v; })}>Qualified</en-toggle-button>
-								<en-toggle-button variant="secondary" ?pressed=${this.filterDraft} @en-change=${(e: CustomEvent<{ proposed: boolean }>) => acceptValueChange<boolean>(e, v => { this.filterDraft = v; this.requestUpdate(); return v; })}>Draft</en-toggle-button>
+								<en-toggle-button variant="secondary" .pressed=${this.filterQualified} @en-change=${(e: CustomEvent<{ proposed: boolean }>) => acceptPropertyChange<boolean>(e, 'pressed', v => { this.filterQualified = v; this.requestUpdate(); return v; })}>Qualified</en-toggle-button>
+								<en-toggle-button variant="secondary" .pressed=${this.filterDraft} @en-change=${(e: CustomEvent<{ proposed: boolean }>) => acceptPropertyChange<boolean>(e, 'pressed', v => { this.filterDraft = v; this.requestUpdate(); return v; })}>Draft</en-toggle-button>
 							</en-button-group>
 						</div>
 						<div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center">
@@ -401,7 +401,7 @@ export class SiteBlocksApp extends EnSitePage {
 							kind="alertdialog"
 							label="Delete Monograph workspace?"
 							?open=${this.confirmOpen}
-							@en-change=${(e: CustomEvent<{ proposed: boolean }>) => acceptValueChange<boolean>(e, open => {
+							@en-change=${(e: CustomEvent<{ proposed: boolean }>) => acceptPropertyChange<boolean>(e, 'open', open => {
 								this.confirmOpen = open;
 								if (!open && this.confirmLog.startsWith('Confirmation')) this.confirmLog = 'Canceled — focus restored to Delete button.';
 								this.requestUpdate();

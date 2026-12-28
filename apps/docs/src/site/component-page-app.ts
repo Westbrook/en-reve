@@ -1,7 +1,7 @@
 import { html, nothing, type TemplateResult } from 'lit';
 import { keyed } from 'lit/directives/keyed.js';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
-import { acceptValueChange } from '../change-consumption.js';
+import { acceptPropertyChange, acceptValueChange } from '../change-consumption.js';
 import { sectionNames, type APIComponent, type APISection } from '../api-reference/model.js';
 
 async function loadLazyStageElements(markup: string): Promise<void> {
@@ -721,7 +721,7 @@ export class SiteComponentPageApp extends EnSitePage {
 				label="Component directory"
 				?open=${this.sidebarDrawerOpen}
 				@en-change=${(event: CustomEvent<{ proposed: boolean }>) => {
-					acceptValueChange<boolean>(event, open => {
+					acceptPropertyChange<boolean>(event, 'open', open => {
 						this.sidebarDrawerOpen = open;
 						this.requestUpdate();
 						return this.sidebarDrawerOpen;
@@ -970,9 +970,9 @@ export class SiteComponentPageApp extends EnSitePage {
 										id=${id}
 										size="small"
 										label=${labelName}
-										?checked=${Boolean(val)}
+										.checked=${Boolean(val)}
 										@en-change=${(event: CustomEvent<{ proposed: boolean }>) => {
-											acceptValueChange<boolean>(event, checked => {
+											acceptPropertyChange<boolean>(event, 'checked', checked => {
 												this.updateControl(control, checked);
 												return checked;
 											});
@@ -1150,9 +1150,9 @@ export class SiteComponentPageApp extends EnSitePage {
 						id="pg-veto-switch"
 						size="small"
 						label="Veto en-change via event.preventDefault() (test transactional rollback)"
-						?checked=${this.vetoChanges}
+						.checked=${this.vetoChanges}
 						@en-change=${(event: CustomEvent<{ proposed: boolean }>) => {
-							acceptValueChange<boolean>(event, checked => {
+							acceptPropertyChange<boolean>(event, 'checked', checked => {
 								this.vetoChanges = checked;
 								this.requestUpdate();
 								return checked;
