@@ -1,7 +1,7 @@
 import { LitElement, html, nothing, type TemplateResult } from 'lit';
 import { hydrate } from '@lit-labs/ssr-client';
 import type { CommandPaletteCommand } from '@en-reve/elements/command-palette.js';
-import { acceptValueChange } from '../change-consumption.js';
+import { acceptPropertyChange, acceptValueChange } from '../change-consumption.js';
 import { isAppearance, type Appearance } from '../appearance.js';
 import { COMPONENT_COUNT, PACKAGE_VERSION, SITE_COMPONENTS, SITE_SKILLS, SITE_THEMES } from './catalog-data.js';
 import {
@@ -326,7 +326,7 @@ export abstract class EnSitePage extends LitElement {
 				label="Navigation and appearance"
 				?open=${this.mobileDrawerOpen}
 				@en-change=${(event: CustomEvent<{ proposed: boolean }>) => {
-					acceptValueChange<boolean>(event, open => {
+					acceptPropertyChange<boolean>(event, 'open', open => {
 						this.mobileDrawerOpen = open;
 						this.requestUpdate();
 						return this.mobileDrawerOpen;
@@ -415,7 +415,7 @@ export abstract class EnSitePage extends LitElement {
 				.commands=${SEARCH_COMMANDS}
 				@en-action=${this.onCommandPaletteAction}
 				@en-change=${(event: CustomEvent<{ proposed: boolean }>) => {
-					acceptValueChange<boolean>(event, open => {
+					acceptPropertyChange<boolean>(event, 'open', open => {
 						this.searchOpen = open;
 						this.requestUpdate();
 						return this.searchOpen;

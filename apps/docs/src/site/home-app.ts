@@ -1,5 +1,5 @@
 import { html, nothing } from 'lit';
-import { acceptValueChange } from '../change-consumption.js';
+import { acceptPropertyChange, acceptValueChange } from '../change-consumption.js';
 import {
 	BENCHMARK_METRICS,
 	BENCHMARK_PROVENANCE,
@@ -214,9 +214,9 @@ export class SiteHomeApp extends EnSitePage {
 							<en-switch
 								label="Live token sync"
 								size="small"
-								?checked=${this.stageAutoSync}
+								.checked=${this.stageAutoSync}
 								@en-change=${(event: CustomEvent<{ proposed: boolean }>) => {
-									acceptValueChange<boolean>(event, checked => {
+									acceptPropertyChange<boolean>(event, 'checked', checked => {
 										this.stageAutoSync = checked;
 										this.requestUpdate();
 										return this.stageAutoSync;
@@ -226,9 +226,9 @@ export class SiteHomeApp extends EnSitePage {
 							<en-checkbox
 								label="Snap layers to 4px baseline"
 								size="small"
-								?checked=${this.stageGridSnap}
+								.checked=${this.stageGridSnap}
 								@en-change=${(event: CustomEvent<{ proposed: boolean }>) => {
-									acceptValueChange<boolean>(event, checked => {
+									acceptPropertyChange<boolean>(event, 'checked', checked => {
 										this.stageGridSnap = checked;
 										this.requestUpdate();
 										return this.stageGridSnap;
@@ -238,9 +238,9 @@ export class SiteHomeApp extends EnSitePage {
 							<en-button-group label="Text emphasis" joined size="small">
 								<en-toggle-button
 									variant="secondary"
-									?pressed=${this.stageBold}
+									.pressed=${this.stageBold}
 									@en-change=${(event: CustomEvent<{ proposed: boolean }>) => {
-										acceptValueChange<boolean>(event, pressed => {
+										acceptPropertyChange<boolean>(event, 'pressed', pressed => {
 											this.stageBold = pressed;
 											this.requestUpdate();
 											return this.stageBold;
@@ -249,9 +249,9 @@ export class SiteHomeApp extends EnSitePage {
 								>Bold</en-toggle-button>
 								<en-toggle-button
 									variant="secondary"
-									?pressed=${this.stageItalic}
+									.pressed=${this.stageItalic}
 									@en-change=${(event: CustomEvent<{ proposed: boolean }>) => {
-										acceptValueChange<boolean>(event, pressed => {
+										acceptPropertyChange<boolean>(event, 'pressed', pressed => {
 											this.stageItalic = pressed;
 											this.requestUpdate();
 											return this.stageItalic;
@@ -445,10 +445,10 @@ export class SiteHomeApp extends EnSitePage {
 						<div dir=${this.miniRtl ? 'rtl' : 'ltr'} style="display:grid;gap:0.65rem">
 							<en-checkbox
 								size="small"
-								label=${this.miniRtl ? 'تمكين معاينة من اليمين إلى اليسار' : 'Enable right-to-left preview'}
-								?checked=${this.miniRtl}
+								label="Right-to-left preview"
+								.checked=${this.miniRtl}
 								@en-change=${(event: CustomEvent<{ proposed: boolean }>) => {
-									acceptValueChange<boolean>(event, checked => {
+									acceptPropertyChange<boolean>(event, 'checked', checked => {
 										this.miniRtl = checked;
 										this.requestUpdate();
 										return this.miniRtl;
@@ -457,16 +457,19 @@ export class SiteHomeApp extends EnSitePage {
 							></en-checkbox>
 							<en-switch
 								size="small"
-								label="Keyboard-verified state"
-								?checked=${this.miniChecked}
+								label="Notifications"
+								.checked=${this.miniChecked}
 								@en-change=${(event: CustomEvent<{ proposed: boolean }>) => {
-									acceptValueChange<boolean>(event, checked => {
+									acceptPropertyChange<boolean>(event, 'checked', checked => {
 										this.miniChecked = checked;
 										this.requestUpdate();
 										return this.miniChecked;
 									});
 								}}
 							></en-switch>
+							<p style="margin:0;font-size:0.82rem;color:var(--en-color-text-muted)">
+								${this.miniRtl ? 'معاينة من اليمين إلى اليسار' : 'Left-to-right text flow'} · Notifications ${this.miniChecked ? 'on' : 'off'}
+							</p>
 						</div>
 					</article>
 				</div>

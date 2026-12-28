@@ -1,5 +1,5 @@
 import { html } from 'lit';
-import { acceptValueChange } from '../change-consumption.js';
+import { acceptPropertyChange, acceptValueChange } from '../change-consumption.js';
 import { EnSitePage, type SiteNavSection } from './shell.js';
 
 const ALIGN_ITEMS = [
@@ -113,9 +113,9 @@ export class SiteAccessibilityApp extends EnSitePage {
 									name="publish"
 									value="yes"
 									label="Include accessibility metadata in export"
-									?checked=${this.formConsent}
+									.checked=${this.formConsent}
 									@en-change=${(event: CustomEvent<{ proposed: boolean }>) => {
-										acceptValueChange<boolean>(event, checked => {
+										acceptPropertyChange<boolean>(event, 'checked', checked => {
 											this.formConsent = checked;
 											this.requestUpdate();
 											return this.formConsent;
@@ -167,7 +167,7 @@ export class SiteAccessibilityApp extends EnSitePage {
 										variant="secondary"
 										?pressed=${this.bold}
 										@en-change=${(event: CustomEvent<{ proposed: boolean }>) => {
-											acceptValueChange<boolean>(event, pressed => {
+											acceptPropertyChange<boolean>(event, 'pressed', pressed => {
 												this.bold = pressed;
 												this.focusNote = `Bold ${pressed ? 'enabled' : 'disabled'}.`;
 												this.requestUpdate();
@@ -179,7 +179,7 @@ export class SiteAccessibilityApp extends EnSitePage {
 										variant="secondary"
 										?pressed=${this.italic}
 										@en-change=${(event: CustomEvent<{ proposed: boolean }>) => {
-											acceptValueChange<boolean>(event, pressed => {
+											acceptPropertyChange<boolean>(event, 'pressed', pressed => {
 												this.italic = pressed;
 												this.focusNote = `Italic ${pressed ? 'enabled' : 'disabled'}.`;
 												this.requestUpdate();
@@ -220,7 +220,7 @@ export class SiteAccessibilityApp extends EnSitePage {
 									label="Shortcut help"
 									?open=${this.popoverOpen}
 									@en-change=${(event: CustomEvent<{ proposed: boolean }>) => {
-										acceptValueChange<boolean>(event, open => {
+										acceptPropertyChange<boolean>(event, 'open', open => {
 											this.popoverOpen = open;
 											this.overlayLog = open ? 'Popover opened.' : 'Popover dismissed; focus returned.';
 											this.requestUpdate();
@@ -237,7 +237,7 @@ export class SiteAccessibilityApp extends EnSitePage {
 									label="Confirm archival snapshot"
 									?open=${this.dialogOpen}
 									@en-change=${(event: CustomEvent<{ proposed: boolean }>) => {
-										acceptValueChange<boolean>(event, open => {
+										acceptPropertyChange<boolean>(event, 'open', open => {
 											this.dialogOpen = open;
 											if (!open) this.overlayLog = 'Dialog closed — focus returned to opener.';
 											this.requestUpdate();
@@ -274,9 +274,9 @@ export class SiteAccessibilityApp extends EnSitePage {
 								<en-switch
 									size="small"
 									label="Strict slug mode (veto spaces via preventDefault)"
-									?checked=${this.strictMode}
+									.checked=${this.strictMode}
 									@en-change=${(event: CustomEvent<{ proposed: boolean }>) => {
-										acceptValueChange<boolean>(event, checked => {
+										acceptPropertyChange<boolean>(event, 'checked', checked => {
 											this.strictMode = checked;
 											this.editLog = checked ? 'Strict mode enabled: spaces are vetoed.' : 'Strict mode disabled: any text accepted.';
 											this.requestUpdate();
