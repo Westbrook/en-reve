@@ -9,7 +9,7 @@ const childMenu = (page: Page) => item(page, 'export-menu');
 const rootTrigger = (page: Page) => fixture(page).getByRole('button', { name: 'Open study actions', exact: true });
 
 async function mount(page: Page, direction: 'ltr' | 'rtl' = 'ltr') {
-	await page.goto('/api-examples/command-surfaces.html');
+	await page.goto('/legacy/api-examples/command-surfaces.html');
 	await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
 	await expect.poll(() => page.evaluate(() => ['en-menu', 'en-menu-item'].every(tag => customElements.get(tag)))).toBe(true);
 	await page.evaluate(dir => {

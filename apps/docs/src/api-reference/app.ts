@@ -150,7 +150,7 @@ export class APIReferenceApp extends LitElement {
 				<header>
 					<h2 id="component-title"><code>${component.tagName}</code></h2>
 					${component.description ? html`<p class="api-description">${component.description}</p>` : html`<p class="api-gap">Component description not documented.</p>`}
-					<p><a href=${this.href(`/api-reference?component=${component.tagName}#component-title`)}>Link to this component</a></p>
+					<p><a href=${this.href(`/legacy/api-reference?component=${component.tagName}#component-title`)}>Link to this component</a></p>
 				</header>
 				<section class="api-section" aria-labelledby="api-use-title">
 					<h3 id="api-use-title">Use this component</h3>
@@ -167,7 +167,7 @@ export class APIReferenceApp extends LitElement {
 						</details>
 					` : html`<p class="api-gap">No authored sticker-sheet example is linked to this component yet.</p>`}
 				</section>
-				${['en-menu', 'en-menu-item'].includes(component.tagName) ? html`<p><a href=${this.href('/api-examples/menu-choices.html')}>Review checkable choices and nested menus</a> with the six inspired themes, keyboard navigation and canceled changes.</p>` : nothing}
+				${['en-menu', 'en-menu-item'].includes(component.tagName) ? html`<p><a href=${this.href('/legacy/api-examples/menu-choices.html')}>Review checkable choices and nested menus</a> with the six inspired themes, keyboard navigation and canceled changes.</p>` : nothing}
 				${['en-table','en-data-table'].includes(component.tagName) ? tableCompositionReference(path => this.href(path)) : nothing}
 				<nav class="api-jumps" aria-label="Component API sections">${component.sections.properties.some(row => row.name === 'description') ? html`<a href="#api-description-guide">Supporting descriptions</a>` : nothing}${['en-rich-text-editor','en-editor-toolbar'].includes(component.tagName) ? richTextReference(path=>this.href(path)) : nothing}
         ${['en-split-view','en-splitter'].includes(component.tagName) ? html`<a href="#api-split-view-guide">Pane sizing and visibility</a>` : nothing}${['en-navigation','en-navigation-group'].includes(component.tagName) ? html`<a href="#api-navigation-guide">Groups and responsive layout</a>` : nothing}${['en-carousel','en-carousel-slide'].includes(component.tagName) ? html`<a href="#api-carousel-guide">Slides and navigation</a>` : nothing}${['en-presence','en-presence-group','en-activity-item','en-activity-feed'].includes(component.tagName) ? html`<a href="#api-presence-activity-guide">Identities and activity</a>` : nothing}${['en-color-picker','en-color-slider','en-color-plane','en-color-wheel'].includes(component.tagName) ? html`<a href="#api-color-picker-guide">Inline color editing</a>` : nothing}${['en-chat-message','en-chat-composer','en-token-editor','en-editor-trigger'].includes(component.tagName) ? html`<a href="#api-chat-guide">Messages and drafts</a>` : nothing}${['en-toast','en-toast-region'].includes(component.tagName) ? html`<a href="#api-toast-guide">Notifications and timing</a>` : nothing}${['en-progress-step', 'en-progress-steps', 'en-validation-summary'].includes(component.tagName) ? html`<a href="#api-form-navigation-guide">Validation and steps</a>` : nothing}${['en-calendar', 'en-date-picker', 'en-time-field'].includes(component.tagName) ? html`<a href="#api-calendar-guide">Dates and calendar navigation</a>` : nothing}${component.tagName === 'en-file-upload' ? html`<a href="#api-file-upload-guide">File intake and transfers</a>` : nothing}${['en-tree', 'en-tree-item'].includes(component.tagName) ? html`<a href="#api-tree-guide">Hierarchy and selection</a>` : nothing}${component.tagName === 'en-pagination' ? html`<a href="#api-pagination-guide">Layout and consumption</a>` : nothing}${component.tagName === 'en-toolbar' ? html`<a href="#api-toolbar-guide">Keyboard ownership</a>` : nothing}${(Object.keys(sectionNames) as APISection[]).map(section => html`<a href=${`#api-${section}`}>${sectionNames[section]}</a>`)}</nav>
@@ -198,9 +198,9 @@ export class APIReferenceApp extends LitElement {
 		return html`
 			<a class="api-skip" href="#api-reference">Skip to API reference</a>
 			<header class="site-header">
-				<a class="wordmark" href=${this.href('/')} aria-label="en-reve sticker sheet"><span class="mark" aria-hidden="true">en</span><span>en-reve</span></a>
+				<a class="wordmark" href=${this.href('/legacy/')} aria-label="en-reve sticker sheet"><span class="mark" aria-hidden="true">en</span><span>en-reve</span></a>
 				<div class="header-context"><span>Design system</span><en-badge class="version">${reference.packageVersion} · design review</en-badge></div>
-				<nav class="header-context" aria-label="Documentation pages"><a href=${this.href('/')}>Sticker sheet</a><a href=${this.href('/showcase')}>Showcase</a><a href=${this.href('/workflows')}>Workflows</a><a href=${this.href('/theme-review')}>Theme Review</a><a href=${this.href('/api-reference')} aria-current="page">API reference</a><a href=${this.href('/api-examples')}>API examples</a></nav>
+				<nav class="header-context" aria-label="Documentation pages"><a href=${this.href('/')}>New docs</a><a href=${this.href('/legacy/')}>Sticker sheet</a><a href=${this.href('/legacy/showcase')}>Showcase</a><a href=${this.href('/legacy/workflows')}>Workflows</a><a href=${this.href('/legacy/theme-review')}>Theme Review</a><a href=${this.href('/legacy/api-reference')} aria-current="page">API reference</a><a href=${this.href('/legacy/api-examples')}>API examples</a></nav>
 			</header>
 			<main id="api-reference" tabindex="-1">
 				<div class="page-heading"><div><h1>API reference</h1><p class="lede">Find a component, its imports, and the public API recorded in this build.</p></div><en-badge>${reference.components.length} components</en-badge></div>

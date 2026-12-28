@@ -2,7 +2,7 @@ import {test,expect,type Page} from '@playwright/test';
 const host=(page:Page)=>page.locator('#ops');
 const row=(page:Page,name:string)=>host(page).getByRole('treeitem',{name,exact:true});
 async function fixture(page:Page,virtualize=true) {
-  await page.goto('/api-examples/tree-data.html');
+  await page.goto('/legacy/api-examples/tree-data.html');
   await page.waitForFunction(()=>Boolean(customElements.get('en-tree')));
   await page.evaluate(virtualize=>{
     document.body.innerHTML='<en-tree id="ops" label="Operations" multiple reorderable style="block-size:400px"></en-tree>';
@@ -115,7 +115,7 @@ test('authored moves preserve rich label nodes and vetoed DOM stays unchanged',a
 });
 
 test('live lazy demo lets reviewers complete, fail and retry without replacing loaded state',async({page},info)=>{
- await page.goto('/api-examples/tree-data.html');const demo=page.locator('#tree-operations-example');const tree=demo.locator('#specimen-tree-operations');
+ await page.goto('/legacy/api-examples/tree-data.html');const demo=page.locator('#tree-operations-example');const tree=demo.locator('#specimen-tree-operations');
  await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
  await tree.getByRole('treeitem',{name:'Drafts',exact:true}).focus();await page.keyboard.press('ArrowRight');
  await demo.getByRole('button',{name:'Fail drafts',exact:true}).click();

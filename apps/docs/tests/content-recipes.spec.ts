@@ -9,7 +9,7 @@ test('card hydration retains supplied regions and reconciles later slot changes'
 		await route.continue();
 	});
 	try {
-		await page.goto('/api-examples/card.html', { waitUntil: 'commit' });
+		await page.goto('/legacy/api-examples/card.html', { waitUntil: 'commit' });
 		const card = page.locator('[data-specimen="card"] en-card');
 		const header = card.locator('[part="header"]');
 		const footer = card.locator('[part="footer"]');
@@ -42,7 +42,7 @@ test('card hydration retains supplied regions and reconciles later slot changes'
 });
 
 test('card empty regions add no phantom rows after hydration or client creation', async ({ page }) => {
-	await page.goto('/showcase');
+	await page.goto('/legacy/showcase');
 	await expect(page.getByRole('button', { name: 'Download JSON', exact: true })).toBeEnabled();
 	const cards = page.locator('.showcase-card > en-card');
 	await expect(cards).toHaveCount(16);
@@ -67,7 +67,7 @@ test('card empty regions add no phantom rows after hydration or client creation'
 	await expect(client.getByText('Client card content', { exact: true })).toBeVisible();
 });
 
-const path = '/api-examples/content-recipes.html?progress-report';
+const path = '/legacy/api-examples/content-recipes.html?progress-report';
 const specimen = (page: Page) => page.locator('[data-specimen="content-recipes"]');
 const collection = (page: Page) => specimen(page).getByRole('list', { name: 'Content samples', exact: true });
 const sample = (page: Page, name: string) => specimen(page).getByRole('radio', { name, exact: true });

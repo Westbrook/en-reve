@@ -2,7 +2,7 @@ import {test,expect,type Page,type Locator} from '@playwright/test';
 
 const initial='color(display-p3 0.3 0.5 0.8 / 0.65)';
 async function fixture(page:Page,value=initial) {
-  await page.goto('/api-examples/color-picker.html');
+  await page.goto('/legacy/api-examples/color-picker.html');
   await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
   await page.evaluate(value=>{
     if (!customElements.get('en-color-wheel')) throw new Error('Wheel registration missing');
@@ -90,7 +90,7 @@ test('narrow RTL and forced colors retain focus and exact hue editing; P3 fallba
 });
 
 test('composition synchronizes accepted changes in both directions without feeding previews back',async({page})=>{
-  await page.goto('/api-examples/color-picker.html');await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
+  await page.goto('/legacy/api-examples/color-picker.html');await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
   const demo=page.locator('en-color-wheel-demo'),wheel=demo.locator('#standalone-wheel'),plane=demo.locator('#composed-plane');await wheel.scrollIntoViewIfNeeded();
   const ring=wheel.getByRole('slider');await ring.focus();await ring.press('Home');
   await expect(ring).toHaveAttribute('aria-valuenow','0');
@@ -103,7 +103,7 @@ test('composition synchronizes accepted changes in both directions without feedi
 
 test('touch tap selects hue and the exact editor remains available',async({browser,baseURL})=>{
   const context=await browser.newContext({hasTouch:true,viewport:{width:390,height:844}});const page=await context.newPage();
-  await page.goto(new URL('/api-examples/color-wheel.html',baseURL).href);
+  await page.goto(new URL('/legacy/api-examples/color-wheel.html',baseURL).href);
   const wheel=page.locator('en-color-wheel').first();await expect(wheel.getByRole('slider')).toBeVisible();await wheel.scrollIntoViewIfNeeded();const p=await point(wheel,120);await page.touchscreen.tap(p.x,p.y);
   expect(Math.abs(Number(await wheel.getByRole('slider').getAttribute('aria-valuenow'))-120)).toBeLessThan(1);await expect(wheel.getByRole('textbox')).toBeVisible();await context.close();
 });

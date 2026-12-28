@@ -24,7 +24,7 @@ const preview = (page: Page, kind: 'Baseline'|'Candidate' = 'Candidate') => page
 const radius = (page: Page, kind: 'Baseline'|'Candidate' = 'Candidate') => preview(page,kind).locator('html').evaluate(html=>getComputedStyle(html).getPropertyValue('--en-radius-control').trim());
 
 async function openPage(page: Page) {
-	await page.goto('/theme-review');
+	await page.goto('/legacy/theme-review');
 	await expect(button(page,'Export candidate')).toBeEnabled();
 }
 async function importFile(page: Page, value: unknown, name = 'paired-review.json') {

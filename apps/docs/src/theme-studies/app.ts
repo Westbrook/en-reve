@@ -33,7 +33,7 @@ export class ThemeStudiesApp extends LitElement {
 		if (this.appearance !== 'auto') params.set('appearance', this.appearance);
 		if (this.flagged) params.set('progress-report', '');
 		const qs = params.toString();
-		return `/showcase.html${qs ? `?${qs}` : ''}`;
+		return `/legacy/showcase.html${qs ? `?${qs}` : ''}`;
 	}
 
 	protected createRenderRoot() { return this; }
@@ -113,16 +113,17 @@ export class ThemeStudiesApp extends LitElement {
 			<div class="studies-page">
 				${skipLinkTemplate({ href: '#theme-studies', label: 'Skip to theme studies' })}
 				<header class="site-header">
-					<a class="wordmark" href=${this.href('/')} aria-label="en-reve sticker sheet"><span class="mark" aria-hidden="true">en</span><span>en-reve</span></a>
+					<a class="wordmark" href=${this.href('/legacy/')} aria-label="en-reve sticker sheet"><span class="mark" aria-hidden="true">en</span><span>en-reve</span></a>
 					<div class="header-context"><span>Design system</span><en-badge class="version">0.1.0 · design review</en-badge></div>
 					<nav class="header-context" aria-label="Documentation pages">
-						<a href=${this.href('/')}>Sticker sheet</a>
-						<a href=${this.href('/showcase.html')}>Showcase</a>
-						<a href=${this.href('/theme-studies.html')} aria-current="page">Theme Studies</a>
-						<a href=${this.href('/workflows')}>Workflows</a>
-						<a href=${this.href('/theme-review')}>Theme Review</a>
-						<a href=${this.href('/api-reference')}>API reference</a>
-						<a href=${this.href('/guides.html')}>Handbook</a>
+						<a href=${this.href('/')}>New docs</a>
+						<a href=${this.href('/legacy/')}>Sticker sheet</a>
+						<a href=${this.href('/legacy/showcase.html')}>Showcase</a>
+						<a href=${this.href('/legacy/theme-studies.html')} aria-current="page">Theme Studies</a>
+						<a href=${this.href('/legacy/workflows')}>Workflows</a>
+						<a href=${this.href('/legacy/theme-review')}>Theme Review</a>
+						<a href=${this.href('/legacy/api-reference')}>API reference</a>
+						<a href=${this.href('/legacy/guides.html')}>Handbook</a>
 					</nav>
 				</header>
 				<main id="theme-studies" class="studies-main" tabindex="-1">

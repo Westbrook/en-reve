@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 
 const themes = ['default', 'spectrum-inspired', 'fluent-inspired', 'astryx-inspired', 'shadcn-inspired', 'holotable-inspired'];
 async function ready(page: Page) {
-	await page.goto('/showcase');
+	await page.goto('/legacy/showcase');
 	await expect(page.getByRole('button', { name: 'Download JSON', exact: true })).toBeEnabled();
 }
 async function theme(page: Page, value: string) {

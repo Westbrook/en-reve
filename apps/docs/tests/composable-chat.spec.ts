@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
-const path='/api-examples/composable-chat.html';
+const path='/legacy/api-examples/composable-chat.html';
 // The OS chooser is outside Playwright's DOM. Stub only its opening boundary;
 // exercise real editor events, session state, native input changes and token DOM.
 async function load(page:any){await page.addInitScript(()=>{(window as any).pickerCalls=[];(window as any).pickerAnchors=[];HTMLInputElement.prototype.showPicker=function(){(window as any).pickerCalls.push(this.value);(window as any).pickerAnchors.push(this.getBoundingClientRect().toJSON());};});await page.goto(path);await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');await expect(page.getByRole('textbox',{name:'Structured message'})).toBeVisible();await page.getByRole('combobox',{name:'Color entry',exact:true}).selectOption('native');}
@@ -247,7 +247,7 @@ test('eager color registration leaves popup DOM absent until the first session',
  await expect(page.locator('en-color-picker')).toHaveCount(0);await expect(field).toBeFocused();
 });
 test('the chat workflow wrapper registers inline color controls before the first session',async({page})=>{
- await page.goto('/workflows/chat.html');
+ await page.goto('/legacy/workflows/chat.html');
  await expect(page.locator('en-workflows-app')).not.toHaveAttribute('data-ssr');
  await page.getByText('Composable message editor',{exact:true}).click();
  const demo=page.locator('en-composable-chat-demo');const field=demo.getByRole('textbox',{name:'Structured message'});

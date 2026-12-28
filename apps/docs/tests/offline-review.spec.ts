@@ -7,7 +7,7 @@ import { packageReview } from '../../../tooling/offline-review/package.mjs';
 
 test('candidate package reopens and compares with external network blocked', async ({ page, browser }, info) => {
   test.setTimeout(90000);
-  await page.goto('/theme-review');
+  await page.goto('/legacy/theme-review');
   const title = page.getByRole('textbox', {name:'Candidate title',exact:true});
   await expect(page.getByRole('button',{name:'Export candidate',exact:true})).toBeEnabled();
   await title.fill('Disconnected candidate');

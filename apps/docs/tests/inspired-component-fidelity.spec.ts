@@ -26,7 +26,7 @@ const test = base.extend<{}, { exportedCSS: Record<Theme, string> }>({
     try {
       const page = await context.newPage();
       for (const theme of themes) {
-        await page.goto(`/showcase?theme=${theme}&appearance=light&progress-report`);
+        await page.goto(`/legacy/showcase?theme=${theme}&appearance=light&progress-report`);
         await expect(page.locator('html')).toHaveAttribute('data-en-theme', theme);
         const action = page.getByRole('button', { name: 'Download CSS', exact: true });
         await expect(action).toBeEnabled();
@@ -72,7 +72,7 @@ for (const theme of themes) {
   test(`${theme}: omitted Auto, native defaults, toggle aliases and repeated full boundaries`, async ({ page, exportedCSS }, info) => {
     // This production page explicitly registers the full public catalogue. The
     // probes below author public HTML, never import a private shadow stylesheet.
-    await page.goto('/component-patterns?progress-report');
+    await page.goto('/legacy/component-patterns?progress-report');
     await expect(page.locator('en-toggle-button').first().getByRole('button')).toBeVisible(); await settled(page);
     await nativeStyles(page, info, ['feedback']);
     await page.addStyleTag({ content: emitThemeCSS(resolveTheme({ name: 'middle-default', mode: 'light' }), { selector: '#middle-default', colorScheme: true }) });
@@ -396,7 +396,7 @@ async function mountExportedCSS(page: Page, css: string) {
   return stylesheet;
 }
 async function open(page: Page, example: string, theme: Theme, appearance: Appearance, css: string) {
-  await page.goto(`/api-examples/${example}.html?progress-report`);
+  await page.goto(`/legacy/api-examples/${example}.html?progress-report`);
   await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
   await expect(specimen(page)).toBeVisible(); await settled(page);
   await mountExportedCSS(page, css);
@@ -472,7 +472,7 @@ function expectPaint(actual: string, expected: RGBA) {
 }
 
 async function toggleStates(page: Page, theme: Theme, appearance: Appearance, css: string, info: TestInfo) {
-  await page.goto('/component-patterns?progress-report');
+  await page.goto('/legacy/component-patterns?progress-report');
   await expect(page.locator('en-toggle-button').first().getByRole('button')).toBeVisible();
   await mountExportedCSS(page, css);
   await page.evaluate(({ theme, appearance }) => {
@@ -589,7 +589,7 @@ async function alertPaint(target: Locator, expected: Record<string, string>) {
 }
 
 async function alertFixture(page: Page, theme: Theme, appearance: Appearance, css: string, info: TestInfo) {
-  await page.goto('/component-patterns?progress-report');
+  await page.goto('/legacy/component-patterns?progress-report');
   await expect(page.locator('en-toggle-button').first().getByRole('button')).toBeVisible();
   await nativeStyles(page, info, ['feedback']);
   await page.addStyleTag({ content: emitThemeCSS(resolveTheme({ name: 'alert-default', mode: appearance }), { selector: '[data-en-theme="alert-default"]', colorScheme: true }) });
@@ -2101,7 +2101,7 @@ async function sourceSliders(page: Page, theme: Theme, appearance: Appearance, c
       observations[`${size}-${kind}`] = pixels;
     }
   }
-  await page.goto('/component-patterns?progress-report');
+  await page.goto('/legacy/component-patterns?progress-report');
   const interval = page.locator('#fields en-range-slider'); await expect(interval.getByRole('slider').first()).toBeVisible();
   await mountExportedCSS(page, css);
   await interval.evaluate(({ dataset }, attrs) => { dataset.enTheme = attrs.theme; dataset.enAppearance = attrs.appearance; }, { theme, appearance });
@@ -2137,7 +2137,7 @@ async function sourceSliders(page: Page, theme: Theme, appearance: Appearance, c
 // corresponding public editing surface independently of form-associated inputs.
 for (const appearance of ['light', 'dark'] as const) {
   test(`astryx-inspired ${appearance}: Tokenizer inset reaches an enabled token editor and preserves focus and editing`, async ({ page, exportedCSS }, info) => {
-    await page.goto('/component-patterns?progress-report');
+    await page.goto('/legacy/component-patterns?progress-report');
     await expect(page.locator('en-toggle-button').first().getByRole('button')).toBeVisible();
     await mountExportedCSS(page, exportedCSS['astryx-inspired']);
     await page.evaluate(async appearance => {
@@ -2221,7 +2221,7 @@ for (const appearance of ['light', 'dark'] as const) {
 // Independent pinned Button.tsx destructive outline and Card.tsx default inset.
 for (const appearance of ['light', 'dark'] as const) {
   test(`astryx-inspired ${appearance}: destructive focus and border-inclusive card inset preserve public overrides`, async ({ page, exportedCSS }, info) => {
-    await page.goto('/component-patterns?progress-report');
+    await page.goto('/legacy/component-patterns?progress-report');
     await expect(page.locator('en-toggle-button').first().getByRole('button')).toBeVisible();
     await nativeStyles(page, info); await mountExportedCSS(page, exportedCSS['astryx-inspired']);
     await page.evaluate(async appearance => {
@@ -2782,7 +2782,7 @@ for (const theme of themes) for (const appearance of ['light', 'dark'] as const)
 // behavior stays an adaptation; the static profile uses public anatomy only.
 for (const appearance of ['light', 'dark'] as const) {
   test(`spectrum-inspired ${appearance}: regular tabs preserve source static geometry, label states and public overrides`, async ({ page, browserName, exportedCSS }, info) => {
-    await page.goto('/component-patterns?progress-report');
+    await page.goto('/legacy/component-patterns?progress-report');
     await expect(page.locator('en-toggle-button').first().getByRole('button')).toBeVisible();
     await nativeStyles(page, info);
     await page.addStyleTag({ content: emitThemeCSS(resolveTheme({ name: 'spectrum-tabs-neutral', mode: appearance }), { selector: '.spectrum-tabs-neutral', colorScheme: true }) });
@@ -3019,7 +3019,7 @@ for (const appearance of ['light', 'dark'] as const) {
       plate: appearance === 'light' ? [255, 255, 255] : [27, 29, 38],
       border: appearance === 'light' ? [228, 229, 233] : [47, 50, 63],
     } as const;
-    await page.goto('/component-patterns?progress-report');
+    await page.goto('/legacy/component-patterns?progress-report');
     // This production page explicitly calls registerAll(). The fixture below
     // authors the public elements and portable native helper composition.
     await expect(page.locator('en-toggle-button').first().getByRole('button')).toBeVisible();
@@ -3488,7 +3488,7 @@ for (const appearance of ['light', 'dark'] as const) {
     test.setTimeout(120_000);
     // This page registers the public catalogue. Each probe authors only public
     // elements, Parts and portable native classes, including group-label hover.
-    await page.goto('/component-patterns?progress-report');
+    await page.goto('/legacy/component-patterns?progress-report');
     await expect(page.locator('en-toggle-button').first().getByRole('button')).toBeVisible();
     await nativeStyles(page, info);
     await page.addStyleTag({ content: emitThemeCSS(resolveTheme({ name: 'spectrum-choice-child', mode: appearance }), { selector: '[data-en-theme="spectrum-choice-child"]', colorScheme: true }) });

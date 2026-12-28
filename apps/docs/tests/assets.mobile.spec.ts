@@ -13,7 +13,7 @@ test.beforeEach(async ({ page, browser }, info) => {
 	page.on('pageerror', error => messages.push(error.message));
 	info.annotations.push({ type: 'browser-version', description: browser.version() });
 	info.annotations.push({ type: 'scope', description: 'Trusted taps with emulated touch/viewport. Text is inserted through Playwright; no OS keyboard or physical-device certification.' });
-	await page.goto('/workflows/assets?progress-report');
+	await page.goto('/legacy/workflows/assets?progress-report');
 	await expect(page.locator('en-workflows-app')).not.toHaveAttribute('data-ssr');
 	await expect.poll(() => page.locator('en-workflows-app').evaluate((node: any) => Boolean(node.hasUpdated))).toBe(true);
 	await expect(search(page)).toBeVisible();

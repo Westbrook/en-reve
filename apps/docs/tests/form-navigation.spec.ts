@@ -1,6 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-const url = '/api-examples/multi-step.html';
+const url = '/legacy/api-examples/multi-step.html';
 const root = (page: Page) => page.locator('[data-multi-step]');
 const steps = (page: Page) => root(page).locator('en-progress-steps');
 async function load(page: Page, path = url) {
@@ -88,10 +88,10 @@ test('revisits preserve data, reject forward invalid edits, and failed save can 
 	await expect(root(page).getByRole('button',{name:'Create brief',exact:true})).toHaveCount(0);
 });
 test('workflow is separately addressable and source and API guidance are available', async ({ page }) => {
-	await load(page,'/workflows/multi-step.html?progress-report');await details(page);
+	await load(page,'/legacy/workflows/multi-step.html?progress-report');await details(page);
 	await page.goto(url);await expect(page.getByText('View example code',{exact:false})).toBeVisible();
 	for(const component of ['en-progress-steps','en-validation-summary']) {
-		await page.goto(`/api-reference.html?component=${component}`);await expect(page.locator('#api-form-navigation-guide')).toBeVisible();
+		await page.goto(`/legacy/api-reference.html?component=${component}`);await expect(page.locator('#api-form-navigation-guide')).toBeVisible();
 		await expect(page.locator('#api-form-navigation-guide')).toContainText('preventDefault()');
 	}
 });
@@ -127,7 +127,7 @@ test('reset during a pending save prevents a stale completion from changing the 
 test('an early server-rendered field edit survives hydration without duplicate controls', async ({ page }) => {
 	let release!:()=>void; const gate=new Promise<void>(resolve=>{release=resolve;});
 	await page.route('**/assets/*.js',async route=>{await gate;await route.continue();});
-	await page.goto('/workflows/multi-step.html',{waitUntil:'commit'});
+	await page.goto('/legacy/workflows/multi-step.html',{waitUntil:'commit'});
 	const descriptor=steps(page).locator('en-progress-step').first();
 	await expect(descriptor).toHaveCount(1); const originalDescriptor=await descriptor.elementHandle();
 	const input=root(page).getByRole('textbox',{name:'Project name',exact:true});

@@ -5,7 +5,7 @@ import { emitThemeCSS, resolveTheme } from '@en-reve/tokens';
 
 test('CSS and managed geometry agree, restore contextual defaults, and preserve appearance', async ({page}) => {
   const errors:string[]=[]; page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('/theme-authoring.html?progress-report');
+  await page.goto('/legacy/theme-authoring.html?progress-report');
   for (const name of ['css','managed']) await expect(page.locator(`#${name}-readout`)).toHaveText('Input 12px · Button 8px');
   await page.getByLabel('Shared radius',{exact:true}).selectOption('24');
   await page.getByRole('button',{name:'Apply radius',exact:true}).click();
@@ -16,13 +16,13 @@ test('CSS and managed geometry agree, restore contextual defaults, and preserve 
   for (const name of ['css','managed']) await expect(page.locator(`#${name}-readout`)).toHaveText('Input 8px · Button 8px');
   await expect(page.getByRole('link',{name:'Progress Report',exact:true})).toBeVisible();
   await expect(page.getByRole('link',{name:'Theme Review',exact:true})).toHaveAttribute('href',/progress-report/);
-  await page.goto('/theme-authoring.html');
+  await page.goto('/legacy/theme-authoring.html');
   await expect(page.getByRole('link',{name:'Progress Report',exact:true})).toBeHidden();
   expect(errors).toEqual([]);
 });
 
 test('typed font and shadow survive real export/reopen, and invalid files preserve the preview', async ({page}) => {
-  await page.goto('/theme-authoring.html');
+  await page.goto('/legacy/theme-authoring.html');
   await expect(page.locator('#rich-readout')).toContainText('weight 450');
   await expect(page.locator('#rich en-card [part="base"]')).toHaveCSS('font-family',/Georgia/);
   const initialShadow = await page.locator('#rich en-card [part="base"]').evaluate(e=>getComputedStyle(e).boxShadow);
@@ -45,7 +45,7 @@ test('typed font and shadow survive real export/reopen, and invalid files preser
 });
 
 test('promoted pins affect real consumers and full children restore size-aware defaults', async ({page}) => {
-  await page.goto('/theme-authoring.html');
+  await page.goto('/legacy/theme-authoring.html');
   await expect(page.locator('#managed-readout')).toContainText('Input 12px');
   const parent=resolveTheme({pins:{
     'component.control.radius':{value:24,unit:'px'},'component.control.inline-padding':{value:28,unit:'px'},
@@ -77,7 +77,7 @@ test('promoted pins affect real consumers and full children restore size-aware d
 });
 
 test('ordinary Theme Review supports new token Apply, Restore and candidate round-trip', async ({page}) => {
-  await page.goto('/theme-review');
+  await page.goto('/legacy/theme-review');
   await expect(page.getByRole('button',{name:'Export candidate',exact:true})).toBeEnabled();
   await page.getByRole('searchbox',{name:'Find a token',exact:true}).fill('component.control.radius');
   await page.getByRole('combobox',{name:'Token',exact:true}).selectOption('component.control.radius');
@@ -98,7 +98,7 @@ test('ordinary Theme Review supports new token Apply, Restore and candidate roun
 });
 
 for (const width of [1440,390]) test(`authoring review is accessible and fits at ${width}px`,async({page},info)=>{
-  await page.setViewportSize({width,height:1000});await page.goto('/theme-authoring.html?progress-report');
+  await page.setViewportSize({width,height:1000});await page.goto('/legacy/theme-authoring.html?progress-report');
   await expect(page.locator('#managed-readout')).toContainText('Input 12px');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   const scan=await new AxeBuilder({page}).analyze();expect(scan.violations).toEqual([]);

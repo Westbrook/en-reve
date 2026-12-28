@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import expectedSource from '../src/generated/virtual-collection-source.js';
 import treeSource from '../src/generated/tree-data-source.js';
 
-const path = '/api-examples/virtual-collection.html?progress-report';
+const path = '/legacy/api-examples/virtual-collection.html?progress-report';
 const disclosure = (page: Page) => page.locator('details.code-disclosure');
 const scrollDisclosure = (page: Page) => page.locator('en-virtual-collection-demo details.scroll-demo');
 const errors = new WeakMap<Page, string[]>();
@@ -11,7 +11,7 @@ test('virtual tree source is delivered below the demo in initial HTML', async ({
 	const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
 	try {
 		const page = await context.newPage();
-		await page.goto('/api-examples/tree-data.html?progress-report');
+		await page.goto('/legacy/api-examples/tree-data.html?progress-report');
 		await expect(disclosure(page)).not.toHaveAttribute('open');
 		await openCode(page);
 		expect(await disclosure(page).locator('pre > code').textContent()).toBe(treeSource);
@@ -23,7 +23,7 @@ test('virtual tree source highlights and copies without changing the live tree',
 	await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
 		configurable: true, value: { writeText: async (text: string) => { (window as any).__copiedExample = text; } },
 	}));
-	await page.goto('/api-examples/tree-data.html?progress-report');
+	await page.goto('/legacy/api-examples/tree-data.html?progress-report');
 	await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
 	await openCode(page);
 	const code = disclosure(page).locator('pre > code');

@@ -32,7 +32,7 @@ const primary = (page: Page) => page.getByRole('button', { name: 'Create project
 const field = (page: Page) => page.getByRole('textbox', { name: 'Project name', exact: true });
 
 async function ready(page: Page, directTheme?: string) {
-	await page.goto(`/showcase?progress-report${directTheme ? `&theme=${directTheme}&appearance=dark` : ''}`);
+	await page.goto(`/legacy/showcase?progress-report${directTheme ? `&theme=${directTheme}&appearance=dark` : ''}`);
 	await expect(page.getByRole('button', { name: 'Download JSON', exact: true })).toBeEnabled();
 	await expect(page.locator('.showcase-card')).toHaveCount(16);
 	if (directTheme) {
@@ -352,7 +352,7 @@ for (const id of themes) {
 			expect(reopened.value.draft).toEqual(last.value.draft);
 			receipts.push({ mode, sourceHash: pair[mode].theme.sourceHash, pairSourceHash: pair.theme.sourceHash, rendered, dialogShadow: actualShadow, states });
 		}
-		await page.goto('/theme-review');
+		await page.goto('/legacy/theme-review');
 		await expect(page.getByRole('button', { name: 'Export candidate', exact: true })).toBeEnabled();
 		await page.getByLabel('Reopen candidate', { exact: true }).setInputFiles(last!.path);
 		await expect(page.getByRole('combobox', { name: 'Editing appearance', exact: true })).toHaveValue(last!.value.activeAppearance);
@@ -389,7 +389,7 @@ for (const { id, label, radius } of [
 	const presetRequests: string[] = [];
 	const capturePreset = (request: { url(): string }) => { if (/\/(?:showcase-catalogue|companion)-/.test(request.url())) presetRequests.push(request.url()); };
 	page.on('request', capturePreset);
-	await page.goto('/workflows/settings');
+	await page.goto('/legacy/workflows/settings');
 	await page.locator('.theme-controls').getByRole('radio', { name: 'Dark', exact: true }).press('Space');
 	await expect(page.locator('html')).toHaveAttribute('data-en-appearance', 'dark');
 	expect(presetRequests, 'Ordinary workflows do not fetch the preset catalogue or companion compiler').toEqual([]);
@@ -404,7 +404,7 @@ for (const { id, label, radius } of [
 		await expect(field(page)).toBeVisible();
 		await page.screenshot({ path: info.outputPath(`${id}-${mode}-mobile-rtl.png`), fullPage: true });
 	}
-	await page.goto('/api-examples/tree-view');
+	await page.goto('/legacy/api-examples/tree-view');
 	await page.getByRole('combobox', { name: 'Inspired theme', exact: true }).selectOption(id);
 	await expect(page.getByRole('status', { name: 'Theme result' })).toContainText(label);
 	await expect.poll(() => page.locator('html').evaluate(element => getComputedStyle(element).getPropertyValue('--en-radius-control').trim())).toBe(radius);
@@ -413,13 +413,13 @@ for (const { id, label, radius } of [
 	await page.getByRole('combobox', { name: 'Inspired theme', exact: true }).selectOption('default');
 	await expect(page.locator('style[data-example-theme]')).toHaveCount(0);
 	await expect(page.locator('html')).not.toHaveAttribute('data-en-theme', id);
-	await page.goto(`/component-patterns?theme=${id}&appearance=dark`);
+	await page.goto(`/legacy/component-patterns?theme=${id}&appearance=dark`);
 	await expect(page.locator('html')).toHaveAttribute('data-en-theme', id);
 	await expect(page.locator('#theme')).toHaveValue(id);
 });
 
 test('chakra-inspired: document controller follows body recipe styles without replacing native content', async ({ page }) => {
-	await page.goto('/api-examples/content-recipes');
+	await page.goto('/legacy/api-examples/content-recipes');
 	const theme = page.getByRole('combobox', { name: 'Inspired theme', exact: true });
 	const appearanceControl = page.getByRole('combobox', { name: 'Appearance', exact: true });
 	const density = page.getByRole('combobox', { name: 'Density', exact: true });
@@ -487,7 +487,7 @@ test('web-awesome-inspired: trusted companions follow paired themes into workflo
 		const exported = await download(page, `${id}-preview-source.json`, info);
 		const definitions = JSON.parse(await readFile(new URL('../../../tooling/theme-candidates/definitions.json', import.meta.url), 'utf8')) as Definition[];
 		const pair = reopenThemeReviewPair(JSON.stringify(exported.value.draft), { baseOptions: definitions.find(item => item.id === id)!.baseOptions });
-		await page.goto('/theme-review');
+		await page.goto('/legacy/theme-review');
 		await expect(page.getByRole('button', { name: 'Export candidate', exact: true })).toBeEnabled();
 		await page.getByLabel('Reopen candidate', { exact: true }).setInputFiles(exported.path);
 		await page.getByRole('combobox', { name: 'Preview page', exact: true }).selectOption('settings');
@@ -758,7 +758,7 @@ test('three originals preserve content and primary focus in forced colors', asyn
 });
 
 test('web-awesome-inspired: joined controls preserve keyboard, hidden endpoints, RTL and focus; layout roles stay scoped', async ({ page }, info) => {
- await page.goto('/showcase?theme=web-awesome-inspired&appearance=light&progress-report');
+ await page.goto('/legacy/showcase?theme=web-awesome-inspired&appearance=light&progress-report');
  await expect(page.getByText('Applied Web Awesome-inspired · Light and dark. Demo edits are preserved.', {exact:true})).toBeVisible();
  const host=page.locator('#showcase-activity en-segmented-control');
  await host.getByRole('radio',{name:'This week',exact:true}).press('ArrowRight');
@@ -816,7 +816,7 @@ const apiThemeSelector = (page: Page) => page.getByRole('combobox', { name: 'Ins
 const apiThemeResult = (page: Page) => page.getByRole('status', { name: 'Theme result', exact: true });
 const apiNativeSample = (page: Page) => page.locator('[data-specimen="content-recipes"]').getByRole('radio', { name: 'Campaign brief', exact: true });
 async function openThemeAPI(page: Page) {
-	await page.goto('/api-examples/content-recipes');
+	await page.goto('/legacy/api-examples/content-recipes');
 	await expect(page.locator('html')).toHaveAttribute('data-example-standalone', '');
 	await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
 	await expect(apiThemeSelector(page)).toHaveValue('default');

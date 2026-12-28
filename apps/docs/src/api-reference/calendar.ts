@@ -5,7 +5,7 @@ export function calendarReference(href: (path: string) => string) {
 	return html`
 		<section class="api-section" id="api-calendar-guide" tabindex="-1" aria-labelledby="api-calendar-guide-title">
 			<h3 id="api-calendar-guide-title">Dates, calendar navigation and forms</h3>
-			<p><a href=${href('/api-examples/calendar')}>Review the calendar and date picker</a> with locale, first-weekday, application veto, form submission and inspired-theme controls. The maintained source appears below the isolated demo.</p>
+			<p><a href=${href('/legacy/api-examples/calendar')}>Review the calendar and date picker</a> with locale, first-weekday, application veto, form submission and inspired-theme controls. The maintained source appears below the isolated demo.</p>
 			<h4>Choose the appropriate date surface</h4>
 			<p><code>en-calendar</code> displays an inline date grid. <code>en-date-picker</code> pairs editable date input with a calendar dialog, retaining the input’s form, validation, label and description APIs. <code>en-date-input</code> remains available when the native date-input experience is sufficient. Single-date and range selection support Gregorian and modern Buddhist presentation. <code>en-time-field</code> supplies separate localized wall-time entry.</p>
 			<pre dir="ltr"><code>import { html } from 'lit';
@@ -43,7 +43,7 @@ picker.invalidateAvailability();</code></pre>
 &lt;en-time-field name="time" label="Time" value="09:30"
   locale="en-US" hour-cycle="12" min="09:00" max="17:00" step="900"&gt;
 &lt;/en-time-field&gt;</code></pre>
-            <p>Keep date and time fields separate in FormData. Applications own date-time ordering, timezone selection and daylight-saving ambiguity. CSS Parts include field, label, control, focus-frame, description, error and format-hint. <a href=${href('/api-examples/calendar#time-entry-example')}>Review appointment and date-range compositions</a>, seconds, overnight bounds and application veto.</p>
+            <p>Keep date and time fields separate in FormData. Applications own date-time ordering, timezone selection and daylight-saving ambiguity. CSS Parts include field, label, control, focus-frame, description, error and format-hint. <a href=${href('/legacy/api-examples/calendar#time-entry-example')}>Review appointment and date-range compositions</a>, seconds, overnight bounds and application veto.</p>
             <h4>Date-only values and server rendering</h4>
 			<p><code>value</code>, <code>min</code>, <code>max</code> and <code>today</code> use ISO calendar dates (<code>YYYY-MM-DD</code>). They are not instants or timezone-bearing timestamps. Keep them as date-only strings in application storage and form submissions. Supply <code>today</code> from the application, identically on the server and client, to avoid an initial date changing across timezones or hydration. The inline calendar’s <code>month</code> sets the displayed month independently of selection.</p>
 			<h4>Locale and direction</h4>

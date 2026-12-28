@@ -23,13 +23,13 @@ export interface PreviewReceipt {
 }
 export type ReviewPairDraft = ThemeReviewPairDraft;
 export const reviewPages = [
-	{ value: 'sheet', label: 'Full sticker sheet', path: '/' },
-	{ value: 'sso', label: 'Sign-in workflow', path: '/workflows' },
-	{ value: 'settings', label: 'Creative settings', path: '/workflows/settings' },
-	{ value: 'chat', label: 'Contextual chat', path: '/workflows/chat' },
-	{ value: 'selection', label: 'Project selection', path: '/workflows/selection' },
-	{ value: 'assets', label: 'Asset browser', path: '/workflows/assets' },
-  { value: 'multi-step', label: 'Project brief', path: '/workflows/multi-step' },
+	{ value: 'sheet', label: 'Full sticker sheet', path: '/legacy/' },
+	{ value: 'sso', label: 'Sign-in workflow', path: '/legacy/workflows' },
+	{ value: 'settings', label: 'Creative settings', path: '/legacy/workflows/settings' },
+	{ value: 'chat', label: 'Contextual chat', path: '/legacy/workflows/chat' },
+	{ value: 'selection', label: 'Project selection', path: '/legacy/workflows/selection' },
+	{ value: 'assets', label: 'Asset browser', path: '/legacy/workflows/assets' },
+  { value: 'multi-step', label: 'Project brief', path: '/legacy/workflows/multi-step' },
 ];
 export async function loadReviewBuild(): Promise<ReviewBuild> {
 	const response = await fetch('/review-build.json');
@@ -60,7 +60,7 @@ export function exportReviewBundle(draft: ThemeReviewDraft, build: ReviewBuild, 
 					&& build.pages.some(page => page.id === receipt.page) && ['light','dark'].includes(receipt.effectiveMode ?? '')),
 				browserInteraction: 'not-run', visualComparison: 'not-run', manualAccessibility: 'not-run',
 			},
-			reopen: {path:'/theme-review',instruction:'Reopen this paired JSON file in the same documentation build. Light and dark have separate authored values; compiled CSS follows the selected appearance boundary. The documentation application is not embedded.'},
+			reopen: {path:'/legacy/theme-review',instruction:'Reopen this paired JSON file in the same documentation build. Light and dark have separate authored values; compiled CSS follows the selected appearance boundary. The documentation application is not embedded.'},
 			status: 'prepared',
 		};
 		return JSON.stringify({...payload,integrity:hashValue(payload)},null,'\t')+'\n';
@@ -78,7 +78,7 @@ export function exportReviewBundle(draft: ThemeReviewDraft, build: ReviewBuild, 
 			rendered: Object.entries(receipts).filter(([,receipt]) => receipt.sourceHash === theme.sourceHash && receipt.buildFingerprint === build.fingerprint).map(([page,receipt]) => ({page,...receipt})),
 			browserInteraction: 'not-run', visualComparison: 'not-run', manualAccessibility: 'not-run',
 		},
-		reopen: {path:'/theme-review',instruction:'Reopen this JSON file in the same documentation build. It contains the source, compiled CSS, typed tokens and review manifest; it does not embed the documentation application.'},
+		reopen: {path:'/legacy/theme-review',instruction:'Reopen this JSON file in the same documentation build. It contains the source, compiled CSS, typed tokens and review manifest; it does not embed the documentation application.'},
 		status: 'prepared',
 	};
 	return JSON.stringify({ ...payload, integrity: hashValue(payload) }, null, '\t') + '\n';

@@ -1,6 +1,6 @@
 import {html} from 'lit';
 export function richTextReference(href:(path:string)=>string){return html`<section class="api-section" id="api-rich-text-guide" tabindex="-1"><h3>Rich documents and shared extensions</h3>
-<p>Try the <a href=${href('/api-examples/rich-text')}>standalone editor, composer and token-editor comparison with full source</a>. en-rich-text-editor is optional: selective token-editor and composer imports do not load its block-editing backend.</p>
+<p>Try the <a href=${href('/legacy/api-examples/rich-text')}>standalone editor, composer and token-editor comparison with full source</a>. en-rich-text-editor is optional: selective token-editor and composer imports do not load its block-editing backend.</p>
 <pre><code>${`import '@en-reve/elements/define/rich-text-editor.js';
 import '@en-reve/elements/define/editor-toolbar.js';
 // HTML:

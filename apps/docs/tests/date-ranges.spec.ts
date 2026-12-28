@@ -1,5 +1,5 @@
 import {expect,test} from '@playwright/test';
-test.beforeEach(async({page})=>{await page.goto('/api-examples/calendar.html');await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');});
+test.beforeEach(async({page})=>{await page.goto('/legacy/api-examples/calendar.html');await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');});
 const date=(host:any,value:string)=>host.locator(`button[data-date="${value}"]`);
 test('inline range drafts, reverse endpoints, same day, preview and unavailable interiors are atomic',async({page})=>{
  const host=page.locator('#range-calendar');

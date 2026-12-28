@@ -1,6 +1,6 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 
-const path = '/api-examples/tree-data.html';
+const path = '/legacy/api-examples/tree-data.html';
 const tree = (page: Page) => page.locator('#test-data-tree');
 const viewport = (page: Page) => tree(page).locator('[part~="viewport"]');
 const row = (page: Page, key: string) => tree(page).locator(`[role="treeitem"][data-en-tree-key="${key}"]`);

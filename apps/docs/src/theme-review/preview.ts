@@ -62,7 +62,7 @@ export function attachThemePreview(root: HTMLElement): void {
     root.dataset.syntaxTheme = effectiveMode(applied.theme, applied.appearance) === 'light' ? 'github' : 'night-owl';
     for (const section of root.querySelectorAll<HTMLElement>('.theme-controls, .site-header a[href]')) {
       if (section instanceof view.HTMLAnchorElement
-        && !['/theme-review', '/theme-review.html', '/theme-review/'].includes(new URL(section.href, doc.baseURI).pathname)) continue;
+        && !['/theme-review', '/theme-review.html', '/theme-review/', '/legacy/theme-review', '/legacy/theme-review.html', '/legacy/theme-review/'].includes(new URL(section.href, doc.baseURI).pathname)) continue;
       if (!controls.has(section)) controls.set(section, { hidden: section.hidden, inert: section.inert });
       section.hidden = true;
       section.inert = true;

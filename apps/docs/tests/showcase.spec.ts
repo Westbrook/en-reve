@@ -7,7 +7,7 @@ const presets = ['spectrum-inspired', 'fluent-inspired', 'astryx-inspired', 'sha
 async function ready(page: Page) {
 	const errors: string[] = [];
 	page.on('pageerror', error => errors.push(error.message));
-	await page.goto('/showcase?progress-report');
+	await page.goto('/legacy/showcase?progress-report');
 	await expect(page.getByRole('button', { name: 'Download JSON', exact: true })).toBeEnabled();
 	return errors;
 }
@@ -54,7 +54,7 @@ for (const preset of ['default', ...presets]) {
 
 test('showcase is visible in server HTML before JavaScript', async ({ browser, baseURL }) => {
 	const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
-	const page = await context.newPage(); await page.goto('/showcase');
+	const page = await context.newPage(); await page.goto('/legacy/showcase');
 	await expect(page.getByRole('heading', { name: 'Made of en-reve.', exact: true })).toBeVisible();
 	await expect(page.locator('.showcase-card')).toHaveCount(16);
 	await expect(page.getByRole('textbox', { name: 'Project name', exact: true })).toBeVisible();
@@ -357,7 +357,7 @@ for (const preset of ['astryx-inspired', 'shadcn-inspired']) {
 			await expect(clear).toHaveCSS('border-top-left-radius', originalClearRadius);
 			await rating.evaluate(node => (node as HTMLElement).style.removeProperty('--en-rating-star-radius'));
 		}
-		await page.goto('/api-reference?component=en-rating&progress-report');
+		await page.goto('/legacy/api-reference?component=en-rating&progress-report');
 		await expect(page.locator('#api-cssParts')).toContainText('star-option');
 		await expect(page.locator('#api-cssProperties')).toContainText('--en-rating-star-radius');
 	});

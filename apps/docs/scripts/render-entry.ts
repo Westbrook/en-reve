@@ -15,11 +15,28 @@ import type { SettingsScenarioId } from '../src/workflows/settings/scenarios.js'
 import { ChatWorkflowApp } from '../src/workflow-pages/chat.js';
 import { SelectionWorkflowApp } from '../src/workflow-pages/selection.js';
 import { AssetsWorkflowApp } from '../src/workflow-pages/assets.js';
+import { SiteHomeApp } from '../src/site/home-app.js';
+import { SiteBenchmarksApp } from '../src/site/benchmarks-app.js';
+import { SiteAccessibilityApp } from '../src/site/accessibility-app.js';
+import { SiteGuidesApp } from '../src/site/guides-app.js';
 import type { WorkflowId } from '../src/workflow-pages/navigation.js';
 export { workflowPages } from '../src/workflow-pages/navigation.js';
 
 registerAll();
 if (!customElements.get('en-virtual-collection-demo')) customElements.define('en-virtual-collection-demo', VirtualCollectionDemo);
+
+async function renderSitePage(App: new () => { render(): unknown; previewCSS: string }) {
+  const app = new App();
+  const tags = new Set<string>();
+  const markup = await renderToString(app.render(), { onCustomElementRendered: tag => tags.add(tag) });
+  return { markup, css: app.previewCSS, tags: [...tags].sort() };
+}
+
+export const renderSiteHome = () => renderSitePage(SiteHomeApp);
+export const renderSiteBenchmarks = () => renderSitePage(SiteBenchmarksApp);
+export const renderSiteAccessibility = () => renderSitePage(SiteAccessibilityApp);
+export const renderSiteGuides = () => renderSitePage(SiteGuidesApp);
+
 export async function renderShowcase() {
   const app = new ShowcaseApp();
   const tags = new Set<string>();

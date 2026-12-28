@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const path = '/api-examples/virtual-collection.html?progress-report';
+const path = '/legacy/api-examples/virtual-collection.html?progress-report';
 const demo = (page: Page) => page.locator('en-virtual-collection-demo');
 const table = (page: Page) => demo(page).locator('en-table');
 const viewport = (page: Page) => table(page).locator('[part~="viewport"]');
@@ -103,7 +103,7 @@ test('optional caption and footer stay visible and revealed rows clear both edge
 });
 
 test('native multirow header sticks as one section and keyboard focus clears header and footer', async ({ page }) => {
-	await page.goto('/api-examples/authored-table.html');
+	await page.goto('/legacy/api-examples/authored-table.html');
 	await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
 	const host = page.locator('#specimen-table');
 	await host.evaluate(node => {

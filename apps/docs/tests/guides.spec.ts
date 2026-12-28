@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 
 // Serve production output through the existing isolated workflow server.
 test('handbook links and distributed contracts resolve to the advertised content', async ({ page, request }) => {
-  await page.goto('/guides.html');
+  await page.goto('/legacy/guides.html');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('A shared language for creative applications');
   const links = await page.locator('a[href]').evaluateAll(nodes => nodes.map(node => (node as HTMLAnchorElement).getAttribute('href')!));
   for (const href of [...new Set(links.filter(href => href.startsWith('/') && !href.startsWith('//')))]) {
@@ -30,12 +30,12 @@ test('handbook links and distributed contracts resolve to the advertised content
 test('static content, narrow reading and trusted report navigation', async ({ browser, browserName, page }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
   const staticPage = await context.newPage();
-  await staticPage.goto(new URL('/guides.html#agents', test.info().project.use.baseURL as string).href);
+  await staticPage.goto(new URL('/legacy/guides.html#agents', test.info().project.use.baseURL as string).href);
   await expect(staticPage.getByRole('heading', { name: 'Work with an agent', exact: true })).toBeVisible();
   await expect(staticPage.locator('#progress-return')).toBeHidden();
   await context.close();
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/guides.html?progress-report=https://example.invalid/#developers');
+  await page.goto('/legacy/guides.html?progress-report=https://example.invalid/#developers');
   await expect(page.locator('#progress-return')).toHaveAttribute('href', 'http://127.0.0.1:4177/');
   await expect(page.locator('#progress-return')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
@@ -44,7 +44,7 @@ test('static content, narrow reading and trusted report navigation', async ({ br
   for (const href of await links.evaluateAll(nodes => nodes.map(node => (node as HTMLAnchorElement).href))) {
     expect(new URL(href).searchParams.has('progress-report')).toBeTruthy();
   }
-  await page.goto('/guides.html');
+  await page.goto('/legacy/guides.html');
   await expect(page.locator('#progress-return')).toBeHidden();
   // WebKit on macOS retains its native links-in-Tab-order preference.
   await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
@@ -54,9 +54,9 @@ test('static content, narrow reading and trusted report navigation', async ({ br
 });
 
 test('copied handbook checkbox policies preserve tentative rollback and asynchronous ownership', async ({ page }) => {
-  await page.goto('/guides.html');
+  await page.goto('/legacy/guides.html');
   const snippets = await page.locator('pre code').allTextContents();
-  await page.goto('/api-examples/data-table.html');
+  await page.goto('/legacy/api-examples/data-table.html');
   await page.evaluate(() => customElements.whenDefined('en-checkbox'));
   await page.evaluate(([source, asyncSource]) => {
     const form = document.createElement('form');

@@ -1,6 +1,4 @@
 /** Docs-owned consumption helpers; no component state or event protocol lives here. */
-type ValueHost<T> = HTMLElement & { value: T };
-
 function source(event: Event): HTMLElement | undefined {
 	// Only the cancelable semantic change can transfer accepted state to the app.
 	if (event.type !== 'en-change' || !event.cancelable) return;
@@ -11,12 +9,21 @@ function source(event: Event): HTMLElement | undefined {
 
 /** Decide synchronously, then authoritatively accept through the public setter. */
 export function acceptValueChange<T>(event: Event, decide: (proposed: T) => T | undefined): void {
-	const host = source(event) as ValueHost<T> | undefined;
+	acceptPropertyChange(event, 'value', decide);
+}
+
+/** Decide synchronously, then authoritatively accept through the specified public property setter. */
+export function acceptPropertyChange<T>(
+	event: Event,
+	property: 'value' | 'checked' | 'pressed' | 'open',
+	decide: (proposed: T) => T | undefined,
+): void {
+	const host = source(event) as Record<string, unknown> | undefined;
 	if (!host || event.defaultPrevented) return;
 	event.preventDefault();
 	const accepted = decide((event as CustomEvent<{ proposed: T }>).detail.proposed);
 	// Undefined rejects the proposal. Equal writes still supersede rollback.
-	if (accepted !== undefined) host.value = accepted;
+	if (accepted !== undefined) host[property] = accepted;
 }
 
 /** Observe only an uncanceled proposal that remains the current accepted value. */

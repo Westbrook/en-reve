@@ -46,7 +46,7 @@ function installMockFileSystemAccess() {
 
 test('Theme Review opens, edits, saves in-place, and supports Save as via File System Access API', async ({ page }) => {
 	await page.addInitScript(installMockFileSystemAccess);
-	await page.goto('/theme-review.html');
+	await page.goto('/legacy/theme-review.html');
 	await expect(page.getByRole('button', { name: 'Save to file', exact: true })).toBeEnabled();
 	await expect(page.getByRole('button', { name: 'Open file', exact: true })).toBeEnabled();
 
@@ -93,7 +93,7 @@ test('Theme Review opens, edits, saves in-place, and supports Save as via File S
 test('Showcase saves and reopens theme JSON via File System Access API and detaches handle on preset switch', async ({ page }) => {
 	test.setTimeout(60_000);
 	await page.addInitScript(installMockFileSystemAccess);
-	await page.goto('/showcase.html');
+	await page.goto('/legacy/showcase.html');
 	await expect(page.getByRole('button', { name: 'Save JSON', exact: true })).toBeEnabled();
 	await expect(page.getByRole('button', { name: 'Open file', exact: true })).toBeEnabled();
 
@@ -125,7 +125,7 @@ test('File System Access buttons stay hidden when the browser lacks showOpenFile
 		delete (window as any).showOpenFilePicker;
 		delete (window as any).showSaveFilePicker;
 	});
-	await page.goto('/theme-review.html');
+	await page.goto('/legacy/theme-review.html');
 	await expect(page.getByRole('button', { name: 'Export candidate', exact: true })).toBeEnabled();
 	await expect(page.getByRole('button', { name: 'Save to file', exact: true })).toHaveCount(0);
 	await expect(page.getByRole('button', { name: 'Open file', exact: true })).toHaveCount(0);

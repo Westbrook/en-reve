@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
-const demo = '/api-examples/composable-chat.html';
+const demo = '/legacy/api-examples/composable-chat.html';
 async function load(page: any, path = demo) {
   await page.goto(path); await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
 }
 async function writeMessage(field: any, text: string) { await field.focus(); await field.press('ControlOrMeta+a'); await field.press('Backspace'); await field.pressSequentially(text); }
 test('inline picker commits hex and keyboard channel changes and keeps invalid drafts', async ({ page }) => {
-  await load(page, '/api-examples/color-picker.html'); const picker = page.locator('#basic-color-picker');
+  await load(page, '/legacy/api-examples/color-picker.html'); const picker = page.locator('#basic-color-picker');
   const hex = picker.getByRole('textbox', { name: 'Hex color' });
   await expect(hex).toHaveValue('#336699'); await hex.fill('abc'); await hex.press('Enter');
   await expect(picker).toHaveJSProperty('value', '#aabbcc'); await expect(hex).toHaveValue('#aabbcc');
@@ -18,7 +18,7 @@ test('inline picker commits hex and keyboard channel changes and keeps invalid d
   await picker.evaluate((el: any) => el.disabled = true); await expect(hex).toBeDisabled(); await expect(red).toBeDisabled();
 });
 test('single cancelable changes roll back all controls while authoritative writes win', async ({ page }) => {
-  await load(page, '/api-examples/color-picker.html'); const picker = page.locator('#basic-color-picker'); const hex = picker.getByRole('textbox');
+  await load(page, '/legacy/api-examples/color-picker.html'); const picker = page.locator('#basic-color-picker'); const hex = picker.getByRole('textbox');
   await picker.evaluate((el: any) => { (window as any).observed = []; el.addEventListener('en-change', (event: any) => { (window as any).observed.push([el.value, event.detail]); event.preventDefault(); }, { once: true }); });
   await hex.fill('#abcdef'); await hex.press('Enter'); await expect(picker).toHaveJSProperty('value', '#336699'); await expect(hex).toHaveValue('#336699');
   expect(await page.evaluate(() => (window as any).observed)).toEqual([['#abcdef', { previous: '#336699', proposed: '#abcdef', reason: 'hex' }]]);
@@ -59,7 +59,7 @@ test('picker controls do not emit editor document changes before Apply and Escap
 });
 test('initial picker values and controls survive SSR hydration', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
-  try { const page = await context.newPage(); await page.goto('/api-examples/color-picker.html'); await expect(page.getByRole('textbox', { name: 'Hex color' })).toHaveValue('#336699'); await expect(page.locator('#basic-color-picker').getByRole('slider')).toHaveCount(3); } finally { await context.close(); }
+  try { const page = await context.newPage(); await page.goto('/legacy/api-examples/color-picker.html'); await expect(page.getByRole('textbox', { name: 'Hex color' })).toHaveValue('#336699'); await expect(page.locator('#basic-color-picker').getByRole('slider')).toHaveCount(3); } finally { await context.close(); }
 });
 test('all inspired themes fit mobile with named controls, valid accessibility and configurable Parts', async ({ page }, info) => {
   test.setTimeout(60_000);
@@ -87,7 +87,7 @@ test('Apply rejects an invalid hex draft and later accepts its correction', asyn
   await expect(field.getByRole('button', { name: 'Edit color #aabbcc' })).toBeVisible();
 });
 test('Parts can alter preview geometry and forced colors retain named native controls', async ({ page }) => {
-  await load(page, '/api-examples/color-picker.html');
+  await load(page, '/legacy/api-examples/color-picker.html');
   await page.addStyleTag({ content: 'en-color-picker::part(preview){border-radius:50%;inline-size:48px} en-color-picker{--en-color-picker-inline-size:18rem}' });
   const picker = page.locator('#basic-color-picker');
   expect(await picker.evaluate(el => { const node = el.shadowRoot!.querySelector('[part=preview]')!; return [getComputedStyle(node).borderRadius, node.getBoundingClientRect().width]; })).toEqual(['50%', 48]);
@@ -95,7 +95,7 @@ test('Parts can alter preview geometry and forced colors retain named native con
   await page.keyboard.press('End'); await expect(picker).toHaveJSProperty('value', '#33ff99');
 });
 test('API reference includes the picker guide, metadata and a working inline demo', async ({ page }) => {
-  await page.goto('/api-reference.html?component=en-color-picker');
+  await page.goto('/legacy/api-reference.html?component=en-color-picker');
   await expect(page.getByRole('heading', { name: 'Inline color editing', exact: true })).toBeVisible();
   await expect(page.locator('#api-cssParts')).toContainText('preview');
   const frame = page.locator('iframe').first(); await frame.scrollIntoViewIfNeeded();
@@ -103,7 +103,7 @@ test('API reference includes the picker guide, metadata and a working inline dem
 });
 
 test('format switching preserves exact alpha; each channel paints its own gradient', async ({ page }) => {
-  await load(page, '/api-examples/color-picker.html'); const picker=page.locator('#basic-color-picker');
+  await load(page, '/legacy/api-examples/color-picker.html'); const picker=page.locator('#basic-color-picker');
   await picker.getByRole('textbox',{name:'Hex color'}).fill('#3698'); await picker.getByRole('textbox',{name:'Hex color'}).press('Enter');
   await expect(picker).toHaveJSProperty('value','#33669988');
   await picker.getByRole('switch',{name:'Alpha',exact:true}).click();
@@ -120,7 +120,7 @@ test('format switching preserves exact alpha; each channel paints its own gradie
   await picker.getByRole('switch',{name:'Alpha',exact:true}).click();await alpha.focus();await alpha.press('End');await expect(picker).toHaveJSProperty('value','#336699');
 });
 test('HSL retains powerless hue and cancellation restores nested slider state',async({page})=>{
-  await load(page,'/api-examples/color-picker.html');const picker=page.locator('#basic-color-picker');
+  await load(page,'/legacy/api-examples/color-picker.html');const picker=page.locator('#basic-color-picker');
   await picker.evaluate((el:any)=>{el.value='#000000';el.format='hsl';});
   const hue=picker.getByRole('textbox',{name:/Hue/}); await hue.fill('120');await hue.press('Enter');
   await expect(picker).toHaveJSProperty('value','#000000');
@@ -142,7 +142,7 @@ test('Picker and Chips tabs preserve edits and Apply commits the chosen transpar
   await expect(field.getByRole('button',{name:'Edit color #33669980'})).toBeVisible();
 });
 test('standalone color slider keeps native keyboard, form and safe gradient behavior',async({page})=>{
-  await load(page,'/api-examples/color-slider.html');const slider=page.locator('en-color-slider');
+  await load(page,'/legacy/api-examples/color-slider.html');const slider=page.locator('en-color-slider');
   const range=slider.getByRole('slider',{name:'Alpha',exact:true});await range.focus();await range.press('End');await expect(slider).toHaveJSProperty('value',100);
   await slider.evaluate((el:any)=>{const form=document.createElement('form');el.before(form);form.append(el);el.setAttribute('name','opacity');el.stops=['not-a-color','url(invalid)'];el.dir='rtl';});
   expect(await slider.evaluate((el:any)=>new FormData(el.closest('form')).get('opacity'))).toBe('100');
@@ -151,7 +151,7 @@ test('standalone color slider keeps native keyboard, form and safe gradient beha
   await slider.evaluate((el:any)=>el.addEventListener('en-change',(e:Event)=>e.preventDefault(),{once:true}));await range.focus();await range.press('Home');await expect(slider).toHaveJSProperty('value',100);
 });
 test('color slider keeps its hollow double ring through inherited slider states', async ({ page }) => {
-  await load(page, '/api-examples/color-slider.html');
+  await load(page, '/legacy/api-examples/color-slider.html');
   const slider = page.locator('en-color-slider');
   await slider.evaluate(async (el: any) => {
     el.min = 0; el.max = 100; el.value = 50; el.stops = ['#80c0a0', '#80c0a0']; el.checkerboard = false;
@@ -218,7 +218,7 @@ test('numeric validation survives tab switching and a corrected draft applies on
   await expect(page.getByRole('textbox',{name:'Structured message'}).getByRole('button',{name:'Edit color #ff77cc'})).toBeVisible();
 });
 test('RGB and HSL alpha controls remain usable at narrow widths across inspired themes',async({page},info)=>{
-  test.setTimeout(60_000);await load(page,'/api-examples/color-picker.html');await page.setViewportSize({width:390,height:844});const picker=page.locator('#basic-color-picker');
+  test.setTimeout(60_000);await load(page,'/legacy/api-examples/color-picker.html');await page.setViewportSize({width:390,height:844});const picker=page.locator('#basic-color-picker');
   for(const theme of ['spectrum','fluent','astryx','shadcn','holotable','radix','web-awesome']) {
     await page.getByRole('combobox',{name:'Inspired theme',exact:true}).selectOption(theme+'-inspired');
     await expect(page.getByRole('status',{name:'Theme result'})).toContainText('applied');
@@ -236,13 +236,13 @@ test('RGB and HSL alpha controls remain usable at narrow widths across inspired 
   }
 });
 test('vertical color slider points its maximum upward and retains exact input',async({page})=>{
-  await load(page,'/api-examples/color-slider.html');const slider=page.locator('en-color-slider');await slider.evaluate((el:any)=>el.orientation='vertical');
+  await load(page,'/legacy/api-examples/color-slider.html');const slider=page.locator('en-color-slider');await slider.evaluate((el:any)=>el.orientation='vertical');
   const range=slider.getByRole('slider');await expect(range).toHaveAttribute('aria-orientation','vertical');await range.focus();await range.press('End');await expect(slider).toHaveJSProperty('value',100);
   const box=await range.boundingBox();expect(box!.height).toBeGreaterThan(box!.width);
   expect(await range.evaluate(el=>getComputedStyle(el).getPropertyValue('--_en-color-gradient').trim())).toContain('to top');
 });
 test('small text fields validate numeric drafts, keep accepted form values and reset',async({page})=>{
-  await load(page,'/api-examples/color-slider.html');const slider=page.locator('en-color-slider');const field=slider.locator('en-text-field');const input=field.getByRole('textbox');
+  await load(page,'/legacy/api-examples/color-slider.html');const slider=page.locator('en-color-slider');const field=slider.locator('en-text-field');const input=field.getByRole('textbox');
   await expect(field).toHaveAttribute('size','small');
   await slider.evaluate((el:any)=>{el.step=.5;const form=document.createElement('form');el.before(form);form.append(el);el.setAttribute('name','alpha');});
   for(const draft of ['oops','101','-1','60.2','']) {
@@ -254,7 +254,7 @@ test('small text fields validate numeric drafts, keep accepted form values and r
   await input.fill('999');await slider.evaluate((el:any)=>el.value=20);await expect(input).toHaveValue('20');
 });
 test('color slider exact field retains authored label context as label text changes',async({page})=>{
-  await load(page,'/api-examples/color-slider.html');const slider=page.locator('en-color-slider');
+  await load(page,'/legacy/api-examples/color-slider.html');const slider=page.locator('en-color-slider');
   await slider.evaluate(el=>{el.innerHTML='<span slot="label">Opacity</span><span slot="editor-label">Percentage</span>';});
   await expect(slider.getByRole('textbox',{name:'Opacity Percentage'})).toBeVisible();
   await slider.evaluate(el=>{el.querySelector('[slot=label]')!.textContent='Transparency';});

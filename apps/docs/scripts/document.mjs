@@ -63,3 +63,19 @@ export function injectShowcase(shell, rendered) {
 export function injectConversation(shell, rendered) {
   return injectApplication(shell, rendered, 'en-conversation-app');
 }
+
+export function injectSiteHome(shell, rendered) {
+  return injectApplication(shell, rendered, 'en-site-home');
+}
+
+export function injectSiteBenchmarks(shell, rendered) {
+  return injectApplication(shell, rendered, 'en-site-benchmarks');
+}
+
+export function injectSiteAccessibility(shell, rendered) {
+  return injectApplication(shell, rendered, 'en-site-accessibility');
+}
+
+export function injectSiteGuides(shell, rendered) {
+  return injectApplication(shell, rendered, 'en-site-guides');
+}

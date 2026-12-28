@@ -5,7 +5,7 @@ import { hashValue } from '@en-reve/tokens';
 import { holdThemeController } from './theme-controller-transport.js';
 
 test('candidate metadata and token search use only accepted en-change values', async ({ page }) => {
-	await page.goto('/theme-review');
+	await page.goto('/legacy/theme-review');
 	await expect(page.getByRole('button', { name: 'Export candidate', exact: true })).toBeEnabled();
 	const title = page.getByRole('textbox', { name: 'Candidate title', exact: true });
 	const rationale = page.getByRole('textbox', { name: 'Reason for change', exact: true });
@@ -54,7 +54,7 @@ test.afterEach(async ({ page }, info) => {
 });
 
 async function openThemeReview(page: Page) {
-	await page.goto('/theme-review');
+	await page.goto('/legacy/theme-review');
 	await expect(page.getByRole('heading', { name: 'Theme Review', exact: true })).toBeVisible();
 	await page.waitForFunction(() => {
 		const host = document.querySelector('en-search-input[label="Find a token"]');
@@ -184,7 +184,7 @@ test('the server-rendered editor is accessible before modules and retains its fo
 	const gate = new Promise<void>(resolve => { release = resolve; });
 	await page.route('**/assets/*.js', async route => { await gate; await route.continue(); });
 	try {
-		await page.goto('/theme-review', { waitUntil: 'commit' });
+		await page.goto('/legacy/theme-review', { waitUntil: 'commit' });
 		await expect(page.locator('en-theme-review-app')).toHaveAttribute('data-ssr', '');
 		await expect(editor(page)).toBeVisible();
 		await expect(editor(page).getByRole('heading', { name: 'palette.accent', exact: true })).toBeVisible();
@@ -239,10 +239,10 @@ test('the same candidate reaches every separate preview page while each baseline
 	await openThemeReview(page);
 	await pinRadius(page);
 	for (const destination of [
-		{ value: 'sso', selector: '#sso', path: '/workflows' },
-		{ value: 'settings', selector: '#settings', path: '/workflows/settings' },
-		{ value: 'chat', selector: '#chat', path: '/workflows/chat' },
-		{ value: 'selection', selector: '#selection', path: '/workflows/selection' },
+		{ value: 'sso', selector: '#sso', path: '/legacy/workflows' },
+		{ value: 'settings', selector: '#settings', path: '/legacy/workflows/settings' },
+		{ value: 'chat', selector: '#chat', path: '/legacy/workflows/chat' },
+		{ value: 'selection', selector: '#selection', path: '/legacy/workflows/selection' },
 		{ value: 'sheet', selector: 'en-sticker-app', path: '/' },
 	]) {
 		await page.getByRole('combobox', { name: 'Preview page', exact: true }).selectOption(destination.value);
@@ -252,7 +252,7 @@ test('the same candidate reaches every separate preview page while each baseline
 			await expect.poll(() => previewToken(page, kind, '--en-radius-control')).toBe(kind === 'Candidate' ? '1rem' : '0.5rem');
 		}
 	}
-	await expect(page).toHaveURL(new URL('/theme-review', page.url()).href);
+	await expect(page).toHaveURL(new URL('/legacy/theme-review', page.url()).href);
 });
 
 test('restoring a derived spacing rule resumes its relationship to the edited rhythm', async ({ page }) => {
@@ -522,7 +522,7 @@ test('related pin inspection preserves focus and draft, and context retains pins
 
 test('Theme Review keeps its registrations separate from preview pages', async ({ page }) => {
 	// A direct fresh document cannot borrow registrations from the sticker sheet.
-	await page.goto('/theme-review');
+	await page.goto('/legacy/theme-review');
 	await expect(page.locator('en-theme-review-app')).not.toHaveAttribute('data-ssr');
 	await expect(button(page, 'Export candidate')).toBeEnabled();
 	await expect(page.locator('iframe')).toHaveCount(0);
@@ -786,7 +786,7 @@ test('a narrow page keeps the native file picker labeled and keyboard reachable'
 
 
 test('focus scroll clearance can be pinned independently and exported through the managed editor', async ({ page }) => {
-	await page.goto('/theme-review');
+	await page.goto('/legacy/theme-review');
 	await expect(button(page, 'Export candidate')).toBeEnabled();
 	for (const [token, label] of [['focus.scroll-margin-block', '1.5rem'], ['focus.scroll-margin-inline', '0.5rem']]) {
 		await chooseToken(page, token);
@@ -941,7 +941,7 @@ async function holdBaselinePreviewDocument(page: Page) {
 }
 
 async function openHeldSettingsPreview(page: Page) {
-	await page.goto('/theme-review');
+	await page.goto('/legacy/theme-review');
 	await expect(button(page, 'Export candidate')).toBeEnabled();
 	await page.getByRole('combobox', { name: 'Preview page', exact: true }).selectOption('settings');
 	const hold = await holdCandidateController(page);

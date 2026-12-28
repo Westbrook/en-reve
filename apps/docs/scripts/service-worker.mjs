@@ -8,11 +8,15 @@ export const CORE_PRECACHE_PATHS = Object.freeze([
   'favicon.svg',
   'favicon.png',
   'apple-touch-icon.png',
-  'icon-192.png',
-  'icon-512.png',
-  'icon-maskable-512.png',
-  'showcase.html',
-  'workflows.html',
+  'icons/app-192.png',
+  'icons/app-512.png',
+  'icons/app-maskable-512.png',
+  'styles/tokens.css',
+  'benchmarks/index.html',
+  'accessibility/index.html',
+  'guides/index.html',
+  'legacy/showcase.html',
+  'legacy/workflows.html',
 ]);
 
 /**
@@ -87,11 +91,21 @@ self.addEventListener('fetch', event => {
       if (response.ok) await cache.put(request, response.clone());
       return response;
     } catch {
-      const cached = await cache.match(request);
+      const cached = await cache.match(request)
+        || (request.mode === 'navigate' && url.pathname.endsWith('/')
+          ? await cache.match(url.origin + url.pathname + 'index.html')
+          : undefined);
       if (cached) return cached;
       if (request.mode === 'navigate') {
-        const fallback = await cache.match(resolveInScope('./'));
-        if (fallback) return fallback;
+        const isScopeRoot = url.pathname === scope.pathname || url.pathname === scope.pathname + 'index.html';
+        if (isScopeRoot) {
+          const rootDoc = await cache.match(resolveInScope('./'));
+          if (rootDoc) return rootDoc;
+        }
+        return new Response(
+          '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · En Reve</title><body style="font-family:system-ui,sans-serif;padding:2rem;max-width:36rem;margin:0 auto"><h1>Offline</h1><p>This documentation page has not been cached for offline viewing yet.</p><p><a href="' + scope.pathname + '">Return to cached home</a></p></body></html>',
+          { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+        );
       }
       throw new TypeError('Offline and resource not cached.');
     }

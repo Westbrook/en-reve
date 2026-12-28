@@ -6,7 +6,7 @@ import { settingsScenarios } from '../src/workflows/settings/scenarios.ts';
 export const settingsScenarioPages = settingsScenarios.filter(scenario => scenario.id !== 'explore');
 
 export async function prepareSettingsScenarios(docsRoot) {
-  const shell = await readFile(resolve(docsRoot, 'workflows/settings.html'), 'utf8');
+  const shell = await readFile(resolve(docsRoot, 'legacy/workflows/settings.html'), 'utf8');
   const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
   for (const scenario of settingsScenarioPages) {
     const html = shell

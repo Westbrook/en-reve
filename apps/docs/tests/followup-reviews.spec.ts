@@ -9,7 +9,7 @@ async function expectTooltipDescription(control: Locator, text: string) {
 
 test('popup-motion: the built select and popover fade on entry and exit', async ({ page }, info) => {
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
-	await page.goto('/api-examples/popup-motion.html?progress-report');
+	await page.goto('/legacy/api-examples/popup-motion.html?progress-report');
 	await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
 	const row = page.locator('[data-popup-motion="motion"]');
 	await row.evaluate(node => {
@@ -48,7 +48,7 @@ test('popup-motion: the built select and popover fade on entry and exit', async 
 });
 
 test('select-chevron: shared icon sizing preserves native selection and appearance fallback', async ({ page }, info) => {
-	await page.goto('/api-examples/focus-motion.html?progress-report');
+	await page.goto('/legacy/api-examples/focus-motion.html?progress-report');
 	await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
 	const row = page.locator('[data-focus-sample="defaults"]');
 	const host = row.locator('en-select');
@@ -129,7 +129,7 @@ test('select-chevron: shared icon sizing preserves native selection and appearan
 
 test('popup-motion: drawer edge controls preserve drafts and tooltip focus can be dismissed', async ({ page }, info) => {
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
-	await page.goto('/api-examples/popup-motion.html?progress-report');
+	await page.goto('/legacy/api-examples/popup-motion.html?progress-report');
 	await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
 	const row = page.getByRole('group', { name: 'Scoped motion recipe', exact: true });
 	const drawer = row.locator('en-drawer');
@@ -180,7 +180,7 @@ for (const id of ['child-authored-choices', 'focus-motion']) {
 	test(`${id}: isolated review preserves edits through themes and resets only its specimen`, async ({ page }) => {
 		const errors: string[] = [];
 		page.on('pageerror', error => errors.push(error.message));
-		await page.goto(`/api-examples/${id}.html?progress-report`);
+		await page.goto(`/legacy/api-examples/${id}.html?progress-report`);
 		await expect(page.locator('html')).toHaveAttribute('data-example-standalone', '');
 		const tools = page.getByRole('group', { name: 'Review controls', exact: true });
 		await expect(tools).toBeVisible();
@@ -211,7 +211,7 @@ for (const id of ['child-authored-choices', 'focus-motion']) {
 		// An ordinary iframe keeps the bridge's controls and does not expose a second toolbar.
 		await page.evaluate(id => {
 			const frame = document.createElement('iframe'); frame.id = 'embedded-review';
-			frame.src = `/api-examples/${id}.html`; frame.title = 'Embedded review'; document.body.append(frame);
+			frame.src = `/legacy/api-examples/${id}.html`; frame.title = 'Embedded review'; document.body.append(frame);
 		}, id);
 		const embedded = page.frameLocator('#embedded-review');
 		await expect(embedded.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
@@ -224,7 +224,7 @@ for (const id of ['child-authored-choices', 'focus-motion']) {
 test('child-authored-choices: add and remove actual descriptors without replacing current values, edits or surviving nodes', async ({ page }) => {
 	const errors: string[] = [];
 	page.on('pageerror', error => errors.push(error.message));
-	await page.goto('/api-examples/child-authored-choices.html?progress-report');
+	await page.goto('/legacy/api-examples/child-authored-choices.html?progress-report');
 	await expect(page.locator('html')).toHaveAttribute('data-example-standalone', '');
 	const scene = page.locator('[data-specimen="child-authored-choices"]');
 	const form = scene.getByRole('form', { name: 'Child-authored export choices', exact: true });
@@ -314,7 +314,7 @@ test('child-authored-choices: add and remove actual descriptors without replacin
 });
 
 test('tooltip-warmup: isolated demo shares pointer delay only within its authored toolbar', async ({ page }) => {
-	await page.goto('/api-examples/tooltip-warmup.html?progress-report');
+	await page.goto('/legacy/api-examples/tooltip-warmup.html?progress-report');
 	await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
 	const canvas = page.getByRole('button', { name: 'Canvas guidance', exact: true });
 	const selection = page.getByRole('button', { name: 'Selection guidance', exact: true });
@@ -342,7 +342,7 @@ test('tooltip-warmup: isolated demo shares pointer delay only within its authore
 });
 
 test('tooltip-warmup: contextual demo shares timing and reset creates a cold scope', async ({ page }) => {
-	await page.goto('/api-examples/tooltip-warmup.html?progress-report');
+	await page.goto('/legacy/api-examples/tooltip-warmup.html?progress-report');
 	await expect(page.locator('en-api-example-app')).not.toHaveAttribute('data-ssr');
 	const scene = page.locator('en-tooltip-context-demo');
 	const canvas = scene.getByRole('button', {name: 'Canvas help', exact: true});
@@ -376,7 +376,7 @@ test('tooltip-warmup: contextual demo shares timing and reset creates a cold sco
 });
 
 test('tooltip-warmup: sticker sheet keyboard navigation and reset preserve external trigger descriptions', async ({ page }) => {
-	await page.goto('/?progress-report#specimen-tooltip-warmup');
+	await page.goto('/legacy/?progress-report#specimen-tooltip-warmup');
 	await expect(page.locator('en-sticker-app')).not.toHaveAttribute('data-ssr');
 	const specimen = page.locator('[data-specimen="tooltip-warmup"]');
 	const canvas = specimen.getByRole('button', { name: 'Canvas guidance', exact: true });
@@ -396,7 +396,7 @@ test('tooltip-warmup: sticker sheet keyboard navigation and reset preserve exter
 });
 
 test('tooltip-warmup: API controls target the shared example and settings toolbar retains its actions', async ({ page }) => {
-	await page.goto('/api-reference?component=en-tooltip&progress-report');
+	await page.goto('/legacy/api-reference?component=en-tooltip&progress-report');
 	await page.locator('.api-demo-frame').scrollIntoViewIfNeeded();
 	await expect(page.locator('.api-demo-frame')).toHaveAttribute('data-example-ready', 'true');
 	const demo = page.frameLocator('.api-demo-frame');
@@ -404,7 +404,7 @@ test('tooltip-warmup: API controls target the shared example and settings toolba
 	const delay = page.locator('.api-element-controls form[data-control="showDelay"]');
 	await expect(delay).toBeVisible();
 	await expect(page.locator('.api-element-controls form[data-control="warmupGroup"]')).toHaveCount(0);
-	await page.goto('/workflows/settings/commands?progress-report');
+	await page.goto('/legacy/workflows/settings/commands?progress-report');
 	await expect(page.locator('en-workflows-app')).not.toHaveAttribute('data-ssr');
 	const toolbar = page.locator('#settings-command-toolbar');
 	const save = toolbar.getByRole('button', { name: 'Save settings', exact: true });

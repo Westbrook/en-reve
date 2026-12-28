@@ -5,7 +5,7 @@ export function toolbarReference(href: (path: string) => string) {
 	return html`
 		<section class="api-section" id="api-toolbar-guide" tabindex="-1" aria-labelledby="api-toolbar-guide-title">
 			<h3 id="api-toolbar-guide-title">Toolbar keyboard ownership</h3>
-			<p>The main live example above demonstrates command buttons. <a href=${href('/api-examples/mixed-toolbar')}>Try the mixed-control toolbar</a> in a complementary interactive example.</p>
+			<p>The main live example above demonstrates command buttons. <a href=${href('/legacy/api-examples/mixed-toolbar')}>Try the mixed-control toolbar</a> in a complementary interactive example.</p>
 			<dl>
 				<dt><code>keyboard-navigation="auto"</code> (default)</dt>
 				<dd>Direct native buttons and <code>en-button</code> children use a remembered Tab entry. Arrow keys follow <code>orientation</code>; Home and End reach the first and last available buttons. Horizontal navigation respects reading direction. Tab leaves the composite, and disabled or loading buttons are skipped.</dd>

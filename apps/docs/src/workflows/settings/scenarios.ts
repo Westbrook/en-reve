@@ -20,7 +20,7 @@ export const settingsScenarios: readonly SettingsScenario[] = [
 	{
 		id: 'explore', label: 'Explore', title: 'Design settings',
 		description: 'Adjust a shared design and explore all of its commands and simulated responses.',
-		path: '/workflows/settings', file: 'workflows/settings.html',
+		path: '/legacy/workflows/settings', file: 'legacy/workflows/settings.html',
 		steps: [], expected: [],
 		controls: ['shortcut', 'save-result', 'delivery', 'queue-incoming', 'deliver-held'],
 		controlsDescription: 'All simulation controls are available for open-ended review.',
@@ -29,7 +29,7 @@ export const settingsScenarios: readonly SettingsScenario[] = [
 	{
 		id: 'commands', label: 'Commands', title: 'Compare command entry points',
 		description: 'Use the toolbar, menu and command search to restore the same setting.',
-		path: '/workflows/settings/commands', file: 'workflows/settings/commands.html',
+		path: '/legacy/workflows/settings/commands', file: 'legacy/workflows/settings/commands.html',
 		steps: [
 			'Change Layer opacity to 72 and Output format to SVG. Use Restore saved opacity in the toolbar.',
 			'Change opacity to 72 again. Open More settings actions and choose Restore saved opacity; repeat through Search commands.',
@@ -48,7 +48,7 @@ export const settingsScenarios: readonly SettingsScenario[] = [
 	{
 		id: 'validation', label: 'Validation', title: 'Recover from invalid input',
 		description: 'Find and correct an invalid exact value without losing the accepted preview.',
-		path: '/workflows/settings/validation', file: 'workflows/settings/validation.html',
+		path: '/legacy/workflows/settings/validation', file: 'legacy/workflows/settings/validation.html',
 		steps: [
 			'Enter 101 in the Layer opacity exact editor. Open Search commands, find Save settings and choose it.',
 			'Check the field error, then replace 101 with 72 and press Enter. Use Save settings again.',
@@ -64,7 +64,7 @@ export const settingsScenarios: readonly SettingsScenario[] = [
 	{
 		id: 'save-retry', label: 'Save and retry', title: 'Recover from a failed save',
 		description: 'Retry a failed save while keeping every local edit.',
-		path: '/workflows/settings/save-retry', file: 'workflows/settings/save-retry.html',
+		path: '/legacy/workflows/settings/save-retry', file: 'legacy/workflows/settings/save-retry.html',
 		steps: [
 			'Change Layer opacity to 72, then choose Save settings. The first save is set to fail after 1.2 seconds.',
 			'When the failure appears, choose Retry save without re-entering your settings.',
@@ -81,7 +81,7 @@ export const settingsScenarios: readonly SettingsScenario[] = [
 	{
 		id: 'pending-save', label: 'Pending save', title: 'Keep editing during a pending save',
 		description: 'Compare a captured save with later edits, then cancel or reset a pending response.',
-		path: '/workflows/settings/pending-save', file: 'workflows/settings/pending-save.html',
+		path: '/legacy/workflows/settings/pending-save', file: 'legacy/workflows/settings/pending-save.html',
 		steps: [
 			'Change Layer opacity to 72 and choose Save settings. The response waits for Deliver held response.',
 			'While the save is pending, change Output format to SVG. Use Deliver held response below.',
@@ -99,7 +99,7 @@ export const settingsScenarios: readonly SettingsScenario[] = [
 	{
 		id: 'incoming-update', label: 'Incoming update', title: 'Review an incoming update',
 		description: 'Review a collaborator’s opacity change while preserving your unfinished work.',
-		path: '/workflows/settings/incoming-update', file: 'workflows/settings/incoming-update.html',
+		path: '/legacy/workflows/settings/incoming-update', file: 'legacy/workflows/settings/incoming-update.html',
 		steps: [
 			'Change Output format to SVG. Queue collaborator update, then continue editing opacity or open Search commands while the response arrives.',
 			'An incoming opacity of 82% appears separately. Use Review incoming change, then Keep my opacity to retain your entry.',

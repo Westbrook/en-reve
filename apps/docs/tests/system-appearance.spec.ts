@@ -15,7 +15,7 @@ test('all default page surfaces follow appearance before JavaScript', async ({br
 	const context = await browser.newContext({baseURL, javaScriptEnabled:false, colorScheme:'dark'});
 	try {
 		const page = await context.newPage();
-		for (const path of ['/', '/workflows', '/workflows/settings', '/workflows/chat', '/workflows/selection', '/api-reference', '/theme-review', '/api-examples/text-fields.html']) {
+		for (const path of ['/', '/legacy/workflows', '/legacy/workflows/settings', '/legacy/workflows/chat', '/legacy/workflows/selection', '/legacy/api-reference', '/legacy/theme-review', '/legacy/api-examples/text-fields.html']) {
 			await page.emulateMedia({colorScheme:'dark'});
 			await page.goto(path);
 			await expect(page.locator('html')).toHaveCSS('color-scheme','light dark');
@@ -30,7 +30,7 @@ test('all default page surfaces follow appearance before JavaScript', async ({br
 test('sticker sheet Auto follows the system without replacing focused controls, and explicit appearance wins', async ({page}) => {
 	const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
 	await page.emulateMedia({colorScheme:'dark'});
-	await page.goto('/');
+	await page.goto('/legacy/');
 	await expect(page.locator('en-sticker-app')).not.toHaveAttribute('data-ssr');
 	await expect(appearance(page,'Auto')).toBeChecked();
 	await expect(page.locator('html')).toHaveCSS('color-scheme','light dark');
@@ -65,7 +65,7 @@ test('sticker sheet Auto follows the system without replacing focused controls, 
 
 test('workflow navigation preserves explicit appearance and removes the Auto pin', async ({page}) => {
 	await page.emulateMedia({colorScheme:'dark'});
-	await page.goto('/workflows?progress-report');
+	await page.goto('/legacy/workflows?progress-report');
 	await workflowReady(page);
 	await expect(appearance(page,'Auto')).toBeChecked();
 	const sections = page.locator('en-navigation.section-nav');
@@ -89,7 +89,7 @@ test('workflow navigation preserves explicit appearance and removes the Auto pin
 
 test('explicit workflow appearance reaches native content despite the syntax highlighter OS scheme', async ({ page }) => {
 	await page.emulateMedia({ colorScheme: 'light' });
-	await page.goto('/workflows/assets?progress-report');
+	await page.goto('/legacy/workflows/assets?progress-report');
 	const app = page.locator('en-workflows-app');
 	await expect(app).not.toHaveAttribute('data-ssr');
 	const choice = app.getByRole('radio', { name: 'Campaign brief', exact: true });
@@ -138,7 +138,7 @@ test('explicit workflow appearance reaches native content despite the syntax hig
 });
 
 test('sticker sheet child theme follows density without replacing its controls', async ({ page }) => {
- await page.goto('/');
+ await page.goto('/legacy/');
  await expect(page.locator('en-sticker-app')).not.toHaveAttribute('data-ssr');
  const button = page.locator('[data-en-theme="inverse"]').getByRole('button', { name: 'Primary action', exact: true });
  const original = await button.elementHandle();
