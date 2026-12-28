@@ -176,7 +176,6 @@ export class SiteThemesApp extends EnSitePage {
 				</p>
 				<div class="site-hero-actions" style="margin-block-start:1.35rem">
 					<a class="site-cta-primary" href=${this.href(`/themes/studio/?theme=${encodeURIComponent(active.id)}`)}>Open Theme Studio</a>
-					<a class="site-cta-secondary" href=${this.href('/legacy/theme-studies.html')}>Browse ${THEME_COUNT} theme studies</a>
 					<a class="site-cta-secondary" href="#three-tiers">3-tier theming guide</a>
 				</div>
 			</section>
@@ -327,8 +326,8 @@ export class SiteThemesApp extends EnSitePage {
 								></en-switch>
 								<div class="themes-demo-row-between">
 									<en-rating label="Quality check" .value=${5} max="5"></en-rating>
-									<en-link href=${this.href(`/legacy/theme-studies.html?theme=${encodeURIComponent(active.id)}`)}>
-										View full study →
+									<en-link href=${this.href(`/themes/studio/?theme=${encodeURIComponent(active.id)}`)}>
+										Customize in Studio →
 									</en-link>
 								</div>
 							</div>

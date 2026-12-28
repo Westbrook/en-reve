@@ -235,7 +235,7 @@ export class SiteThemeStudioApp extends EnSitePage {
 			<section class="site-band" aria-labelledby="studio-page-heading">
 				<h1 id="studio-page-heading" class="site-h1">Customize any of ${THEME_COUNT} compiled themes and export portable CSS.</h1>
 				<p class="site-lede">
-					Edit managed palette seeds, radii, rhythm, and component pins with live undo/redo, paired light and dark branch editing, and zero-dependency CSS or JSON export. For dual-iframe candidate verification, open the <a href=${this.href('/legacy/theme-review.html')}>Legacy Theme Review workbench</a>.
+					Edit managed palette seeds, radii, rhythm, and component pins with live undo/redo, paired light and dark branch editing, and zero-dependency CSS or JSON export.
 				</p>
 
 				<div class="studio-toolbar">
