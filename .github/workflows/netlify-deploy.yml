@@ -64,6 +64,12 @@ jobs:
           fi
 
           DEPLOY_JSON="$RUNNER_TEMP/netlify-deploy.json"
+          STAGE_DIR="$RUNNER_TEMP/netlify-stage"
+          rm -rf "$STAGE_DIR"
+          mkdir -p "$STAGE_DIR"
+          mv dist "$STAGE_DIR/dist"
+          cp netlify.toml "$STAGE_DIR/netlify.toml"
+
           ARGS=(--dir=dist --site="$NETLIFY_SITE_ID" --no-build --json)
           if [[ "$EVENT_NAME" == "pull_request" ]]; then
             ARGS+=(--alias="deploy-preview-${PR_NUMBER}" --message="PR #${PR_NUMBER} (${COMMIT_SHA:0:7})")
@@ -71,7 +77,7 @@ jobs:
             ARGS+=(--prod --message="main (${COMMIT_SHA:0:7})")
           fi
 
-          if ! npx --yes --quiet netlify-cli deploy "${ARGS[@]}" > "$DEPLOY_JSON"; then
+          if ! env -C "$STAGE_DIR" npx --yes --quiet netlify-cli deploy "${ARGS[@]}" > "$DEPLOY_JSON"; then
             cat "$DEPLOY_JSON" || true
             exit 1
           fi
