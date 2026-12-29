@@ -1,0 +1,1 @@
+import{t as e}from"./switch-BdAOX_l7.js";e();

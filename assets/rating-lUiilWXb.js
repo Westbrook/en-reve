@@ -1,1 +1,0 @@
-import{t as e}from"./rating-BFmo6bZi.js";e();
