@@ -570,7 +570,7 @@
     "packages/styles/src/combobox.ts": "e2fe2377d4defe0ae1914774ba76290ee159e9e32cd116f7782d1bd2f1b2272c",
     "packages/styles/src/commands.ts": "a1a4bf82cc3b2e3557ed3967ae56c256b1f5bcc11e2e13aa1dbd2fde4468741a",
     "packages/styles/src/content.ts": "0489f5963b5b336351c52f2aee6520fa93822f0c6a993fe9f5a61816b9c3121a",
-    "packages/styles/src/controls.ts": "56f2e59198596055414c70d54f754ae24c583d2ac37235afdc6b9f8973142a31",
+    "packages/styles/src/controls.ts": "da5ed92f7a1d80b0d06eb082b9633afb55391067c9e06343827994fb21ddb046",
     "packages/styles/src/css/recipes.css": "41f13688cd0fe227d7481ceae8a9f2a709f165f9d1205ad52b3fda8e4a72f462",
     "packages/styles/src/css/surface.css": "44883199ac873a240a8b8e581bb448ac2520e7045233450f8315574dc971e461",
     "packages/styles/src/css/typography.css": "981e698f5844bb3d7f871236a63dbc0e9c9368cf13f52da85d4071f0587e5a68",
@@ -607,7 +607,7 @@
     "packages/styles/src/navigation.ts": "e9a3a491d75a3aadd6a76407a998855e763859a8325ac71ec0078e854215bb5e",
     "packages/styles/src/overlays.ts": "c42bcbd81cda569e94d90fd5681fa5227177dc2f39398982e7e7baec96f88e99",
     "packages/styles/src/pagination.ts": "becd01190a4f95878fa7a28526a994276cf3528465bb9f3dc29913154dfa8d01",
-    "packages/styles/src/patterns.ts": "fcda5ddfc16368da5c1fa847524791e3325ac7a9526ced61ddcdcbcbe499e172",
+    "packages/styles/src/patterns.ts": "3b10fa70df5adabf59f7248eeec38f1f1217c9c4102c78150a3face3273f7605",
     "packages/styles/src/radio.ts": "95d073cca188f45cbc5e163527b4efaac19fc5fb26d23b1ceba7d9fad46dbd57",
     "packages/styles/src/recipes.ts": "012c4dc23dcdc8824b90648c68438d1173fa57511ccbb4a95fbcb7cbd3c51e84",
     "packages/styles/src/rich-text-editor.ts": "e5694bb11b7fa4392a71e7d9cf54ab2cc9a96730c64b7bc6d0638ecca07afd3c",
@@ -630,7 +630,7 @@
     "productionFiles": 616,
     "registryContracts": 793,
     "discoveredNames": 722,
-    "sourceReferences": 2766,
+    "sourceReferences": 2757,
     "authoredAnnotations": 1015,
     "cemAssociations": 1257,
     "reviewedFindings": 16,
@@ -6916,22 +6916,6 @@
           "form": "override",
           "expression": "o('--en-button-background', t('--en-color-surface-subtle'))",
           "fallback": "t('--en-color-surface-subtle')"
-        },
-        {
-          "cssName": "--en-button-background",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 42,
-          "form": "override",
-          "expression": "o('--en-button-background', t('--en-color-selected'))",
-          "fallback": "t('--en-color-selected')"
-        },
-        {
-          "cssName": "--en-button-background",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 46,
-          "form": "override",
-          "expression": "o('--en-button-background', t('--en-color-selected'))",
-          "fallback": "t('--en-color-selected')"
         }
       ],
       "declarations": [
@@ -7130,22 +7114,6 @@
           "form": "override",
           "expression": "o('--en-button-border-color', t('--en-color-danger-text'))",
           "fallback": "t('--en-color-danger-text')"
-        },
-        {
-          "cssName": "--en-button-border-color",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 42,
-          "form": "override",
-          "expression": "o('--en-button-border-color', t('--en-color-action'))",
-          "fallback": "t('--en-color-action')"
-        },
-        {
-          "cssName": "--en-button-border-color",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 46,
-          "form": "override",
-          "expression": "o('--en-button-border-color', t('--en-color-action'))",
-          "fallback": "t('--en-color-action')"
         }
       ],
       "declarations": [
@@ -7327,22 +7295,6 @@
           "form": "override",
           "expression": "o('--en-button-color', t('--en-color-danger-text'))",
           "fallback": "t('--en-color-danger-text')"
-        },
-        {
-          "cssName": "--en-button-color",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 42,
-          "form": "override",
-          "expression": "o('--en-button-color', t('--en-color-action-text'))",
-          "fallback": "t('--en-color-action-text')"
-        },
-        {
-          "cssName": "--en-button-color",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 46,
-          "form": "override",
-          "expression": "o('--en-button-color', t('--en-color-action-text'))",
-          "fallback": "t('--en-color-action-text')"
         }
       ],
       "declarations": [
@@ -9971,22 +9923,6 @@
           "form": "var",
           "expression": "var(--en-button-rest-background)",
           "fallback": null
-        },
-        {
-          "cssName": "--en-button-rest-background",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 42,
-          "form": "override",
-          "expression": "o('--en-button-rest-background', o('--en-button-background', t('--en-color-selected')))",
-          "fallback": "o('--en-button-background', t('--en-color-selected'))"
-        },
-        {
-          "cssName": "--en-button-rest-background",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 46,
-          "form": "override",
-          "expression": "o('--en-button-rest-background', o('--en-button-background', t('--en-color-selected')))",
-          "fallback": "o('--en-button-background', t('--en-color-selected'))"
         }
       ],
       "declarations": [],
@@ -10108,22 +10044,6 @@
           "form": "var",
           "expression": "var(--en-button-rest-color)",
           "fallback": null
-        },
-        {
-          "cssName": "--en-button-rest-color",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 42,
-          "form": "override",
-          "expression": "o('--en-button-rest-color', o('--en-button-color', t('--en-color-action-text')))",
-          "fallback": "o('--en-button-color', t('--en-color-action-text'))"
-        },
-        {
-          "cssName": "--en-button-rest-color",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 46,
-          "form": "override",
-          "expression": "o('--en-button-rest-color', o('--en-button-color', t('--en-color-action-text')))",
-          "fallback": "o('--en-button-color', t('--en-color-action-text'))"
         }
       ],
       "declarations": [],
@@ -80804,6 +80724,14 @@
         {
           "cssName": "--en-size-switch-thumb",
           "file": "packages/styles/src/controls.ts",
+          "line": 168,
+          "form": "token",
+          "expression": "t('--en-size-switch-thumb')",
+          "fallback": "defaultCSSValue(\"--en-size-switch-thumb\")"
+        },
+        {
+          "cssName": "--en-size-switch-thumb",
+          "file": "packages/styles/src/controls.ts",
           "line": 170,
           "form": "token",
           "expression": "t('--en-size-switch-thumb')",
@@ -95005,14 +94933,6 @@
         {
           "cssName": "--en-space-switch-inset",
           "file": "packages/styles/src/controls.ts",
-          "line": 168,
-          "form": "token",
-          "expression": "t('--en-space-switch-inset')",
-          "fallback": "defaultCSSValue(\"--en-space-switch-inset\")"
-        },
-        {
-          "cssName": "--en-space-switch-inset",
-          "file": "packages/styles/src/controls.ts",
           "line": 169,
           "form": "token",
           "expression": "t('--en-space-switch-inset')",
@@ -97110,6 +97030,14 @@
           "form": "var",
           "expression": "var(--en-switch-thumb-size, ${t('--en-size-switch-thumb')})",
           "fallback": "${t('--en-size-switch-thumb')}"
+        },
+        {
+          "cssName": "--en-switch-thumb-size",
+          "file": "packages/styles/src/controls.ts",
+          "line": 168,
+          "form": "override",
+          "expression": "o('--en-switch-thumb-size', t('--en-size-switch-thumb'))",
+          "fallback": "t('--en-size-switch-thumb')"
         },
         {
           "cssName": "--en-switch-thumb-size",

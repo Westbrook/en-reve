@@ -165,7 +165,7 @@ const choiceRules = css`
     content: '';
     pointer-events: none;
     position: absolute;
-    inset-block-start: ${t('--en-space-switch-inset')};
+    inset-block-start: calc((100% - ${o('--en-switch-thumb-size', t('--en-size-switch-thumb'))}) / 2);
     inset-inline-start: ${t('--en-space-switch-inset')};
     --_en-switch-thumb-inline: ${o('--en-switch-thumb-size', t('--en-size-switch-thumb'))};
     inline-size: var(--_en-switch-thumb-inline);

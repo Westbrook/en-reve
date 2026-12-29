@@ -17,7 +17,13 @@ export const terminalPresentations = {
 			roles: {},
 			render(ctx) {
 				const controls = ctx.selectors.map(s => /:where\(\.en-/.test(s) ? s : `${s}::part(control)`);
-				return authorPaint(ctx.style(controls, 'border-radius: 2px; font-family: var(--en-font-code-family); letter-spacing: 0.03em; font-weight: 600; box-shadow: none;'));
+				return authorPaint(ctx.style(controls, [
+					'border-start-start-radius: var(--_en-group-radius-ss, 2px);',
+					'border-start-end-radius: var(--_en-group-radius-se, 2px);',
+					'border-end-start-radius: var(--_en-group-radius-es, 2px);',
+					'border-end-end-radius: var(--_en-group-radius-ee, 2px);',
+					'font-family: var(--en-font-code-family); letter-spacing: 0.03em; font-weight: 600; box-shadow: none;',
+				].join(' ')));
 			},
 		},
 	},

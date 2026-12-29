@@ -19,10 +19,18 @@ export const airbnbPresentations = {
 			roles: {},
 			render(ctx) {
 				const controls = ctx.selectors.map(s => /:where\(\.en-/.test(s) ? s : `${s}::part(control)`);
-				const secondary = ctx.selectors.map(s => /:where\(\.en-/.test(s) ? `${s}[data-variant="secondary"]` : `${s}[variant="secondary"]::part(control)`);
+				const secondary = ctx.selectors.map(s => /:where\(\.en-/.test(s)
+					? `${s}[data-variant="secondary"]:not([aria-pressed="true"]):not([aria-pressed="mixed"])`
+					: `${s}[variant="secondary"]:not([pressed="true"]):not([pressed="mixed"])::part(control)`);
 				const active = ctx.selectors.map(s => /:where\(\.en-/.test(s) ? `${s}:not(:disabled):not([aria-disabled="true"]):active` : `${s}:not(:disabled):not([aria-disabled="true"])::part(control):active`);
 				return authorPaint([
-					ctx.style(controls, 'font-weight: 500; letter-spacing: 0; border-radius: var(--en-button-radius, var(--en-radius-control));'),
+					ctx.style(controls, [
+						'font-weight: 500; letter-spacing: 0;',
+						'border-start-start-radius: var(--_en-group-radius-ss, var(--en-button-radius, var(--en-radius-control)));',
+						'border-start-end-radius: var(--_en-group-radius-se, var(--en-button-radius, var(--en-radius-control)));',
+						'border-end-start-radius: var(--_en-group-radius-es, var(--en-button-radius, var(--en-radius-control)));',
+						'border-end-end-radius: var(--_en-group-radius-ee, var(--en-button-radius, var(--en-radius-control)));',
+					].join(' ')),
 					ctx.style(secondary, 'border-width: 1px; border-color: var(--en-color-text); background: var(--en-color-surface); color: var(--en-color-text);'),
 					ctx.style(active, 'box-shadow: none;'),
 				].join('\n'));
