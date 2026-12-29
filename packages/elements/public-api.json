@@ -31,8 +31,8 @@
     "otherDeepImports": "Importable for staging compatibility; unsupported implementation details. No package export is removed by this policy."
   },
   "generatorDigest": "sha256:653b8ea8844aaf62e27fe630941e20e7ce70fa8c6d6ea8e783dacc04cb29dcaa:sha256:fb7c7a872e975328c4f45a302225cd8ecd5cc63e848347d1277ebbbe2807315f",
-  "manifestDigest": "sha256:e16115950bbe424f0945a274d69102e318f6c68f229b4e53fb0e329b645d22c3",
-  "typeDigest": "sha256:4df7b1d895af8aac1c0c3eac9ef15516ceb2796fd8c4c5db5fa32b827f8c71cf",
+  "manifestDigest": "sha256:a6528086d6bbf8364e621679903f617a877c1fb004c49219f91cb3b5154c5b79",
+  "typeDigest": "sha256:f1f5c2f1e4ee19d67d35721f6ece8e5ee77d4fe48a25f3c2f40b7274a6d1947c",
   "entrypoints": {
     "@en-reve/elements": {
       "source": "src/index.ts",
@@ -26404,9 +26404,9 @@
         {
           "kind": "field",
           "name": "joined",
-          "description": "Join adjacent controls with shared borders and outer-only corner radii. Set `joined=\"false\"` to space items apart.",
+          "description": "Join adjacent controls with shared borders and outer-only corner radii.",
           "privacy": "public",
-          "default": "true",
+          "default": "false",
           "attribute": "joined",
           "reflects": true,
           "type": {
@@ -26471,11 +26471,11 @@
       "attributes": [
         {
           "name": "joined",
-          "description": "Join adjacent controls with shared borders and outer-only corner radii. Set `joined=\"false\"` to space items apart.",
+          "description": "Join adjacent controls with shared borders and outer-only corner radii.",
           "type": {
             "text": "boolean"
           },
-          "default": "true",
+          "default": "false",
           "fieldName": "joined"
         },
         {
@@ -33016,6 +33016,28 @@
         },
         {
           "kind": "field",
+          "name": "showLabel",
+          "description": "Display the label visibly above the linear progress track.",
+          "privacy": "public",
+          "default": "false",
+          "attribute": "show-label",
+          "type": {
+            "text": "boolean"
+          }
+        },
+        {
+          "kind": "field",
+          "name": "showValue",
+          "description": "Display the formatted progress value above the linear progress track.",
+          "privacy": "public",
+          "default": "false",
+          "attribute": "show-value",
+          "type": {
+            "text": "boolean"
+          }
+        },
+        {
+          "kind": "field",
           "name": "size",
           "description": "Requested size scope: inherit, small, medium, or large.\nDefaults to medium without adding an attribute. Explicit property writes\nreflect; removing the attribute or supplying an invalid value restores\nmedium. Inheritance is an explicit opt-in. Its effective size is resolved\nby CSS and is deliberately not returned by this property.",
           "privacy": "public",
@@ -33042,6 +33064,17 @@
           "attribute": "value",
           "type": {
             "text": "number | undefined"
+          }
+        },
+        {
+          "kind": "field",
+          "name": "valueText",
+          "description": "Optional custom value text shown in the output and exposed as aria-valuetext.",
+          "privacy": "public",
+          "default": "''",
+          "attribute": "value-text",
+          "type": {
+            "text": "string"
           }
         }
       ],
@@ -33074,6 +33107,24 @@
           "fieldName": "shape"
         },
         {
+          "name": "show-label",
+          "description": "Display the label visibly above the linear progress track.",
+          "type": {
+            "text": "boolean"
+          },
+          "default": "false",
+          "fieldName": "showLabel"
+        },
+        {
+          "name": "show-value",
+          "description": "Display the formatted progress value above the linear progress track.",
+          "type": {
+            "text": "boolean"
+          },
+          "default": "false",
+          "fieldName": "showValue"
+        },
+        {
           "name": "size",
           "description": "Requested size scope: inherit, small, medium, or large.\nDefaults to medium without adding an attribute. Explicit property writes\nreflect; removing the attribute or supplying an invalid value restores\nmedium. Inheritance is an explicit opt-in. Its effective size is resolved\nby CSS and is deliberately not returned by this property.",
           "type": {
@@ -33097,6 +33148,15 @@
           },
           "default": "undefined",
           "fieldName": "value"
+        },
+        {
+          "name": "value-text",
+          "description": "Optional custom value text shown in the output and exposed as aria-valuetext.",
+          "type": {
+            "text": "string"
+          },
+          "default": "''",
+          "fieldName": "valueText"
         }
       ],
       "events": [],
@@ -33105,6 +33165,22 @@
         {
           "name": "circle",
           "description": "Decorative circular visual surrounding the accessible native progress element."
+        },
+        {
+          "name": "field",
+          "description": "Outer layout wrapper when show-label or show-value is enabled."
+        },
+        {
+          "name": "label",
+          "description": "Visible task label when show-label is enabled."
+        },
+        {
+          "name": "meta",
+          "description": "Header row containing optional visible label and value output."
+        },
+        {
+          "name": "output",
+          "description": "Formatted progress output when show-value is enabled."
         },
         {
           "name": "track",
@@ -66392,7 +66468,7 @@
         "name": "EnButtonGroup",
         "source": "src/button-group/element.ts",
         "kind": "ClassDeclaration",
-        "declaration": "export declare class EnButtonGroup extends EnElement {\n    static properties: {\n        label: {};\n        orientation: {\n            reflect: boolean;\n        };\n        joined: {\n            reflect: boolean;\n            converter: {\n                fromAttribute: (value: string | null) => boolean;\n                toAttribute: (value: boolean) => \"false\" | null;\n            };\n        };\n        justified: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    label: string;\n    orientation: 'horizontal' | 'vertical';\n    joined: boolean;\n    justified: boolean;\n    constructor();\n    connectedCallback(): void;\n    disconnectedCallback(): void;\n    protected updated(_changed: PropertyValues): void;\n    protected render(): import(\"lit-html\").TemplateResult;\n}",
+        "declaration": "export declare class EnButtonGroup extends EnElement {\n    static properties: {\n        label: {};\n        orientation: {\n            reflect: boolean;\n        };\n        joined: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        justified: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    label: string;\n    orientation: 'horizontal' | 'vertical';\n    joined: boolean;\n    justified: boolean;\n    constructor();\n    connectedCallback(): void;\n    disconnectedCallback(): void;\n    protected updated(_changed: PropertyValues): void;\n    protected render(): import(\"lit-html\").TemplateResult;\n}",
         "references": [
           "external:@lit/reactive-element/development/css-tag.d.ts#CSSResult",
           "external:@lit/reactive-element/development/reactive-element.d.ts#PropertyValues",
@@ -71174,9 +71250,10 @@
         "name": "EnProgressBar",
         "source": "src/progress-bar/element.ts",
         "kind": "ClassDeclaration",
-        "declaration": "export declare class EnProgressBar extends EnElement {\n    static properties: {\n        value: {\n            type: NumberConstructor;\n        };\n        shape: {\n            reflect: boolean;\n        };\n        max: {\n            type: NumberConstructor;\n        };\n        label: {\n            type: StringConstructor;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    shape: 'bar' | 'circle';\n    value: number | undefined;\n    max: number;\n    label: string;\n    constructor();\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
+        "declaration": "export declare class EnProgressBar extends EnElement {\n    static properties: {\n        value: {\n            type: NumberConstructor;\n        };\n        shape: {\n            reflect: boolean;\n        };\n        max: {\n            type: NumberConstructor;\n        };\n        label: {\n            type: StringConstructor;\n        };\n        showLabel: {\n            type: BooleanConstructor;\n            attribute: string;\n        };\n        showValue: {\n            type: BooleanConstructor;\n            attribute: string;\n        };\n        valueText: {\n            type: StringConstructor;\n            attribute: string;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    shape: 'bar' | 'circle';\n    value: number | undefined;\n    max: number;\n    label: string;\n    showLabel: boolean;\n    showValue: boolean;\n    valueText: string;\n    constructor();\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
         "references": [
           "external:@lit/reactive-element/development/css-tag.d.ts#CSSResult",
+          "external:@typescript/old/lib/lib.es5.d.ts#BooleanConstructor",
           "external:@typescript/old/lib/lib.es5.d.ts#NumberConstructor",
           "external:@typescript/old/lib/lib.es5.d.ts#StringConstructor",
           "external:lit-html/development/lit-html.d.ts#TemplateResult",
@@ -71197,7 +71274,7 @@
         "name": "ProgressBarView",
         "source": "src/progress-bar/template.ts",
         "kind": "InterfaceDeclaration",
-        "declaration": "export interface ProgressBarView {\n    value: number | undefined;\n    max: number;\n    label: string;\n}",
+        "declaration": "export interface ProgressBarView {\n    value: number | undefined;\n    max: number;\n    label: string;\n    showLabel?: boolean;\n    showValue?: boolean;\n    valueText?: string;\n}",
         "references": []
       },
       "src/progress-step/element.ts#EnProgressStep": {

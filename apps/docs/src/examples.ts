@@ -290,7 +290,7 @@ export function buttonsExample() {
 export function buttonGroupExample() {
 	return html`
 		<div class="specimen-row">
-			<en-button-group id="api-button-group" size="small" label="Compact actions">
+			<en-button-group id="api-button-group" joined size="small" label="Compact actions">
 				<en-button size="inherit" variant="secondary">Small</en-button>
 				<en-button size="inherit" variant="secondary">Button</en-button>
 				<en-button size="inherit" variant="secondary">Group</en-button>
@@ -299,7 +299,7 @@ export function buttonGroupExample() {
 					<span slot="label">Add item</span>
 				</en-button>
 			</en-button-group>
-			<en-button-group orientation="vertical" label="Zoom controls">
+			<en-button-group joined orientation="vertical" label="Zoom controls">
 				<en-button variant="secondary" icon-only>
 					<en-icon slot="prefix" name="plus"></en-icon>
 					<span slot="label">Zoom in</span>
@@ -311,7 +311,7 @@ export function buttonGroupExample() {
 			</en-button-group>
 		</div>
 		<div class="specimen-row">
-			<en-button-group label="Publish actions">
+			<en-button-group joined label="Publish actions">
 				<span class="en-button-group-text">v1</span>
 				<en-button>Publish</en-button>
 				<hr class="en-button-group-separator">
@@ -326,11 +326,11 @@ export function buttonGroupExample() {
 				</en-menu>
 			</en-button-group>
 			<en-button-group label="Clustered actions">
-				<en-button-group label="Step navigation">
+				<en-button-group joined label="Step navigation">
 					<en-button variant="secondary">Prev</en-button>
 					<en-button variant="secondary">Next</en-button>
 				</en-button-group>
-				<en-button-group label="Document action">
+				<en-button-group joined label="Document action">
 					<en-button variant="secondary">Save</en-button>
 				</en-button-group>
 			</en-button-group>

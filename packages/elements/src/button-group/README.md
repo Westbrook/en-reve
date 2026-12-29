@@ -15,7 +15,7 @@ import '@en-reve/elements/define/button.js';
 
 ```html
 <!-- Horizontal joined group with explicit child size inheritance -->
-<en-button-group size="small" label="Compact actions">
+<en-button-group joined size="small" label="Compact actions">
   <en-button size="inherit" variant="secondary">Small</en-button>
   <en-button size="inherit" variant="secondary">Button</en-button>
   <en-button size="inherit" variant="secondary">Group</en-button>
@@ -26,7 +26,7 @@ import '@en-reve/elements/define/button.js';
 </en-button-group>
 
 <!-- Vertical icon stack -->
-<en-button-group orientation="vertical" label="Zoom controls">
+<en-button-group joined orientation="vertical" label="Zoom controls">
   <en-button variant="secondary" icon-only>
     <en-icon slot="prefix" name="plus"></en-icon>
     <span slot="label">Zoom in</span>
@@ -38,7 +38,7 @@ import '@en-reve/elements/define/button.js';
 </en-button-group>
 
 <!-- Split button with static text segment, hairline separator, and attached menu -->
-<en-button-group label="Publish actions">
+<en-button-group joined label="Publish actions">
   <span class="en-button-group-text">v1</span>
   <en-button>Publish</en-button>
   <hr class="en-button-group-separator">
@@ -57,7 +57,7 @@ import '@en-reve/elements/define/button.js';
 
 - `label`: Accessible group name applied to `role="group"` via `aria-label`.
 - `orientation`: `'horizontal'` (default) or `'vertical'`.
-- `joined`: `true` by default. Set `joined="false"` to space actions apart with full corners on each item.
+- `joined`: Boolean (`false` by default). Add `joined` to fuse adjacent controls with shared borders and outer-only corner radii; omit it to space actions apart with full corners on each item.
 - `justified`: Stretch the group to `inline-size: 100%` with equal-width items.
 - `size`: Inherited from `EnElement` (`'inherit' | 'small' | 'medium' | 'large'`). Children opt in explicitly via `size="inherit"`.
 

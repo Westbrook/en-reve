@@ -9,11 +9,42 @@ export const buttonGroupStyles = sizedStyles(css`
   :host([justified]) { display: flex; inline-size: 100%; }
   :host([hidden]) { display: none !important; }
   .en-button-group { inline-size: 100%; }
-  .en-button-group ::slotted(:not([hidden])) {
+  .en-button-group ::slotted(:not([hidden]):not([data-en-group-skip])) {
     position: relative;
-    margin-inline-start: var(--_en-group-margin-is, 0px);
-    margin-block-start: var(--_en-group-margin-bs, 0px);
-    flex: var(--_en-group-flex, initial);
+  }
+  .en-button-group:not([data-orientation="vertical"]):not([data-nested="true"]) ::slotted(:not([hidden]):not([data-en-group-skip]):not(.en-button-group-separator):not(hr)) {
+    --_en-group-item-block-size: 100%;
+  }
+  .en-button-group[data-justified="true"]:not([data-nested="true"]) ::slotted(:not([hidden]):not([data-en-group-skip]):not(.en-button-group-separator):not(hr)) {
+    flex: 1 1 0;
+    --_en-group-item-inline-size: 100%;
+  }
+  .en-button-group:not([data-joined="false"]):not([data-nested="true"]) ::slotted(:not([hidden]):not([data-en-group-skip])) {
+    --_en-group-pressed-scale: 1;
+  }
+  .en-button-group:not([data-joined="false"]):not([data-orientation="vertical"]):not([data-nested="true"]) ::slotted(:not([hidden]):not([data-en-group-skip]):not(.en-button-group-separator):not(hr):not(:nth-child(1 of :not([hidden]):not([data-en-group-skip])))) {
+    margin-inline-start: calc(0px - ${t('--en-border-width')});
+  }
+  .en-button-group:not([data-joined="false"]):not([data-orientation="vertical"]):not([data-nested="true"]) ::slotted(:not([hidden]):not([data-en-group-skip]):not(.en-button-group-separator):not(hr):not(:nth-child(1 of :not([hidden]):not([data-en-group-skip])))) {
+    --_en-group-radius-ss: 0;
+    --_en-group-radius-es: 0;
+  }
+  .en-button-group:not([data-joined="false"]):not([data-orientation="vertical"]):not([data-nested="true"]) ::slotted(:not([hidden]):not([data-en-group-skip]):not(.en-button-group-separator):not(hr):not(:nth-last-child(1 of :not([hidden]):not([data-en-group-skip])))) {
+    --_en-group-radius-se: 0;
+    --_en-group-radius-ee: 0;
+  }
+  .en-button-group[data-orientation="vertical"]:not([data-joined="false"]):not([data-nested="true"]) ::slotted(:not([hidden]):not([data-en-group-skip])) {
+    margin-inline-start: 0;
+    --_en-group-item-inline-size: 100%;
+  }
+  .en-button-group[data-orientation="vertical"]:not([data-joined="false"]):not([data-nested="true"]) ::slotted(:not([hidden]):not([data-en-group-skip]):not(.en-button-group-separator):not(hr):not(:nth-child(1 of :not([hidden]):not([data-en-group-skip])))) {
+    margin-block-start: calc(0px - ${t('--en-border-width')});
+    --_en-group-radius-ss: 0;
+    --_en-group-radius-se: 0;
+  }
+  .en-button-group[data-orientation="vertical"]:not([data-joined="false"]):not([data-nested="true"]) ::slotted(:not([hidden]):not([data-en-group-skip]):not(.en-button-group-separator):not(hr):not(:nth-last-child(1 of :not([hidden]):not([data-en-group-skip])))) {
+    --_en-group-radius-es: 0;
+    --_en-group-radius-ee: 0;
   }
   .en-button-group ::slotted(:is([pressed="true"], [aria-pressed="true"])) { z-index: 1; }
   @media (hover: hover) {
@@ -30,9 +61,16 @@ export const buttonGroupStyles = sizedStyles(css`
     pointer-events: none;
     z-index: 1;
   }
+  /* Offset the following sibling's negative join margin without JS sibling tracking. */
+  .en-button-group:not([data-joined="false"]):not([data-orientation="vertical"]):not([data-nested="true"]) ::slotted(:is(.en-button-group-separator, hr)) {
+    margin-inline-end: ${t('--en-border-width')};
+  }
   .en-button-group[data-orientation="vertical"] ::slotted(:is(.en-button-group-separator, hr)) {
     inline-size: auto;
     block-size: ${t('--en-border-width')};
+  }
+  .en-button-group[data-orientation="vertical"]:not([data-joined="false"]):not([data-nested="true"]) ::slotted(:is(.en-button-group-separator, hr)) {
+    margin-block-end: ${t('--en-border-width')};
   }
   .en-button-group ::slotted(.en-button-group-text) {
     display: inline-flex;

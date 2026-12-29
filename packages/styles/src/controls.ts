@@ -440,7 +440,9 @@ export const formStyles = sizedStyles(css`
   ${choiceLabelStyles}
   .en-error { margin: 0; font-size: ${t('--en-font-ui-size')}; line-height: ${t('--en-font-body-line-height')}; overflow-wrap: break-word; }
   .en-error { color: ${t('--en-color-danger-text')}; }
-  .en-choice { display: flex; align-items: center; gap: ${t('--en-space-icon-label')}; min-block-size: ${controlTargetSize()}; min-inline-size: ${t('--en-size-target-min')}; cursor: pointer; }
+  .en-choice { display: flex; align-items: flex-start; gap: ${t('--en-space-icon-label')}; min-block-size: ${controlTargetSize()}; min-inline-size: ${t('--en-size-target-min')}; cursor: pointer; }
+  .en-choice > :is(.en-checkbox, .en-radio) { margin-block-start: max(0px, calc((1em * ${t('--en-font-body-line-height')} - ${o('--en-choice-size', t('--en-size-icon'))}) / 2)); }
+  .en-choice > .en-switch { margin-block-start: max(0px, calc((1em * ${t('--en-font-body-line-height')} - ${o('--en-switch-block-size', t('--en-size-switch-block'))}) / 2)); }
   .en-choice > :where(.en-label, .en-choice-content) { min-inline-size: 0; }
   .en-choice-content { --_en-field-gap: ${o('--en-field-gap', t('--en-space-control-description'))}; display: flex; flex-direction: column; gap: 0; }
   .en-fieldset { margin: 0; padding: 0; min-inline-size: 0; border: 0; }

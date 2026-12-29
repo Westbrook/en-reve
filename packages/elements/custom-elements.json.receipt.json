@@ -222,7 +222,7 @@
     "src/breadcrumbs/element.ts": "sha256:7f89949de4f6ed1328401c418832a550cecb49c7c25c212e10a4dad42e4fed2f",
     "src/breadcrumbs/index.ts": "sha256:817e850bad6dbb8a8d1e7fbc7039c7578de9b93fef686fd4fc195d5182452af4",
     "src/button-group.ts": "sha256:17cb0e2266026135328b3a8b29e2b637b312f06859a3da261a18f9c459047384",
-    "src/button-group/element.ts": "sha256:a8494a256d5b6d3d25fffaf408eae4cd761ca6857ddddb78143150b0a58de2e5",
+    "src/button-group/element.ts": "sha256:9610ae03debc95af498198dbfbc0ae8c2ff5ea0e8e3ec420cfdfdc15227219af",
     "src/button-group/index.ts": "sha256:727d2fbd4d9a2d6309c5234361329d5afa7d234f4f766fc2d1638dc7808d8b8f",
     "src/button-group/template.ts": "sha256:da564f5bf78c38c8d7fa18e36dc411fc426f7c58a7f187bdc3575b708d1dc695",
     "src/button.ts": "sha256:fdd9b9d0dbe0ee664f3ef30c08a28c264ddc60bd0602b37eb56007e48117acf2",
@@ -605,9 +605,9 @@
     "src/presence-group.ts": "sha256:bd7297c3cb73a7bfd895905bcb5f09091d045881b866e9bbdee740182917623e",
     "src/presence.ts": "sha256:6fa888edece683ef0fac7f7f1398fdc54dc07b0c7961886175c5d30ed3931661",
     "src/progress-bar.ts": "sha256:48bb54c51ef8628c1d4bf7054d15582a0b21f98233545b237a2160a47852a019",
-    "src/progress-bar/element.ts": "sha256:009125d84caae8d587bb45444e80d1cbc93a32c2831f6c8b401fe24387f5f704",
+    "src/progress-bar/element.ts": "sha256:ccb2e124149a5e779d135993fa647f7935aaa39ceda5f247e42b1437ec0530d7",
     "src/progress-bar/index.ts": "sha256:945fb496feb831185c5172044294c11cd8879dabc24af66995701b0c9bd21f21",
-    "src/progress-bar/template.ts": "sha256:208281603a22227804fcc83d46cc72ccedcf8f5428c6edff28dc374da1d28a11",
+    "src/progress-bar/template.ts": "sha256:0be186e7769d49a93c4a9420088f22a0740039301d97d2de77a4ecd9d8435846",
     "src/progress-step.ts": "sha256:7927bc629de00ce04029aadafc9ace7382ed225e1fcd6d0d7d7f964097e54ba0",
     "src/progress-step/element.ts": "sha256:3762534f92f193e23a522b98ef0b87300251117c2775ee01af6224b21b7572ff",
     "src/progress-steps.ts": "sha256:6632be83a0ce8bd0ad35b69819ae7efa242401b7ac2a4e6af4018f9f43ef2397",
@@ -639,7 +639,7 @@
     "src/segmented-control/element.ts": "sha256:9e8d54085d822b5561564903cbad7a9dbb994a932b73550059fbbb36b9d42e2b",
     "src/segmented-control/index.ts": "sha256:4a030530091e6961fc50c2c5a6b39c637cb2e5791c81c2f4c91de2befaf94683",
     "src/segmented-control/pointer.ts": "sha256:fc7a9c58a7b8b827201b00606df64958a41acdc85760571c79ef40fc9d2e3f95",
-    "src/segmented-control/template.ts": "sha256:f196f3c9747105d596b39030ac685cf737e525bbce6badf27c4c278a909d6e0c",
+    "src/segmented-control/template.ts": "sha256:1e8a22cb5a4b950674b97618dcb8ee48ae4036ddb711411cc4ab5b0478b30093",
     "src/segmented-item.ts": "sha256:4b0a333378571104fe93f9ea7b6f9058cf15212f3ce9ac25d6e19f103615868c",
     "src/segmented-item/element.ts": "sha256:c7824d7376f773d09f844c64b911abe2712fce977ba101b14785a8b725b985f1",
     "src/segmented-item/index.ts": "sha256:6342f0f9bb5923efb4ce2c63e71aad8379d4424cc34f995b9374cd4410a5a77a",
@@ -749,7 +749,7 @@
     "src/validation-summary/element.ts": "sha256:edcab0fbc154011adf9e37d4cfca2cac8029b83b19dbf5cb8dafde1e2bd79bfc",
     "src/validation-summary/index.ts": "sha256:af7123f5972a6bdb21adf6684c4541dbb7569faad289316ab962ef111637523b"
   },
-  "manifestDigest": "sha256:e16115950bbe424f0945a274d69102e318f6c68f229b4e53fb0e329b645d22c3",
+  "manifestDigest": "sha256:a6528086d6bbf8364e621679903f617a877c1fb004c49219f91cb3b5154c5b79",
   "corrections": [
     {
       "module": "src/file-upload/element.ts",
@@ -6170,10 +6170,10 @@
   ],
   "catalogDigest": "sha256:870ac70b8cc73dbef1ef18c0aabd8922c605c614a9518f62f141a0bb189f8887",
   "customization": {
-    "registryDigest": "sha256:1b15dc148512848821df6f46c12d1b25d0bab403afe2611b7d1cac9c5255ddc6",
+    "registryDigest": "sha256:fd77b170f7b04890dc0ebaf2ad64d07a0055c3f514c0daa0c5d0827724adad65",
     "sources": {
       "packages/tokens/src/customization.ts": "sha256:ec4d4e140112c0a4dd711ff983d8c97576c50303fa7d50a8bb378995275e5da2",
-      "packages/tokens/src/customization-data.ts": "sha256:3aa6f44c9d121f2d6c05bcdb8587482ee93a4f376dbc18b43dcdbac0632c2d5f",
+      "packages/tokens/src/customization-data.ts": "sha256:5d7047ecd9a27e3d59082f7147fdea348f63c1477a218dbe3b5831ed8e44752d",
       "packages/tokens/src/source.ts": "sha256:dead96e2bae3e2a1b1e302e569d7b395615c2d84725af03fd822edeb3c085881",
       "packages/tokens/src/sizing.ts": "sha256:09719f52655f2c8dc2a9e1194281fb80d6ad382fbf47c8a98139b25a36bf5e6f"
     },
@@ -6181,9 +6181,9 @@
     "enrichment": {
       "version": 1,
       "policy": "authored-css-property-customization-only",
-      "inputManifestDigest": "sha256:a7987ec6177f7143e2aded7ade4f34ed0b4f8caff34efba3268014cbbd7f4afb",
-      "contractsDigest": "sha256:1b15dc148512848821df6f46c12d1b25d0bab403afe2611b7d1cac9c5255ddc6",
-      "manifestDigest": "sha256:e16115950bbe424f0945a274d69102e318f6c68f229b4e53fb0e329b645d22c3",
+      "inputManifestDigest": "sha256:464666568933306668e3c3511600c49fa573fce7f91dbecac9eb5e01e75d0400",
+      "contractsDigest": "sha256:fd77b170f7b04890dc0ebaf2ad64d07a0055c3f514c0daa0c5d0827724adad65",
+      "manifestDigest": "sha256:a6528086d6bbf8364e621679903f617a877c1fb004c49219f91cb3b5154c5b79",
       "changes": [
         {
           "module": "src/accordion-item/accordion-item.ts",
@@ -31639,12 +31639,12 @@
         "source": "src/progress-bar/element.ts",
         "emitted": true,
         "counts": {
-          "attributes": 5,
-          "properties": 5,
+          "attributes": 8,
+          "properties": 8,
           "methods": 1,
           "events": 0,
           "slots": 0,
-          "cssParts": 2,
+          "cssParts": 6,
           "cssProperties": 3
         },
         "untypedEvents": [],

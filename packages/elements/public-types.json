@@ -3813,7 +3813,7 @@
       "name": "EnButtonGroup",
       "source": "src/button-group/element.ts",
       "kind": "ClassDeclaration",
-      "declaration": "export declare class EnButtonGroup extends EnElement {\n    static properties: {\n        label: {};\n        orientation: {\n            reflect: boolean;\n        };\n        joined: {\n            reflect: boolean;\n            converter: {\n                fromAttribute: (value: string | null) => boolean;\n                toAttribute: (value: boolean) => \"false\" | null;\n            };\n        };\n        justified: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    label: string;\n    orientation: 'horizontal' | 'vertical';\n    joined: boolean;\n    justified: boolean;\n    constructor();\n    connectedCallback(): void;\n    disconnectedCallback(): void;\n    protected updated(_changed: PropertyValues): void;\n    protected render(): import(\"lit-html\").TemplateResult;\n}",
+      "declaration": "export declare class EnButtonGroup extends EnElement {\n    static properties: {\n        label: {};\n        orientation: {\n            reflect: boolean;\n        };\n        joined: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        justified: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    label: string;\n    orientation: 'horizontal' | 'vertical';\n    joined: boolean;\n    justified: boolean;\n    constructor();\n    connectedCallback(): void;\n    disconnectedCallback(): void;\n    protected updated(_changed: PropertyValues): void;\n    protected render(): import(\"lit-html\").TemplateResult;\n}",
       "references": [
         "external:@lit/reactive-element/development/css-tag.d.ts#CSSResult",
         "external:@lit/reactive-element/development/reactive-element.d.ts#PropertyValues",
@@ -8595,9 +8595,10 @@
       "name": "EnProgressBar",
       "source": "src/progress-bar/element.ts",
       "kind": "ClassDeclaration",
-      "declaration": "export declare class EnProgressBar extends EnElement {\n    static properties: {\n        value: {\n            type: NumberConstructor;\n        };\n        shape: {\n            reflect: boolean;\n        };\n        max: {\n            type: NumberConstructor;\n        };\n        label: {\n            type: StringConstructor;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    shape: 'bar' | 'circle';\n    value: number | undefined;\n    max: number;\n    label: string;\n    constructor();\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
+      "declaration": "export declare class EnProgressBar extends EnElement {\n    static properties: {\n        value: {\n            type: NumberConstructor;\n        };\n        shape: {\n            reflect: boolean;\n        };\n        max: {\n            type: NumberConstructor;\n        };\n        label: {\n            type: StringConstructor;\n        };\n        showLabel: {\n            type: BooleanConstructor;\n            attribute: string;\n        };\n        showValue: {\n            type: BooleanConstructor;\n            attribute: string;\n        };\n        valueText: {\n            type: StringConstructor;\n            attribute: string;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    shape: 'bar' | 'circle';\n    value: number | undefined;\n    max: number;\n    label: string;\n    showLabel: boolean;\n    showValue: boolean;\n    valueText: string;\n    constructor();\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
       "references": [
         "external:@lit/reactive-element/development/css-tag.d.ts#CSSResult",
+        "external:@typescript/old/lib/lib.es5.d.ts#BooleanConstructor",
         "external:@typescript/old/lib/lib.es5.d.ts#NumberConstructor",
         "external:@typescript/old/lib/lib.es5.d.ts#StringConstructor",
         "external:lit-html/development/lit-html.d.ts#TemplateResult",
@@ -8618,7 +8619,7 @@
       "name": "ProgressBarView",
       "source": "src/progress-bar/template.ts",
       "kind": "InterfaceDeclaration",
-      "declaration": "export interface ProgressBarView {\n    value: number | undefined;\n    max: number;\n    label: string;\n}",
+      "declaration": "export interface ProgressBarView {\n    value: number | undefined;\n    max: number;\n    label: string;\n    showLabel?: boolean;\n    showValue?: boolean;\n    valueText?: string;\n}",
       "references": []
     },
     "src/progress-step/element.ts#EnProgressStep": {

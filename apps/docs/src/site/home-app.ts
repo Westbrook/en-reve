@@ -262,11 +262,14 @@ export class SiteHomeApp extends EnSitePage {
 						</div>
 
 						<div class="hero-stage-panel hero-stage-panel-full">
-							<div class="hero-stage-meta">
-								<span>Render budget</span>
-								<span>${this.stageOpacity}% · ${this.stageFormat.toUpperCase()}</span>
-							</div>
-							<en-progress-bar label="Asset readiness" .value=${this.stageOpacity} max="100"></en-progress-bar>
+							<en-progress-bar
+								label="Render budget"
+								show-label
+								show-value
+								value-text=${`${this.stageOpacity}% · ${this.stageFormat.toUpperCase()}`}
+								.value=${this.stageOpacity}
+								max="100"
+							></en-progress-bar>
 							<div class="hero-stage-tags">
 								${this.stageTags.map(tag => html`
 									<en-tag

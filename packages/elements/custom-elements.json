@@ -5102,7 +5102,7 @@
           "kind": "class",
           "customElement": true,
           "name": "EnButtonGroup",
-          "description": "Groups related actions with shared joined corners, hairline separators, and optional vertical or justified layout.",
+          "description": "Groups related actions with optional joined corners, hairline separators, and vertical or justified layout.",
           "tagName": "en-button-group",
           "superclass": {
             "name": "EnElement",
@@ -5247,9 +5247,9 @@
             {
               "kind": "field",
               "name": "joined",
-              "description": "Join adjacent controls with shared borders and outer-only corner radii. Set `joined=\"false\"` to space items apart.",
+              "description": "Join adjacent controls with shared borders and outer-only corner radii.",
               "privacy": "public",
-              "default": "true",
+              "default": "false",
               "attribute": "joined",
               "reflects": true,
               "type": {
@@ -5277,15 +5277,6 @@
               "attribute": "label",
               "type": {
                 "text": "string"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "managed",
-              "privacy": "private",
-              "default": "new Set<HTMLElement>()",
-              "type": {
-                "text": "Set<HTMLElement>"
               }
             },
             {
@@ -5338,6 +5329,15 @@
             },
             {
               "kind": "field",
+              "name": "skipped",
+              "privacy": "private",
+              "default": "new Set<HTMLElement>()",
+              "type": {
+                "text": "Set<HTMLElement>"
+              }
+            },
+            {
+              "kind": "field",
               "name": "staticStyles",
               "privacy": "private",
               "inheritedFrom": {
@@ -5362,11 +5362,11 @@
           "attributes": [
             {
               "name": "joined",
-              "description": "Join adjacent controls with shared borders and outer-only corner radii. Set `joined=\"false\"` to space items apart.",
+              "description": "Join adjacent controls with shared borders and outer-only corner radii.",
               "type": {
                 "text": "boolean"
               },
-              "default": "true",
+              "default": "false",
               "fieldName": "joined"
             },
             {
@@ -78464,6 +78464,28 @@
             },
             {
               "kind": "field",
+              "name": "showLabel",
+              "description": "Display the label visibly above the linear progress track.",
+              "privacy": "public",
+              "default": "false",
+              "attribute": "show-label",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "showValue",
+              "description": "Display the formatted progress value above the linear progress track.",
+              "privacy": "public",
+              "default": "false",
+              "attribute": "show-value",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
               "name": "size",
               "description": "Requested size scope: inherit, small, medium, or large.\nDefaults to medium without adding an attribute. Explicit property writes\nreflect; removing the attribute or supplying an invalid value restores\nmedium. Inheritance is an explicit opt-in. Its effective size is resolved\nby CSS and is deliberately not returned by this property.",
               "privacy": "public",
@@ -78503,6 +78525,17 @@
               "type": {
                 "text": "number | undefined"
               }
+            },
+            {
+              "kind": "field",
+              "name": "valueText",
+              "description": "Optional custom value text shown in the output and exposed as aria-valuetext.",
+              "privacy": "public",
+              "default": "''",
+              "attribute": "value-text",
+              "type": {
+                "text": "string"
+              }
             }
           ],
           "attributes": [
@@ -78534,6 +78567,24 @@
               "fieldName": "shape"
             },
             {
+              "name": "show-label",
+              "description": "Display the label visibly above the linear progress track.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "showLabel"
+            },
+            {
+              "name": "show-value",
+              "description": "Display the formatted progress value above the linear progress track.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "showValue"
+            },
+            {
               "name": "size",
               "description": "Requested size scope: inherit, small, medium, or large.\nDefaults to medium without adding an attribute. Explicit property writes\nreflect; removing the attribute or supplying an invalid value restores\nmedium. Inheritance is an explicit opt-in. Its effective size is resolved\nby CSS and is deliberately not returned by this property.",
               "type": {
@@ -78557,6 +78608,15 @@
               },
               "default": "undefined",
               "fieldName": "value"
+            },
+            {
+              "name": "value-text",
+              "description": "Optional custom value text shown in the output and exposed as aria-valuetext.",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "valueText"
             }
           ],
           "cssProperties": [
@@ -78610,6 +78670,22 @@
             {
               "name": "circle",
               "description": "Decorative circular visual surrounding the accessible native progress element."
+            },
+            {
+              "name": "field",
+              "description": "Outer layout wrapper when show-label or show-value is enabled."
+            },
+            {
+              "name": "label",
+              "description": "Visible task label when show-label is enabled."
+            },
+            {
+              "name": "meta",
+              "description": "Header row containing optional visible label and value output."
+            },
+            {
+              "name": "output",
+              "description": "Formatted progress output when show-value is enabled."
             },
             {
               "name": "track",

@@ -88,6 +88,19 @@ const segmentedRules = css`
   .en-segmented-item:not([data-disabled]):active { background: ${t('--en-color-accent-subtle')}; }
   .en-segmented-item[data-disabled] { cursor: default; color: ${t('--en-color-text-muted')}; }
   .en-segmented-label { min-inline-size: 0; }
+  /* Reserve the bold selected width on plain labels so toggling selection never shifts siblings. */
+  .en-segmented-label:not([data-rich]) { display: inline-grid; }
+  .en-segmented-label:not([data-rich])::after {
+    content: attr(data-text);
+    content: attr(data-text) / '';
+    grid-area: 1 / 1;
+    font-weight: ${t('--en-font-label-strong-weight')};
+    block-size: 0;
+    visibility: hidden;
+    overflow: hidden;
+    user-select: none;
+    pointer-events: none;
+  }
 `;
 
 const ratingRules = css`
