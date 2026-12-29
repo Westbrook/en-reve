@@ -1,0 +1,136 @@
+# En Reve
+
+> En Reve (0.1.0) is a standards-native Lit + Signals design system of 98 custom elements with explicit registration, zero-CLS SSR/Declarative Shadow DOM, transactional cancelable `en-change` events, 18 compiled light/dark themes, and live WebMCP (`document.modelContext`) tooling. Note: `@en-reve/*` packages are consumed from a local checkout or workspace tarballs and are not yet published to the public npm registry.
+
+## Start Here
+
+- [Home](/en-reve/): Interactive multi-theme hero, benchmark summary, and three-tier theming overview.
+- [Components Directory](/en-reve/components/): Searchable catalog of all 98 custom elements with live playgrounds, behavioral guides, and framework snippets.
+- [Pattern Blocks](/en-reve/blocks/): 6 realistic, copy-pasteable workflow compositions.
+- [Themes Gallery](/en-reve/themes/): All 18 compiled themes (Default + 8 Originals + 9 Inspired) and the interactive 3-tier theming guide.
+- [Theme Studio](/en-reve/themes/studio/): Live token editor with CSS/JSON export and File System Access API.
+- [Agents & WebMCP Hub](/en-reve/agents/): Agent skills (`npx skills add Westbrook/en-reve`), machine contracts, and live `document.modelContext` tool inspector.
+- [Benchmarks](/en-reve/benchmarks/): Promoted 2026-12-24 Linux x86_64 n=30 Chromium baseline (Desktop Cold LCP 404.0 ms, Warm LCP 236.0 ms, Desktop INP 80.0 ms, 0.0000 max CLS, 93.5 KiB JS + 5.9 KiB CSS Brotli) and 9-system peer comparison.
+- [Accessibility](/en-reve/accessibility/): FACE, `referenceTarget`, roving focus, modal locking, reduced motion, and interactive verification labs.
+- [Guides & Handbook](/en-reve/guides/): Explicit registration, local/tarball installation, SSR/DSD hydration, `en-change` transactions, and React 19 `onen-change` integration.
+- [Full Performance Report](/en-reve/performance/): 10-chapter auditable benchmark reader.
+
+## Machine Contracts & Full Context
+
+- [llms-full.txt](/en-reve/llms-full.txt): Single-file consolidated reference covering architecture, theming, benchmarks, and all 98 components.
+- [custom-elements.json](/en-reve/custom-elements.json): Verified Custom Elements Manifest.
+- [public-api.json](/en-reve/public-api.json): Public package entrypoint graph.
+- [public-types.json](/en-reve/public-types.json): Public TypeScript declaration snapshot.
+- [guides/contract-index.json](/en-reve/guides/contract-index.json): SHA-256 contract digest index for docs artifacts and skills.
+- [performance/results.md](/en-reve/performance/results.md): Canonical dated performance benchmark report in Markdown.
+
+## Agent Skills (`npx skills add Westbrook/en-reve`)
+
+- [en-reve-consume](/en-reve/guides/skills/en-reve-consume/SKILL.md): Install and integrate En Reve components using explicit registration, transactional en-change, and slots.
+- [en-reve-theme](/en-reve/guides/skills/en-reve-theme/SKILL.md): Author compiled themes, partial patches, scoped subtrees, --en-* hooks, and ::part() overrides.
+- [en-reve-accessibility](/en-reve/guides/skills/en-reve-accessibility/SKILL.md): Audit FACE, referenceTarget, keyboard focus, reduced motion, and manual vs. automated AT evidence.
+- [en-reve-app](/en-reve/guides/skills/en-reve-app/SKILL.md): Compose full creative workflows with Signals, routing, SSR/DSD hydration parity, and service adapters.
+- [en-reve-test](/en-reve/guides/skills/en-reve-test/SKILL.md): Plan and run reproducible Playwright, unit, and SSR qualification suites across browsers.
+- [en-reve-component](/en-reve/guides/skills/en-reve-component/SKILL.md): Author or extend En Reve library components, primitives, styles, and CEM metadata.
+- [en-reve-document](/en-reve/guides/skills/en-reve-document/SKILL.md): Maintain source-bound docs, examples, CEM manifests, and machine-readable contracts.
+
+## Components (98)
+
+- [Accordion (`en-accordion`)](/en-reve/components/accordion.md): Groups disclosure sections with a shared value and cancelable tentative changes. Items must have unique nonempty value keys. Unrecognized keys remain available for later items.
+- [Accordion Item (`en-accordion-item`)](/en-reve/components/accordion-item.md): A disclosure section. Supply a concise label; the label slot accepts text and phrasing content. Within en-accordion, the group's value controls open state.
+- [Action Overflow (`en-action-overflow`)](/en-reve/components/action-overflow.md): Width-driven actions with an ordinary disclosure, retaining native Tab navigation.
+- [Activity Feed (`en-activity-feed`)](/en-reve/components/activity-feed.md): Authored or keyed activity history. The application owns records, ordering and transport.
+- [Activity Item (`en-activity-item`)](/en-reve/components/activity-item.md): Authored activity content, retaining interactive children and their native semantics.
+- [Alert (`en-alert`)](/en-reve/components/alert.md): A contextual status message with optional interceptable dismissal. The status region stays mounted across updates. Initial content is visible but announcement on insertion is not guaranteed by assistive technology. Consumers manage focus when dismissing a message containing the focused control.
+- [Avatar (`en-avatar`)](/en-reve/components/avatar.md): An identity image with an initials fallback. Omit name for a decorative avatar.
+- [Badge (`en-badge`)](/en-reve/components/badge.md): A compact, noninteractive status label. State must be conveyed in its text.
+- [Breadcrumbs (`en-breadcrumbs`)](/en-reve/components/breadcrumbs.md): A named breadcrumb landmark over original native light-DOM anchors and labels. Native children own URLs, rich content, handlers and explicit aria-current. The component owns stable ordered-list wrappers and decorative separators.
+- [Button (`en-button`)](/en-reve/components/button.md): An action button with native keyboard and disabled behavior. This initial button is type="button"; form submission belongs to its consumer.
+- [Button Group (`en-button-group`)](/en-reve/components/button-group.md): Groups related actions with shared joined corners, hairline separators, and optional vertical or justified layout.
+- [Calendar (`en-calendar`)](/en-reve/components/calendar.md): A single-date calendar with Gregorian or modern Buddhist presentation; navigation changes focus without selecting.
+- [Card (`en-card`)](/en-reve/components/card.md): A composable content surface. Consumers supply headings and document semantics.
+- [Carousel (`en-carousel`)](/en-reve/components/carousel.md): Finite, slot-first horizontal carousel. No media fetching or slide cloning.
+- [Carousel Slide (`en-carousel-slide`)](/en-reve/components/carousel-slide.md): Authored carousel content, retained rather than cloned or reconstructed.
+- [Chart (`en-chart`)](/en-reve/components/chart.md): Renderer-neutral chart host with independently operable legend and data table.
+- [Chat Composer (`en-chat-composer`)](/en-reve/components/chat-composer.md): A slotted editor and explicit send action. No draft or attachment is cleared automatically.
+- [Chat Message (`en-chat-message`)](/en-reve/components/chat-message.md): Slotted message presentation; the application owns transcript order and announcements.
+- [Checkbox (`en-checkbox`)](/en-reve/components/checkbox.md): A form-associated checkbox. Application writes are silent; canceling en-change restores the native control without moving focus.
+- [Checkbox Group (`en-checkbox-group`)](/en-reve/components/checkbox-group.md): Aggregate native checkbox choices, repeated form entries and reset defaults.
+- [Choice Option (`en-choice-option`)](/en-reve/components/choice-option.md): Parent-owned choice metadata for toggle groups, checkbox groups and multiselect.
+- [Color Field (`en-color-field`)](/en-reve/components/color-field.md): A labeled native color picker for six-digit sRGB hexadecimal colors. The browser owns the picker UI. Required/placeholder have no native color meaning; readonly is not exposed. `for` adds an external button or swatch trigger in the same tree; the named native field remains available. Native picker support varies, including iOS. No open state or successful picker display is inferred.
+- [Color Picker (`en-color-picker`)](/en-reve/components/color-picker.md): Inline sRGB and Display-P3 color controls with HEX, RGB, HSL and optional alpha editing. The containing application owns popup lifetime, form submission, optional palette/recent colors and any Apply/Cancel transaction.
+- [Color Plane (`en-color-plane`)](/en-reve/components/color-plane.md): Saturation/value pointer plane with equivalent native Hue, Saturation and Value sliders and small exact-value fields. HSV coordinates belong to the accepted encoded RGB space, so Display-P3 editing never silently converts to sRGB.
+- [Color Slider (`en-color-slider`)](/en-reve/components/color-slider.md): A native range handle over an application-supplied color gradient. Inherits the numeric value, form and cancelable change API of en-slider; the exact-value editor is a small en-text-field with decimal input and range/step validation. Visible description content describes both the range and exact-value input. The nested input association requires hydration and ariaDescribedByElements support.
+- [Color Wheel (`en-color-wheel`)](/en-reve/components/color-wheel.md): Standalone hue ring. Changes hue within the accepted encoded RGB space while retaining saturation, HSV value and alpha. Not a dependency of en-color-picker.
+- [Combobox (`en-combobox`)](/en-reve/components/combobox.md): An editable, single-selection finite catalog. Value is an accepted item ID; native text is a temporary filter and never implicitly accepts an option.
+- [Command Palette (`en-command-palette`)](/en-reve/components/command-palette.md): A modal search surface for a finite catalog of application-owned commands. Candidate selection is temporary and never a form value or executed command.
+- [Context Menu (`en-context-menu`)](/en-reve/components/context-menu.md): A context-invocation adapter over the existing menu engine. The for target should be focusable and offer an ordinary menu-button fallback.
+- [Data Table (`en-data-table`)](/en-reve/components/data-table.md): Optional records-and-columns facade over the same native table helpers used by en-table. Supply JavaScript items, columns and stable getKey; no HTML strings are evaluated.
+- [Date Input (`en-date-input`)](/en-reve/components/date-input.md): A native date control. Value, min and max are local calendar-date strings (YYYY-MM-DD), never timestamps. The browser owns picker presentation and locale-specific editing.
+- [Date Picker (`en-date-picker`)](/en-reve/components/date-picker.md): Native date editing with a themed single-date calendar dialog.
+- [Dialog (`en-dialog`)](/en-reve/components/dialog.md): A modal dialog using native focus containment and background inertness. Supply a meaningful `label`. Content remains in the host's theme tree. Application property writes are authoritative and emit no change event. Native form submission and essential instructions belong in the slotted content.
+- [Drawer (`en-drawer`)](/en-reve/components/drawer.md): Modal edge panel. Shares the dialog's focus, state, dismissal, and slot contract. Start and end follow inherited direction; left/right/top/bottom are fixed edges. Native focus is immediate while optional paint uses the dialog's travel distance toward the attached edge. Opt into presentation="responsive" to use bottom placement below responsive-query, retaining the authored placement for wider views and the same modal/control state.
+- [Editor Toolbar (`en-editor-toolbar`)](/en-reve/components/editor-toolbar.md): Formatting presentation for a rich editor; commands and history belong to the editor.
+- [Editor Trigger (`en-editor-trigger`)](/en-reve/components/editor-trigger.md): Optional declarative extension registration. Picker behavior is supplied through extension.
+- [File Upload (`en-file-upload`)](/en-reve/components/file-upload.md): Native file selection and drop handling. Transfer, persistence and server validation belong to the application.
+- [Hover Card (`en-hover-card`)](/en-reve/components/hover-card.md): Supplemental interactive preview. Hover never moves focus; activation enters a nonmodal dialog. Essential information must remain available outside the preview.
+- [Icon (`en-icon`)](/en-reve/components/icon.md): A small built-in icon set. Decorative by default; provide label for meaningful images.
+- [Link (`en-link`)](/en-reve/components/link.md): A standalone native link. Consumers own destination validation and routing. Use light-DOM native anchors in navigation, sidebar and breadcrumbs; this component's private shadow anchor does not participate in those composites.
+- [Media Viewer (`en-media-viewer`)](/en-reve/components/media-viewer.md): Modal image gallery composed with the library carousel. Bounded zoom/pan have native range/button alternatives; browser page zoom remains available.
+- [Menu (`en-menu`)](/en-reve/components/menu.md): A slot-first native popover menu for application commands. Supply an explicit label and a same-tree external button through for.
+- [Menu Item (`en-menu-item`)](/en-reve/components/menu-item.md): A command inside en-menu. Disabled commands remain discoverable by arrow keys. Rich labels and decorative slots must not contain additional interactive controls.
+- [Menubar (`en-menubar`)](/en-reve/components/menubar.md): Application command menus; use native links/disclosures for website navigation.
+- [Multiselect (`en-multiselect`)](/en-reve/components/multiselect.md): Searchable multi-value field. Query is independent from selected form values.
+- [Navigation (`en-navigation`)](/en-reve/components/navigation.md): Page or section navigation with authored native anchors in an encapsulated landmark. The application owns link content, attributes and current state. No router, selection model or custom activation event is installed; current-link changes reveal ancestor groups.
+- [Navigation Group (`en-navigation-group`)](/en-reve/components/navigation-group.md): An independently expandable group of authored navigation links.
+- [Number Field (`en-number-field`)](/en-reve/components/number-field.md): Native number editing plus keyboard-operable decrement/increment buttons. Accepted value is a string, including the empty string; bounds and stepping use native number semantics. Label slots prefer consumer content and fall back to the corresponding label properties.
+- [OTP Field (`en-otp-field`)](/en-reve/components/otp-field.md): One real input for an OTP, retaining paste, autofill, selection and leading zeros.
+- [Pagination (`en-pagination`)](/en-reve/components/pagination.md): Native page actions with bounded direct access; data retrieval belongs to the application.
+- [Popover (`en-popover`)](/en-reve/components/popover.md): A nonmodal dialog anchored by `for` to an external native button or en-button in the same tree. Uses the manual Popover API so dismissal requests precede accepted state changes. The native control remains the semantic trigger. en-button forwards the public trigger ARIA attributes to its private native control. `label` names the nonmodal dialog. Use dialog/drawer for modal tasks.
+- [Presence (`en-presence`)](/en-reve/components/presence.md): Application-owned identity and availability, with visible status text.
+- [Presence Group (`en-presence-group`)](/en-reve/components/presence-group.md): Slot-first identity grouping. Before hydration every authored identity is readable.
+- [Progress Bar (`en-progress-bar`)](/en-reve/components/progress-bar.md): Native task progress; omitting value produces indeterminate progress. Provide a localized label naming the task. Progress updates do not create a live region.
+- [Progress Step (`en-progress-step`)](/en-reve/components/progress-step.md): Authored metadata and rich label for a parent-owned progress step.
+- [Progress Steps (`en-progress-steps`)](/en-reve/components/progress-steps.md): Ordered workflow navigation. Validation, completion and panel ownership stay with the app.
+- [QR Code (`en-qr-code`)](/en-reve/components/qr-code.md): Deterministic, theme-aware ISO/IEC 18004 QR code graphic with accessible labeling and optional caption slot. Renders a single crisp SVG path with zero external runtime dependencies and full SSR parity.
+- [Query Builder (`en-query-builder`)](/en-reve/components/query-builder.md): Structured filter editing with an explicit draft/apply/cancel boundary. No arbitrary expression evaluation or remote filtering is performed.
+- [Questionnaire (`en-questionnaire`)](/en-reve/components/questionnaire.md): Retained local answers and validated step navigation. Persistence and submission belong to the application; submit is intent, never an automatic network request.
+- [Radio (`en-radio`)](/en-reve/components/radio.md): A native radio option. Place related options in en-radio-group for cross-shadow selection and arrow-key navigation.
+- [Radio Group (`en-radio-group`)](/en-reve/components/radio-group.md): Single selection with one tab stop and wrapping arrow/Home/End navigation across slotted radio shadows. The group's value owns the children's checked state; the group is the form entry.
+- [Range Slider (`en-range-slider`)](/en-reve/components/range-slider.md): One ordered interval with two stable, independently named slider thumbs. Description and application error describe both thumbs and both exact-value inputs.
+- [Rating (`en-rating`)](/en-reve/components/rating.md): A discrete score with native radio keyboard behavior. Zero represents an explicitly cleared rating. The clear choice shares a row with the stars when space permits. Stars keep their target sizes and reflow when available width is insufficient.
+- [Rich Text Editor (`en-rich-text-editor`)](/en-reve/components/rich-text-editor.md): Optional block editor with application-owned reference/tool/picker extensions.
+- [Search Input (`en-search-input`)](/en-reve/components/search-input.md): Labeled native search editing. Applications own query execution, results and network state. The label slot falls back to label; internal input markup is private.
+- [Segmented Control (`en-segmented-control`)](/en-reve/components/segmented-control.md): A compact selection among two or more named alternatives. One native radio group provides a single Tab entry. Arrow/Home/End navigation proposes selection; entering focus alone never changes the value.
+- [Segmented Item (`en-segmented-item`)](/en-reve/components/segmented-item.md): A noninteractive rich label and metadata for a parent-owned segmented choice. The parent renders its native radio. Do not put links, controls or tab stops in the label.
+- [Select (`en-select`)](/en-reve/components/select.md): A labeled native single select. Direct en-select-option descriptors take precedence over items. The parent renders private native options; descriptor nodes are metadata, not native options. Cancel en-change to reject a provisional selection; author value writes remain authoritative.
+- [Select Option (`en-select-option`)](/en-reve/components/select-option.md): Declarative metadata for one en-select option. The parent renders the native option. This descriptor is not an interactive option and owns no selection or form entry.
+- [Selection Collection (`en-selection-collection`)](/en-reve/components/selection-collection.md): Finite keyed selection with independently focusable item and bulk actions.
+- [Sheet (`en-sheet`)](/en-reve/components/sheet.md): Bottom modal sheet with discrete viewport-fraction snap points. Only the handle captures dragging, so scrolling and selection in content retain native behavior.
+- [Skeleton (`en-skeleton`)](/en-reve/components/skeleton.md): A decorative loading placeholder. The surrounding region owns loading status.
+- [Slider (`en-slider`)](/en-reve/components/slider.md): A numeric setting with immediate range adjustment and an optional exact-value editor. Authoritative values clamp/snap to the range lattice; invalid text drafts remain editable.
+- [Spinner (`en-spinner`)](/en-reve/components/spinner.md): Indeterminate activity with a reduced-motion treatment from shared styles. Omit label when nearby text already describes the pending task.
+- [Split View (`en-split-view`)](/en-reve/components/split-view.md): Two resizable panes. Horizontal places panes beside one another; vertical stacks them. Set an explicit block size for vertical resizing. Requires en-splitter in the same registry.
+- [Splitter (`en-splitter`)](/en-reve/components/splitter.md): A focusable resize separator. value/min/max use percentages of the primary pane. Arrow keys change value by step; Shift uses ten steps; Home/End reach bounds. Dragging begins only on this handle. The handle's parent defines the resize extent.
+- [Stack (`en-stack`)](/en-reve/components/stack.md): A logical-direction layout primitive that preserves DOM reading order.
+- [Swatch (`en-swatch`)](/en-reve/components/swatch.md): A color-sample button with consumer-owned activation behavior. Supply a complete localized action name through label or the named label slot. Token and color inputs affect only the preview; copying and picker behavior belong to the consumer. Invalid or absent paint does not disable activation. Defaults to medium sizing; size="inherit" explicitly opts into a parent scope.
+- [Switch (`en-switch`)](/en-reve/components/switch.md): An immediate on/off setting, backed by a native checkbox with switch semantics.
+- [Tab (`en-tab`)](/en-reve/components/tab.md): A tab label owned by en-tabs. Its public host carries semantics so panel ID references stay in the consumer's tree; private markup does not participate in those references.
+- [Tab Panel (`en-tab-panel`)](/en-reve/components/tab-panel.md): A persistent tab panel owned by en-tabs. Inactive content stays mounted and is hidden.
+- [Table (`en-table`)](/en-reve/components/table.md): An encapsulated scroll region around an authored native table. Include tableStyles or table.css in the authored table's root for cell presentation. Captions, headers, row order, sorting and native child interactions remain author-owned.
+- [Tabs (`en-tabs`)](/en-reve/components/tabs.md): Tabs with automatic or manual activation, roving focus and persistent panels. Give each tab/panel pair the same unique value and, for SSR, stable author-supplied IDs. Arrow keys move along orientation; Home/End find boundaries; Enter/Space activate.
+- [Tag (`en-tag`)](/en-reve/components/tag.md): A removable label; the collection owner handles removal and subsequent focus.
+- [Text Field (`en-text-field`)](/en-reve/components/text-field.md): A native single-line editor with a same-shadow visible label and form-associated accepted value. Native drafts emit en-input; non-composing value changes dispatch the cancelable en-change event. The label slot falls back to label. External labels are not forwarded into shadow DOM.
+- [Textarea (`en-textarea`)](/en-reve/components/textarea.md): A labeled native multiline editor. Drafts remain native during composition and application updates. The label slot falls back to label; internal textarea markup is private. Use
+- [Time Field (`en-time-field`)](/en-reve/components/time-field.md): Localized wall-time entry with canonical local values, independent of dates and timezones.
+- [Toast (`en-toast`)](/en-reve/components/toast.md): A persistent-by-default notification. A containing en-toast-region owns announcements.
+- [Toast Region (`en-toast-region`)](/en-reve/components/toast-region.md): A slotted notification collection. Initial messages are readable; newly opened messages announce without moving focus.
+- [Toggle Button (`en-toggle-button`)](/en-reve/components/toggle-button.md): A persistent toggle action. Native click covers pointer, Enter and Space.
+- [Toggle Group (`en-toggle-group`)](/en-reve/components/toggle-group.md): Named persistent actions with single or multiple selection and roving focus.
+- [Token Editor (`en-token-editor`)](/en-reve/components/token-editor.md): Optional multiline text and atomic-token editor. No triggers or token types are installed by default.
+- [Toolbar (`en-toolbar`)](/en-reve/components/toolbar.md): A named action group with roving button navigation or ordinary mixed-control Tab order. Buttons retain their native click behavior; the toolbar dispatches no command.
+- [Tooltip (`en-tooltip`)](/en-reve/components/tooltip.md): Supplemental text for a native button, en-button, or en-toggle-button, exposed on hover and keyboard focus. `for` identifies an external trigger in this element's Document or ShadowRoot. The trigger's aria-describedby references the real light-DOM content in that same tree. Put required instructions in persistent content, not exclusively in a tooltip. Content must be phrasing content without interactive descendants; use popover for interactive content. en-button and en-toggle-button forward the actual description elements to their native semantic control; arbitrary custom-element triggers are unsupported.
+- [Transcript (`en-transcript`)](/en-reve/components/transcript.md): Keyed streaming transcript. Following is opt-in, stops when a reader scrolls away, and resumes only at the end or through the visible Latest action.
+- [Tree (`en-tree`)](/en-reve/components/tree.md): A finite vertical hierarchy with parent-owned single or multiple selection and expanded keys. Focus is independent of selection. Enter/Space or a row click select; chevrons and logical left/right arrows expand. Unknown author keys remain available for later children.
+- [Tree Item (`en-tree-item`)](/en-reve/components/tree-item.md): A finite hierarchy item owned by en-tree. Selection and expansion belong to the parent. Label and decorative slots must contain noninteractive content.
+- [Validation Summary (`en-validation-summary`)](/en-reve/components/validation-summary.md): Application-owned errors with native links and explicit focus. Does not validate or submit forms.

@@ -21,7 +21,7 @@
   },
   "inputs": {
     "packages/tokens/dist/manifest.json": "sha256:2e7813658e01c27c890a02a4d759467e3d3d37d1ff0c4060efde5493089f6e41",
-    "packages/elements/public-api.json": "sha256:deb33c7ae149d5f10484b700a9406aaeff2ba949099048eb0d40f39658003f32",
+    "packages/elements/public-api.json": "sha256:12baf6b7bdcd8bf14a841b811548dfe6d4bc1d282925c9df0baf5bf3d08acac9",
     "packages/styles/css-authoring.json": "sha256:74705b57a2b8884996e3f4df005d9812f52fa95a775d0819838c412b975e3c58",
     "package-lock.json": "sha256:47c8163f076511e6271b6f1216f93143c4881c979d76592ae8196a94c79ab889",
     "tsconfig.base.json": "sha256:40adb4a43233b72907a9ca070deac2370dbb64f585c139dd914d60d52d5c5aed",
@@ -37,8 +37,106 @@
     "packages/primitives/package.json": "sha256:2503fdf1b3a9ff87d2bf63b7423b5a9da9407376b940012ee4ea2037a350cb15",
     "packages/elements/package.json": "sha256:fcd69e2f821124bd71b4b754e02255228f4a2ea8d741db3d701984be7bad7afc",
     "apps/docs/public/apple-touch-icon.png": "sha256:fba2da148bd7e1f4f9038dc11cbd3de5bbafd2cbb5003a500f1754caa2b1b804",
-    "apps/docs/public/custom-elements.json": "sha256:9aae4d8c9fc29184b6139a21341a5a9e2e44abfe4f78cd1404074f39a771a1cf",
-    "apps/docs/public/custom-elements.json.receipt.json": "sha256:98712061038560c61f6dd836eb5af77715353003284071fbfa064b1735a28864",
+    "apps/docs/public/components/accordion-item.md": "sha256:272617f999ce32bea6ffa62668e841ed6a0edb826dafe2790bdaaf6abab9dfd8",
+    "apps/docs/public/components/accordion.md": "sha256:f81ac0838a2e4e4fd4a208503b392f6df511818e1ee691eda545c3e12d95c804",
+    "apps/docs/public/components/action-overflow.md": "sha256:3cc0c6012fcd543d1c56c02e7ff3485f912c58e176949d3a924cd793842054c8",
+    "apps/docs/public/components/activity-feed.md": "sha256:e91e71a75b700e74bd5b878820e4ecfb17b602cfe8cc43f7a2ba88e4ccd3b849",
+    "apps/docs/public/components/activity-item.md": "sha256:9db2ac631e1616ef5a161c37f2236a63fcd64366c691bab13c24705a31ab46b4",
+    "apps/docs/public/components/alert.md": "sha256:ae0043aaeeeb7d2a1a5b5b4e46cfddedee57936ea44adc8364b4e53f096d50d2",
+    "apps/docs/public/components/avatar.md": "sha256:d550116f06674e29fc5c6583ae674d207c5a4e6518cced3072bc00c7902332af",
+    "apps/docs/public/components/badge.md": "sha256:6a2abb50515d2401f8dc084e8a0013c25dc23762daaf19e445b4ceebcce5a563",
+    "apps/docs/public/components/breadcrumbs.md": "sha256:c4956a2dfbe4a493ffba460e2095967356bc1b5eb577c6ceee5dd6c1e9a821e4",
+    "apps/docs/public/components/button-group.md": "sha256:cca5eb3ca4d23163d228021b6567a4e37c088a7ffc7074cbee69c4e7b68dde99",
+    "apps/docs/public/components/button.md": "sha256:37bc93e7cc98bdce9eadea4541fe46eb31a619708e4250416b1525622ce1ada8",
+    "apps/docs/public/components/calendar.md": "sha256:149d68538ac413440f9fde7062042ad6e5a6bcab174747989906de3e621ed663",
+    "apps/docs/public/components/card.md": "sha256:306268ee3cd9797d882063c7b2a1ee56ddd7a03094ece7d2fa41164e1a0076cb",
+    "apps/docs/public/components/carousel-slide.md": "sha256:c9337a8fe261e88ea5b23a17b7a31b01a89423a9cd87325a1722e1ef034c5eb0",
+    "apps/docs/public/components/carousel.md": "sha256:88da80fe66843d2e0764d189325462e23faa162e9c06e3c886a3cc4fb53e746d",
+    "apps/docs/public/components/chart.md": "sha256:49f1a19f16151d301362a333cea630dbb6ed434db11aac76057341cb7e18ed01",
+    "apps/docs/public/components/chat-composer.md": "sha256:4681885222b7ec10ec8e42d3f100ebc2386bc6fc9b00ef38623bc38bf4792bfe",
+    "apps/docs/public/components/chat-message.md": "sha256:da935c6d31c220902f9e01a3c5ef2af37db1bb4ca85fb556a5d6a6c524ebd71e",
+    "apps/docs/public/components/checkbox-group.md": "sha256:82fdc54b0b8ad9eebdda6bcab046524250a882f16d93109bef1787b142f4bb8a",
+    "apps/docs/public/components/checkbox.md": "sha256:3ed6175d967f84b961c826ac51793851ed5b9592d10fef1b637cd031ba7b6b17",
+    "apps/docs/public/components/choice-option.md": "sha256:57487d0498d4632ae3203e37f44d7f97728380a28a6a693bf49358e9ad1a0fa5",
+    "apps/docs/public/components/color-field.md": "sha256:2d6b0605194ac2fdf2f6122db2d905ae95504ada586b01eebb71127f0151372c",
+    "apps/docs/public/components/color-picker.md": "sha256:45e0f75212d40ef4dc290eb084a0c0cf6c8b39ada28675d0f7567de20aed2ee7",
+    "apps/docs/public/components/color-plane.md": "sha256:5d005081fda4795e6c8023210bfe91e8571396327e71a973e20619190e2e9f0d",
+    "apps/docs/public/components/color-slider.md": "sha256:244ecfee601259a43f345d58a733c82f0430a8cc3e30bc7137fab1f85304a705",
+    "apps/docs/public/components/color-wheel.md": "sha256:ecc5ca6bc7a20203baef2761836ab9fa80ba0fb82cc7af247094aa48447e6d24",
+    "apps/docs/public/components/combobox.md": "sha256:9c10d833a26e636b68c0f735469bb23fceacf9efd354fcd1a076f253df6f4998",
+    "apps/docs/public/components/command-palette.md": "sha256:4d4798b6f6b73f7b4970cb4c8f67cee5c9db34ee219e396c0d287eff84d77009",
+    "apps/docs/public/components/context-menu.md": "sha256:7a14e8f963641c69a29326ee08b40cd6a27b6daddd9f7b27bd74b3f8f4b266d7",
+    "apps/docs/public/components/data-table.md": "sha256:341e6fd3bd2ce714db3788613072c36d2e0f5043bf2363e156a6a9c6375957b3",
+    "apps/docs/public/components/date-input.md": "sha256:329f7f6b2ed0dfa0d6adb57456b26353ea04f343b0348a46c28a3a3e9a18ce8b",
+    "apps/docs/public/components/date-picker.md": "sha256:fb687587afdd2c6e3de431ba53575dbedc57c3f53bd4e0f5847ce1bd00b6b9ba",
+    "apps/docs/public/components/dialog.md": "sha256:c5c7bd2d719e3f84942f294a5dd756ef59cd11d0fba6e928656ec713c146ce4a",
+    "apps/docs/public/components/drawer.md": "sha256:bc17f9cdcacc85eb2475cd42abd8c3cad94a43039480d07487d0db649d37c614",
+    "apps/docs/public/components/editor-toolbar.md": "sha256:ddd16f509835cf753d1cc43f248d92c4e3314d9c49840049df181741874d22e7",
+    "apps/docs/public/components/editor-trigger.md": "sha256:efc194e781322b74d852fb14cf8167b2ec94b5225c514ddb6554a3b0e667ab8c",
+    "apps/docs/public/components/file-upload.md": "sha256:ea7afb5beae764c21f7706372347c420581b3beeb71553a448789c19b87688a3",
+    "apps/docs/public/components/hover-card.md": "sha256:c1562d527446614ac8e133e72cdde3047a3b3bf1c1c25ad3bad88b6aa4f84853",
+    "apps/docs/public/components/icon.md": "sha256:04669b4d7777e13a2d0400fa86e1e21ee911538af3be975f2daeae813b7c9f2a",
+    "apps/docs/public/components/link.md": "sha256:46242f7d65cce24fff4cd51b2597ca0306447b69eb9b0aee57f83bbc38ebb564",
+    "apps/docs/public/components/media-viewer.md": "sha256:cfdfb67a29552a3f90df27dfca50db1a83fe104f4547f625bcb35609f4ef33ae",
+    "apps/docs/public/components/menu-item.md": "sha256:4e6494029d2e58b876834e628afea19c0a49523a04886c66a27061392af10eea",
+    "apps/docs/public/components/menu.md": "sha256:400784941866b151038c0ec379061d7be873a464be39495cf3f150903072fe0f",
+    "apps/docs/public/components/menubar.md": "sha256:726470951ca6c3b5e3c3a955c53b0360880ed690db2e14d6adf17e6d159cc69b",
+    "apps/docs/public/components/multiselect.md": "sha256:2a6871c9f93918e8f09d422bc3636ee719bb120c229cbdae80bf0547b492b03f",
+    "apps/docs/public/components/navigation-group.md": "sha256:2ef9ae8863bc26d49c562de9983ce029f7023bfbbe02418addffbef0c35fa3ad",
+    "apps/docs/public/components/navigation.md": "sha256:c5e2465e39403d0031a069fedb83408789438f6270f5a7d59f13a137365ee521",
+    "apps/docs/public/components/number-field.md": "sha256:cbd924b185306d6df77e60b370ae817445c17bd85d16ca264a1671d1fb715e5c",
+    "apps/docs/public/components/otp-field.md": "sha256:f3bddbf687c9f0f0f1c40a28f1eff4c06af8d022286c721c5f63071fac24a10e",
+    "apps/docs/public/components/pagination.md": "sha256:723af7c37d2434c54bb12e82520e359a00f19c8e90423b0b8c48aeb2ff3af40b",
+    "apps/docs/public/components/popover.md": "sha256:c437231b502ca19ca57212d82be811b62f2181b7afc3723e9866ace964b217cf",
+    "apps/docs/public/components/presence-group.md": "sha256:38021babf75eabebf54740c1a707ebf6fc3049a346be9ee2bf5954e59b6bc2a9",
+    "apps/docs/public/components/presence.md": "sha256:445c267051f1f28fe46e1c925e64e9535952cb9dd5c548ea1f7f36a02068798b",
+    "apps/docs/public/components/progress-bar.md": "sha256:c9a30ea48d1f7f9e435ebc26f87022efc91d033634af0f780c9efca2c3f7c7c9",
+    "apps/docs/public/components/progress-step.md": "sha256:ee26e2d558e5161bbe2a66921d27ee3e4c18c886031fa7fb60e88f3ee28addf9",
+    "apps/docs/public/components/progress-steps.md": "sha256:7a734e523923242c7cc5badc77353620cb5b1330757d4dc4270af2583cc501fe",
+    "apps/docs/public/components/qr-code.md": "sha256:9c2ccc93e61d6cdfd03c6f276b86ecce3b319fbf739b60de7a76d289854e212b",
+    "apps/docs/public/components/query-builder.md": "sha256:c7aa5a3d17e0ec9f503b04819cb3abd98252ccafbf1848abb2ef26a1fdb62e73",
+    "apps/docs/public/components/questionnaire.md": "sha256:5ba8c87bb48ddc1ad3da4a65042ad5f63f7f383d18d5ef648f9b6510fe8671c5",
+    "apps/docs/public/components/radio-group.md": "sha256:bfa7df743f38d4c27dc3209aa2a9cea7226e0ce6b166390e022b0c9b6b84ec1f",
+    "apps/docs/public/components/radio.md": "sha256:e9dfc49b83403f029e9b837c73fbf07f01d2cfab3ba4beeb1f802d95c7668cc3",
+    "apps/docs/public/components/range-slider.md": "sha256:963689126bd582296d76f1df6102eec40459951cc8680bb14edb7d635230f345",
+    "apps/docs/public/components/rating.md": "sha256:32c5f47913ba619dbd1420c142acd67fa1ab1c215a8b72d6de0b91bd5e304fd4",
+    "apps/docs/public/components/rich-text-editor.md": "sha256:b9bdfc09b0c09355872114fd29e2382633b98bed0e1f5923c534e31236025b84",
+    "apps/docs/public/components/search-input.md": "sha256:997bc792fc79ca24773f3c45c4abea2e4f288cfa7912a27ef50787372626ecf3",
+    "apps/docs/public/components/segmented-control.md": "sha256:29925ae80fd2724f0f970aa38c908092526955b9a6c3a4ef7050475c9e5844ae",
+    "apps/docs/public/components/segmented-item.md": "sha256:ada05a3d8a935718518ebabd693f2e4c4626127a3d6021f1eb665b0056bd05db",
+    "apps/docs/public/components/select-option.md": "sha256:d54dc095db6898a12726b2ec138eafe3b1ea770880d185364c16e96405be0f6c",
+    "apps/docs/public/components/select.md": "sha256:e5502117d2e31e154ab02114862621a72aad89079e25f95b60e766db5fcd7912",
+    "apps/docs/public/components/selection-collection.md": "sha256:b3908efc11f8ed043a5de5762a899b9f9f2c4d447029b9e12077b8974dc46226",
+    "apps/docs/public/components/sheet.md": "sha256:48c0456c6bbb4254c37f3e48e0eb5923bf69b7c87ac80c1aa3578203db523e02",
+    "apps/docs/public/components/skeleton.md": "sha256:a81496887f18242b97920e664e61086a7878babc27253ac29082eea9494b95b8",
+    "apps/docs/public/components/slider.md": "sha256:a171145ff47801ba747bacb29e0fca0fb8a08be6880df612f00b1ce3b1daa2d4",
+    "apps/docs/public/components/spinner.md": "sha256:ead084767bb0d1fe52d86dfe5df8f9e42710b7be00fb91c06945ec4929c283c9",
+    "apps/docs/public/components/split-view.md": "sha256:308d99f7af90ac7e989b6b7555266006a966c0686294c25006d7c23f0fa60577",
+    "apps/docs/public/components/splitter.md": "sha256:59c554a4adb00dc047bea49d9902338d4a581e7c78d05926fbc1e101853c4b7c",
+    "apps/docs/public/components/stack.md": "sha256:33ad285d338b7ec7e7670c041109e98243b9cc87b98a40a2e2843af7ead5ed81",
+    "apps/docs/public/components/swatch.md": "sha256:6a2dedfdce1a797a53cd758232b20c9a7c2ddea8031cfc39b0a827c4a03f968e",
+    "apps/docs/public/components/switch.md": "sha256:c5c102a1052a8f9763a9a5a02d4d43d4e7bff46f7370af8508ad478bf4f812ed",
+    "apps/docs/public/components/tab-panel.md": "sha256:eb9e8e7b55c06f868019df13c8b1a68498220dcf9cec6feff1d8f5da87a12a34",
+    "apps/docs/public/components/tab.md": "sha256:3968092e73cb01c69807dac9f6c378de8931655afa0a1976e9347e0c4adb9f48",
+    "apps/docs/public/components/table.md": "sha256:968a95e572d6c0c0e017d34b9f62d36fc5abed4f39c7d4d03729e00de14f775a",
+    "apps/docs/public/components/tabs.md": "sha256:3fb7160ac02bc64fd1c99e5707ede170667815227f8cda4746614a580c2b1303",
+    "apps/docs/public/components/tag.md": "sha256:a45b76c39815b0b5ecf33ce8f5db74be8f1afef7429f4e1d51a4bc5d1da59e06",
+    "apps/docs/public/components/text-field.md": "sha256:2e4f476bddecbaec379b98f22281d328a5b5ec73c80bcd12eb4ef39ac4ecd7b9",
+    "apps/docs/public/components/textarea.md": "sha256:3b1d9beb397141c71b0d91f989c803040c4ea0070749cda2da4f82107f02bde3",
+    "apps/docs/public/components/time-field.md": "sha256:65853d5ab5ebd5325c13687efbf4cd67c398e9a91c85534ea1d375c1411d9b4c",
+    "apps/docs/public/components/toast-region.md": "sha256:a6f2579c1f5fe1bd5359326ebd300f473249b5147bc9563456bbfacf35abdfc4",
+    "apps/docs/public/components/toast.md": "sha256:ea74b3a848bb6f70d1b3d5375d6fe45677cbe366e07113947ae9550698ded027",
+    "apps/docs/public/components/toggle-button.md": "sha256:df8a5a2599343fcab1a2c1bfd049f5b51d39ac9cd2493971e702694bf09e0176",
+    "apps/docs/public/components/toggle-group.md": "sha256:70fe4d5b4e82ac20d71abcb9cc8d906c8d3012fd95281e693c5e1ec964151b62",
+    "apps/docs/public/components/token-editor.md": "sha256:ea70aed39d5a696e895cf6a403acef61120e9b5ebf7b5d379bf8ddef1902cfc4",
+    "apps/docs/public/components/toolbar.md": "sha256:6611788f5869fb25948b21269373ef5949efe705dd430087c3299131b5c1a192",
+    "apps/docs/public/components/tooltip.md": "sha256:973f4c9ba5ea79d23aaf4a50817c6bdb4d16d950bdf2ad8971377074b89fecd2",
+    "apps/docs/public/components/transcript.md": "sha256:86a41ac536aa656f929c6d06fde55615167696d3f00db876e372dadbca42748c",
+    "apps/docs/public/components/tree-item.md": "sha256:04cb30eae18a16c00087459bb9d541e4f82bf3b72e4e8c3f34d0d59d073a34dc",
+    "apps/docs/public/components/tree.md": "sha256:3435c8759993a78f71bc9d38d4aa261c14baedb8e99620fc6a36e613b1ec7726",
+    "apps/docs/public/components/validation-summary.md": "sha256:0ddb703051ef667c2dfe26032cae9ac881c71399623c02ac00ed0a968768005d",
+    "apps/docs/public/custom-elements.json": "sha256:83de59cb0474469f874c0d073c6a2e67eba4bfb05d54426ecd5c9583e1b6cc80",
+    "apps/docs/public/custom-elements.json.receipt.json": "sha256:7a9201cceb53708ad5f8f173bcfdaa79db6abdb3c8df8d8a3299749fda3413e1",
     "apps/docs/public/favicon.png": "sha256:4e021419305abc8c74d49dc65632c5e5be77057033fa0cc398ec06277806b210",
     "apps/docs/public/favicon.svg": "sha256:2deb297924ff0beb27ccd62b1023dc73e4ebef95e3fe4ae87023a6a7b7a1abfc",
     "apps/docs/public/fonts/theme-references/Figtree-OFL.txt": "sha256:140d37233e7f3ce7313798befa9600893bcceaf41a55fa0fa5ad52f7f657a268",
@@ -48,21 +146,23 @@
     "apps/docs/public/fonts/theme-references/GeistMono-Variable.woff2": "sha256:afaacc4c5fbba89d2ebf7a02dc4070208540874592a5504d57175782fe893101",
     "apps/docs/public/fonts/theme-references/README.md": "sha256:12d4b0f7ca0e095c9de3ba6e6342c9ed750de63fc26e9dec7d51eaf9bfc44d2a",
     "apps/docs/public/fonts/theme-references/sources.json": "sha256:1287359f3dee877f83bce9a640cf54de55c9c9df96a6085684e738909c4fd233",
-    "apps/docs/public/guides/contract-index.json": "sha256:022921eab7feed35327d9f0b936ed4bec91ac2ba0c583bf3e6094cd5ec98b37c",
+    "apps/docs/public/guides/contract-index.json": "sha256:4cdc2dfd3c2f629d6cae3e3834799ba29bff7398687ace773c887ea883f0a689",
     "apps/docs/public/guides/skills/en-reve-accessibility/SKILL.md": "sha256:0bda9545bf5f26ff639777abbb2663e5d34c08aa6860a1de64805247abc5dd18",
     "apps/docs/public/guides/skills/en-reve-app/SKILL.md": "sha256:f96515990e595c827ebcf06ad1511bcfa83203bc33b8c20d8b2bace63363dcd5",
     "apps/docs/public/guides/skills/en-reve-component/SKILL.md": "sha256:f83c01571b0bcd772eaaa5faad4b8be74a2e033e7882c1069edb3eb3250400da",
     "apps/docs/public/guides/skills/en-reve-consume/SKILL.md": "sha256:70b8a344e081caace30b1e8e473f1fe2d9c5c2b11cc04e7d48031e8213a79750",
     "apps/docs/public/guides/skills/en-reve-document/SKILL.md": "sha256:b64c6de0d8a0cb208f44b9c3eb3d93a17fb17ff92243676e0ff7e2f621391e14",
     "apps/docs/public/guides/skills/en-reve-test/SKILL.md": "sha256:f87e059cfb0527c30112e3ac43db3179d2312f831d11c0ffd7748db6a321a1d4",
-    "apps/docs/public/guides/skills/en-reve-theme/SKILL.md": "sha256:73c6c3d8983f13cf3b227cf18b7667942b78a0b21efe927db4b25a616238a287",
+    "apps/docs/public/guides/skills/en-reve-theme/SKILL.md": "sha256:2ad77c04cb98cea74ff91a0172191cdbc9030fe3922126c847f41958b8ce102e",
     "apps/docs/public/icons/app-192.png": "sha256:1106e742d1879bb7c3f9602f59a3cc5ccab68101857633e828b86463ebe66567",
     "apps/docs/public/icons/app-512.png": "sha256:7a46d9eaee525bcd2ff7350dcbda878dfda2e89ddbcda279f64fea0e915ffccb",
     "apps/docs/public/icons/app-maskable-512.png": "sha256:7a46d9eaee525bcd2ff7350dcbda878dfda2e89ddbcda279f64fea0e915ffccb",
     "apps/docs/public/installed-app.css": "sha256:e957bde8edfddfad7a847f099c8149542c439eb2f210c54537e0a38f42986a5a",
-    "apps/docs/public/manifest.json": "sha256:35213a6766cd3fdd79a3a633f9c9d6b8bd04dbc2122ae735b713c4b90018d42a",
-    "apps/docs/public/public-api.json": "sha256:deb33c7ae149d5f10484b700a9406aaeff2ba949099048eb0d40f39658003f32",
-    "apps/docs/public/public-types.json": "sha256:50a249a967238c0de8f187b02a1b18eb61af89b6554362f49420119eb54d35a2",
+    "apps/docs/public/llms-full.txt": "sha256:a3fd4277baadf7b2549137dd9ae9115e04af85cbc3e8e3705b1c4000e5787075",
+    "apps/docs/public/llms.txt": "sha256:685b5c33f31e929bd490428f40315bb0a1ccb5bcd51aeeec803849a12ca81646",
+    "apps/docs/public/manifest.json": "sha256:1ce1f1e17c9f57510c2d76753d96f2d4930454d1d9354f2ce9e167a6b52eda9c",
+    "apps/docs/public/public-api.json": "sha256:12baf6b7bdcd8bf14a841b811548dfe6d4bc1d282925c9df0baf5bf3d08acac9",
+    "apps/docs/public/public-types.json": "sha256:21dd4cf946c5a9c029573267eaea7ace91ee3f91eb44a3ea166d0ce3a4e0197d",
     "apps/docs/public/reviews/api-normalization/README.md": "sha256:a292050e297ee41a260c80e3ed76d4949b32d395851d3c18c9c81cee920aa788",
     "apps/docs/public/reviews/api-normalization/api-01-events.md": "sha256:a77d38a2c7e64913ce377a219f773a174fa05bcda94980d3df665947305676ba",
     "apps/docs/public/reviews/api-normalization/api-02-transactions.md": "sha256:8346257bfd61bc5871f279d6b8f2e3281392c65c8f701b48c3cfa1499e800935",
@@ -103,8 +203,8 @@
     "apps/docs/public/reviews/theme-customization/component-gap-closure.md": "sha256:50d6b456ee6edb5b6ae1fda501876801aada7073e03337195fd2c44459a8db5b",
     "apps/docs/public/reviews/theme-customization/component-gap-implementation.md": "sha256:869c3c94b56da2956b8d6b57a985ff5ad6e1269d2012da92d6a647846eeb4a8c",
     "apps/docs/public/reviews/theme-customization/contract-guide.md": "sha256:a117b6d7355694abbfdd711b6beb9896a1c6d61fc5be626da88bcd4c7630c4ad",
-    "apps/docs/public/reviews/theme-customization/coverage.json": "sha256:69c0d525008b5ababa6a18c297b77de916278209e3b4a22e672364ea94242671",
-    "apps/docs/public/reviews/theme-customization/coverage.md": "sha256:d55bf74145e62004ce0bcc95f46ebf49d7f3436577d7a50866f413141b2edde8",
+    "apps/docs/public/reviews/theme-customization/coverage.json": "sha256:9b21ad63d731fb800c08202057dba0bd088be6c1346b794844dd3e8da13293cb",
+    "apps/docs/public/reviews/theme-customization/coverage.md": "sha256:fb4eaffb31631b25020c315815a42a24e1843d9cd4597a0265ae8b4098c11307",
     "apps/docs/public/reviews/theme-customization/customization.json": "sha256:a40de08e0e2ee8f01c9e004ca6c09aa50d827f351d740f2c396243b7719fcb06",
     "apps/docs/public/reviews/theme-customization/spectrum-wc-gen2-migration.md": "sha256:19bd4f720e2ce9218f6286562b6f43b815a35bd8672c578b4b8a3929124e0b79",
     "apps/docs/public/reviews/theme-customization/theme-02-cascade-migration.md": "sha256:7ac6256837be7cd5d613446237b8a2407d8d1cfbe3685f582234542187ca38a0",
@@ -170,7 +270,7 @@
     "apps/docs/public/styles/table.css": "sha256:d9029c87f2715617ec89d31fcbc8f95bc2cb2f3007d84ba40e0171c72e5010b3",
     "apps/docs/public/styles/tokens.css": "sha256:cf9a2110063b993dfc2a69d41b549832dd75a3362fbd5466d5949c556297b1dd",
     "apps/docs/public/styles/typography.css": "sha256:cbc9dfa06d6b5e8a27eb332bf33feaf58f556745f2859057d52f5dd639d2594d",
-    "apps/docs/src/app.ts": "sha256:94195735ed1c07abf35ac61e52600c4aebbac1260b898f17e99064fd277e3b3b",
+    "apps/docs/src/app.ts": "sha256:3fbd6ee66ae56e2c56aa5c041f310f377a78618af1da27ae1bf236603def8937",
     "specimen:navigation-sidebar": "sha256:92534a921d7b6dffe339c7c6c9772b43845217e35939e656896b7bec4d6d338c",
     "specimen:swatches": "sha256:e2c41f5518eb360102ac714e738275959379d32c40b2fcd25c55cff6fbb9895f",
     "specimen:typography": "sha256:11bffb86c7a7478b6fea5884991097d3468a1a4c7e63ca1155e52ee8768841a5",
@@ -221,7 +321,7 @@
     "specimen:loading": "sha256:23447466155f2869a1591fb3d1edba12e6be1dc3f184e4114f21252c3b9eb510",
     "specimen:dialog-drawer": "sha256:20ec4b4e98d31232f7c82e3541e4dfc2f030ae30ef27c0cee9547263ab19b1fd",
     "specimen:popover-tooltip": "sha256:f3aa25231f6d7d896473bbdffd8307a5f1900e121b8b50409723fa86b761c480",
-    "specimen:tooltip-warmup": "sha256:0eb2a74502d5f5d5ad1d586f8353dbfb5f112531cf0079273167695e9cdd7148",
+    "specimen:tooltip-warmup": "sha256:d3a59b32df9be903c661132673586f2e19842521fa10aaf352bb995dfabc537b",
     "specimen:theme-scopes": "sha256:1c5b47bdf54449ea65a9b31e8a565420f4dd91114b890559c937b0e66ac4e472",
     "specimen:local-override": "sha256:2d3d4accb8b82c4b24319c30d141fafae10e9a7dfcd04f11d51ed164c9bbe37a",
     "specimen:family-geometry": "sha256:235e42214365888b6232ce45b3491b29a7e924719130c78a4cc689274970d60a",
@@ -231,10 +331,10 @@
     "specimen:content-recipes": "sha256:f7b281eaefcb56d87766a5ddc48c7cd0c29378af6fe74d623c5b0cef5d74c85c",
     "specimen:virtual-collection": "sha256:23fe45bc403b93bbdcac3cb331d527bb3114f9788b2524c38305b487d5e40ae5",
     "specimen:authored-table": "sha256:ffb4c9ebfe386cd9e16a21731b7fb1318ab76e4aa81041844633222aefa6a999",
-    "apps/docs/src/workflow-pages/navigation.ts": "sha256:eb3b1b0b4fa19cba998d006eb5d587289f5343a75aaa5180ad44aabc24e2d8a6",
+    "apps/docs/src/workflow-pages/navigation.ts": "sha256:a3c1ac8e9b837f2445875af81a8b17faed7e24fd55bc39762ffd0c02c8df7ae8",
     "packages/elements/src/tag.ts": "sha256:cff7a0397d734f6bd92070458111488b1bef63d138d0cd791a63308f6c2f52fd",
     "packages/elements/src/qr-code.ts": "sha256:41e8fdd10ef182073eb313263ac08c8a44137e50e38d56a9f0d06f887823b444",
-    "packages/elements/src/media-viewer.ts": "sha256:4286737e0128dc7ad313908a9dbcc530c28033046cebeba62435dc09dfb8ff78",
+    "packages/elements/src/media-viewer.ts": "sha256:a0a7f4688629562fcc8b0cf5e24c182950e28e274b3dfb14eaba847c1f70deb9",
     "packages/elements/src/chart.ts": "sha256:24e19393ea1c85a71da4ee3632504445348f8afe14a2c5c0cf6494cd54b88078",
     "packages/elements/src/transcript.ts": "sha256:c67e90fb2e398b76a873e60119723ce5a8b6720d852a55623b2f14f91516b54e",
     "packages/elements/src/questionnaire.ts": "sha256:e1993a30126ce52146bd044f102069a729872e30678b02fe35b3de8fbf2bb733",
@@ -246,44 +346,44 @@
     "packages/elements/src/hover-card.ts": "sha256:fef0cddcb7f556c30d42108e50727176298453f15a2166106bf473c0f5d09689",
     "packages/elements/src/otp-field.ts": "sha256:f25c77107db870b0a2b5d98e2996ab82d51f596b58645cba0b34edfbd5919d0e",
     "packages/elements/src/range-slider.ts": "sha256:a2cd194894dca63d7e221eb42fbb85f3cbc192a24e3ec1c149ba4a5effa8b2bf",
-    "packages/elements/src/context-menu.ts": "sha256:b19d6c4739b53b4c9abc08bb4fdcf6421cc86eafd65ab78d66d232ff217b92c9",
+    "packages/elements/src/context-menu.ts": "sha256:f3b577921d4bf46c69430ad26a2ed73386a67b06ef0ea085538216ffe583753f",
     "packages/elements/src/choice-option.ts": "sha256:fbfe15b3e18c3aeb05e059f5fb603325efe3c961f49d5606c7baef2af690e690",
     "packages/elements/src/multiselect.ts": "sha256:f533a33c3fcf897579098ffdfaa025c5d88732a221689889e099f00be47fd59b",
     "packages/elements/src/checkbox-group.ts": "sha256:5e91fc730b5b37f11aaa9b3bbba953bc0ad1c385fb0c9dd29a97a3526c711a96",
     "packages/elements/src/toggle-group.ts": "sha256:e396b83f10c62b8ee39a5ec9a6cdc83bba19b11c9fc9d8501e396ffa662c5fc6",
-    "packages/elements/src/toggle-button.ts": "sha256:3b813f179130fe11a7320bc258e3e246fb664004c9d4825de4d8a83456ef3ae5",
+    "packages/elements/src/toggle-button.ts": "sha256:cb7f1e2b20284b17f244fe0ea382761fc88c79b33a916de8e7fd7782d5f2ed69",
     "packages/elements/src/data-table/element.ts": "sha256:acfe445040a07784040caba4651499e132f7080f88c2561f21a259fb999662c8",
     "packages/elements/src/activity-feed.ts": "sha256:45eacb5b8aa0870229b6a60ea512707256b0e9600ad411c09d2f8b0ec675b165",
     "packages/elements/src/activity-item.ts": "sha256:8e2ca4ea223374c220d4ae589fe27144c7645e154857eca46e1256e041702b96",
-    "packages/elements/src/presence-group.ts": "sha256:e21c53cf3f5101e5eff643f158701bd9a2fd898c117bc7f4c77e99fddc1aa8e1",
-    "packages/elements/src/presence.ts": "sha256:ee55391155b41b6c2689aaba752fd686af88a426af4c9c36fb08d7c6f8cee61f",
+    "packages/elements/src/presence-group.ts": "sha256:bd7297c3cb73a7bfd895905bcb5f09091d045881b866e9bbdee740182917623e",
+    "packages/elements/src/presence.ts": "sha256:6fa888edece683ef0fac7f7f1398fdc54dc07b0c7961886175c5d30ed3931661",
     "packages/elements/src/chat-message/element.ts": "sha256:6554266296e2e735ac4d69bf30e84eb83e72d21d2ed3a48ef921dc1d7602876f",
     "packages/elements/src/token-editor/element.ts": "sha256:32b1ad4cf45c11f0dab33292b55f5073e9c294fa5a972d22005950980238e22c",
     "packages/elements/src/editor-trigger/element.ts": "sha256:4c9a7f6e58bfd37f50478cb8b5b93370aa0610559f140ce61a566f51358222c8",
-    "packages/elements/src/chat-composer/element.ts": "sha256:622eeb6c2024cdba39446f70c0ca36093fe53ede79e3c5db7965d28431e73dd2",
-    "packages/elements/src/toast/element.ts": "sha256:85598d12675e1c58b7480980b8401bddcace071d15aa09cdf0b395097f7070bf",
-    "packages/elements/src/toast-region/element.ts": "sha256:1a9db89a3183e3009ced12f2da9b455e1c4d16145c865fcf7f7a9e50f847fd24",
-    "packages/elements/src/navigation-group.ts": "sha256:91ad15dd578142c4a36a96e04a2a8bf88214729a3860ad13db3f88171ae6386d",
-    "packages/elements/src/carousel-slide.ts": "sha256:9981dd325c87a31f602c5ec259f211fc0e3f4453f24d55eb54314921437277ec",
+    "packages/elements/src/chat-composer/element.ts": "sha256:bb21dcfcd7a76adf7a7969e4926521bdc6152f29446ac278ddf580ec575301b1",
+    "packages/elements/src/toast/element.ts": "sha256:db3cb9dec8a0ef15f3530e421f714b506e3e42a0fec7b209670067b473f1154c",
+    "packages/elements/src/toast-region/element.ts": "sha256:8ec9ef4090f0d783dde99abe5f3e2718f94e01c629e8d14c1a92938232e96829",
+    "packages/elements/src/navigation-group.ts": "sha256:421b64cbf6c8638beaf672f13038c91db82a278537dd7637cae41b1ffcb49b2f",
+    "packages/elements/src/carousel-slide.ts": "sha256:1e3d74b5b07af4541102e916ca4cc08b9ba65ef85035e7e223c8f41093669f10",
     "packages/elements/src/rich-text-editor/element.ts": "sha256:6748ce20458a93cc994e67c1a800914d73fe54097e407f2969898722a69fff14",
     "packages/elements/src/editor-toolbar.ts": "sha256:39e23a397d8cff9ebe56641df01af71a134eba1744e0d000cfeabd7f05a75803",
     "packages/tokens/dist/defaults.js": "sha256:bc531ded9a7b7e54c1df3c33b2648f0794126c9284ed549a4fcd0ce8f99f8359",
-    "packages/elements/src/carousel.ts": "sha256:b392b7ead0e45e572007de9911f4c9ee7b68cbf6e9fa9df2514cc95b8af80e18",
+    "packages/elements/src/carousel.ts": "sha256:4efb6684d80e40fae296b57352eb10b36335861522fe96bd78df3a402437bd7c",
     "packages/elements/src/validation-summary/element.ts": "sha256:edcab0fbc154011adf9e37d4cfca2cac8029b83b19dbf5cb8dafde1e2bd79bfc",
     "packages/elements/src/progress-steps/element.ts": "sha256:0c5ba34be418aa45def4a7c1d1c8fc3ea50d5f97e31c80bcba898b67e97eb6ae",
     "packages/elements/src/progress-step/element.ts": "sha256:3762534f92f193e23a522b98ef0b87300251117c2775ee01af6224b21b7572ff",
     "packages/elements/src/file-upload/element.ts": "sha256:dc096e19485c7f6ccb1c87978cd3fd0f6ed3dd685b02da9b0348be3aa4cef4d0",
-    "packages/elements/src/tree/element.ts": "sha256:6009024078a5967593c933a76303e2fcf0b8ddc93e2aa00b985278b77c037a81",
-    "packages/elements/src/tree-item/element.ts": "sha256:57602f0bb8c3f02f6e2725daf5adc85c155db3fcacd83ae5b5823b075d0fa1db",
-    "packages/elements/src/swatch/element.ts": "sha256:e72942bd518e9b53f937c331e7b1af5c18af19cb11f23ce3ed8cbd2d42ee95e6",
-    "packages/elements/src/button/element.ts": "sha256:f2464a9dfeb0fe83fa3ac51276800cfb71af407403c0a637c01a4fa3d498f3a4",
-    "packages/elements/src/button-group/element.ts": "sha256:7df3aff991a06eed8ae11c60e47cd3565807136819ec4c48476cbc80f8cbdbb1",
-    "packages/elements/src/toolbar/element.ts": "sha256:56fdfc74cce01b14dca7884c6a65b369f770dcac3c12d404d2a7284bb2b770be",
-    "packages/elements/src/menu/element.ts": "sha256:4035214eedca8571fd59cee7a22c45f7f78bc7dcaec1dd023a898cb16dddca47",
-    "packages/elements/src/menu-item/element.ts": "sha256:28d10102e5cd322eac1520628fa41896cf93352bc95dbddcd830e88ec2ff6a14",
+    "packages/elements/src/tree/element.ts": "sha256:d1876d0b186cbf5d61722f60f992a6bda5a0ab82f7f88c022f6d7f2182b0eac8",
+    "packages/elements/src/tree-item/element.ts": "sha256:99c1584089612b8f4e3d8a604077a846ec9070123d2c089e99014778e10e238b",
+    "packages/elements/src/swatch/element.ts": "sha256:92093ef4a72e82042e4f4217f4ac889c89441bb69ac519600c33268590f35287",
+    "packages/elements/src/button/element.ts": "sha256:44f0fb346367df992d522239c795b2523454df86d784a0cf595ced84656ccc84",
+    "packages/elements/src/button-group/element.ts": "sha256:a8494a256d5b6d3d25fffaf408eae4cd761ca6857ddddb78143150b0a58de2e5",
+    "packages/elements/src/toolbar/element.ts": "sha256:8b891fd265f178fd996c94fd9b8aabcd6a58a193814bf9f1099b563bcc74867b",
+    "packages/elements/src/menu/element.ts": "sha256:b356d82678a78ea71610a8cbd7434a97c5d8fbc5e7bd3b8738c9f571d7077d28",
+    "packages/elements/src/menu-item/element.ts": "sha256:2b67e55fc28b45c640a3f1bd86f7cc2b14fd99bd175ae32aeb37b1994377de74",
     "packages/elements/src/command-palette/element.ts": "sha256:3383261dd9d47bc06ad05af3b00981ca3f6e807f3a9b8ba6c6b466d65ab4a8de",
     "packages/elements/src/link/element.ts": "sha256:e8fbd4b958479cb7dfaf183323cbcb3dce23ca6ea2851e2de7b5ee60597b1ff1",
-    "packages/elements/src/navigation/element.ts": "sha256:82ca5750cee581aec8942062f30c97eeb890cbe8d662ce1692fc68d4e8a36d86",
+    "packages/elements/src/navigation/element.ts": "sha256:8440e280476814f06af7e808ccf0e8201d62fbc0b0f152d2114b331c6f69e97f",
     "packages/elements/src/breadcrumbs/element.ts": "sha256:7f89949de4f6ed1328401c418832a550cecb49c7c25c212e10a4dad42e4fed2f",
     "packages/elements/src/table/element.ts": "sha256:15117e3ac57360dcb59a9f946bec3b1020466eb509c36db6feb311652a183434",
     "packages/elements/src/pagination/element.ts": "sha256:3fbba7942e6edbe1c3e91b81599414ee04fdf210806061b8488eb2177e05a938",
@@ -297,7 +397,7 @@
     "packages/elements/src/skeleton/element.ts": "sha256:f67618d46801166c88b9eea67344e527d44e08470c94cf9aeb4096969f75de05",
     "packages/elements/src/stack/element.ts": "sha256:004fc8f310cd71be60e5c95462ddba662be3d770edfff6d51f04a21ca243fcc5",
     "packages/elements/src/text-field/element.ts": "sha256:02e3e9e9a567a02abd96b1dd7b32832536bca86ff4a5a27d4ee0fa8cf34e9669",
-    "packages/elements/src/textarea/element.ts": "sha256:91c7b4a2edf1d586fb7ac50d56af8e4d345c582a0f88d3793db69da523ccca73",
+    "packages/elements/src/textarea/element.ts": "sha256:58e1d9d180881c9d766ba65f0041e508238e0f2057e4c59b3b5a2f94b77b1645",
     "packages/elements/src/search-input/element.ts": "sha256:62fd0839a92c70f209f19c9eaa78ff800eaf7151942afe3a47ffcb9f1e267084",
     "packages/elements/src/time-field/element.ts": "sha256:037aab45aa907446b4c9beec946457b3af35392ec8cb6b8696127cf23405fe3b",
     "packages/elements/src/date-input/element.ts": "sha256:9fe245baa2a279dd3122eced058f9a50bb99ea51c8e4a142fd46c5c9652f0359",
@@ -309,21 +409,21 @@
     "packages/elements/src/number-field/element.ts": "sha256:9382662b5539833576de9bcfef0f8923d5f4cf095df4d1e11366166664f7df4d",
     "packages/elements/src/checkbox/index.ts": "sha256:7429fa205c7b4477e02910c0a24b9f940b5dc99d26fbff1b1ae547d720836a78",
     "packages/elements/src/switch/index.ts": "sha256:35df6613087a7618ded26371e90c63ffe561211f05b7543aecd4565a2f8aae52",
-    "packages/elements/src/radio/index.ts": "sha256:fc6dea2130e0796cf911245397be7cb3cee3f274d596b76b4aed7b95c1b44961",
-    "packages/elements/src/radio-group/index.ts": "sha256:b37c8725edf5f25ba371b8604f2eca390ab28f878bf454758d7b444e3b709e48",
+    "packages/elements/src/radio/index.ts": "sha256:81eda3520bd3fd1b882beae7a7027f7d02daf248cab5422c0f2816fad8fba17f",
+    "packages/elements/src/radio-group/index.ts": "sha256:3e274b152f2ab92f9f5c7361a62a8f50fab1e790cd6ce5a565d7bf8000492e02",
     "packages/elements/src/slider/index.ts": "sha256:3110f2f64a31cefab0abd50729a96aab597e551b2f1aa911e07b32f0b51acae3",
     "packages/elements/src/rating/index.ts": "sha256:f8164973d861e5ab164b79d7e3a21495733a3dc2dd7a81fe6acff5720b7fdb27",
-    "packages/elements/src/accordion/accordion.ts": "sha256:aed63315ee5898b78367571fa1ddd48ba83fee78c8736c434f299d127e0f32b7",
-    "packages/elements/src/accordion-item/accordion-item.ts": "sha256:9ceb9b4a078a85ce5fd5e147c5da8c1302fe8bde186b54a9ab7ce39aef004fa7",
-    "packages/elements/src/tabs/tabs.ts": "sha256:0adce5e7711a1ac73e2ef6c1889fd8286a7299c329ba0c5e20351e0b0431ccd7",
-    "packages/elements/src/tab/tab.ts": "sha256:b1dc685f0b5be4dd3d0a89edda9b10f3f062f1d6c950fd90a0199e2b210a9eae",
-    "packages/elements/src/tab-panel/tab-panel.ts": "sha256:b70642e9e98690ff231bba308b3cc70a42dae5e049b990cd44486ba62d3699e6",
+    "packages/elements/src/accordion/accordion.ts": "sha256:89a63bfd23b434ecc7c942c9317dfcaecdfa7a4722dbaeb92d6f265012c4a59e",
+    "packages/elements/src/accordion-item/accordion-item.ts": "sha256:81de6676f097892a7533fe34313aa73c30e01673445f8f31a7b06b06ac832718",
+    "packages/elements/src/tabs/tabs.ts": "sha256:2e1e14466e29c8b8bff787c6ff2f933af8930245cc10e324208f42454a88e77b",
+    "packages/elements/src/tab/tab.ts": "sha256:05de754505e48d0b1f08e9c3004886af505b2052e5d4a25019754b87d76881d4",
+    "packages/elements/src/tab-panel/tab-panel.ts": "sha256:123842c2641f40f88b0df7a5a9dfdd0219b5b5d832ebac6e182b59f939566235",
     "packages/elements/src/split-view/split-view.ts": "sha256:5a33da6aeb817938b25553b3c5d9c1d7baa93692a764a334707ff2d48367944a",
     "packages/elements/src/splitter/splitter.ts": "sha256:252e014db988f7a32640620cfbe7cd70756ad50fd2ececb7b6bd392c6b7ce5d9",
-    "packages/elements/src/dialog/dialog.ts": "sha256:cc32c860d744d0e98b432f63a9b9e92119252106f17d9c21af5dacebca6c1ff5",
+    "packages/elements/src/dialog/dialog.ts": "sha256:1bcdcf44ef42d02a470a6f9cad08b56038301548fabb1f1995b310bfe02bdbc0",
     "packages/elements/src/drawer/drawer.ts": "sha256:5509da1b367fa588553423580b88881a8fbe19d30ba75f132ecb99eddd792d5a",
     "packages/elements/src/popover/popover.ts": "sha256:6c165fbf1a6c92df104d6027aa594580e4abcd4de380a093414e7956fa8cbcfb",
-    "packages/elements/src/tooltip/tooltip.ts": "sha256:dce34f63b82c7a62535808b1d9c842579e790998205cfee97d08e979b89a52a2",
+    "packages/elements/src/tooltip/tooltip.ts": "sha256:86284971a088225c9c023511e0b6bb75768ef6d052f02d2b42d0b19942c154ab",
     "packages/elements/src/color-field/element.ts": "sha256:ab985a76913c68568eed3bdbb8d5a2ed340df16e879bc19d39add9c903cfe451",
     "packages/elements/src/color-slider.ts": "sha256:0bba6909b0537509f51f0a9815675d7ee9ab204bce3d27540228b2050bcf2979",
     "packages/elements/src/color-wheel.ts": "sha256:efb3a0a4236c6413c06e9f7cbeae29fc16f0ecb1ba2c2b68d5d6625963844736",
@@ -341,7 +441,7 @@
     "packages/elements/src/context.ts": "sha256:29fbfc890cea12284aa07516e4911c2a29a90ef3e04be6ed8f35af470891cdc2",
     "packages/tokens/src/index.ts": "sha256:7164d4fb1eb04cd235856b50c5bf257ae817b266f25cd405b6d81585126e0b1f",
     "packages/tokens/src/admin.ts": "sha256:f402b917dc3d75789ef424a9a0407e1e2137f3e171398713a717d1252c359a79",
-    "packages/tokens/src/authoring.ts": "sha256:d736c23048757a605da650d19751d1dcdca203da11979cd9aa6adb50242e40db",
+    "packages/tokens/src/authoring.ts": "sha256:7cbf238dfb5b3fcc7b721b1fac3719344e3064015aed641dc76f79bacc521d58",
     "packages/tokens/src/candidate.ts": "sha256:01587c9ece1c4ebe1056d8197935efde2be43f9a66140e2732b19a8311dfb822",
     "packages/tokens/src/color.ts": "sha256:0ca5135270a976fbe375b39d24d77a1c050ca39dd2a29b225bab8a02a4df8b6e",
     "packages/tokens/src/css.ts": "sha256:d836ee2927819eecc978a9546f4df55f025f1056dd0c9a0e51454d06409e24be",
@@ -381,6 +481,7 @@
     "packages/primitives/src/state/qr-code.ts": "sha256:5f26738686768769caf954f6669dee5ef807d9d831d4734ae924d87103200e4a",
     "packages/elements/src/definitions/carousel.ts": "sha256:1bbd50b67c9bf92d2ac0c952d2faea3ab5a2a3aee511a97cc1cb8007e261bb3f",
     "packages/elements/src/dialog/template.ts": "sha256:aa8e18d132ec9038aa0b3ac6790c84325b9d80fcf8054803dc6adafe0e15dea4",
+    "packages/elements/src/internal/element-kind.ts": "sha256:dd51e58fd0098b3ed87d1deb60c3faedfbe11e9fd118cd70af24f757ec080f39",
     "packages/elements/src/internal/scoped-subtree.ts": "sha256:ecb7e1b3c9549aefaf8711a07f45e3ff5691853ed38ac55ee134fe81f1c1c0a8",
     "packages/primitives/src/templates/chart.ts": "sha256:517c47e7a37a9db8e4e58b9c55596c24bd04aee4dc12196f8194eb853e4000e6",
     "packages/styles/src/controls.ts": "sha256:c74c4c6cf71e9f34dd98b4fb40d0402e0c1cc67bb0fce050496b33253a7f6f76",
@@ -439,9 +540,9 @@
     "packages/styles/src/file-upload.ts": "sha256:69f283b417dd91a302c9896e67f0e2ec1b8dc4d6fe85b914c74b74329cda3b86",
     "packages/elements/src/tree/data-controller.ts": "sha256:5687e14d4f1e9d2e7b89e2e61f7000ce7cd84cf9d575f0424dd34fadcea16fb2",
     "packages/elements/src/tree/data-template.ts": "sha256:e58e3fb22dd40c67ee1afbb7513e35438cf62b2cfe4b76c3c3e36e5237f8af9b",
-    "packages/elements/src/tree/interaction-controller.ts": "sha256:b5a7402788c6a307743b8e1969d44bb3858570e5a63f46e976adf1c8cc78eea1",
+    "packages/elements/src/tree/interaction-controller.ts": "sha256:b46197f12f53f6be2cc359ac694a9c25da6583702a88a2a9754a3ba6a63ac577",
     "packages/elements/src/tree/lazy-controller.ts": "sha256:51e605a4cff75bf3c6d25944baaca4d339407b47ba3221cd2b455cb1b6c3e75f",
-    "packages/elements/src/tree/move-controller.ts": "sha256:30f1d4c3f1fc8ae059e58a04ac5a930455cf688a9b8f33b0b1417392b71641f9",
+    "packages/elements/src/tree/move-controller.ts": "sha256:f43e31b669d84b8a504896657c787ba0b2afe1251a9f468197c47b02b75b256e",
     "packages/elements/src/tree/template.ts": "sha256:ffd65a2145427fb24656f05f0fd6e9a159a87e70264cd0c598d49b12fcdbf48e",
     "packages/primitives/src/interactions/signal-controller.ts": "sha256:1e7cf78b1b936d577e95c29eb1e4748bcd4adffe8c3a6e7519148a31d54af674",
     "packages/primitives/src/state/value.ts": "sha256:ff1c8fc270f58a57ef6b5bfad4a6441843b1cd21f46b7fbb02567fc215ceea65",
@@ -458,11 +559,11 @@
     "packages/styles/src/button-group.ts": "sha256:07dbf6833355a78656b4c830be662310e51641ecf03cae55d31c3c930030fe38",
     "packages/elements/src/toolbar/template.ts": "sha256:6ecbd15ac0dd03d690e17226eef7dbffd41ac3bc10605716559e667e1b253a1d",
     "packages/primitives/src/interactions/roving-focus.ts": "sha256:21f00efea317ff251eec8098bc116d456bfe5f965c33280c71b2c451a79311fd",
-    "packages/styles/src/commands.ts": "sha256:0b5d014f5b7db3377a642ad09d2c86e60dab875a7f241d381f8229ae725dffe3",
+    "packages/styles/src/commands.ts": "sha256:15d82785b9148b3aa5adbf38d0d6ace8ccf10434fba4994831ca675cecf344ca",
     "packages/elements/src/internal/menu-owner.ts": "sha256:bd8b8a3caa16dfa089a577fd8968817fce7fb47d2786e42bb4042982142b3846",
     "packages/elements/src/internal/overlay-trigger.ts": "sha256:15056afc360ac03301144ab326cfa048aa771d9c8f1ef30aa60b46f894f10851",
-    "packages/elements/src/popover/floating-surface.ts": "sha256:e9457a4cc5254fe4e6811a503e05156781ec8829f8a3cb36aba08cacce456435",
-    "packages/elements/src/menu/interaction-controller.ts": "sha256:41cc1807f44e2dff44f900abc8e7fd0d5658bd4b47101dbcc02bc823abd72900",
+    "packages/elements/src/popover/floating-surface.ts": "sha256:636714c1a94578b5d1eb40ea70e2622f3f93628d17512b245ca37ca9566a9207",
+    "packages/elements/src/menu/interaction-controller.ts": "sha256:0622cc82bf8a00cb51b968eff0051485da3910e68e9bf4ddabf1b4e75170f56c",
     "packages/elements/src/menu/position-controller.ts": "sha256:3d4656bb98978c249a7161645f12169fa28f51db45600aeabb10a3ee626b574b",
     "packages/elements/src/menu/template.ts": "sha256:02c452f775ca160d083fc3c7b12a25d4d3c91c302bfcf1094da300dd88cb5491",
     "packages/elements/src/menu-item/template.ts": "sha256:cbd60a647dfc8695a499a45df140d1cf312ee844b5dc567675df63dc6c054e17",
@@ -530,15 +631,16 @@
     "packages/elements/src/splitter/template.ts": "sha256:cdea9a9a4043d3478b20f1de0f15f9ce6d0340456f74fde74295b24434156033",
     "packages/elements/src/definitions/button.ts": "sha256:2f30d52ed3d48fe9ca00079370eea79f1d94adf5ad1545f1c35bab6304b8b88c",
     "packages/elements/src/definitions/icon.ts": "sha256:a40feae4d11b095be2938b65108884c9f427e71ccb9205b7627b569e680c05f9",
-    "packages/elements/src/dialog/trigger-controller.ts": "sha256:7887f20050af28a99f6aba8ae9f27f5e5ba3f32cd39d2ce2d4f0bfa8eee283c7",
-    "packages/styles/src/overlays.ts": "sha256:3f0502e8fa3c985cd6e2a72db4e4471931675e57fb9e35df8275581e3ab843c4",
+    "packages/elements/src/dialog/scroll-lock.ts": "sha256:e8f864e0ef8ec02b8f9dc01f2e628b5af3b037e27a7f27141fefa0d915289adc",
+    "packages/elements/src/dialog/trigger-controller.ts": "sha256:fcc149a19397007dbcc6460c92a0e063f981e8b82f24c9528a8bae7c989e5a79",
+    "packages/styles/src/overlays.ts": "sha256:6d147f0cc3e329a366db7740fc692f065f71b4f1d6fc6cf50c0521f41259cb1f",
     "packages/elements/src/popover/template.ts": "sha256:1e12c2be492ccaccac3643df2600aeade82da6bd8523dd937157c06a86c38775",
     "packages/elements/src/internal/id-reference.ts": "sha256:bab3072382e1cd4407ddb409c5478925b453b3fc56017e60a86ecd3652e52175",
     "packages/elements/src/tooltip/context.ts": "sha256:54b9968d6975fd7c44eb3bdb7d07ba00f381ea78ee3f05505796680c37ceff1b",
     "packages/elements/src/tooltip/position-controller.ts": "sha256:cdaf0467b97c2d79316679d88a49c154f6f0cae3efc4d03a65eecb41aa296c99",
     "packages/elements/src/tooltip/template.ts": "sha256:7dc02bdcd020b4cea59010fa98640261cae8e46d4d09978f0f253c9e24eb1513",
     "packages/elements/src/tooltip/warmup-group.ts": "sha256:02aa2ec462623a53d4011ddb9b52036e18a3737202609fa2488b463482319846",
-    "packages/elements/src/color-field/picker-controller.ts": "sha256:6f33838ee814d7e95b52ebf62830d65044d1471809ba860066b23145f2a78eca",
+    "packages/elements/src/color-field/picker-controller.ts": "sha256:3fb90bad371ca868d443cbd28f6d3791546ff35eb6b1a850669e664a1e8762f1",
     "packages/elements/src/color-picker/color-value.ts": "sha256:e86f233b9aea546ac772a368c526c2a732e9830881f88bf567e717afbdf84747",
     "packages/elements/src/slider.ts": "sha256:ef269a084acf95dcd452aa818fb3fc4b83bb4835c85f2778667ba18c5458d6f0",
     "packages/styles/src/color-slider.ts": "sha256:56e07c337feec1b41295ac1b995aab1e2af6af7b36e3fa38876a06825434945a",
@@ -559,7 +661,7 @@
     "packages/elements/src/define/radio-group.ts": "sha256:a4dcc736d4e63c088c6074752be4ca79a465ca0fc1d57e5dd56ec7dc3ef6ca48",
     "packages/elements/src/define/radio.ts": "sha256:fa529efd925ca3714bbf77abaf1f3ea87e4c35108f78f9157bf640f330bbc284",
     "packages/elements/src/define/text-field.ts": "sha256:643a7d665a2c7fd04a6b4acf6e7f83921cdc23772e7590b952127a7a028e7bfb",
-    "apps/docs/src/workflows/settings/scenarios.ts": "sha256:3f76c970269beb6c48d8183810468678acedf3dafa00e94874a538cb58e2ac51",
+    "apps/docs/src/workflows/settings/scenarios.ts": "sha256:f7f79f5bd7804555410a88801076e562e308ad503c489d6236c34031f4391953",
     "apps/docs/src/workflow-pages/settings.ts": "sha256:6f78b1a589c5c6d025d2134e7f717bd876d9925b0ae3ec60da24e38e8711448c",
     "packages/elements/src/define/checkbox.ts": "sha256:fa9adba612773a64d91a397e2a0334f18d9ed17fc9fefdfdc1e618cd81bb1f99",
     "packages/elements/src/define/menu-item.ts": "sha256:9f02e688fbe7d68b49c7e0b8dcef1a69cf4457a6c7797f52a141b204b2938118",
@@ -626,7 +728,7 @@
     "packages/elements/src/rich-document.ts": "sha256:d51a4d60d7546e341685bd3c76bad3340c33762b05e08f676a55cc410b10b7b2",
     "packages/elements/src/tooltip.ts": "sha256:ab65104202f6253b8b6c0679a6ee1fd62a9128b90ec3530e6d067be2e4beb69f",
     "packages/primitives/src/interactions/tree-operations.ts": "sha256:d4b6a393d702f880729a87a9ea12cc6709988e339af64ba536bc566ee7f6ce57",
-    "packages/elements/src/internal/overlay-arrow.ts": "sha256:73943ad34e1ff80178a3bbe507cacece729c61f09c352c009186076df5afea88",
+    "packages/elements/src/internal/overlay-arrow.ts": "sha256:1e234ea38d4ef14efc3cb4a0b286bde942a3714b44df67befcfb5ea57189e3e8",
     "packages/elements/src/internal/popup-measurement.ts": "sha256:b1ceaf347d3e520e74e09fb42bca5a20f7d5d1867096d32150a586133846f7c8",
     "packages/styles/src/generated/surface.ts": "sha256:138863b8e19020c0b85f439c821f3b1854b96c5a0a2a30cb265602a7eedea89b",
     "packages/elements/src/forms-private/field-labels.ts": "sha256:40b28a257f2b5b3159e2eb8afe271b4e7cc090741a8ef69306998218c2114c9a",
@@ -640,14 +742,14 @@
     "packages/styles/src/internal/token-values.ts": "sha256:36c967b2ccda35d9cad23a1eea62e7b8eae23ca1d7896f2825e5a53239a80d57",
     "packages/styles/src/css/typography.css": "sha256:7d35e642357fb79c64ccdbdef9d4e35b1bc66ba2683f45c024836e4c6c315763",
     "packages/styles/src/css/recipes.css": "sha256:d6754c6c770270f4071c7a38e7e55f31a1b184d41f7842ff6c91c73c0919141a",
-    "apps/docs/src/theme-review/preview.ts": "sha256:6fdce6f2ac5b212fe4834d21198023df036825525cc98f5b382815f71e4dff29",
+    "apps/docs/src/theme-review/preview.ts": "sha256:8ca02b8b313e184d1422c66febcc01752fba28356beea20efb7845ad5c5d9b94",
     "packages/elements/src/define/badge.ts": "sha256:8110cda5ce4abb79ae2d7dcefdcd3cc3738b56b38ce5d3b1cd853b64e8379036",
     "packages/elements/src/define/button.ts": "sha256:9edb1f9c8ccef4db25ba21d8457041870876c8c4f163aeb585bec66313ca53dc",
     "packages/elements/src/define/navigation.ts": "sha256:071e4c32079f67ba8c23a2a8783ce5130fcc0283fda9facce627b5e7f9cd0a05",
     "packages/elements/src/define/segmented-control.ts": "sha256:d9aa73bc9e927669f77ee82c78677b6dbfcfea90020f226190d50df92f39aeaf",
     "packages/elements/src/define/select.ts": "sha256:3bc171bcb35b40238fe1c5a94a7c7958d0a15420ac1fb3c77c1d934e2badcde9",
     "apps/docs/src/generated/workflow-sso.d.ts": "sha256:e954b6632b1ba938f5591d5e698b5e78d766ba4315903004e4ef70fc4edad5b1",
-    "apps/docs/src/workflows-app.ts": "sha256:2956db8da293df88b5fcf7d4aff7368f358855cd88eb02b17730d22a386e5c8f",
+    "apps/docs/src/workflows-app.ts": "sha256:7aeaf64ae95076cc6dbbc10c87bc027618e98b638f09bbf11e16def1c9f778c6",
     "apps/docs/src/workflows/sso/index.ts": "sha256:597c0f33a8dd9007964239b0eefb301a394b7156aae5bb3182a6ea08a3d16fdd",
     "packages/elements/src/definitions/card.ts": "sha256:30c329ba850c2985db81f7b4b16fee208d062bcc44921c6f8eab0b9436b36984",
     "packages/elements/src/definitions/radio-group.ts": "sha256:ba18e5c4dc058ae8981fbcd6bd5dc1b0daf6e8699ed98f2b97d66451e50a8e38",
@@ -705,7 +807,7 @@
     "packages/elements/src/definitions/segmented-control.ts": "sha256:1890097e309ca56dd42df34dd66f47b738dbf7dd80b96c77c7267725f5b7ac5c",
     "packages/elements/src/definitions/select.ts": "sha256:48686e95663b3dee244a261f6bc85539da29a6d1e185230e6e46a06fd1cdaead",
     "apps/docs/src/appearance.ts": "sha256:c481d00deffc5778a0daa0929710048a8835bb4f6a65ef4fe897847113a06c80",
-    "apps/docs/src/change-consumption.ts": "sha256:c581b10b764e8a750418eef2c5fe47248bc6102de25bb3963ffefbd86ed8664f",
+    "apps/docs/src/change-consumption.ts": "sha256:ae88e5ea0dfea227abfcac85ec8376d4f72cd9efa2e68e42a6af4bb6826df0d5",
     "apps/docs/src/preview-theme.ts": "sha256:fe73f774828e7f734b81f1d33fac8aaca785de292e36d6419df9a00c3c3ce9f2",
     "packages/primitives/src/interactions/anchor-navigation.ts": "sha256:19a1c2f037cac2bba8d1ac0a54fc940a2852f2798c4a9e4bcb73577bde485915",
     "packages/primitives/src/templates/navigation.ts": "sha256:45271716de622d7a23d39a2b553d05bc7089d3979b22b30f476f62bca28fe3b9",
@@ -829,6 +931,594 @@
     "nodes": [
       {
         "id": "asset:apps/docs/public/apple-touch-icon.png",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/accordion-item.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/accordion.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/action-overflow.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/activity-feed.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/activity-item.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/alert.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/avatar.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/badge.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/breadcrumbs.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/button-group.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/button.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/calendar.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/card.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/carousel-slide.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/carousel.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/chart.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/chat-composer.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/chat-message.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/checkbox-group.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/checkbox.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/choice-option.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/color-field.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/color-picker.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/color-plane.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/color-slider.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/color-wheel.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/combobox.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/command-palette.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/context-menu.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/data-table.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/date-input.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/date-picker.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/dialog.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/drawer.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/editor-toolbar.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/editor-trigger.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/file-upload.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/hover-card.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/icon.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/link.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/media-viewer.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/menu-item.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/menu.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/menubar.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/multiselect.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/navigation-group.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/navigation.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/number-field.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/otp-field.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/pagination.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/popover.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/presence-group.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/presence.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/progress-bar.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/progress-step.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/progress-steps.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/qr-code.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/query-builder.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/questionnaire.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/radio-group.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/radio.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/range-slider.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/rating.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/rich-text-editor.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/search-input.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/segmented-control.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/segmented-item.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/select-option.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/select.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/selection-collection.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/sheet.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/skeleton.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/slider.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/spinner.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/split-view.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/splitter.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/stack.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/swatch.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/switch.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/tab-panel.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/tab.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/table.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/tabs.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/tag.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/text-field.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/textarea.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/time-field.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/toast-region.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/toast.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/toggle-button.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/toggle-group.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/token-editor.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/toolbar.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/tooltip.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/transcript.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/tree-item.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/tree.md",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/components/validation-summary.md",
         "kind": "asset",
         "dependencies": [],
         "complete": true
@@ -967,6 +1657,18 @@
       },
       {
         "id": "asset:apps/docs/public/installed-app.css",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/llms-full.txt",
+        "kind": "asset",
+        "dependencies": [],
+        "complete": true
+      },
+      {
+        "id": "asset:apps/docs/public/llms.txt",
         "kind": "asset",
         "dependencies": [],
         "complete": true
@@ -1636,6 +2338,104 @@
         "kind": "asset",
         "dependencies": [
           "asset:apps/docs/public/apple-touch-icon.png",
+          "asset:apps/docs/public/components/accordion-item.md",
+          "asset:apps/docs/public/components/accordion.md",
+          "asset:apps/docs/public/components/action-overflow.md",
+          "asset:apps/docs/public/components/activity-feed.md",
+          "asset:apps/docs/public/components/activity-item.md",
+          "asset:apps/docs/public/components/alert.md",
+          "asset:apps/docs/public/components/avatar.md",
+          "asset:apps/docs/public/components/badge.md",
+          "asset:apps/docs/public/components/breadcrumbs.md",
+          "asset:apps/docs/public/components/button-group.md",
+          "asset:apps/docs/public/components/button.md",
+          "asset:apps/docs/public/components/calendar.md",
+          "asset:apps/docs/public/components/card.md",
+          "asset:apps/docs/public/components/carousel-slide.md",
+          "asset:apps/docs/public/components/carousel.md",
+          "asset:apps/docs/public/components/chart.md",
+          "asset:apps/docs/public/components/chat-composer.md",
+          "asset:apps/docs/public/components/chat-message.md",
+          "asset:apps/docs/public/components/checkbox-group.md",
+          "asset:apps/docs/public/components/checkbox.md",
+          "asset:apps/docs/public/components/choice-option.md",
+          "asset:apps/docs/public/components/color-field.md",
+          "asset:apps/docs/public/components/color-picker.md",
+          "asset:apps/docs/public/components/color-plane.md",
+          "asset:apps/docs/public/components/color-slider.md",
+          "asset:apps/docs/public/components/color-wheel.md",
+          "asset:apps/docs/public/components/combobox.md",
+          "asset:apps/docs/public/components/command-palette.md",
+          "asset:apps/docs/public/components/context-menu.md",
+          "asset:apps/docs/public/components/data-table.md",
+          "asset:apps/docs/public/components/date-input.md",
+          "asset:apps/docs/public/components/date-picker.md",
+          "asset:apps/docs/public/components/dialog.md",
+          "asset:apps/docs/public/components/drawer.md",
+          "asset:apps/docs/public/components/editor-toolbar.md",
+          "asset:apps/docs/public/components/editor-trigger.md",
+          "asset:apps/docs/public/components/file-upload.md",
+          "asset:apps/docs/public/components/hover-card.md",
+          "asset:apps/docs/public/components/icon.md",
+          "asset:apps/docs/public/components/link.md",
+          "asset:apps/docs/public/components/media-viewer.md",
+          "asset:apps/docs/public/components/menu-item.md",
+          "asset:apps/docs/public/components/menu.md",
+          "asset:apps/docs/public/components/menubar.md",
+          "asset:apps/docs/public/components/multiselect.md",
+          "asset:apps/docs/public/components/navigation-group.md",
+          "asset:apps/docs/public/components/navigation.md",
+          "asset:apps/docs/public/components/number-field.md",
+          "asset:apps/docs/public/components/otp-field.md",
+          "asset:apps/docs/public/components/pagination.md",
+          "asset:apps/docs/public/components/popover.md",
+          "asset:apps/docs/public/components/presence-group.md",
+          "asset:apps/docs/public/components/presence.md",
+          "asset:apps/docs/public/components/progress-bar.md",
+          "asset:apps/docs/public/components/progress-step.md",
+          "asset:apps/docs/public/components/progress-steps.md",
+          "asset:apps/docs/public/components/qr-code.md",
+          "asset:apps/docs/public/components/query-builder.md",
+          "asset:apps/docs/public/components/questionnaire.md",
+          "asset:apps/docs/public/components/radio-group.md",
+          "asset:apps/docs/public/components/radio.md",
+          "asset:apps/docs/public/components/range-slider.md",
+          "asset:apps/docs/public/components/rating.md",
+          "asset:apps/docs/public/components/rich-text-editor.md",
+          "asset:apps/docs/public/components/search-input.md",
+          "asset:apps/docs/public/components/segmented-control.md",
+          "asset:apps/docs/public/components/segmented-item.md",
+          "asset:apps/docs/public/components/select-option.md",
+          "asset:apps/docs/public/components/select.md",
+          "asset:apps/docs/public/components/selection-collection.md",
+          "asset:apps/docs/public/components/sheet.md",
+          "asset:apps/docs/public/components/skeleton.md",
+          "asset:apps/docs/public/components/slider.md",
+          "asset:apps/docs/public/components/spinner.md",
+          "asset:apps/docs/public/components/split-view.md",
+          "asset:apps/docs/public/components/splitter.md",
+          "asset:apps/docs/public/components/stack.md",
+          "asset:apps/docs/public/components/swatch.md",
+          "asset:apps/docs/public/components/switch.md",
+          "asset:apps/docs/public/components/tab-panel.md",
+          "asset:apps/docs/public/components/tab.md",
+          "asset:apps/docs/public/components/table.md",
+          "asset:apps/docs/public/components/tabs.md",
+          "asset:apps/docs/public/components/tag.md",
+          "asset:apps/docs/public/components/text-field.md",
+          "asset:apps/docs/public/components/textarea.md",
+          "asset:apps/docs/public/components/time-field.md",
+          "asset:apps/docs/public/components/toast-region.md",
+          "asset:apps/docs/public/components/toast.md",
+          "asset:apps/docs/public/components/toggle-button.md",
+          "asset:apps/docs/public/components/toggle-group.md",
+          "asset:apps/docs/public/components/token-editor.md",
+          "asset:apps/docs/public/components/toolbar.md",
+          "asset:apps/docs/public/components/tooltip.md",
+          "asset:apps/docs/public/components/transcript.md",
+          "asset:apps/docs/public/components/tree-item.md",
+          "asset:apps/docs/public/components/tree.md",
+          "asset:apps/docs/public/components/validation-summary.md",
           "asset:apps/docs/public/custom-elements.json",
           "asset:apps/docs/public/custom-elements.json.receipt.json",
           "asset:apps/docs/public/favicon.png",
@@ -1659,6 +2459,8 @@
           "asset:apps/docs/public/icons/app-512.png",
           "asset:apps/docs/public/icons/app-maskable-512.png",
           "asset:apps/docs/public/installed-app.css",
+          "asset:apps/docs/public/llms-full.txt",
+          "asset:apps/docs/public/llms.txt",
           "asset:apps/docs/public/manifest.json",
           "asset:apps/docs/public/public-api.json",
           "asset:apps/docs/public/public-types.json",
@@ -12716,6 +13518,7 @@
         "kind": "module",
         "dependencies": [
           "source:packages/elements/src/accordion-item/template.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/primitives/src/interactions/events.ts",
           "source:packages/primitives/src/interactions/signal-controller.ts",
@@ -12741,6 +13544,7 @@
           "external:lit",
           "source:packages/elements/src/accordion/template.ts",
           "source:packages/elements/src/internal/child-upgrades.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/primitives/src/interactions/events.ts",
           "source:packages/primitives/src/interactions/signal-controller.ts",
@@ -12933,6 +13737,7 @@
         "dependencies": [
           "property:--en-border-width",
           "source:packages/elements/src/button-group/template.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/styles/src/button-group.ts",
           "source:packages/styles/src/foundations.ts"
@@ -12962,6 +13767,7 @@
           "component:en-button",
           "component:en-icon",
           "source:packages/elements/src/button/template.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/elements/src/internal/focus-participant.ts",
           "source:packages/elements/src/internal/host-descriptions.ts",
@@ -13066,6 +13872,7 @@
           "external:lit",
           "source:packages/elements/src/internal/carousel-context.ts",
           "source:packages/elements/src/internal/context-consumer.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/styles/src/carousel.ts",
           "source:packages/styles/src/foundations.ts"
@@ -13086,6 +13893,7 @@
           "source:packages/elements/src/internal/carousel-context.ts",
           "source:packages/elements/src/internal/child-upgrades.ts",
           "source:packages/elements/src/internal/dom-kind.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/element-registry.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/elements/src/internal/scoped-subtree.ts",
@@ -13130,6 +13938,7 @@
         "dependencies": [
           "component:en-button",
           "external:lit",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/primitives/src/interactions/chat-editor.ts",
           "source:packages/primitives/src/interactions/events.ts",
@@ -13234,6 +14043,8 @@
         "id": "source:packages/elements/src/color-field/picker-controller.ts",
         "kind": "module",
         "dependencies": [
+          "source:packages/elements/src/internal/child-upgrades.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/id-reference.ts"
         ],
         "complete": true
@@ -13479,6 +14290,7 @@
         "dependencies": [
           "source:packages/elements/src/dialog/focus.ts",
           "source:packages/elements/src/internal/dom-kind.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/element-registry.ts",
           "source:packages/elements/src/menu/element.ts"
         ],
@@ -14478,8 +15290,10 @@
           "source:packages/elements/src/definitions/button.ts",
           "source:packages/elements/src/definitions/icon.ts",
           "source:packages/elements/src/dialog/focus.ts",
+          "source:packages/elements/src/dialog/scroll-lock.ts",
           "source:packages/elements/src/dialog/template.ts",
           "source:packages/elements/src/dialog/trigger-controller.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/elements/src/internal/native-surface.ts",
           "source:packages/elements/src/internal/scoped-subtree.ts",
@@ -14504,6 +15318,12 @@
         "complete": true
       },
       {
+        "id": "source:packages/elements/src/dialog/scroll-lock.ts",
+        "kind": "module",
+        "dependencies": [],
+        "complete": true
+      },
+      {
         "id": "source:packages/elements/src/dialog/template.ts",
         "kind": "module",
         "dependencies": [
@@ -14518,6 +15338,8 @@
         "id": "source:packages/elements/src/dialog/trigger-controller.ts",
         "kind": "module",
         "dependencies": [
+          "source:packages/elements/src/internal/child-upgrades.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/id-reference.ts",
           "source:packages/elements/src/internal/overlay-trigger.ts"
         ],
@@ -14852,6 +15674,12 @@
         "complete": true
       },
       {
+        "id": "source:packages/elements/src/internal/element-kind.ts",
+        "kind": "module",
+        "dependencies": [],
+        "complete": true
+      },
+      {
         "id": "source:packages/elements/src/internal/element-registry.ts",
         "kind": "module",
         "dependencies": [],
@@ -15027,6 +15855,7 @@
           "source:packages/elements/src/definitions/carousel.ts",
           "source:packages/elements/src/dialog/dialog.ts",
           "source:packages/elements/src/dialog/template.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/scoped-subtree.ts",
           "source:packages/primitives/src/interactions/events.ts",
           "source:packages/styles/src/buttons.ts"
@@ -15045,6 +15874,7 @@
         "id": "source:packages/elements/src/menu-item/element.ts",
         "kind": "module",
         "dependencies": [
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/elements/src/internal/focus-participant.ts",
           "source:packages/elements/src/internal/menu-owner.ts",
@@ -15088,6 +15918,7 @@
           "source:packages/elements/src/dialog/focus.ts",
           "source:packages/elements/src/internal/child-upgrades.ts",
           "source:packages/elements/src/internal/dom-kind.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/focus-participant.ts",
           "source:packages/elements/src/internal/menu-owner.ts",
           "source:packages/elements/src/internal/overlay-trigger.ts",
@@ -15112,7 +15943,9 @@
       {
         "id": "source:packages/elements/src/menu/interaction-controller.ts",
         "kind": "module",
-        "dependencies": [],
+        "dependencies": [
+          "source:packages/elements/src/internal/element-kind.ts"
+        ],
         "complete": true
       },
       {
@@ -15169,6 +16002,7 @@
         "kind": "module",
         "dependencies": [
           "external:lit",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/elements/src/navigation/disclosure.ts",
           "source:packages/styles/src/foundations.ts",
@@ -15197,6 +16031,7 @@
         "kind": "module",
         "dependencies": [
           "external:lit",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/elements/src/navigation/disclosure.ts",
           "source:packages/primitives/src/templates/slotted-navigation.ts",
@@ -15288,6 +16123,8 @@
         "kind": "module",
         "dependencies": [
           "source:packages/elements/src/dialog/focus.ts",
+          "source:packages/elements/src/internal/child-upgrades.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/elements/src/internal/id-reference.ts",
           "source:packages/elements/src/internal/native-surface.ts",
@@ -15327,6 +16164,7 @@
           "component:en-button",
           "external:lit",
           "source:packages/elements/src/internal/dom-kind.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/primitives/src/interactions/events.ts",
           "source:packages/styles/src/collaboration.ts",
@@ -15340,6 +16178,7 @@
         "dependencies": [
           "component:en-avatar",
           "external:lit",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/styles/src/collaboration.ts",
           "source:packages/styles/src/foundations.ts"
@@ -15505,6 +16344,7 @@
           "source:packages/elements/src/forms-private/default-state.ts",
           "source:packages/elements/src/forms-private/validation-feedback.ts",
           "source:packages/elements/src/internal/child-upgrades.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/elements/src/radio-group/navigation.ts",
           "source:packages/elements/src/radio-group/template.ts",
@@ -15546,6 +16386,7 @@
         "kind": "module",
         "dependencies": [
           "source:packages/elements/src/checkbox/choice-base.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/styles/src/controls.ts",
           "source:packages/styles/src/foundations.ts",
           "source:packages/styles/src/radio.ts"
@@ -16083,6 +16924,7 @@
         "id": "source:packages/elements/src/swatch/element.ts",
         "kind": "module",
         "dependencies": [
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/elements/src/swatch/model.ts",
           "source:packages/elements/src/swatch/template.ts",
@@ -16946,6 +17788,7 @@
         "dependencies": [
           "external:lit",
           "property:--en-space-4",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/elements/src/tab-panel/template.ts",
           "source:packages/styles/src/foundations.ts"
@@ -16981,6 +17824,7 @@
         "kind": "module",
         "dependencies": [
           "external:lit",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/elements/src/tab/template.ts",
           "source:packages/styles/src/foundations.ts",
@@ -17058,6 +17902,7 @@
           "property:--en-color-line",
           "property:--en-space-1",
           "source:packages/elements/src/internal/child-upgrades.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/elements/src/internal/interaction-availability.ts",
           "source:packages/elements/src/tabs/template.ts",
@@ -17128,7 +17973,8 @@
         "kind": "module",
         "dependencies": [
           "external:lit",
-          "source:packages/elements/src/forms-private/editable-field.ts"
+          "source:packages/elements/src/forms-private/editable-field.ts",
+          "source:packages/elements/src/internal/element-kind.ts"
         ],
         "complete": true
       },
@@ -17167,6 +18013,7 @@
           "external:lit",
           "source:packages/elements/src/internal/child-upgrades.ts",
           "source:packages/elements/src/internal/create-owned-element.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/element-registry.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/primitives/src/interactions/toast-stack.ts",
@@ -17191,6 +18038,7 @@
           "component:en-icon",
           "external:lit",
           "source:packages/elements/src/internal/dom-kind.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/element-registry.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/primitives/src/interactions/events.ts",
@@ -17205,6 +18053,7 @@
         "kind": "module",
         "dependencies": [
           "source:packages/elements/src/button/element.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/primitives/src/interactions/events.ts",
           "source:packages/styles/src/patterns.ts"
         ],
@@ -17267,6 +18116,7 @@
         "kind": "module",
         "dependencies": [
           "source:packages/elements/src/internal/child-upgrades.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/elements/src/internal/focus-participant.ts",
           "source:packages/elements/src/toolbar/template.ts",
@@ -17345,6 +18195,7 @@
         "kind": "module",
         "dependencies": [
           "source:packages/elements/src/internal/context-consumer.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/id-reference.ts",
           "source:packages/elements/src/popover/floating-surface.ts",
           "source:packages/elements/src/tooltip/context.ts",
@@ -17391,6 +18242,7 @@
         "id": "source:packages/elements/src/tree-item/element.ts",
         "kind": "module",
         "dependencies": [
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/elements/src/tree-item/template.ts",
           "source:packages/primitives/src/interactions/tree.ts",
@@ -17451,6 +18303,7 @@
         "kind": "module",
         "dependencies": [
           "external:lit",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/en-element.ts",
           "source:packages/elements/src/tree/data-controller.ts",
           "source:packages/elements/src/tree/data-template.ts",
@@ -17482,6 +18335,7 @@
         "dependencies": [
           "source:packages/elements/src/internal/child-upgrades.ts",
           "source:packages/elements/src/internal/dom-kind.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/primitives/src/interactions/tree.ts"
         ],
         "complete": true
@@ -17501,6 +18355,7 @@
         "dependencies": [
           "external:lit",
           "source:packages/elements/src/internal/dom-kind.ts",
+          "source:packages/elements/src/internal/element-kind.ts",
           "source:packages/elements/src/internal/element-registry.ts",
           "source:packages/primitives/src/interactions/tree-operations.ts",
           "source:packages/primitives/src/interactions/tree.ts"
@@ -18287,6 +19142,7 @@
           "property:--en-shadow-overlay",
           "property:--en-size-target-min",
           "property:--en-space-1",
+          "property:--en-space-2",
           "property:--en-space-4",
           "property:--en-space-8",
           "property:--en-space-actions",
@@ -26262,32 +27118,32 @@
     },
     {
       "id": "workflow:sso",
-      "path": "/workflows",
+      "path": "/legacy/workflows",
       "tags": []
     },
     {
       "id": "workflow:settings",
-      "path": "/workflows/settings",
+      "path": "/legacy/workflows/settings",
       "tags": []
     },
     {
       "id": "workflow:chat",
-      "path": "/workflows/chat",
+      "path": "/legacy/workflows/chat",
       "tags": []
     },
     {
       "id": "workflow:selection",
-      "path": "/workflows/selection",
+      "path": "/legacy/workflows/selection",
       "tags": []
     },
     {
       "id": "workflow:multi-step",
-      "path": "/workflows/multi-step",
+      "path": "/legacy/workflows/multi-step",
       "tags": []
     },
     {
       "id": "workflow:assets",
-      "path": "/workflows/assets",
+      "path": "/legacy/workflows/assets",
       "tags": []
     }
   ],
@@ -26372,7 +27228,7 @@
       {
         "cssName": "--en-color-surface-subtle",
         "file": "packages/elements/src/media-viewer.ts",
-        "line": 28,
+        "line": 29,
         "form": "var",
         "expression": "var(--en-color-surface-subtle)",
         "fallback": null
@@ -26380,7 +27236,7 @@
       {
         "cssName": "--en-space-2",
         "file": "packages/elements/src/media-viewer.ts",
-        "line": 28,
+        "line": 29,
         "form": "var",
         "expression": "var(--en-space-2)",
         "fallback": null
@@ -27426,7 +28282,7 @@
       {
         "cssName": "--en-border-width",
         "file": "packages/elements/src/button-group/element.ts",
-        "line": 151,
+        "line": 141,
         "form": "var",
         "expression": "var(--en-border-width)",
         "fallback": null
@@ -27434,7 +28290,7 @@
       {
         "cssName": "--en-border-width",
         "file": "packages/elements/src/button-group/element.ts",
-        "line": 161,
+        "line": 151,
         "form": "var",
         "expression": "var(--en-border-width)",
         "fallback": null
@@ -27555,7 +28411,7 @@
       {
         "cssName": "--en-space-1",
         "file": "packages/elements/src/tabs/tabs.ts",
-        "line": 34,
+        "line": 35,
         "form": "var",
         "expression": "var(--en-space-1, 0.25rem)",
         "fallback": "0.25rem"
@@ -27563,7 +28419,7 @@
       {
         "cssName": "--en-border-width",
         "file": "packages/elements/src/tabs/tabs.ts",
-        "line": 34,
+        "line": 35,
         "form": "var",
         "expression": "var(--en-border-width, 1px)",
         "fallback": "1px"
@@ -27571,7 +28427,7 @@
       {
         "cssName": "--en-color-line",
         "file": "packages/elements/src/tabs/tabs.ts",
-        "line": 34,
+        "line": 35,
         "form": "var",
         "expression": "var(--en-color-line, rgb(214 220 228 / 1))",
         "fallback": "rgb(214 220 228 / 1)"
@@ -27579,7 +28435,7 @@
       {
         "cssName": "--en-border-width",
         "file": "packages/elements/src/tabs/tabs.ts",
-        "line": 38,
+        "line": 39,
         "form": "var",
         "expression": "var(--en-border-width, 1px)",
         "fallback": "1px"
@@ -27587,7 +28443,7 @@
       {
         "cssName": "--en-color-line",
         "file": "packages/elements/src/tabs/tabs.ts",
-        "line": 38,
+        "line": 39,
         "form": "var",
         "expression": "var(--en-color-line, rgb(214 220 228 / 1))",
         "fallback": "rgb(214 220 228 / 1)"
@@ -27598,7 +28454,7 @@
       {
         "cssName": "--en-space-4",
         "file": "packages/elements/src/tab-panel/tab-panel.ts",
-        "line": 17,
+        "line": 18,
         "form": "var",
         "expression": "var(--en-space-4, 1rem)",
         "fallback": "1rem"
@@ -30844,6 +31700,7 @@
     "packages/primitives/src/state/qr-code.ts": [],
     "packages/elements/src/definitions/carousel.ts": [],
     "packages/elements/src/dialog/template.ts": [],
+    "packages/elements/src/internal/element-kind.ts": [],
     "packages/elements/src/internal/scoped-subtree.ts": [],
     "packages/primitives/src/templates/chart.ts": [
       {
@@ -38860,15 +39717,23 @@
       {
         "cssName": "--en-option-radius",
         "file": "packages/styles/src/commands.ts",
-        "line": 227,
+        "line": 228,
         "form": "override",
         "expression": "o('--en-option-radius', css`max(0px, ${listRadius} - ${listPadding})`)",
         "fallback": "css`max(0px, ${listRadius} - ${listPadding})`"
       },
       {
+        "cssName": "--en-space-2",
+        "file": "packages/styles/src/commands.ts",
+        "line": 235,
+        "form": "token",
+        "expression": "t('--en-space-2')",
+        "fallback": "defaultCSSValue(\"--en-space-2\")"
+      },
+      {
         "cssName": "--en-font-code-family",
         "file": "packages/styles/src/commands.ts",
-        "line": 231,
+        "line": 239,
         "form": "token",
         "expression": "t('--en-font-code-family')",
         "fallback": "defaultCSSValue(\"--en-font-code-family\")"
@@ -38876,7 +39741,15 @@
       {
         "cssName": "--en-color-text-muted",
         "file": "packages/styles/src/commands.ts",
-        "line": 234,
+        "line": 241,
+        "form": "token",
+        "expression": "t('--en-color-text-muted')",
+        "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
+      },
+      {
+        "cssName": "--en-color-text-muted",
+        "file": "packages/styles/src/commands.ts",
+        "line": 246,
         "form": "token",
         "expression": "t('--en-color-text-muted')",
         "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
@@ -38884,10 +39757,18 @@
       {
         "cssName": "--en-font-body-line-height",
         "file": "packages/styles/src/commands.ts",
-        "line": 234,
+        "line": 246,
         "form": "token",
         "expression": "t('--en-font-body-line-height')",
         "fallback": "defaultCSSValue(\"--en-font-body-line-height\")"
+      },
+      {
+        "cssName": "--en-space-1",
+        "file": "packages/styles/src/commands.ts",
+        "line": 252,
+        "form": "token",
+        "expression": "t('--en-space-1')",
+        "fallback": "defaultCSSValue(\"--en-space-1\")"
       }
     ],
     "packages/elements/src/internal/menu-owner.ts": [],
@@ -41246,12 +42127,13 @@
     "packages/elements/src/splitter/template.ts": [],
     "packages/elements/src/definitions/button.ts": [],
     "packages/elements/src/definitions/icon.ts": [],
+    "packages/elements/src/dialog/scroll-lock.ts": [],
     "packages/elements/src/dialog/trigger-controller.ts": [],
     "packages/styles/src/overlays.ts": [
       {
         "cssName": "--en-overlay-transform-origin",
         "file": "packages/styles/src/overlays.ts",
-        "line": 62,
+        "line": 64,
         "form": "var",
         "expression": "var(--en-overlay-transform-origin, var(--_en-overlay-transform-origin, center))",
         "fallback": "var(--_en-overlay-transform-origin, center)"
@@ -41259,7 +42141,7 @@
       {
         "cssName": "--en-overlay-transform-origin",
         "file": "packages/styles/src/overlays.ts",
-        "line": 64,
+        "line": 66,
         "form": "var",
         "expression": "var(--en-overlay-transform-origin, var(--_en-overlay-transform-origin, center))",
         "fallback": "var(--_en-overlay-transform-origin, center)"
@@ -41443,7 +42325,7 @@
       {
         "cssName": "--en-space-4",
         "file": "packages/styles/src/overlays.ts",
-        "line": 62,
+        "line": 64,
         "form": "token",
         "expression": "t('--en-space-4')",
         "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -41451,7 +42333,7 @@
       {
         "cssName": "--en-overlay-radius",
         "file": "packages/styles/src/overlays.ts",
-        "line": 62,
+        "line": 64,
         "form": "override",
         "expression": "o('--en-overlay-radius', t('--en-radius-container'))",
         "fallback": "t('--en-radius-container')"
@@ -41459,7 +42341,7 @@
       {
         "cssName": "--en-radius-container",
         "file": "packages/styles/src/overlays.ts",
-        "line": 62,
+        "line": 64,
         "form": "token",
         "expression": "t('--en-radius-container')",
         "fallback": "defaultCSSValue(\"--en-radius-container\")"
@@ -41467,7 +42349,7 @@
       {
         "cssName": "--en-space-2",
         "file": "packages/styles/src/overlays.ts",
-        "line": 64,
+        "line": 66,
         "form": "token",
         "expression": "t('--en-space-2')",
         "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -41475,7 +42357,7 @@
       {
         "cssName": "--en-overlay-padding",
         "file": "packages/styles/src/overlays.ts",
-        "line": 64,
+        "line": 66,
         "form": "override",
         "expression": "o('--en-overlay-padding', t('--en-space-2'))",
         "fallback": "t('--en-space-2')"
@@ -41483,7 +42365,7 @@
       {
         "cssName": "--en-overlay-radius",
         "file": "packages/styles/src/overlays.ts",
-        "line": 64,
+        "line": 66,
         "form": "override",
         "expression": "o('--en-overlay-radius', t('--en-radius-control'))",
         "fallback": "t('--en-radius-control')"
@@ -41491,7 +42373,7 @@
       {
         "cssName": "--en-radius-control",
         "file": "packages/styles/src/overlays.ts",
-        "line": 64,
+        "line": 66,
         "form": "token",
         "expression": "t('--en-radius-control')",
         "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -41499,7 +42381,7 @@
       {
         "cssName": "--en-overlay-padding",
         "file": "packages/styles/src/overlays.ts",
-        "line": 70,
+        "line": 72,
         "form": "override",
         "expression": "o('--en-overlay-padding', t('--en-space-panel'))",
         "fallback": "t('--en-space-panel')"
@@ -41507,7 +42389,7 @@
       {
         "cssName": "--en-space-panel",
         "file": "packages/styles/src/overlays.ts",
-        "line": 70,
+        "line": 72,
         "form": "token",
         "expression": "t('--en-space-panel')",
         "fallback": "defaultCSSValue(\"--en-space-panel\")"
@@ -41515,7 +42397,7 @@
       {
         "cssName": "--en-overlay-padding",
         "file": "packages/styles/src/overlays.ts",
-        "line": 72,
+        "line": 74,
         "form": "override",
         "expression": "o('--en-overlay-padding', t('--en-space-2'))",
         "fallback": "t('--en-space-2')"
@@ -41523,22 +42405,6 @@
       {
         "cssName": "--en-space-2",
         "file": "packages/styles/src/overlays.ts",
-        "line": 72,
-        "form": "token",
-        "expression": "t('--en-space-2')",
-        "fallback": "defaultCSSValue(\"--en-space-2\")"
-      },
-      {
-        "cssName": "--en-overlay-arrow-size",
-        "file": "packages/styles/src/overlays.ts",
-        "line": 74,
-        "form": "override",
-        "expression": "o('--en-overlay-arrow-size', t('--en-space-2'))",
-        "fallback": "t('--en-space-2')"
-      },
-      {
-        "cssName": "--en-space-2",
-        "file": "packages/styles/src/overlays.ts",
         "line": 74,
         "form": "token",
         "expression": "t('--en-space-2')",
@@ -41547,7 +42413,7 @@
       {
         "cssName": "--en-overlay-arrow-size",
         "file": "packages/styles/src/overlays.ts",
-        "line": 75,
+        "line": 76,
         "form": "override",
         "expression": "o('--en-overlay-arrow-size', t('--en-space-2'))",
         "fallback": "t('--en-space-2')"
@@ -41555,7 +42421,23 @@
       {
         "cssName": "--en-space-2",
         "file": "packages/styles/src/overlays.ts",
-        "line": 75,
+        "line": 76,
+        "form": "token",
+        "expression": "t('--en-space-2')",
+        "fallback": "defaultCSSValue(\"--en-space-2\")"
+      },
+      {
+        "cssName": "--en-overlay-arrow-size",
+        "file": "packages/styles/src/overlays.ts",
+        "line": 77,
+        "form": "override",
+        "expression": "o('--en-overlay-arrow-size', t('--en-space-2'))",
+        "fallback": "t('--en-space-2')"
+      },
+      {
+        "cssName": "--en-space-2",
+        "file": "packages/styles/src/overlays.ts",
+        "line": 77,
         "form": "token",
         "expression": "t('--en-space-2')",
         "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -41563,7 +42445,7 @@
       {
         "cssName": "--en-overlay-background",
         "file": "packages/styles/src/overlays.ts",
-        "line": 77,
+        "line": 79,
         "form": "override",
         "expression": "o('--en-overlay-background', t('--en-color-surface-raised'))",
         "fallback": "t('--en-color-surface-raised')"
@@ -41571,7 +42453,7 @@
       {
         "cssName": "--en-color-surface-raised",
         "file": "packages/styles/src/overlays.ts",
-        "line": 77,
+        "line": 79,
         "form": "token",
         "expression": "t('--en-color-surface-raised')",
         "fallback": "defaultCSSValue(\"--en-color-surface-raised\")"
@@ -41579,7 +42461,7 @@
       {
         "cssName": "--en-overlay-border-color",
         "file": "packages/styles/src/overlays.ts",
-        "line": 78,
+        "line": 80,
         "form": "override",
         "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
         "fallback": "t('--en-color-boundary')"
@@ -41587,7 +42469,7 @@
       {
         "cssName": "--en-color-boundary",
         "file": "packages/styles/src/overlays.ts",
-        "line": 78,
+        "line": 80,
         "form": "token",
         "expression": "t('--en-color-boundary')",
         "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -41595,7 +42477,7 @@
       {
         "cssName": "--en-border-width",
         "file": "packages/styles/src/overlays.ts",
-        "line": 78,
+        "line": 80,
         "form": "token",
         "expression": "t('--en-border-width')",
         "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -41603,7 +42485,7 @@
       {
         "cssName": "--en-border-width",
         "file": "packages/styles/src/overlays.ts",
-        "line": 83,
+        "line": 85,
         "form": "token",
         "expression": "t('--en-border-width')",
         "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -41611,7 +42493,7 @@
       {
         "cssName": "--en-overlay-border-color",
         "file": "packages/styles/src/overlays.ts",
-        "line": 83,
+        "line": 85,
         "form": "override",
         "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
         "fallback": "t('--en-color-boundary')"
@@ -41619,7 +42501,7 @@
       {
         "cssName": "--en-color-boundary",
         "file": "packages/styles/src/overlays.ts",
-        "line": 83,
+        "line": 85,
         "form": "token",
         "expression": "t('--en-color-boundary')",
         "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -41627,7 +42509,7 @@
       {
         "cssName": "--en-shadow-dialog",
         "file": "packages/styles/src/overlays.ts",
-        "line": 84,
+        "line": 86,
         "form": "token",
         "expression": "t('--en-shadow-dialog')",
         "fallback": "defaultCSSValue(\"--en-shadow-dialog\")"
@@ -41635,7 +42517,7 @@
       {
         "cssName": "--en-shadow-overlay",
         "file": "packages/styles/src/overlays.ts",
-        "line": 85,
+        "line": 87,
         "form": "token",
         "expression": "t('--en-shadow-overlay')",
         "fallback": "defaultCSSValue(\"--en-shadow-overlay\")"
@@ -41643,7 +42525,7 @@
       {
         "cssName": "--en-overlay-max-inline-size",
         "file": "packages/styles/src/overlays.ts",
-        "line": 92,
+        "line": 94,
         "form": "override",
         "expression": "o('--en-overlay-max-inline-size', t('--en-layout-form-max'))",
         "fallback": "t('--en-layout-form-max')"
@@ -41651,7 +42533,7 @@
       {
         "cssName": "--en-layout-form-max",
         "file": "packages/styles/src/overlays.ts",
-        "line": 92,
+        "line": 94,
         "form": "token",
         "expression": "t('--en-layout-form-max')",
         "fallback": "defaultCSSValue(\"--en-layout-form-max\")"
@@ -41659,7 +42541,7 @@
       {
         "cssName": "--en-shadow-dialog",
         "file": "packages/styles/src/overlays.ts",
-        "line": 98,
+        "line": 100,
         "form": "token",
         "expression": "t('--en-shadow-dialog')",
         "fallback": "defaultCSSValue(\"--en-shadow-dialog\")"
@@ -41667,7 +42549,7 @@
       {
         "cssName": "--en-overlay-max-block-size",
         "file": "packages/styles/src/overlays.ts",
-        "line": 103,
+        "line": 105,
         "form": "override",
         "expression": "o('--en-overlay-max-block-size', css`calc(100dvh - ${t('--en-space-8')})`)",
         "fallback": "css`calc(100dvh - ${t('--en-space-8')})`"
@@ -41675,7 +42557,7 @@
       {
         "cssName": "--en-space-8",
         "file": "packages/styles/src/overlays.ts",
-        "line": 103,
+        "line": 105,
         "form": "token",
         "expression": "t('--en-space-8')",
         "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -41683,7 +42565,7 @@
       {
         "cssName": "--en-overlay-max-inline-size",
         "file": "packages/styles/src/overlays.ts",
-        "line": 119,
+        "line": 121,
         "form": "override",
         "expression": "o('--en-overlay-max-inline-size', css`var(--_en-source-overlay-max-inline-size, ${t('--en-layout-form-max')})`)",
         "fallback": "css`var(--_en-source-overlay-max-inline-size, ${t('--en-layout-form-max')})`"
@@ -41691,7 +42573,7 @@
       {
         "cssName": "--en-layout-form-max",
         "file": "packages/styles/src/overlays.ts",
-        "line": 119,
+        "line": 121,
         "form": "token",
         "expression": "t('--en-layout-form-max')",
         "fallback": "defaultCSSValue(\"--en-layout-form-max\")"
@@ -41699,7 +42581,7 @@
       {
         "cssName": "--en-space-8",
         "file": "packages/styles/src/overlays.ts",
-        "line": 119,
+        "line": 121,
         "form": "token",
         "expression": "t('--en-space-8')",
         "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -41707,7 +42589,7 @@
       {
         "cssName": "--en-overlay-max-block-size",
         "file": "packages/styles/src/overlays.ts",
-        "line": 120,
+        "line": 122,
         "form": "override",
         "expression": "o('--en-overlay-max-block-size', css`calc(100dvh - ${t('--en-space-8')})`)",
         "fallback": "css`calc(100dvh - ${t('--en-space-8')})`"
@@ -41715,7 +42597,7 @@
       {
         "cssName": "--en-space-8",
         "file": "packages/styles/src/overlays.ts",
-        "line": 120,
+        "line": 122,
         "form": "token",
         "expression": "t('--en-space-8')",
         "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -41723,7 +42605,7 @@
       {
         "cssName": "--en-overlay-padding",
         "file": "packages/styles/src/overlays.ts",
-        "line": 121,
+        "line": 123,
         "form": "override",
         "expression": "o('--en-overlay-padding', t('--en-space-panel'))",
         "fallback": "t('--en-space-panel')"
@@ -41731,7 +42613,7 @@
       {
         "cssName": "--en-space-panel",
         "file": "packages/styles/src/overlays.ts",
-        "line": 121,
+        "line": 123,
         "form": "token",
         "expression": "t('--en-space-panel')",
         "fallback": "defaultCSSValue(\"--en-space-panel\")"
@@ -41739,7 +42621,7 @@
       {
         "cssName": "--en-border-width",
         "file": "packages/styles/src/overlays.ts",
-        "line": 122,
+        "line": 124,
         "form": "token",
         "expression": "t('--en-border-width')",
         "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -41747,7 +42629,7 @@
       {
         "cssName": "--en-overlay-border-color",
         "file": "packages/styles/src/overlays.ts",
-        "line": 122,
+        "line": 124,
         "form": "override",
         "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
         "fallback": "t('--en-color-boundary')"
@@ -41755,7 +42637,7 @@
       {
         "cssName": "--en-color-boundary",
         "file": "packages/styles/src/overlays.ts",
-        "line": 122,
+        "line": 124,
         "form": "token",
         "expression": "t('--en-color-boundary')",
         "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -41763,7 +42645,7 @@
       {
         "cssName": "--en-overlay-radius",
         "file": "packages/styles/src/overlays.ts",
-        "line": 123,
+        "line": 125,
         "form": "override",
         "expression": "o('--en-overlay-radius', t('--en-radius-dialog'))",
         "fallback": "t('--en-radius-dialog')"
@@ -41771,7 +42653,7 @@
       {
         "cssName": "--en-radius-dialog",
         "file": "packages/styles/src/overlays.ts",
-        "line": 123,
+        "line": 125,
         "form": "token",
         "expression": "t('--en-radius-dialog')",
         "fallback": "defaultCSSValue(\"--en-radius-dialog\")"
@@ -41779,7 +42661,7 @@
       {
         "cssName": "--en-overlay-background",
         "file": "packages/styles/src/overlays.ts",
-        "line": 124,
+        "line": 126,
         "form": "override",
         "expression": "o('--en-overlay-background', t('--en-color-surface-raised'))",
         "fallback": "t('--en-color-surface-raised')"
@@ -41787,7 +42669,7 @@
       {
         "cssName": "--en-color-surface-raised",
         "file": "packages/styles/src/overlays.ts",
-        "line": 124,
+        "line": 126,
         "form": "token",
         "expression": "t('--en-color-surface-raised')",
         "fallback": "defaultCSSValue(\"--en-color-surface-raised\")"
@@ -41795,7 +42677,7 @@
       {
         "cssName": "--en-overlay-color",
         "file": "packages/styles/src/overlays.ts",
-        "line": 125,
+        "line": 127,
         "form": "override",
         "expression": "o('--en-overlay-color', t('--en-color-text'))",
         "fallback": "t('--en-color-text')"
@@ -41803,7 +42685,7 @@
       {
         "cssName": "--en-color-text",
         "file": "packages/styles/src/overlays.ts",
-        "line": 125,
+        "line": 127,
         "form": "token",
         "expression": "t('--en-color-text')",
         "fallback": "defaultCSSValue(\"--en-color-text\")"
@@ -41811,7 +42693,7 @@
       {
         "cssName": "--en-shadow-overlay",
         "file": "packages/styles/src/overlays.ts",
-        "line": 129,
+        "line": 133,
         "form": "token",
         "expression": "t('--en-shadow-overlay')",
         "fallback": "defaultCSSValue(\"--en-shadow-overlay\")"
@@ -41819,7 +42701,7 @@
       {
         "cssName": "--en-shadow-dialog",
         "file": "packages/styles/src/overlays.ts",
-        "line": 132,
+        "line": 136,
         "form": "token",
         "expression": "t('--en-shadow-dialog')",
         "fallback": "defaultCSSValue(\"--en-shadow-dialog\")"
@@ -41827,7 +42709,7 @@
       {
         "cssName": "--en-space-4",
         "file": "packages/styles/src/overlays.ts",
-        "line": 133,
+        "line": 137,
         "form": "token",
         "expression": "t('--en-space-4')",
         "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -41835,7 +42717,7 @@
       {
         "cssName": "--en-color-scrim",
         "file": "packages/styles/src/overlays.ts",
-        "line": 136,
+        "line": 140,
         "form": "token",
         "expression": "t('--en-color-scrim')",
         "fallback": "defaultCSSValue(\"--en-color-scrim\")"
@@ -41843,7 +42725,7 @@
       {
         "cssName": "--en-space-3",
         "file": "packages/styles/src/overlays.ts",
-        "line": 141,
+        "line": 145,
         "form": "token",
         "expression": "t('--en-space-3')",
         "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -41851,7 +42733,7 @@
       {
         "cssName": "--en-space-actions",
         "file": "packages/styles/src/overlays.ts",
-        "line": 143,
+        "line": 147,
         "form": "token",
         "expression": "t('--en-space-actions')",
         "fallback": "defaultCSSValue(\"--en-space-actions\")"
@@ -41859,7 +42741,7 @@
       {
         "cssName": "--en-border-width",
         "file": "packages/styles/src/overlays.ts",
-        "line": 155,
+        "line": 162,
         "form": "token",
         "expression": "t('--en-border-width')",
         "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -41867,7 +42749,7 @@
       {
         "cssName": "--en-overlay-border-color",
         "file": "packages/styles/src/overlays.ts",
-        "line": 155,
+        "line": 162,
         "form": "override",
         "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
         "fallback": "t('--en-color-boundary')"
@@ -41875,7 +42757,7 @@
       {
         "cssName": "--en-color-boundary",
         "file": "packages/styles/src/overlays.ts",
-        "line": 155,
+        "line": 162,
         "form": "token",
         "expression": "t('--en-color-boundary')",
         "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -41883,7 +42765,7 @@
       {
         "cssName": "--en-shadow-dialog",
         "file": "packages/styles/src/overlays.ts",
-        "line": 156,
+        "line": 163,
         "form": "token",
         "expression": "t('--en-shadow-dialog')",
         "fallback": "defaultCSSValue(\"--en-shadow-dialog\")"
@@ -41891,7 +42773,7 @@
       {
         "cssName": "--en-overlay-max-inline-size",
         "file": "packages/styles/src/overlays.ts",
-        "line": 163,
+        "line": 170,
         "form": "override",
         "expression": "o('--en-overlay-max-inline-size', t('--en-layout-form-max'))",
         "fallback": "t('--en-layout-form-max')"
@@ -41899,7 +42781,7 @@
       {
         "cssName": "--en-layout-form-max",
         "file": "packages/styles/src/overlays.ts",
-        "line": 163,
+        "line": 170,
         "form": "token",
         "expression": "t('--en-layout-form-max')",
         "fallback": "defaultCSSValue(\"--en-layout-form-max\")"
@@ -41907,7 +42789,7 @@
       {
         "cssName": "--en-shadow-dialog",
         "file": "packages/styles/src/overlays.ts",
-        "line": 169,
+        "line": 176,
         "form": "token",
         "expression": "t('--en-shadow-dialog')",
         "fallback": "defaultCSSValue(\"--en-shadow-dialog\")"
@@ -41915,7 +42797,7 @@
       {
         "cssName": "--en-overlay-max-block-size",
         "file": "packages/styles/src/overlays.ts",
-        "line": 174,
+        "line": 181,
         "form": "override",
         "expression": "o('--en-overlay-max-block-size', css`calc(100dvh - ${t('--en-space-8')})`)",
         "fallback": "css`calc(100dvh - ${t('--en-space-8')})`"
@@ -41923,7 +42805,7 @@
       {
         "cssName": "--en-space-8",
         "file": "packages/styles/src/overlays.ts",
-        "line": 174,
+        "line": 181,
         "form": "token",
         "expression": "t('--en-space-8')",
         "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -41931,7 +42813,7 @@
       {
         "cssName": "--en-overlay-max-inline-size",
         "file": "packages/styles/src/overlays.ts",
-        "line": 190,
+        "line": 197,
         "form": "override",
         "expression": "o('--en-overlay-max-inline-size', css`var(--_en-source-overlay-max-inline-size, ${t('--en-layout-form-max')})`)",
         "fallback": "css`var(--_en-source-overlay-max-inline-size, ${t('--en-layout-form-max')})`"
@@ -41939,7 +42821,7 @@
       {
         "cssName": "--en-layout-form-max",
         "file": "packages/styles/src/overlays.ts",
-        "line": 190,
+        "line": 197,
         "form": "token",
         "expression": "t('--en-layout-form-max')",
         "fallback": "defaultCSSValue(\"--en-layout-form-max\")"
@@ -41947,7 +42829,7 @@
       {
         "cssName": "--en-space-8",
         "file": "packages/styles/src/overlays.ts",
-        "line": 190,
+        "line": 197,
         "form": "token",
         "expression": "t('--en-space-8')",
         "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -41955,7 +42837,7 @@
       {
         "cssName": "--en-overlay-max-block-size",
         "file": "packages/styles/src/overlays.ts",
-        "line": 191,
+        "line": 198,
         "form": "override",
         "expression": "o('--en-overlay-max-block-size', css`calc(100dvh - ${t('--en-space-8')})`)",
         "fallback": "css`calc(100dvh - ${t('--en-space-8')})`"
@@ -41963,7 +42845,7 @@
       {
         "cssName": "--en-space-8",
         "file": "packages/styles/src/overlays.ts",
-        "line": 191,
+        "line": 198,
         "form": "token",
         "expression": "t('--en-space-8')",
         "fallback": "defaultCSSValue(\"--en-space-8\")"
@@ -41971,7 +42853,7 @@
       {
         "cssName": "--en-overlay-padding",
         "file": "packages/styles/src/overlays.ts",
-        "line": 192,
+        "line": 199,
         "form": "override",
         "expression": "o('--en-overlay-padding', t('--en-space-panel'))",
         "fallback": "t('--en-space-panel')"
@@ -41979,7 +42861,7 @@
       {
         "cssName": "--en-space-panel",
         "file": "packages/styles/src/overlays.ts",
-        "line": 192,
+        "line": 199,
         "form": "token",
         "expression": "t('--en-space-panel')",
         "fallback": "defaultCSSValue(\"--en-space-panel\")"
@@ -41987,7 +42869,7 @@
       {
         "cssName": "--en-border-width",
         "file": "packages/styles/src/overlays.ts",
-        "line": 193,
+        "line": 200,
         "form": "token",
         "expression": "t('--en-border-width')",
         "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -41995,7 +42877,7 @@
       {
         "cssName": "--en-overlay-border-color",
         "file": "packages/styles/src/overlays.ts",
-        "line": 193,
+        "line": 200,
         "form": "override",
         "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
         "fallback": "t('--en-color-boundary')"
@@ -42003,7 +42885,7 @@
       {
         "cssName": "--en-color-boundary",
         "file": "packages/styles/src/overlays.ts",
-        "line": 193,
+        "line": 200,
         "form": "token",
         "expression": "t('--en-color-boundary')",
         "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -42011,7 +42893,7 @@
       {
         "cssName": "--en-overlay-radius",
         "file": "packages/styles/src/overlays.ts",
-        "line": 194,
+        "line": 201,
         "form": "override",
         "expression": "o('--en-overlay-radius', t('--en-radius-dialog'))",
         "fallback": "t('--en-radius-dialog')"
@@ -42019,7 +42901,7 @@
       {
         "cssName": "--en-radius-dialog",
         "file": "packages/styles/src/overlays.ts",
-        "line": 194,
+        "line": 201,
         "form": "token",
         "expression": "t('--en-radius-dialog')",
         "fallback": "defaultCSSValue(\"--en-radius-dialog\")"
@@ -42027,7 +42909,7 @@
       {
         "cssName": "--en-overlay-background",
         "file": "packages/styles/src/overlays.ts",
-        "line": 195,
+        "line": 202,
         "form": "override",
         "expression": "o('--en-overlay-background', t('--en-color-surface-raised'))",
         "fallback": "t('--en-color-surface-raised')"
@@ -42035,7 +42917,7 @@
       {
         "cssName": "--en-color-surface-raised",
         "file": "packages/styles/src/overlays.ts",
-        "line": 195,
+        "line": 202,
         "form": "token",
         "expression": "t('--en-color-surface-raised')",
         "fallback": "defaultCSSValue(\"--en-color-surface-raised\")"
@@ -42043,7 +42925,7 @@
       {
         "cssName": "--en-overlay-color",
         "file": "packages/styles/src/overlays.ts",
-        "line": 196,
+        "line": 203,
         "form": "override",
         "expression": "o('--en-overlay-color', t('--en-color-text'))",
         "fallback": "t('--en-color-text')"
@@ -42051,7 +42933,7 @@
       {
         "cssName": "--en-color-text",
         "file": "packages/styles/src/overlays.ts",
-        "line": 196,
+        "line": 203,
         "form": "token",
         "expression": "t('--en-color-text')",
         "fallback": "defaultCSSValue(\"--en-color-text\")"
@@ -42059,7 +42941,7 @@
       {
         "cssName": "--en-shadow-overlay",
         "file": "packages/styles/src/overlays.ts",
-        "line": 200,
+        "line": 208,
         "form": "token",
         "expression": "t('--en-shadow-overlay')",
         "fallback": "defaultCSSValue(\"--en-shadow-overlay\")"
@@ -42067,7 +42949,7 @@
       {
         "cssName": "--en-space-4",
         "file": "packages/styles/src/overlays.ts",
-        "line": 204,
+        "line": 212,
         "form": "token",
         "expression": "t('--en-space-4')",
         "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -42075,7 +42957,7 @@
       {
         "cssName": "--en-overlay-radius",
         "file": "packages/styles/src/overlays.ts",
-        "line": 204,
+        "line": 212,
         "form": "override",
         "expression": "o('--en-overlay-radius', t('--en-radius-container'))",
         "fallback": "t('--en-radius-container')"
@@ -42083,7 +42965,7 @@
       {
         "cssName": "--en-radius-container",
         "file": "packages/styles/src/overlays.ts",
-        "line": 204,
+        "line": 212,
         "form": "token",
         "expression": "t('--en-radius-container')",
         "fallback": "defaultCSSValue(\"--en-radius-container\")"
@@ -42091,7 +42973,7 @@
       {
         "cssName": "--en-space-2",
         "file": "packages/styles/src/overlays.ts",
-        "line": 206,
+        "line": 214,
         "form": "token",
         "expression": "t('--en-space-2')",
         "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -42099,7 +42981,7 @@
       {
         "cssName": "--en-overlay-padding",
         "file": "packages/styles/src/overlays.ts",
-        "line": 206,
+        "line": 214,
         "form": "override",
         "expression": "o('--en-overlay-padding', t('--en-space-2'))",
         "fallback": "t('--en-space-2')"
@@ -42107,7 +42989,7 @@
       {
         "cssName": "--en-overlay-radius",
         "file": "packages/styles/src/overlays.ts",
-        "line": 206,
+        "line": 214,
         "form": "override",
         "expression": "o('--en-overlay-radius', t('--en-radius-control'))",
         "fallback": "t('--en-radius-control')"
@@ -42115,7 +42997,7 @@
       {
         "cssName": "--en-radius-control",
         "file": "packages/styles/src/overlays.ts",
-        "line": 206,
+        "line": 214,
         "form": "token",
         "expression": "t('--en-radius-control')",
         "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -42123,7 +43005,7 @@
       {
         "cssName": "--en-overlay-padding",
         "file": "packages/styles/src/overlays.ts",
-        "line": 212,
+        "line": 220,
         "form": "override",
         "expression": "o('--en-overlay-padding', t('--en-space-panel'))",
         "fallback": "t('--en-space-panel')"
@@ -42131,7 +43013,7 @@
       {
         "cssName": "--en-space-panel",
         "file": "packages/styles/src/overlays.ts",
-        "line": 212,
+        "line": 220,
         "form": "token",
         "expression": "t('--en-space-panel')",
         "fallback": "defaultCSSValue(\"--en-space-panel\")"
@@ -42139,7 +43021,7 @@
       {
         "cssName": "--en-overlay-padding",
         "file": "packages/styles/src/overlays.ts",
-        "line": 214,
+        "line": 222,
         "form": "override",
         "expression": "o('--en-overlay-padding', t('--en-space-2'))",
         "fallback": "t('--en-space-2')"
@@ -42147,7 +43029,7 @@
       {
         "cssName": "--en-space-2",
         "file": "packages/styles/src/overlays.ts",
-        "line": 214,
+        "line": 222,
         "form": "token",
         "expression": "t('--en-space-2')",
         "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -42155,7 +43037,7 @@
       {
         "cssName": "--en-overlay-arrow-size",
         "file": "packages/styles/src/overlays.ts",
-        "line": 216,
+        "line": 224,
         "form": "override",
         "expression": "o('--en-overlay-arrow-size', t('--en-space-2'))",
         "fallback": "t('--en-space-2')"
@@ -42163,7 +43045,7 @@
       {
         "cssName": "--en-space-2",
         "file": "packages/styles/src/overlays.ts",
-        "line": 216,
+        "line": 224,
         "form": "token",
         "expression": "t('--en-space-2')",
         "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -42171,7 +43053,7 @@
       {
         "cssName": "--en-overlay-arrow-size",
         "file": "packages/styles/src/overlays.ts",
-        "line": 217,
+        "line": 225,
         "form": "override",
         "expression": "o('--en-overlay-arrow-size', t('--en-space-2'))",
         "fallback": "t('--en-space-2')"
@@ -42179,7 +43061,7 @@
       {
         "cssName": "--en-space-2",
         "file": "packages/styles/src/overlays.ts",
-        "line": 217,
+        "line": 225,
         "form": "token",
         "expression": "t('--en-space-2')",
         "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -42187,7 +43069,7 @@
       {
         "cssName": "--en-overlay-background",
         "file": "packages/styles/src/overlays.ts",
-        "line": 219,
+        "line": 227,
         "form": "override",
         "expression": "o('--en-overlay-background', t('--en-color-surface-raised'))",
         "fallback": "t('--en-color-surface-raised')"
@@ -42195,7 +43077,7 @@
       {
         "cssName": "--en-color-surface-raised",
         "file": "packages/styles/src/overlays.ts",
-        "line": 219,
+        "line": 227,
         "form": "token",
         "expression": "t('--en-color-surface-raised')",
         "fallback": "defaultCSSValue(\"--en-color-surface-raised\")"
@@ -42203,7 +43085,7 @@
       {
         "cssName": "--en-overlay-border-color",
         "file": "packages/styles/src/overlays.ts",
-        "line": 220,
+        "line": 228,
         "form": "override",
         "expression": "o('--en-overlay-border-color', t('--en-color-boundary'))",
         "fallback": "t('--en-color-boundary')"
@@ -42211,7 +43093,7 @@
       {
         "cssName": "--en-color-boundary",
         "file": "packages/styles/src/overlays.ts",
-        "line": 220,
+        "line": 228,
         "form": "token",
         "expression": "t('--en-color-boundary')",
         "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -42219,7 +43101,7 @@
       {
         "cssName": "--en-border-width",
         "file": "packages/styles/src/overlays.ts",
-        "line": 220,
+        "line": 228,
         "form": "token",
         "expression": "t('--en-border-width')",
         "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -42227,7 +43109,7 @@
       {
         "cssName": "--en-shadow-overlay",
         "file": "packages/styles/src/overlays.ts",
-        "line": 223,
+        "line": 231,
         "form": "token",
         "expression": "t('--en-shadow-overlay')",
         "fallback": "defaultCSSValue(\"--en-shadow-overlay\")"
@@ -53669,5 +54551,5 @@
     "packages/elements/src/select-option/index.ts": [],
     "packages/elements/src/avatar/index.ts": []
   },
-  "digest": "sha256:05a5cb742eb8ad34dca1930d05e60e6e50ee049cab96ebd96798cf93d8d709db"
+  "digest": "sha256:7b7356a342321f4111da0e389f8e702232c4f913c01bd5d4b8d8826ff84a0a4c"
 }

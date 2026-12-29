@@ -1,0 +1,1 @@
+import{t as e}from"./avatar-ByEmxQOx.js";e();

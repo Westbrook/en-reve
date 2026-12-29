@@ -1,0 +1,1 @@
+import{t as e}from"./menu-BP6bgMmJ.js";e();

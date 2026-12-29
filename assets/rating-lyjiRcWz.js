@@ -1,0 +1,1 @@
+import{t as e}from"./rating-BRU6LvPf.js";e();

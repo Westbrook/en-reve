@@ -1,0 +1,1 @@
+import{t as e}from"./menu-item-BAR4SOMQ.js";e();

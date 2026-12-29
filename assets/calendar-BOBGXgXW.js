@@ -1,0 +1,1 @@
+import{n as e,t}from"./calendar-BDKkiCrN.js";e();export{t as calendarDefinition};

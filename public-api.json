@@ -31,8 +31,8 @@
     "otherDeepImports": "Importable for staging compatibility; unsupported implementation details. No package export is removed by this policy."
   },
   "generatorDigest": "sha256:653b8ea8844aaf62e27fe630941e20e7ce70fa8c6d6ea8e783dacc04cb29dcaa:sha256:fb7c7a872e975328c4f45a302225cd8ecd5cc63e848347d1277ebbbe2807315f",
-  "manifestDigest": "sha256:fa11c2b61b8eb80439c5181f496d61d2333bd865b7886f74c86d2d32b34803e8",
-  "typeDigest": "sha256:aab97a2d91fe83fe2f14e6e77fffd0f8795fbe635b7c103558226d797fe1b179",
+  "manifestDigest": "sha256:e16115950bbe424f0945a274d69102e318f6c68f229b4e53fb0e329b645d22c3",
+  "typeDigest": "sha256:4df7b1d895af8aac1c0c3eac9ef15516ceb2796fd8c4c5db5fa32b827f8c71cf",
   "entrypoints": {
     "@en-reve/elements": {
       "source": "src/index.ts",
@@ -1238,6 +1238,10 @@
       "source": "src/dialog/index.ts",
       "supported": false
     },
+    "@en-reve/elements/dialog/scroll-lock.js": {
+      "source": "src/dialog/scroll-lock.ts",
+      "supported": false
+    },
     "@en-reve/elements/dialog/template.js": {
       "source": "src/dialog/template.ts",
       "supported": false
@@ -1432,6 +1436,10 @@
     },
     "@en-reve/elements/internal/editor-popup.js": {
       "source": "src/internal/editor-popup.ts",
+      "supported": false
+    },
+    "@en-reve/elements/internal/element-kind.js": {
+      "source": "src/internal/element-kind.ts",
       "supported": false
     },
     "@en-reve/elements/internal/element-registry.js": {
@@ -62896,6 +62904,7 @@
       "@en-reve/elements/dialog/dialog.js": "src/dialog/dialog.ts",
       "@en-reve/elements/dialog/focus.js": "src/dialog/focus.ts",
       "@en-reve/elements/dialog/index.js": "src/dialog/index.ts",
+      "@en-reve/elements/dialog/scroll-lock.js": "src/dialog/scroll-lock.ts",
       "@en-reve/elements/dialog/template.js": "src/dialog/template.ts",
       "@en-reve/elements/dialog/trigger-controller.js": "src/dialog/trigger-controller.ts",
       "@en-reve/elements/dialog/types.js": "src/dialog/types.ts",
@@ -62945,6 +62954,7 @@
       "@en-reve/elements/internal/dom-kind.js": "src/internal/dom-kind.ts",
       "@en-reve/elements/internal/editor-association.js": "src/internal/editor-association.ts",
       "@en-reve/elements/internal/editor-popup.js": "src/internal/editor-popup.ts",
+      "@en-reve/elements/internal/element-kind.js": "src/internal/element-kind.ts",
       "@en-reve/elements/internal/element-registry.js": "src/internal/element-registry.ts",
       "@en-reve/elements/internal/en-element.js": "src/internal/en-element.ts",
       "@en-reve/elements/internal/focus-participant.js": "src/internal/focus-participant.ts",
@@ -63503,6 +63513,8 @@
       "@en-reve/elements/dialog/index.js#DialogClosedBy": "src/dialog/types.ts#DialogClosedBy",
       "@en-reve/elements/dialog/index.js#EnDialog": "src/dialog/dialog.ts#EnDialog",
       "@en-reve/elements/dialog/index.js#OverlayReason": "src/dialog/types.ts#OverlayReason",
+      "@en-reve/elements/dialog/scroll-lock.js#releaseModalScrollLock": "src/dialog/scroll-lock.ts#releaseModalScrollLock",
+      "@en-reve/elements/dialog/scroll-lock.js#retainModalScrollLock": "src/dialog/scroll-lock.ts#retainModalScrollLock",
       "@en-reve/elements/dialog/template.js#dialogTemplate": "src/dialog/template.ts#dialogTemplate",
       "@en-reve/elements/dialog/template.js#DialogView": "src/dialog/template.ts#DialogView",
       "@en-reve/elements/dialog/trigger-controller.js#ModalTriggerController": "src/dialog/trigger-controller.ts#ModalTriggerController",
@@ -63859,6 +63871,11 @@
       "@en-reve/elements/internal/editor-popup.js#editorTriggerAnchor": "src/internal/editor-popup.ts#editorTriggerAnchor",
       "@en-reve/elements/internal/editor-popup.js#observeEditorPopup": "src/internal/editor-popup.ts#observeEditorPopup",
       "@en-reve/elements/internal/editor-popup.js#positionEditorPopup": "src/internal/editor-popup.ts#positionEditorPopup",
+      "@en-reve/elements/internal/element-kind.js#closestElementKind": "src/internal/element-kind.ts#closestElementKind",
+      "@en-reve/elements/internal/element-kind.js#declareElementKind": "src/internal/element-kind.ts#declareElementKind",
+      "@en-reve/elements/internal/element-kind.js#ElementKind": "src/internal/element-kind.ts#ElementKind",
+      "@en-reve/elements/internal/element-kind.js#hasElementKind": "src/internal/element-kind.ts#hasElementKind",
+      "@en-reve/elements/internal/element-kind.js#isNativeButton": "src/internal/element-kind.ts#isNativeButton",
       "@en-reve/elements/internal/element-registry.js#connectionDocument": "src/internal/element-registry.ts#connectionDocument",
       "@en-reve/elements/internal/element-registry.js#elementRegistry": "src/internal/element-registry.ts#elementRegistry",
       "@en-reve/elements/internal/element-registry.js#recordConnectionDocument": "src/internal/element-registry.ts#recordConnectionDocument",
@@ -64932,6 +64949,8 @@
       "@en-reve/elements/dialog/index.js#DialogClosedBy": "type",
       "@en-reve/elements/dialog/index.js#EnDialog": "value",
       "@en-reve/elements/dialog/index.js#OverlayReason": "type",
+      "@en-reve/elements/dialog/scroll-lock.js#releaseModalScrollLock": "value",
+      "@en-reve/elements/dialog/scroll-lock.js#retainModalScrollLock": "value",
       "@en-reve/elements/dialog/template.js#dialogTemplate": "value",
       "@en-reve/elements/dialog/template.js#DialogView": "type",
       "@en-reve/elements/dialog/trigger-controller.js#ModalTriggerController": "value",
@@ -65288,6 +65307,11 @@
       "@en-reve/elements/internal/editor-popup.js#editorTriggerAnchor": "value",
       "@en-reve/elements/internal/editor-popup.js#observeEditorPopup": "value",
       "@en-reve/elements/internal/editor-popup.js#positionEditorPopup": "value",
+      "@en-reve/elements/internal/element-kind.js#closestElementKind": "value",
+      "@en-reve/elements/internal/element-kind.js#declareElementKind": "value",
+      "@en-reve/elements/internal/element-kind.js#ElementKind": "type",
+      "@en-reve/elements/internal/element-kind.js#hasElementKind": "value",
+      "@en-reve/elements/internal/element-kind.js#isNativeButton": "value",
       "@en-reve/elements/internal/element-registry.js#connectionDocument": "value",
       "@en-reve/elements/internal/element-registry.js#elementRegistry": "value",
       "@en-reve/elements/internal/element-registry.js#recordConnectionDocument": "value",
@@ -68669,6 +68693,24 @@
           "external:@typescript/old/lib/lib.dom.d.ts#HTMLElement"
         ]
       },
+      "src/dialog/scroll-lock.ts#releaseModalScrollLock": {
+        "name": "releaseModalScrollLock",
+        "source": "src/dialog/scroll-lock.ts",
+        "kind": "FunctionDeclaration",
+        "declaration": "export declare function releaseModalScrollLock(dialog: HTMLDialogElement): void;",
+        "references": [
+          "external:@typescript/old/lib/lib.dom.d.ts#HTMLDialogElement"
+        ]
+      },
+      "src/dialog/scroll-lock.ts#retainModalScrollLock": {
+        "name": "retainModalScrollLock",
+        "source": "src/dialog/scroll-lock.ts",
+        "kind": "FunctionDeclaration",
+        "declaration": "export declare function retainModalScrollLock(dialog: HTMLDialogElement): void;",
+        "references": [
+          "external:@typescript/old/lib/lib.dom.d.ts#HTMLDialogElement"
+        ]
+      },
       "src/dialog/template.ts#dialogTemplate": {
         "name": "dialogTemplate",
         "source": "src/dialog/template.ts",
@@ -69854,6 +69896,50 @@
         "references": [
           "external:@typescript/old/lib/lib.dom.d.ts#DOMRectReadOnly",
           "external:@typescript/old/lib/lib.dom.d.ts#HTMLElement"
+        ]
+      },
+      "src/internal/element-kind.ts#closestElementKind": {
+        "name": "closestElementKind",
+        "source": "src/internal/element-kind.ts",
+        "kind": "FunctionDeclaration",
+        "declaration": "export declare function closestElementKind<T extends Element = Element>(start: Element | null | undefined, kind: ElementKind): T | null;",
+        "references": [
+          "external:@typescript/old/lib/lib.dom.d.ts#Element",
+          "src/internal/element-kind.ts#ElementKind"
+        ]
+      },
+      "src/internal/element-kind.ts#declareElementKind": {
+        "name": "declareElementKind",
+        "source": "src/internal/element-kind.ts",
+        "kind": "FunctionDeclaration",
+        "declaration": "export declare function declareElementKind(ctor: {\n    prototype: object;\n}, kind: ElementKind): void;",
+        "references": [
+          "src/internal/element-kind.ts#ElementKind"
+        ]
+      },
+      "src/internal/element-kind.ts#ElementKind": {
+        "name": "ElementKind",
+        "source": "src/internal/element-kind.ts",
+        "kind": "TypeAliasDeclaration",
+        "declaration": "export type ElementKind = 'accordion-item' | 'button' | 'button-group' | 'carousel' | 'carousel-slide' | 'context-menu' | 'menu' | 'menu-item' | 'navigation' | 'navigation-group' | 'overlay' | 'presence' | 'radio' | 'swatch' | 'tab' | 'tab-panel' | 'textarea' | 'toast' | 'toggle-button' | 'tree' | 'tree-item';",
+        "references": []
+      },
+      "src/internal/element-kind.ts#hasElementKind": {
+        "name": "hasElementKind",
+        "source": "src/internal/element-kind.ts",
+        "kind": "FunctionDeclaration",
+        "declaration": "export declare function hasElementKind(value: unknown, kind: ElementKind): boolean;",
+        "references": [
+          "src/internal/element-kind.ts#ElementKind"
+        ]
+      },
+      "src/internal/element-kind.ts#isNativeButton": {
+        "name": "isNativeButton",
+        "source": "src/internal/element-kind.ts",
+        "kind": "FunctionDeclaration",
+        "declaration": "export declare function isNativeButton(value: unknown): value is HTMLButtonElement;",
+        "references": [
+          "external:@typescript/old/lib/lib.dom.d.ts#HTMLButtonElement"
         ]
       },
       "src/internal/element-registry.ts#connectionDocument": {
@@ -72568,9 +72654,10 @@
         "name": "EnTooltip",
         "source": "src/tooltip/tooltip.ts",
         "kind": "ClassDeclaration",
-        "declaration": "export declare class EnTooltip extends FloatingSurface {\n    static properties: {\n        arrow: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        arrowPath: {\n            type: StringConstructor;\n            attribute: string;\n        };\n        warmupGroup: {\n            type: StringConstructor;\n            attribute: string;\n        };\n        showDelay: {\n            type: NumberConstructor;\n            attribute: string;\n        };\n        hideDelay: {\n            type: NumberConstructor;\n            attribute: string;\n        };\n        transitDuration: {\n            type: NumberConstructor;\n            attribute: string;\n        };\n        inline: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        block: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        open: {\n            type: BooleanConstructor;\n            reflect: boolean;\n            noAccessor: boolean;\n        };\n        for: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n    };\n    warmupGroup: string;\n    showDelay: number;\n    hideDelay: number;\n    transitDuration: number;\n    inline: 'start' | 'center' | 'end';\n    block: 'start' | 'center' | 'end';\n    arrow: boolean;\n    arrowPath: string;\n    constructor();\n    protected position: () => void;\n    protected get movesFocus(): boolean;\n    protected get triggerAttributes(): Readonly<Record<string, string>>;\n    protected startListening(): void;\n    protected stopListening(): void;\n    show(reason?: OverlayReason): ChangeOutcome;\n    protected syncPopover(): void;\n    hide(reason?: OverlayReason): ChangeOutcome;\n    protected connectTrigger(trigger: OverlayTrigger): void;\n    protected disconnectTrigger(trigger: OverlayTrigger): void;\n    disconnectedCallback(): void;\n    protected triggerChanged(): void;\n    protected readContent: () => void;\n    protected observeDescription(): void;\n    protected clearContent(): void;\n    protected clearDescription(): void;\n    protected clearTimers(): void;\n    protected clearTransit(): void;\n    protected beginTransit(event: PointerEvent, destination: HTMLElement | null, previous: Point | null): boolean;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
+        "declaration": "export declare class EnTooltip extends FloatingSurface {\n    static properties: {\n        arrow: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        arrowPath: {\n            type: StringConstructor;\n            attribute: string;\n        };\n        warmupGroup: {\n            type: StringConstructor;\n            attribute: string;\n        };\n        showDelay: {\n            type: NumberConstructor;\n            attribute: string;\n        };\n        hideDelay: {\n            type: NumberConstructor;\n            attribute: string;\n        };\n        transitDuration: {\n            type: NumberConstructor;\n            attribute: string;\n        };\n        inline: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        block: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        open: {\n            type: BooleanConstructor;\n            reflect: boolean;\n            noAccessor: boolean;\n        };\n        for: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n    };\n    warmupGroup: string;\n    showDelay: number;\n    hideDelay: number;\n    transitDuration: number;\n    inline: 'start' | 'center' | 'end';\n    block: 'start' | 'center' | 'end';\n    arrow: boolean;\n    arrowPath: string;\n    constructor();\n    protected position: () => void;\n    protected get movesFocus(): boolean;\n    protected get triggerAttributes(): Readonly<Record<string, string>>;\n    protected acceptsTrigger(element: Element): boolean;\n    protected startListening(): void;\n    protected stopListening(): void;\n    show(reason?: OverlayReason): ChangeOutcome;\n    protected syncPopover(): void;\n    hide(reason?: OverlayReason): ChangeOutcome;\n    protected connectTrigger(trigger: OverlayTrigger): void;\n    protected disconnectTrigger(trigger: OverlayTrigger): void;\n    disconnectedCallback(): void;\n    protected triggerChanged(): void;\n    protected readContent: () => void;\n    protected observeDescription(): void;\n    protected clearContent(): void;\n    protected clearDescription(): void;\n    protected clearTimers(): void;\n    protected clearTransit(): void;\n    protected beginTransit(event: PointerEvent, destination: HTMLElement | null, previous: Point | null): boolean;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
         "references": [
           "external:../primitives/dist/interactions/events.d.ts#ChangeOutcome",
+          "external:@typescript/old/lib/lib.dom.d.ts#Element",
           "external:@typescript/old/lib/lib.dom.d.ts#HTMLElement",
           "external:@typescript/old/lib/lib.dom.d.ts#PointerEvent",
           "external:@typescript/old/lib/lib.es5.d.ts#BooleanConstructor",

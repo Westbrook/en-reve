@@ -1,0 +1,925 @@
+# En Reve 0.1.0 — Consolidated Machine Reference
+
+## Core Architecture Rules
+
+1. **Installation**: `@en-reve/*` packages are not yet published to the public npm registry; install from a local checkout or `npm pack` tarballs (`@en-reve/tokens`, `@en-reve/styles`, `@en-reve/primitives`, `@en-reve/elements`, `@en-reve/ssr`).
+2. **Explicit Registration**: Importing classes, definitions, or barrels registers nothing. Register elements explicitly via `import '@en-reve/elements/define/<slug>.js';`, including authored child tags (`en-tab`, `en-tab-panel`, `en-menu-item`, `en-select-option`, `en-choice-option`, `en-segmented-item`, etc.).
+3. **Transactional `en-change`**: Interactive controls fire synchronous, cancelable `en-change` events carrying `{ previous, proposed, source }`. Call `event.preventDefault()` to roll back cleanly. Authoritative programmatic property writes are silent. In React 19 JSX, listen with lowercase `onen-change={(e) => ...}` (never `onEnChange`, which maps to `EnChange`).
+4. **SSR & Declarative Shadow DOM**: Render with `@en-reve/ssr` (`renderToString`). Components keep state instance-local (no mutable module-level Signals) and hydrate without layout shift (0.0000 max CLS).
+5. **Three-Tier Theming**: (1) Systematic full themes via `resolveTheme({ mode, density, pins })` / `createThemePair` / `emitThemePairCSS`, (2) Precision partial patches & `--en-*` custom properties, (3) Explicit `::part()` selectors and native CSS helper classes (`@en-reve/styles/*.css`).
+6. **WebMCP (`document.modelContext`)**: All docs pages feature-detect `document.modelContext` (Chrome 152–160 spec, `registerTool` with `AbortSignal`, `outputSchema`, and `readOnlyHint`) exposing 8 live tools including `search_components`, `get_component_contract`, `list_themes`, `export_theme_snippet`, `get_performance_benchmarks`, `get_skill_routing`, `apply_preview_theme`, and sandboxed `run_playground_code`.
+7. **Tag-Name-Independent Capabilities (Scoped Registries)**: Components match sibling controls, children, and triggers through the versioned capability symbol `Symbol.for('@en-reve/elements/kind/v1')` rather than DOM tag names, with `ChildUpgrades` watching pre-upgrade references. `en-tooltip` accepts native `<button>`, `en-button`, `en-toggle-button`, and aliased button capability holders, while popovers, dialogs, menus, and color pickers intentionally exclude `toggle-button` so `aria-pressed` never mixes with `aria-haspopup`/`aria-expanded`.
+
+## Promoted Performance Baseline (2026-12-24, Ubuntu 24.04 Linux x86_64, Chromium 153, n=30)
+
+- **Desktop Cold LCP**: 404.0 ms (median, n=30; Warm LCP 236.0 ms)
+- **Mobile Cold LCP**: 1830.0 ms (median, n=30; Warm LCP 1128.0 ms)
+- **Desktop INP**: 80.0 ms (Mobile INP 308.0 ms)
+- **Max CLS**: 0.0000 across 180/180 promoted samples
+- **Workflow Bundle**: 93.5 KiB JS + 5.9 KiB CSS Brotli (116.6 KiB JS gzip)
+- Note: Measured in a single Linux x86_64 cohort (commit `f92f1058`, protocol digest `764099c6a8fa6b6a`); never pool with historical macOS runs.
+
+## Compiled Themes (18 Total: Default + 17 Compiled Pairs)
+
+- `default` (En Reve Default): Balanced ink, crisp hairlines, optical contrast, light + dark.
+- `spectrum-inspired` (Spectrum 2-inspired · compact): Spectrum 2 interpretation of @adobe/spectrum-tokens 15.4.1 and React Spectrum S2 1.7.1. Independent source light/dark palettes, default desktop M typography, heavy heading hierarchy, pill actions, precise option geometry, three-layer elevation, distinct status toast fills and immediate family focus. Adobe Clean uses local font availability with disclosed system fallbacks; protected targets, accessible functional boundaries and stable anchored-popup geometry are intentional adaptations. See the September 20 refresh research for exact source mapping and limits. September 22 Gen2 WC comparison adds neutral filled Reset actions, compact neutral badges and a 6px progress track through public companion/token APIs; latest design-data palette and accessibility adaptations remain authoritative.
+- `fluent-inspired` (Fluent 2-inspired · compact): Interpretation of the Fluent 2 website at fluent2.microsoft.design, inspected in light and dark on September 20, 2026. The website skin is primary: neutral filled actions, rose selection and field accents, Segoe editorial headings with 16/24 reading text and compact 14/20 controls, 22px tiles, 12px buttons and 8px dropdowns, underlined neutral article links, source popup and two-layer modal elevation. Official web guidance supplements roles absent from the site. Protected target floors, immediate focus, opaque popup material, local font availability and stable component behavior are documented adaptations. See the Fluent 2 website rework report for observed values, secondary evidence and API gaps.
+- `astryx-inspired` (Astryx-inspired · compact): Interpretation of the branded Astryx website skin, distinct from Neutral component previews. Independent cream/light and core-dark palettes, locally bundled Figtree, exact source typography/geometry and motion, pill actions, layered elevation, low popup versus medium toast surfaces, and editor-token treatment. Functional boundaries and immediate focus preserve the library interaction contract. See the September 20 refresh research for observed source values, mapped contexts and adaptations.
+- `shadcn-inspired` (shadcn-inspired · compact): Interpretation of the shadcn/ui homepage Rhea / Neutral component demo (base-rhea), not generic New York defaults. Independent appearances, locally bundled Geist, source typography and precise nested radii, layered elevation, transparent checked options, neutral table/editor-token treatment and focus halos. Protected targets, accessible status text and native-picker fallback remain explicit adaptations. See the September 20 refresh research for current source identity and mapping.
+- `radix-inspired` (Radix Themes-inspired · compact): Radix Themes default product interpretation: indigo/auto-slate, medium radius, 100% scale, compact controls and regular body/choice typography. Independent alpha soft/ghost state steps, flat default surface cards, precise switch/progress/range geometry and layered popup/dialog elevation. Protected targets, stronger functional boundaries/focus, sRGB, source variant vocabulary, font metrics, blur and state choreography remain documented adaptations. See the deep review for current fixes, remaining anatomy gaps and bounded verification.
+- `web-awesome-inspired` (Web Awesome-inspired · comfortable): Interpretation of @awesome.me/webawesome 3.13.0 Default theme, Default palette and blue brand. Independent light/dark neutral surfaces, system sans typography, 6px controls, 12px panels, 3px focus, 75ms subtle button press and restrained shadows. The named Awesome and Shoelace themes are not used. En Reve target floors and stable popup geometry remain; light active fills, functional boundaries, focus and dark outlined-button ink have documented contrast adaptations. See the Web Awesome theme report for source mappings and adaptations. Fidelity review: lowered application canvas, regular choice/content weight with scoped medium actions, compact 12px badges, 16px progress, 8px range tracks, 48px avatars and quiet resting tabs. Remaining anatomy and semantic differences are catalogued.
+- `chakra-inspired` (Chakra UI-inspired · comfortable): Chakra UI 3.37.0 teal-accented light/dark component interpretation with authored family geometry, state paint, typography, sectional overlays, and portable typed public-Part presentations. Protected targets, readable functional boundaries and focus remain explicit En Reve adaptations; anatomy without public styling controls is documented.
+- `holotable-inspired` (Holotable-inspired · comfortable): Holotable interpretation freshly inspected September 20, 2026 in the authenticated home and Card archive. Dark preserves charcoal/amber identity, Arial typography, exact 5/7/8.4/6.4px component geometry, source heading scale, two-layer popup elevation, transparent selected options and catalog field focus. The warm-paper light branch remains independently authored because no light reference was established. 16px field/UI text, stronger functional boundaries, semantic hover mapping and stable anchored geometry are explicit adaptations. See the fresh Holotable research.
+- `vellum` (Vellum · comfortable): An archival reading room: warm paper, oxblood action ink, bookish serif typography, generous leading, crisp tiny corners and restrained engraved elevation. Dark mode becomes an illuminated manuscript with independently chosen warm inks and raised charcoal paper. The reading rhythm, fine icon strokes, compact square-corner fields, inset selection, gold focus accents and tinted editorial tokens reach beyond a palette swap. Locally available font stacks retain a serif fallback; no remote font dependency or theme-specific component markup is required.
+- `signal` (Signal · compact): An industrial wayfinding console: black, porcelain and signal yellow, monospaced typography, heavy straight rules, squared controls and hard offset elevation. Independently authored day and night branches preserve a yellow brand while keeping dark text links readable on light paper. Dense information, terse motion, large focus contours, distinct yellow selection and compact geometric collaboration/editor surfaces make the same application feel like a working instrument. Button variant semantics and target protections remain intact.
+- `kinetic` (Kinetic · spacious): An exuberant creative clubhouse: oversized rounded headings, violet action paint, coral identity, mint collaboration surfaces, capsule actions and deeply rounded containers. Dark mode is an independent midnight-violet composition with vivid coral and lilac controls. Broad whitespace, enlarged glyphs, chunky focus halos, spring-like eased surface entry and two-stage colored elevation make the reusable system feel playful and physical. Color is assigned to semantic roles and component families instead of flattening every button variant into one style.
+- `observatory` (Observatory · comfortable): Synthesizes the coastal telemetry glass of Saltmere, the warm parchment editorial contrast of Folvra, and the wet-lacquer optical reticle precision of Exuvia. Light mode pairs archival parchment with obsidian ink, editorial serif headings, pill actions and crimson optical focus; dark mode shifts to a midnight coastal observatory with refractive frosted surfaces, tabular monospace telemetry and luminous periwinkle-indigo actions.
+- `sleeve` (Sleeve · comfortable): Expands the Reid Miles Blue Note record-sleeve aesthetic and tilted-stamp en-segmented-control treatment from Westbrook/music across the entire En Reve component set. Sharp zero-radius geometry, condensed bold uppercase display type, unframed bottom-ruled tracks, hard offset ink shadows, and a playful hand-stamped tilt (-2deg to -3deg) on selected segments, tabs, toggle buttons, current pagination items, and accent badges—all guarded for forced colors and reduced motion.
+- `airbnb-inspired` (Airbnb-inspired · comfortable): Inspired by the unofficial Airbnb DESIGN.md curation (shadcn.io/design/airbnb, May 2026). Pairs pure white canvas, ink text (#222222), contrast-adapted Rausch (#e00b41 for 4.89:1 AA button/link text), soft 14px card rounding, a single shadow tier on hover/overlays, pill search inputs, crisp 2px ink focus borders, ink-underline active tabs, and monochrome ink star ratings. Adds a matching restrained dark branch, AA status tokens, and Inter font substitution for proprietary Airbnb Cereal VF.
+- `high-contrast` (High Contrast · comfortable): WCAG AAA reference theme achieving >= 7:1 contrast for primary, muted, and status text on every opaque surface, >= 4.5:1 for boundaries and focus indicators, unambiguous 2px borders, underlined links, double-ring focus outlines, zero translucent tricks, and crisp minimal motion.
+- `swiss-grid` (Swiss Grid · comfortable): Austere International Typographic Style monograph pairing warm architectural paper and obsidian monochrome with disciplined Swiss vermilion signal accents, strict 0px radii, flat exposed 1px hairlines, uppercase tracked tab/action chrome, and tabular numeric rhythm.
+- `terminal` (Terminal · compact): Developer TUI and phosphor console pairing crisp monospace typography across all text roles, 2px terminal box framing, zero drop-shadow blur, and snappy 80ms transitions across deep CRT obsidian dark mode and archival green-bar teletype light mode.
+
+## Component Contracts (98 Elements)
+
+### `en-accordion` — Accordion
+- **Markdown contract**: `/en-reve/components/accordion.md` | **HTML playground**: `/en-reve/components/accordion/`
+- **Register**: `import '@en-reve/elements/define/accordion.js';`, `import '@en-reve/elements/define/accordion-item.js';`
+- **Summary**: Groups disclosure sections with a shared value and cancelable tentative changes. Items must have unique nonempty value keys. Unrecognized keys remain available for later items.
+- **Attributes**: multiple, size
+- **Events**: en-change
+- **Slots**: (default)
+- **CSS Parts**: base
+
+### `en-accordion-item` — Accordion Item
+- **Markdown contract**: `/en-reve/components/accordion-item.md` | **HTML playground**: `/en-reve/components/accordion-item/`
+- **Register**: `import '@en-reve/elements/define/accordion-item.js';`, `import '@en-reve/elements/define/accordion.js';`
+- **Summary**: A disclosure section. Supply a concise label; the label slot accepts text and phrasing content. Within en-accordion, the group's value controls open state.
+- **Attributes**: disabled, heading-level, label, open, size, value
+- **Events**: en-change
+- **Slots**: (default), heading, label
+- **CSS Parts**: base, control, heading, indicator, panel
+
+### `en-action-overflow` — Action Overflow
+- **Markdown contract**: `/en-reve/components/action-overflow.md` | **HTML playground**: `/en-reve/components/action-overflow/`
+- **Register**: `import '@en-reve/elements/define/action-overflow.js';`
+- **Summary**: Width-driven actions with an ordinary disclosure, retaining native Tab navigation.
+- **Attributes**: label, more-label, size
+- **Events**: en-action
+- **Slots**: none
+- **CSS Parts**: none
+
+### `en-activity-feed` — Activity Feed
+- **Markdown contract**: `/en-reve/components/activity-feed.md` | **HTML playground**: `/en-reve/components/activity-feed/`
+- **Register**: `import '@en-reve/elements/define/activity-feed.js';`, `import '@en-reve/elements/define/activity-item.js';`
+- **Summary**: Authored or keyed activity history. The application owns records, ordering and transport.
+- **Attributes**: announcement, cancel-label, current-label, cursor, empty, empty-label, error, has-more, label, loading, loading-label, mode, more-label, next-label, page, page-label, page-size, pending, previous-label, retry-label, size, updates, updates-label
+- **Events**: en-action, en-load-request, en-load-state-change, en-page-change
+- **Slots**: (default), empty, footer, header, loading
+- **CSS Parts**: announcement, base, cancel-load, empty, error, group-context, group-heading, list, load-more, loading, pagination, row, updates, viewport
+
+### `en-activity-item` — Activity Item
+- **Markdown contract**: `/en-reve/components/activity-item.md` | **HTML playground**: `/en-reve/components/activity-item/`
+- **Register**: `import '@en-reve/elements/define/activity-item.js';`, `import '@en-reve/elements/define/activity-feed.js';`
+- **Summary**: Authored activity content, retaining interactive children and their native semantics.
+- **Attributes**: author, datetime, embedded, label, size, time-label
+- **Events**: none
+- **Slots**: (default), actions, attachments, author, avatar, metadata
+- **CSS Parts**: actions, attachments, author, base, content, header, item, metadata, time
+
+### `en-alert` — Alert
+- **Markdown contract**: `/en-reve/components/alert.md` | **HTML playground**: `/en-reve/components/alert/`
+- **Register**: `import '@en-reve/elements/define/alert.js';`
+- **Summary**: A contextual status message with optional interceptable dismissal. The status region stays mounted across updates. Initial content is visible but announcement on insertion is not guaranteed by assistive technology. Consumers manage focus when dismissing a message containing the focused control.
+- **Attributes**: announcement, dismiss-label, dismissible, open, size, variant
+- **Events**: en-change
+- **Slots**: (default), icon
+- **CSS Parts**: base, close, content, icon
+
+### `en-avatar` — Avatar
+- **Markdown contract**: `/en-reve/components/avatar.md` | **HTML playground**: `/en-reve/components/avatar/`
+- **Register**: `import '@en-reve/elements/define/avatar.js';`
+- **Summary**: An identity image with an initials fallback. Omit name for a decorative avatar.
+- **Attributes**: initials, name, size, src
+- **Events**: none
+- **Slots**: none
+- **CSS Parts**: base, fallback, image
+
+### `en-badge` — Badge
+- **Markdown contract**: `/en-reve/components/badge.md` | **HTML playground**: `/en-reve/components/badge/`
+- **Register**: `import '@en-reve/elements/define/badge.js';`
+- **Summary**: A compact, noninteractive status label. State must be conveyed in its text.
+- **Attributes**: size, variant
+- **Events**: none
+- **Slots**: (default), label, prefix
+- **CSS Parts**: base, label
+
+### `en-breadcrumbs` — Breadcrumbs
+- **Markdown contract**: `/en-reve/components/breadcrumbs.md` | **HTML playground**: `/en-reve/components/breadcrumbs/`
+- **Register**: `import '@en-reve/elements/define/breadcrumbs.js';`
+- **Summary**: A named breadcrumb landmark over original native light-DOM anchors and labels. Native children own URLs, rich content, handlers and explicit aria-current. The component owns stable ordered-list wrappers and decorative separators.
+- **Attributes**: label, size
+- **Events**: none
+- **Slots**: (default)
+- **CSS Parts**: base, item, list, separator
+
+### `en-button` — Button
+- **Markdown contract**: `/en-reve/components/button.md` | **HTML playground**: `/en-reve/components/button/`
+- **Register**: `import '@en-reve/elements/define/button.js';`
+- **Summary**: An action button with native keyboard and disabled behavior. This initial button is type="button"; form submission belongs to its consumer.
+- **Attributes**: disabled, icon-only, loading, size, variant
+- **Events**: none
+- **Slots**: (default), label, prefix, suffix
+- **CSS Parts**: control, indicator, label
+
+### `en-button-group` — Button Group
+- **Markdown contract**: `/en-reve/components/button-group.md` | **HTML playground**: `/en-reve/components/button-group/`
+- **Register**: `import '@en-reve/elements/define/button-group.js';`, `import '@en-reve/elements/define/toggle-button.js';`
+- **Summary**: Groups related actions with shared joined corners, hairline separators, and optional vertical or justified layout.
+- **Attributes**: joined, justified, label, orientation, size
+- **Events**: none
+- **Slots**: (default)
+- **CSS Parts**: base
+
+### `en-calendar` — Calendar
+- **Markdown contract**: `/en-reve/components/calendar.md` | **HTML playground**: `/en-reve/components/calendar/`
+- **Register**: `import '@en-reve/elements/define/calendar.js';`
+- **Summary**: A single-date calendar with Gregorian or modern Buddhist presentation; navigation changes focus without selecting.
+- **Attributes**: calendar, calendar-label, disabled, first-day-of-week, label, locale, max, min, month, next-label, previous-label, selection, size, step, step-base, today, unsupported-label, value
+- **Events**: en-action, en-change
+- **Slots**: next, previous
+- **CSS Parts**: base, calendar-label, configuration, day, grid, header, heading, in-range, next, preview, previous, range-band, range-band-end, range-band-preview, range-band-start, range-end, range-start, range-status, selected, today, weekday
+
+### `en-card` — Card
+- **Markdown contract**: `/en-reve/components/card.md` | **HTML playground**: `/en-reve/components/card/`
+- **Register**: `import '@en-reve/elements/define/card.js';`, `import '@en-reve/elements/define/badge.js';`, `import '@en-reve/elements/define/button.js';`
+- **Summary**: A composable content surface. Consumers supply headings and document semantics.
+- **Attributes**: size
+- **Events**: none
+- **Slots**: (default), footer, header
+- **CSS Parts**: base, content, footer, header
+
+### `en-carousel` — Carousel
+- **Markdown contract**: `/en-reve/components/carousel.md` | **HTML playground**: `/en-reve/components/carousel/`
+- **Register**: `import '@en-reve/elements/define/carousel.js';`, `import '@en-reve/elements/define/carousel-slide.js';`
+- **Summary**: Finite, slot-first horizontal carousel. No media fetching or slide cloning.
+- **Attributes**: autoplay, boundary-controls, carousel-label, controls, empty-label, first-label, index, interval, label, last-label, list-label, loop, navigation, next-label, next-page-label, overscan, page-size, pick-label, picker-label, picker-range-label, position-label, previous-label, previous-page-label, range-label, reading-mode, size, slide-label, slides-per-view, start-label, stop-label, viewport-label
+- **Events**: en-change
+- **Slots**: (default), next, previous
+- **CSS Parts**: announcement, base, controls, first, last, next, picker, picker-button, picker-current, picker-number, picker-range, picker-tooltip-surface, position, previous, reading-item, reading-list, rotation, slide, thumbnail, track, viewport
+
+### `en-carousel-slide` — Carousel Slide
+- **Markdown contract**: `/en-reve/components/carousel-slide.md` | **HTML playground**: `/en-reve/components/carousel-slide/`
+- **Register**: `import '@en-reve/elements/define/carousel-slide.js';`, `import '@en-reve/elements/define/carousel.js';`
+- **Summary**: Authored carousel content, retained rather than cloned or reconstructed.
+- **Attributes**: label, size, thumbnail
+- **Events**: none
+- **Slots**: (default)
+- **CSS Parts**: base
+
+### `en-chart` — Chart
+- **Markdown contract**: `/en-reve/components/chart.md` | **HTML playground**: `/en-reve/components/chart/`
+- **Register**: `import '@en-reve/elements/define/chart.js';`
+- **Summary**: Renderer-neutral chart host with independently operable legend and data table.
+- **Attributes**: label, size, summary
+- **Events**: en-change
+- **Slots**: none
+- **CSS Parts**: legend, table, visual
+
+### `en-chat-composer` — Chat Composer
+- **Markdown contract**: `/en-reve/components/chat-composer.md` | **HTML playground**: `/en-reve/components/chat-composer/`
+- **Register**: `import '@en-reve/elements/define/chat-composer.js';`
+- **Summary**: A slotted editor and explicit send action. No draft or attachment is cleared automatically.
+- **Attributes**: allow-empty, label, send-label, sending, size
+- **Events**: en-action
+- **Slots**: attachments, editor, send, status, tools
+- **CSS Parts**: actions, attachments, base, editor, send, send-control, status
+
+### `en-chat-message` — Chat Message
+- **Markdown contract**: `/en-reve/components/chat-message.md` | **HTML playground**: `/en-reve/components/chat-message/`
+- **Register**: `import '@en-reve/elements/define/chat-message.js';`
+- **Summary**: Slotted message presentation; the application owns transcript order and announcements.
+- **Attributes**: author, label, outgoing, size
+- **Events**: none
+- **Slots**: (default), actions, attachments, author, avatar, metadata, status
+- **CSS Parts**: actions, attachments, base, content, header, status
+
+### `en-checkbox` — Checkbox
+- **Markdown contract**: `/en-reve/components/checkbox.md` | **HTML playground**: `/en-reve/components/checkbox/`
+- **Register**: `import '@en-reve/elements/define/checkbox.js';`
+- **Summary**: A form-associated checkbox. Application writes are silent; canceling en-change restores the native control without moving focus.
+- **Attributes**: checked, description, disabled, error, indeterminate, label, name, required, size, validation-text, value
+- **Events**: en-change
+- **Slots**: (default), description, label
+- **CSS Parts**: control, control-invalid, description, error, field, label, label-text
+
+### `en-checkbox-group` — Checkbox Group
+- **Markdown contract**: `/en-reve/components/checkbox-group.md` | **HTML playground**: `/en-reve/components/checkbox-group/`
+- **Register**: `import '@en-reve/elements/define/checkbox-group.js';`, `import '@en-reve/elements/define/choice-option.js';`
+- **Summary**: Aggregate native checkbox choices, repeated form entries and reset defaults.
+- **Attributes**: allow-empty, cards, description, disabled, error, label, multiple, name, orientation, readonly, required, size, validation-text, value
+- **Events**: en-change
+- **Slots**: (default), description
+- **CSS Parts**: description, field, option, option-content, options
+
+### `en-choice-option` — Choice Option
+- **Markdown contract**: `/en-reve/components/choice-option.md` | **HTML playground**: `/en-reve/components/choice-option/`
+- **Register**: `import '@en-reve/elements/define/choice-option.js';`, `import '@en-reve/elements/define/checkbox-group.js';`
+- **Summary**: Parent-owned choice metadata for toggle groups, checkbox groups and multiselect.
+- **Attributes**: description, disabled, label, value
+- **Events**: none
+- **Slots**: (default), description
+- **CSS Parts**: description, label
+
+### `en-color-field` — Color Field
+- **Markdown contract**: `/en-reve/components/color-field.md` | **HTML playground**: `/en-reve/components/color-field/`
+- **Register**: `import '@en-reve/elements/define/color-field.js';`
+- **Summary**: A labeled native color picker for six-digit sRGB hexadecimal colors. The browser owns the picker UI. Required/placeholder have no native color meaning; readonly is not exposed. `for` adds an external button or swatch trigger in the same tree; the named native field remains available. Native picker support varies, including iOS. No open state or successful picker display is inferred.
+- **Attributes**: description, disabled, error, for, label, name, placeholder, required, size, validation-text, value
+- **Events**: en-change, en-input
+- **Slots**: description, label
+- **CSS Parts**: control, description, error, field, focus-frame, label
+
+### `en-color-picker` — Color Picker
+- **Markdown contract**: `/en-reve/components/color-picker.md` | **HTML playground**: `/en-reve/components/color-picker/`
+- **Register**: `import '@en-reve/elements/define/color-picker.js';`
+- **Summary**: Inline sRGB and Display-P3 color controls with HEX, RGB, HSL and optional alpha editing. The containing application owns popup lifetime, form submission, optional palette/recent colors and any Apply/Cancel transaction.
+- **Attributes**: alpha, alpha-label, blue-label, brightness-label, disabled, editable-channels, format, format-label, green-label, hex-label, hue-label, invalid-message, label, lightness-label, plane, red-label, saturation-label, show-hex, size, validation-text, value
+- **Events**: en-change
+- **Slots**: palette, recent
+- **CSS Parts**: alpha, alpha-toggle, base, blue, brightness, channel, channel-error, channel-field, channel-input, channels, conversion, format, formats, gamut-message, gradient, green, hex, hex-description, hex-error, hex-field, hue, lightness, plane, plane-axes, plane-control, plane-thumb, preview, preview-frame, red, saturation, slider, space, summary, validation-message, value
+
+### `en-color-plane` — Color Plane
+- **Markdown contract**: `/en-reve/components/color-plane.md` | **HTML playground**: `/en-reve/components/color-plane/`
+- **Register**: `import '@en-reve/elements/define/color-plane.js';`
+- **Summary**: Saturation/value pointer plane with equivalent native Hue, Saturation and Value sliders and small exact-value fields. HSV coordinates belong to the accepted encoded RGB space, so Display-P3 editing never silently converts to sRGB.
+- **Attributes**: alpha, alpha-label, brightness-label, disabled, hue-label, label, saturation-label, size, validation-text, value
+- **Events**: en-change, en-input
+- **Slots**: none
+- **CSS Parts**: alpha, axes, base, brightness, channel, channel-error, channel-field, channel-input, channels, error, gradient, hue, plane, saturation, slider, thumb
+
+### `en-color-slider` — Color Slider
+- **Markdown contract**: `/en-reve/components/color-slider.md` | **HTML playground**: `/en-reve/components/color-slider/`
+- **Register**: `import '@en-reve/elements/define/color-slider.js';`
+- **Summary**: A native range handle over an application-supplied color gradient. Inherits the numeric value, form and cancelable change API of en-slider; the exact-value editor is a small en-text-field with decimal input and range/step validation. Visible description content describes both the range and exact-value input. The nested input association requires hydration and ariaDescribedByElements support.
+- **Attributes**: checkerboard, description, disabled, editable, editor-label, error, label, max, min, name, orientation, show-value, size, step, validation-text, value, value-text
+- **Events**: en-change, en-input
+- **Slots**: (default), description, editor-label, label
+- **CSS Parts**: control, description, editor, editor-field, editor-label, error, field, gradient, label, output, row
+
+### `en-color-wheel` — Color Wheel
+- **Markdown contract**: `/en-reve/components/color-wheel.md` | **HTML playground**: `/en-reve/components/color-wheel/`
+- **Register**: `import '@en-reve/elements/define/color-wheel.js';`
+- **Summary**: Standalone hue ring. Changes hue within the accepted encoded RGB space while retaining saturation, HSV value and alpha. Not a dependency of en-color-picker.
+- **Attributes**: disabled, hue-label, label, size, validation-text, value
+- **Events**: en-change, en-input
+- **Slots**: none
+- **CSS Parts**: base, center, control, editor, editor-field, editor-label, error, label, ring, thumb
+
+### `en-combobox` — Combobox
+- **Markdown contract**: `/en-reve/components/combobox.md` | **HTML playground**: `/en-reve/components/combobox/`
+- **Register**: `import '@en-reve/elements/define/combobox.js';`
+- **Summary**: An editable, single-selection finite catalog. Value is an accepted item ID; native text is a temporary filter and never implicitly accepts an option.
+- **Attributes**: autocomplete, description, disabled, empty-text, error, label, load-error, loading, loading-text, name, no-room-text, placeholder, readonly, required, size, toggle-label, validation-text, value
+- **Events**: en-change, en-input
+- **Slots**: description, label
+- **CSS Parts**: control, control-invalid, description, error, field, focus-frame, label, listbox, option, option-active, option-disabled, option-indicator, option-label, option-selected, popup, space-status, status, trigger
+
+### `en-command-palette` — Command Palette
+- **Markdown contract**: `/en-reve/components/command-palette.md` | **HTML playground**: `/en-reve/components/command-palette/`
+- **Register**: `import '@en-reve/elements/define/command-palette.js';`, `import '@en-reve/elements/define/button.js';`
+- **Summary**: A modal search surface for a finite catalog of application-owned commands. Candidate selection is temporary and never a form value or executed command.
+- **Attributes**: backdrop-dismiss, close-label, closedby, description, dismissible, empty-text, for, initial-focus, kind, label, open, placeholder, presentation, responsive-query, search-label, size
+- **Events**: en-action, en-change
+- **Slots**: (default), description, footer, label
+- **CSS Parts**: body, close, control, description, focus-frame, footer, header, heading, listbox, option, status, surface
+
+### `en-context-menu` — Context Menu
+- **Markdown contract**: `/en-reve/components/context-menu.md` | **HTML playground**: `/en-reve/components/context-menu/`
+- **Register**: `import '@en-reve/elements/define/context-menu.js';`, `import '@en-reve/elements/define/menu-item.js';`
+- **Summary**: A context-invocation adapter over the existing menu engine. The for target should be focusable and offer an ordinary menu-button fallback.
+- **Attributes**: back-label, for, label, open, size
+- **Events**: en-action, en-change
+- **Slots**: (default)
+- **CSS Parts**: back, surface
+
+### `en-data-table` — Data Table
+- **Markdown contract**: `/en-reve/components/data-table.md` | **HTML playground**: `/en-reve/components/data-table/`
+- **Register**: `import '@en-reve/elements/define/data-table.js';`
+- **Summary**: Optional records-and-columns facade over the same native table helpers used by en-table. Supply JavaScript items, columns and stable getKey; no HTML strings are evaluated.
+- **Attributes**: caption, disabled, empty-label, label, mode, page, page-label, page-size, selection, selection-column-label, selection-label, size, sticky, sticky-selection
+- **Events**: en-page-change, en-selection-change, en-sort
+- **Slots**: after, before
+- **CSS Parts**: body, caption, empty, header, pagination, pagination-control, pagination-next, pagination-page, pagination-previous, surface, table, table-surface, viewport
+
+### `en-date-input` — Date Input
+- **Markdown contract**: `/en-reve/components/date-input.md` | **HTML playground**: `/en-reve/components/date-input/`
+- **Register**: `import '@en-reve/elements/define/date-input.js';`
+- **Summary**: A native date control. Value, min and max are local calendar-date strings (YYYY-MM-DD), never timestamps. The browser owns picker presentation and locale-specific editing.
+- **Attributes**: autocomplete, description, disabled, error, inputmode, label, max, min, name, placeholder, readonly, required, size, step, validation-text, value
+- **Events**: en-change, en-input
+- **Slots**: description, label
+- **CSS Parts**: control, description, error, field, focus-frame, label
+
+### `en-date-picker` — Date Picker
+- **Markdown contract**: `/en-reve/components/date-picker.md` | **HTML playground**: `/en-reve/components/date-picker/`
+- **Register**: `import '@en-reve/elements/define/date-picker.js';`
+- **Summary**: Native date editing with a themed single-date calendar dialog.
+- **Attributes**: apply-label, autocomplete, calendar, calendar-label, calendar-loading, cancel-label, clear-label, close-label, description, disabled, edit-label, end-label, end-name, error, first-day-of-week, inputmode, label, load-error-label, load-retry-error-label, loading-label, locale, max, min, name, next-label, picker-label, placeholder, previous-label, readonly, required, selection, size, start-label, start-name, step, today, unsupported-label, validation-text, value
+- **Events**: en-change, en-input
+- **Slots**: description, label
+- **CSS Parts**: calendar, calendar-day, calendar-in-range, calendar-preview, calendar-range-band, calendar-range-band-end, calendar-range-band-preview, calendar-range-band-start, calendar-range-end, calendar-range-start, calendar-selected, calendar-status, calendar-summary, close, control, description, edit-hint, error, field, focus-frame, label, picker-layout, range-actions, range-error, range-fields, range-summary, surface, trigger
+
+### `en-dialog` — Dialog
+- **Markdown contract**: `/en-reve/components/dialog.md` | **HTML playground**: `/en-reve/components/dialog/`
+- **Register**: `import '@en-reve/elements/define/dialog.js';`, `import '@en-reve/elements/define/button.js';`
+- **Summary**: A modal dialog using native focus containment and background inertness. Supply a meaningful `label`. Content remains in the host's theme tree. Application property writes are authoritative and emit no change event. Native form submission and essential instructions belong in the slotted content.
+- **Attributes**: backdrop-dismiss, close-label, closedby, description, dismissible, for, initial-focus, kind, label, open, presentation, responsive-query, size
+- **Events**: en-change
+- **Slots**: (default), description, footer, label
+- **CSS Parts**: body, close, description, footer, header, heading, surface
+
+### `en-drawer` — Drawer
+- **Markdown contract**: `/en-reve/components/drawer.md` | **HTML playground**: `/en-reve/components/drawer/`
+- **Register**: `import '@en-reve/elements/define/drawer.js';`, `import '@en-reve/elements/define/button.js';`, `import '@en-reve/elements/define/switch.js';`
+- **Summary**: Modal edge panel. Shares the dialog's focus, state, dismissal, and slot contract. Start and end follow inherited direction; left/right/top/bottom are fixed edges. Native focus is immediate while optional paint uses the dialog's travel distance toward the attached edge. Opt into presentation="responsive" to use bottom placement below responsive-query, retaining the authored placement for wider views and the same modal/control state.
+- **Attributes**: backdrop-dismiss, close-label, closedby, description, dismissible, for, initial-focus, kind, label, open, placement, presentation, responsive-query, size
+- **Events**: en-change
+- **Slots**: (default), description, footer, label
+- **CSS Parts**: body, close, description, footer, header, heading, surface
+
+### `en-editor-toolbar` — Editor Toolbar
+- **Markdown contract**: `/en-reve/components/editor-toolbar.md` | **HTML playground**: `/en-reve/components/editor-toolbar/`
+- **Register**: `import '@en-reve/elements/define/editor-toolbar.js';`, `import '@en-reve/elements/define/rich-text-editor.js';`
+- **Summary**: Formatting presentation for a rich editor; commands and history belong to the editor.
+- **Attributes**: for, label, mode, placement, size
+- **Events**: none
+- **Slots**: (default)
+- **CSS Parts**: base, command, command-icon, link-editor, toolbar
+
+### `en-editor-trigger` — Editor Trigger
+- **Markdown contract**: `/en-reve/components/editor-trigger.md` | **HTML playground**: `/en-reve/components/editor-trigger/`
+- **Register**: `import '@en-reve/elements/define/editor-trigger.js';`, `import '@en-reve/elements/define/token-editor.js';`
+- **Summary**: Optional declarative extension registration. Picker behavior is supplied through extension.
+- **Attributes**: disabled, for, size
+- **Events**: none
+- **Slots**: none
+- **CSS Parts**: none
+
+### `en-file-upload` — File Upload
+- **Markdown contract**: `/en-reve/components/file-upload.md` | **HTML playground**: `/en-reve/components/file-upload/`
+- **Register**: `import '@en-reve/elements/define/file-upload.js';`
+- **Summary**: Native file selection and drop handling. Transfer, persistence and server validation belong to the application.
+- **Attributes**: accept, choose-label, constraints-text, description, disabled, dragging, drop-label, error, for, label, max-file-size, multiple, name, required, size, validation-text
+- **Events**: en-change, en-reject
+- **Slots**: description, label
+- **CSS Parts**: choose-label, control, description, drop-label, dropzone, error, field, file, file-name, label, list, remove, remove-button
+
+### `en-hover-card` — Hover Card
+- **Markdown contract**: `/en-reve/components/hover-card.md` | **HTML playground**: `/en-reve/components/hover-card/`
+- **Register**: `import '@en-reve/elements/define/hover-card.js';`, `import '@en-reve/elements/define/button.js';`
+- **Summary**: Supplemental interactive preview. Hover never moves focus; activation enters a nonmodal dialog. Essential information must remain available outside the preview.
+- **Attributes**: arrow, arrow-path, close-delay, close-label, for, label, open, open-delay, size
+- **Events**: en-change
+- **Slots**: (default), label
+- **CSS Parts**: arrow, arrow-shape, body, close, content, heading, surface
+
+### `en-icon` — Icon
+- **Markdown contract**: `/en-reve/components/icon.md` | **HTML playground**: `/en-reve/components/icon/`
+- **Register**: `import '@en-reve/elements/define/icon.js';`
+- **Summary**: A small built-in icon set. Decorative by default; provide label for meaningful images.
+- **Attributes**: label, name, size
+- **Events**: none
+- **Slots**: none
+- **CSS Parts**: base
+
+### `en-link` — Link
+- **Markdown contract**: `/en-reve/components/link.md` | **HTML playground**: `/en-reve/components/link/`
+- **Register**: `import '@en-reve/elements/define/link.js';`
+- **Summary**: A standalone native link. Consumers own destination validation and routing. Use light-DOM native anchors in navigation, sidebar and breadcrumbs; this component's private shadow anchor does not participate in those composites.
+- **Attributes**: download, href, rel, size, target
+- **Events**: none
+- **Slots**: (default), prefix, suffix
+- **CSS Parts**: control
+
+### `en-media-viewer` — Media Viewer
+- **Markdown contract**: `/en-reve/components/media-viewer.md` | **HTML playground**: `/en-reve/components/media-viewer/`
+- **Register**: `import '@en-reve/elements/define/media-viewer.js';`, `import '@en-reve/elements/define/button.js';`
+- **Summary**: Modal image gallery composed with the library carousel. Bounded zoom/pan have native range/button alternatives; browser page zoom remains available.
+- **Attributes**: active-key, backdrop-dismiss, close-label, closedby, description, dismissible, for, initial-focus, kind, label, open, presentation, responsive-query, size
+- **Events**: en-change
+- **Slots**: (default), description, footer, label
+- **CSS Parts**: body, close, description, footer, header, heading, surface
+
+### `en-menu` — Menu
+- **Markdown contract**: `/en-reve/components/menu.md` | **HTML playground**: `/en-reve/components/menu/`
+- **Register**: `import '@en-reve/elements/define/menu.js';`, `import '@en-reve/elements/define/button.js';`, `import '@en-reve/elements/define/menu-item.js';`
+- **Summary**: A slot-first native popover menu for application commands. Supply an explicit label and a same-tree external button through for.
+- **Attributes**: back-label, for, label, open, size
+- **Events**: en-action, en-change
+- **Slots**: (default)
+- **CSS Parts**: back, surface
+
+### `en-menu-item` — Menu Item
+- **Markdown contract**: `/en-reve/components/menu-item.md` | **HTML playground**: `/en-reve/components/menu-item/`
+- **Register**: `import '@en-reve/elements/define/menu-item.js';`, `import '@en-reve/elements/define/button.js';`, `import '@en-reve/elements/define/menu.js';`
+- **Summary**: A command inside en-menu. Disabled commands remain discoverable by arrow keys. Rich labels and decorative slots must not contain additional interactive controls.
+- **Attributes**: action, checked, disabled, name, size, type
+- **Events**: en-action, en-change
+- **Slots**: (default), prefix, shortcut, suffix
+- **CSS Parts**: checkmark, control, label, option, option-disabled, shortcut, submenu-indicator
+
+### `en-menubar` — Menubar
+- **Markdown contract**: `/en-reve/components/menubar.md` | **HTML playground**: `/en-reve/components/menubar/`
+- **Register**: `import '@en-reve/elements/define/menubar.js';`
+- **Summary**: Application command menus; use native links/disclosures for website navigation.
+- **Attributes**: label, size
+- **Events**: en-action
+- **Slots**: none
+- **CSS Parts**: none
+
+### `en-multiselect` — Multiselect
+- **Markdown contract**: `/en-reve/components/multiselect.md` | **HTML playground**: `/en-reve/components/multiselect/`
+- **Register**: `import '@en-reve/elements/define/multiselect.js';`
+- **Summary**: Searchable multi-value field. Query is independent from selected form values.
+- **Attributes**: allow-empty, cards, description, disabled, error, label, multiple, name, orientation, readonly, required, size, validation-text, value
+- **Events**: en-change
+- **Slots**: description
+- **CSS Parts**: description, field, option, options, tags
+
+### `en-navigation` — Navigation
+- **Markdown contract**: `/en-reve/components/navigation.md` | **HTML playground**: `/en-reve/components/navigation/`
+- **Register**: `import '@en-reve/elements/define/navigation.js';`
+- **Summary**: Page or section navigation with authored native anchors in an encapsulated landmark. The application owns link content, attributes and current state. No router, selection model or custom activation event is installed; current-link changes reveal ancestor groups.
+- **Attributes**: collapse-at, label, layout, open, size, sticky
+- **Events**: en-change, en-toggle
+- **Slots**: (default)
+- **CSS Parts**: base, control, disclosure
+
+### `en-navigation-group` — Navigation Group
+- **Markdown contract**: `/en-reve/components/navigation-group.md` | **HTML playground**: `/en-reve/components/navigation-group/`
+- **Register**: `import '@en-reve/elements/define/navigation-group.js';`, `import '@en-reve/elements/define/navigation.js';`
+- **Summary**: An independently expandable group of authored navigation links.
+- **Attributes**: label, open, size
+- **Events**: en-change, en-toggle
+- **Slots**: (default)
+- **CSS Parts**: base, content, control
+
+### `en-number-field` — Number Field
+- **Markdown contract**: `/en-reve/components/number-field.md` | **HTML playground**: `/en-reve/components/number-field/`
+- **Register**: `import '@en-reve/elements/define/number-field.js';`
+- **Summary**: Native number editing plus keyboard-operable decrement/increment buttons. Accepted value is a string, including the empty string; bounds and stepping use native number semantics. Label slots prefer consumer content and fall back to the corresponding label properties.
+- **Attributes**: autocomplete, decrement-label, description, disabled, error, increment-label, inputmode, label, max, min, name, placeholder, readonly, required, size, step, validation-text, value
+- **Events**: en-change, en-input
+- **Slots**: decrement-label, description, increment-label, label
+- **CSS Parts**: control, control-invalid, decrement, description, error, field, focus-frame, increment, label, stepper, stepper-invalid
+
+### `en-otp-field` — OTP Field
+- **Markdown contract**: `/en-reve/components/otp-field.md` | **HTML playground**: `/en-reve/components/otp-field/`
+- **Register**: `import '@en-reve/elements/define/otp-field.js';`
+- **Summary**: One real input for an OTP, retaining paste, autofill, selection and leading zeros.
+- **Attributes**: adorned, autocomplete, description, disabled, error, inputmode, label, length, maxlength, minlength, name, pattern, placeholder, readonly, required, size, type, validation-text, value
+- **Events**: en-change, en-input
+- **Slots**: description, help-action, label, prefix, suffix
+- **CSS Parts**: control, control-invalid, description, error, field, focus-frame, focus-frame-invalid, label
+
+### `en-pagination` — Pagination
+- **Markdown contract**: `/en-reve/components/pagination.md` | **HTML playground**: `/en-reve/components/pagination/`
+- **Register**: `import '@en-reve/elements/define/pagination.js';`
+- **Summary**: Native page actions with bounded direct access; data retrieval belongs to the application.
+- **Attributes**: cancel-label, direct-label, disabled, go-label, has-next, label, next-label, page, page-count, page-label, page-number-label, previous-label, size, status-label, unknown-status-label
+- **Events**: en-change
+- **Slots**: next, previous
+- **CSS Parts**: actions, base, cancel, compact-status, control, direct, direct-summary, expanded-status, gap, go, jump, middle, next, page, page-input, pages, previous, status
+
+### `en-popover` — Popover
+- **Markdown contract**: `/en-reve/components/popover.md` | **HTML playground**: `/en-reve/components/popover/`
+- **Register**: `import '@en-reve/elements/define/popover.js';`, `import '@en-reve/elements/define/button.js';`, `import '@en-reve/elements/define/switch.js';`
+- **Summary**: A nonmodal dialog anchored by `for` to an external native button or en-button in the same tree. Uses the manual Popover API so dismissal requests precede accepted state changes. The native control remains the semantic trigger. en-button forwards the public trigger ARIA attributes to its private native control. `label` names the nonmodal dialog. Use dialog/drawer for modal tasks.
+- **Attributes**: arrow, arrow-path, close-label, for, label, open, size
+- **Events**: en-change
+- **Slots**: (default), label
+- **CSS Parts**: arrow, arrow-shape, body, close, content, heading, surface
+
+### `en-presence` — Presence
+- **Markdown contract**: `/en-reve/components/presence.md` | **HTML playground**: `/en-reve/components/presence/`
+- **Register**: `import '@en-reve/elements/define/presence.js';`
+- **Summary**: Application-owned identity and availability, with visible status text.
+- **Attributes**: href, initials, name, rel, size, src, status, status-label, target
+- **Events**: none
+- **Slots**: avatar, name, status
+- **CSS Parts**: avatar, base, indicator, link, name, status
+
+### `en-presence-group` — Presence Group
+- **Markdown contract**: `/en-reve/components/presence-group.md` | **HTML playground**: `/en-reve/components/presence-group/`
+- **Register**: `import '@en-reve/elements/define/presence-group.js';`, `import '@en-reve/elements/define/presence.js';`
+- **Summary**: Slot-first identity grouping. Before hydration every authored identity is readable.
+- **Attributes**: expanded, label, less-label, max, more-label, size
+- **Events**: en-change
+- **Slots**: (default)
+- **CSS Parts**: base, members, overflow, overflow-control
+
+### `en-progress-bar` — Progress Bar
+- **Markdown contract**: `/en-reve/components/progress-bar.md` | **HTML playground**: `/en-reve/components/progress-bar/`
+- **Register**: `import '@en-reve/elements/define/progress-bar.js';`
+- **Summary**: Native task progress; omitting value produces indeterminate progress. Provide a localized label naming the task. Progress updates do not create a live region.
+- **Attributes**: label, max, shape, size, value
+- **Events**: none
+- **Slots**: none
+- **CSS Parts**: circle, track
+
+### `en-progress-step` — Progress Step
+- **Markdown contract**: `/en-reve/components/progress-step.md` | **HTML playground**: `/en-reve/components/progress-step/`
+- **Register**: `import '@en-reve/elements/define/progress-step.js';`, `import '@en-reve/elements/define/progress-steps.js';`
+- **Summary**: Authored metadata and rich label for a parent-owned progress step.
+- **Attributes**: disabled, label, status, value
+- **Events**: none
+- **Slots**: (default)
+- **CSS Parts**: none
+
+### `en-progress-steps` — Progress Steps
+- **Markdown contract**: `/en-reve/components/progress-steps.md` | **HTML playground**: `/en-reve/components/progress-steps/`
+- **Register**: `import '@en-reve/elements/define/progress-steps.js';`, `import '@en-reve/elements/define/progress-step.js';`
+- **Summary**: Ordered workflow navigation. Validation, completion and panel ownership stay with the app.
+- **Attributes**: complete-label, completed-label, current-label, disabled, error-label, label, pending-label, readonly, size, summary-label, value
+- **Events**: en-change
+- **Slots**: (default), step-{value}, summary
+- **CSS Parts**: base, control, disclosure, disclosure-control, error, item, label, list, number, status
+
+### `en-qr-code` — QR Code
+- **Markdown contract**: `/en-reve/components/qr-code.md` | **HTML playground**: `/en-reve/components/qr-code/`
+- **Register**: `import '@en-reve/elements/define/qr-code.js';`
+- **Summary**: Deterministic, theme-aware ISO/IEC 18004 QR code graphic with accessible labeling and optional caption slot. Renders a single crisp SVG path with zero external runtime dependencies and full SSR parity.
+- **Attributes**: error-correction, label, quiet-zone, size, value
+- **Events**: none
+- **Slots**: (default)
+- **CSS Parts**: base, caption, svg
+
+### `en-query-builder` — Query Builder
+- **Markdown contract**: `/en-reve/components/query-builder.md` | **HTML playground**: `/en-reve/components/query-builder/`
+- **Register**: `import '@en-reve/elements/define/query-builder.js';`
+- **Summary**: Structured filter editing with an explicit draft/apply/cancel boundary. No arbitrary expression evaluation or remote filtering is performed.
+- **Attributes**: disabled, label, readonly, size
+- **Events**: en-change
+- **Slots**: none
+- **CSS Parts**: none
+
+### `en-questionnaire` — Questionnaire
+- **Markdown contract**: `/en-reve/components/questionnaire.md` | **HTML playground**: `/en-reve/components/questionnaire/`
+- **Register**: `import '@en-reve/elements/define/questionnaire.js';`
+- **Summary**: Retained local answers and validated step navigation. Persistence and submission belong to the application; submit is intent, never an automatic network request.
+- **Attributes**: disabled, label, size, step
+- **Events**: en-action, en-change
+- **Slots**: none
+- **CSS Parts**: none
+
+### `en-radio` — Radio
+- **Markdown contract**: `/en-reve/components/radio.md` | **HTML playground**: `/en-reve/components/radio/`
+- **Register**: `import '@en-reve/elements/define/radio.js';`, `import '@en-reve/elements/define/radio-group.js';`
+- **Summary**: A native radio option. Place related options in en-radio-group for cross-shadow selection and arrow-key navigation.
+- **Attributes**: checked, description, disabled, error, label, name, required, size, validation-text, value
+- **Events**: en-change
+- **Slots**: (default), description, label
+- **CSS Parts**: control, control-invalid, description, error, field, label, label-text
+
+### `en-radio-group` — Radio Group
+- **Markdown contract**: `/en-reve/components/radio-group.md` | **HTML playground**: `/en-reve/components/radio-group/`
+- **Register**: `import '@en-reve/elements/define/radio-group.js';`, `import '@en-reve/elements/define/radio.js';`
+- **Summary**: Single selection with one tab stop and wrapping arrow/Home/End navigation across slotted radio shadows. The group's value owns the children's checked state; the group is the form entry.
+- **Attributes**: description, disabled, error, label, name, orientation, required, size, validation-text, value
+- **Events**: en-change
+- **Slots**: (default), description, label
+- **CSS Parts**: description, error, field, label, options
+
+### `en-range-slider` — Range Slider
+- **Markdown contract**: `/en-reve/components/range-slider.md` | **HTML playground**: `/en-reve/components/range-slider/`
+- **Register**: `import '@en-reve/elements/define/range-slider.js';`
+- **Summary**: One ordered interval with two stable, independently named slider thumbs. Description and application error describe both thumbs and both exact-value inputs.
+- **Attributes**: description, disabled, error, label, lower-label, max, min, min-gap, name, readonly, size, step, upper-label, value
+- **Events**: en-change
+- **Slots**: description
+- **CSS Parts**: description, editors, lower-thumb, range, track, upper-thumb
+
+### `en-rating` — Rating
+- **Markdown contract**: `/en-reve/components/rating.md` | **HTML playground**: `/en-reve/components/rating/`
+- **Register**: `import '@en-reve/elements/define/rating.js';`
+- **Summary**: A discrete score with native radio keyboard behavior. Zero represents an explicitly cleared rating. The clear choice shares a row with the stars when space permits. Stars keep their target sizes and reflow when available width is insufficient.
+- **Attributes**: description, disabled, error, label, max, name, size, value
+- **Events**: en-change
+- **Slots**: (default), description, label
+- **CSS Parts**: clear-option, control, description, error, field, label, option, options, star, star-filled, star-option, star-options
+
+### `en-rich-text-editor` — Rich Text Editor
+- **Markdown contract**: `/en-reve/components/rich-text-editor.md` | **HTML playground**: `/en-reve/components/rich-text-editor/`
+- **Register**: `import '@en-reve/elements/define/rich-text-editor.js';`
+- **Summary**: Optional block editor with application-owned reference/tool/picker extensions.
+- **Attributes**: description, disabled, label, readonly, size, value
+- **Events**: en-action, en-change, en-editor-state, en-input, en-toolbar-request
+- **Slots**: description, label
+- **CSS Parts**: control, description, label, option, popup, range-decoration, token, token-content, token-interactive
+
+### `en-search-input` — Search Input
+- **Markdown contract**: `/en-reve/components/search-input.md` | **HTML playground**: `/en-reve/components/search-input/`
+- **Register**: `import '@en-reve/elements/define/search-input.js';`
+- **Summary**: Labeled native search editing. Applications own query execution, results and network state. The label slot falls back to label; internal input markup is private.
+- **Attributes**: autocomplete, description, disabled, error, inputmode, label, name, placeholder, readonly, required, size, validation-text, value
+- **Events**: en-change, en-input
+- **Slots**: description, label
+- **CSS Parts**: control, control-invalid, description, error, field, focus-frame, label
+
+### `en-segmented-control` — Segmented Control
+- **Markdown contract**: `/en-reve/components/segmented-control.md` | **HTML playground**: `/en-reve/components/segmented-control/`
+- **Register**: `import '@en-reve/elements/define/segmented-control.js';`, `import '@en-reve/elements/define/segmented-item.js';`
+- **Summary**: A compact selection among two or more named alternatives. One native radio group provides a single Tab entry. Arrow/Home/End navigation proposes selection; entering focus alone never changes the value.
+- **Attributes**: description, disabled, error, label, name, required, size, validation-text, value
+- **Events**: en-change
+- **Slots**: (default), description, label
+- **CSS Parts**: control, description, error, field, label, option, option-disabled, option-enabled, option-end, option-joined, option-label, option-selected, option-start, options
+
+### `en-segmented-item` — Segmented Item
+- **Markdown contract**: `/en-reve/components/segmented-item.md` | **HTML playground**: `/en-reve/components/segmented-item/`
+- **Register**: `import '@en-reve/elements/define/segmented-item.js';`, `import '@en-reve/elements/define/segmented-control.js';`
+- **Summary**: A noninteractive rich label and metadata for a parent-owned segmented choice. The parent renders its native radio. Do not put links, controls or tab stops in the label.
+- **Attributes**: disabled, label, value
+- **Events**: none
+- **Slots**: (default)
+- **CSS Parts**: none
+
+### `en-select` — Select
+- **Markdown contract**: `/en-reve/components/select.md` | **HTML playground**: `/en-reve/components/select/`
+- **Register**: `import '@en-reve/elements/define/select.js';`, `import '@en-reve/elements/define/select-option.js';`
+- **Summary**: A labeled native single select. Direct en-select-option descriptors take precedence over items. The parent renders private native options; descriptor nodes are metadata, not native options. Cancel en-change to reject a provisional selection; author value writes remain authoritative.
+- **Attributes**: description, disabled, error, label, name, placeholder, required, size, validation-text, value
+- **Events**: en-change, en-input
+- **Slots**: (default), description, label
+- **CSS Parts**: control, control-invalid, description, error, field, focus-frame, label, option, selected-button, selected-content
+
+### `en-select-option` — Select Option
+- **Markdown contract**: `/en-reve/components/select-option.md` | **HTML playground**: `/en-reve/components/select-option/`
+- **Register**: `import '@en-reve/elements/define/select-option.js';`, `import '@en-reve/elements/define/select.js';`
+- **Summary**: Declarative metadata for one en-select option. The parent renders the native option. This descriptor is not an interactive option and owns no selection or form entry.
+- **Attributes**: disabled, label, value
+- **Events**: none
+- **Slots**: (default)
+- **CSS Parts**: none
+
+### `en-selection-collection` — Selection Collection
+- **Markdown contract**: `/en-reve/components/selection-collection.md` | **HTML playground**: `/en-reve/components/selection-collection/`
+- **Register**: `import '@en-reve/elements/define/selection-collection.js';`, `import '@en-reve/elements/define/button.js';`
+- **Summary**: Finite keyed selection with independently focusable item and bulk actions.
+- **Attributes**: allow-empty, cards, description, disabled, error, label, multiple, name, orientation, readonly, required, size, validation-text, value
+- **Events**: en-change
+- **Slots**: (default), actions, description
+- **CSS Parts**: actions, description, status
+
+### `en-sheet` — Sheet
+- **Markdown contract**: `/en-reve/components/sheet.md` | **HTML playground**: `/en-reve/components/sheet/`
+- **Register**: `import '@en-reve/elements/define/sheet.js';`, `import '@en-reve/elements/define/button.js';`, `import '@en-reve/elements/define/checkbox.js';`
+- **Summary**: Bottom modal sheet with discrete viewport-fraction snap points. Only the handle captures dragging, so scrolling and selection in content retain native behavior.
+- **Attributes**: backdrop-dismiss, close-label, closedby, description, dismissible, for, initial-focus, kind, label, open, placement, presentation, resize-label, responsive-query, size, snap
+- **Events**: en-change
+- **Slots**: (default), description, footer, label
+- **CSS Parts**: body, close, description, footer, handle, header, heading, surface
+
+### `en-skeleton` — Skeleton
+- **Markdown contract**: `/en-reve/components/skeleton.md` | **HTML playground**: `/en-reve/components/skeleton/`
+- **Register**: `import '@en-reve/elements/define/skeleton.js';`
+- **Summary**: A decorative loading placeholder. The surrounding region owns loading status.
+- **Attributes**: shape, size
+- **Events**: none
+- **Slots**: none
+- **CSS Parts**: base
+
+### `en-slider` — Slider
+- **Markdown contract**: `/en-reve/components/slider.md` | **HTML playground**: `/en-reve/components/slider/`
+- **Register**: `import '@en-reve/elements/define/slider.js';`
+- **Summary**: A numeric setting with immediate range adjustment and an optional exact-value editor. Authoritative values clamp/snap to the range lattice; invalid text drafts remain editable.
+- **Attributes**: description, disabled, editable, editor-label, error, label, max, min, name, orientation, show-value, size, step, validation-text, value, value-text
+- **Events**: en-change, en-input
+- **Slots**: (default), description, editor-label, label
+- **CSS Parts**: control, description, editor, editor-label, error, field, label, output, row
+
+### `en-spinner` — Spinner
+- **Markdown contract**: `/en-reve/components/spinner.md` | **HTML playground**: `/en-reve/components/spinner/`
+- **Register**: `import '@en-reve/elements/define/spinner.js';`
+- **Summary**: Indeterminate activity with a reduced-motion treatment from shared styles. Omit label when nearby text already describes the pending task.
+- **Attributes**: label, size
+- **Events**: none
+- **Slots**: none
+- **CSS Parts**: base
+
+### `en-split-view` — Split View
+- **Markdown contract**: `/en-reve/components/split-view.md` | **HTML playground**: `/en-reve/components/split-view/`
+- **Register**: `import '@en-reve/elements/define/split-view.js';`
+- **Summary**: Two resizable panes. Horizontal places panes beside one another; vertical stacks them. Set an explicit block size for vertical resizing. Requires en-splitter in the same registry.
+- **Attributes**: collapse-label, collapsed, collapsible, controls-label, disabled, label, max, min, orientation, primary-label, restore-label, secondary-label, size, step, value
+- **Events**: en-change, en-collapse
+- **Slots**: primary, secondary
+- **CSS Parts**: base, controls, primary, primary-action, primary-toggle, secondary, secondary-action, secondary-toggle, separator
+
+### `en-splitter` — Splitter
+- **Markdown contract**: `/en-reve/components/splitter.md` | **HTML playground**: `/en-reve/components/splitter/`
+- **Register**: `import '@en-reve/elements/define/splitter.js';`
+- **Summary**: A focusable resize separator. value/min/max use percentages of the primary pane. Arrow keys change value by step; Shift uses ten steps; Home/End reach bounds. Dragging begins only on this handle. The handle's parent defines the resize extent.
+- **Attributes**: disabled, label, max, min, orientation, size, step, value
+- **Events**: en-change
+- **Slots**: none
+- **CSS Parts**: base, grip
+
+### `en-stack` — Stack
+- **Markdown contract**: `/en-reve/components/stack.md` | **HTML playground**: `/en-reve/components/stack/`
+- **Register**: `import '@en-reve/elements/define/stack.js';`, `import '@en-reve/elements/define/badge.js';`
+- **Summary**: A logical-direction layout primitive that preserves DOM reading order.
+- **Attributes**: align, direction, gap, justify, size, wrap
+- **Events**: none
+- **Slots**: (default)
+- **CSS Parts**: base
+
+### `en-swatch` — Swatch
+- **Markdown contract**: `/en-reve/components/swatch.md` | **HTML playground**: `/en-reve/components/swatch/`
+- **Register**: `import '@en-reve/elements/define/swatch.js';`
+- **Summary**: A color-sample button with consumer-owned activation behavior. Supply a complete localized action name through label or the named label slot. Token and color inputs affect only the preview; copying and picker behavior belong to the consumer. Invalid or absent paint does not disable activation. Defaults to medium sizing; size="inherit" explicitly opts into a parent scope.
+- **Attributes**: color, disabled, label, size, token
+- **Events**: en-action
+- **Slots**: label
+- **CSS Parts**: color, control, label, sample
+
+### `en-switch` — Switch
+- **Markdown contract**: `/en-reve/components/switch.md` | **HTML playground**: `/en-reve/components/switch/`
+- **Register**: `import '@en-reve/elements/define/switch.js';`
+- **Summary**: An immediate on/off setting, backed by a native checkbox with switch semantics.
+- **Attributes**: checked, description, disabled, error, label, name, required, size, validation-text, value
+- **Events**: en-change
+- **Slots**: (default), description, label
+- **CSS Parts**: control, control-invalid, description, error, field, label, label-text
+
+### `en-tab` — Tab
+- **Markdown contract**: `/en-reve/components/tab.md` | **HTML playground**: `/en-reve/components/tab/`
+- **Register**: `import '@en-reve/elements/define/tab.js';`, `import '@en-reve/elements/define/tabs.js';`, `import '@en-reve/elements/define/tab-panel.js';`
+- **Summary**: A tab label owned by en-tabs. Its public host carries semantics so panel ID references stay in the consumer's tree; private markup does not participate in those references.
+- **Attributes**: disabled, size, value
+- **Events**: none
+- **Slots**: (default)
+- **CSS Parts**: base
+
+### `en-tab-panel` — Tab Panel
+- **Markdown contract**: `/en-reve/components/tab-panel.md` | **HTML playground**: `/en-reve/components/tab-panel/`
+- **Register**: `import '@en-reve/elements/define/tab-panel.js';`, `import '@en-reve/elements/define/tabs.js';`, `import '@en-reve/elements/define/tab.js';`
+- **Summary**: A persistent tab panel owned by en-tabs. Inactive content stays mounted and is hidden.
+- **Attributes**: size, value
+- **Events**: none
+- **Slots**: (default)
+- **CSS Parts**: base
+
+### `en-table` — Table
+- **Markdown contract**: `/en-reve/components/table.md` | **HTML playground**: `/en-reve/components/table/`
+- **Register**: `import '@en-reve/elements/define/table.js';`
+- **Summary**: An encapsulated scroll region around an authored native table. Include tableStyles or table.css in the authored table's root for cell presentation. Captions, headers, row order, sorting and native child interactions remain author-owned.
+- **Attributes**: label, size, sticky, sticky-caption
+- **Events**: none
+- **Slots**: (default)
+- **CSS Parts**: base, viewport
+
+### `en-tabs` — Tabs
+- **Markdown contract**: `/en-reve/components/tabs.md` | **HTML playground**: `/en-reve/components/tabs/`
+- **Register**: `import '@en-reve/elements/define/tabs.js';`, `import '@en-reve/elements/define/tab.js';`, `import '@en-reve/elements/define/tab-panel.js';`
+- **Summary**: Tabs with automatic or manual activation, roving focus and persistent panels. Give each tab/panel pair the same unique value and, for SSR, stable author-supplied IDs. Arrow keys move along orientation; Home/End find boundaries; Enter/Space activate.
+- **Attributes**: activation, label, orientation, size, value
+- **Events**: en-change
+- **Slots**: panel, tab
+- **CSS Parts**: base, panels, tab-list
+
+### `en-tag` — Tag
+- **Markdown contract**: `/en-reve/components/tag.md` | **HTML playground**: `/en-reve/components/tag/`
+- **Register**: `import '@en-reve/elements/define/tag.js';`
+- **Summary**: A removable label; the collection owner handles removal and subsequent focus.
+- **Attributes**: disabled, label, removable, remove-label, size, value
+- **Events**: en-action
+- **Slots**: (default)
+- **CSS Parts**: base, remove
+
+### `en-text-field` — Text Field
+- **Markdown contract**: `/en-reve/components/text-field.md` | **HTML playground**: `/en-reve/components/text-field/`
+- **Register**: `import '@en-reve/elements/define/text-field.js';`
+- **Summary**: A native single-line editor with a same-shadow visible label and form-associated accepted value. Native drafts emit en-input; non-composing value changes dispatch the cancelable en-change event. The label slot falls back to label. External labels are not forwarded into shadow DOM.
+- **Attributes**: adorned, autocomplete, description, disabled, error, inputmode, label, maxlength, minlength, name, pattern, placeholder, readonly, required, size, type, validation-text, value
+- **Events**: en-change, en-input
+- **Slots**: description, help-action, label, prefix, suffix
+- **CSS Parts**: control, control-invalid, description, error, field, focus-frame, focus-frame-invalid, label
+
+### `en-textarea` — Textarea
+- **Markdown contract**: `/en-reve/components/textarea.md` | **HTML playground**: `/en-reve/components/textarea/`
+- **Register**: `import '@en-reve/elements/define/textarea.js';`
+- **Summary**: A labeled native multiline editor. Drafts remain native during composition and application updates. The label slot falls back to label; internal textarea markup is private. Use
+- **Attributes**: autocomplete, description, disabled, error, inputmode, label, maxlength, minlength, name, placeholder, readonly, required, rows, size, validation-text, value
+- **Events**: en-change, en-input
+- **Slots**: description, label
+- **CSS Parts**: control, control-invalid, description, error, field, focus-frame, label
+
+### `en-time-field` — Time Field
+- **Markdown contract**: `/en-reve/components/time-field.md` | **HTML playground**: `/en-reve/components/time-field/`
+- **Register**: `import '@en-reve/elements/define/time-field.js';`
+- **Summary**: Localized wall-time entry with canonical local values, independent of dates and timezones.
+- **Attributes**: autocomplete, configuration-label, description, disabled, error, format-label, hour-cycle, invalid-label, label, locale, max, min, name, placeholder, precision, readonly, required, size, step, validation-text, value, wrap
+- **Events**: en-change, en-input
+- **Slots**: description, label
+- **CSS Parts**: control, description, error, field, focus-frame, format-hint, label
+
+### `en-toast` — Toast
+- **Markdown contract**: `/en-reve/components/toast.md` | **HTML playground**: `/en-reve/components/toast/`
+- **Register**: `import '@en-reve/elements/define/toast.js';`
+- **Summary**: A persistent-by-default notification. A containing en-toast-region owns announcements.
+- **Attributes**: announcement, dismiss-label, duration, interrupt, open, priority, size, swipe, variant
+- **Events**: en-change
+- **Slots**: (default), actions, icon
+- **CSS Parts**: actions, base, close, content, icon
+
+### `en-toast-region` — Toast Region
+- **Markdown contract**: `/en-reve/components/toast-region.md` | **HTML playground**: `/en-reve/components/toast-region/`
+- **Register**: `import '@en-reve/elements/define/toast-region.js';`, `import '@en-reve/elements/define/toast.js';`
+- **Summary**: A slotted notification collection. Initial messages are readable; newly opened messages announce without moving focus.
+- **Attributes**: clear-history-label, history, history-label, history-limit, label, max, placement, recent-label, size, stack-label, waiting-label
+- **Events**: none
+- **Slots**: (default)
+- **CSS Parts**: announcements, base, history, history-list, history-summary, stack-summary, urgent
+
+### `en-toggle-button` — Toggle Button
+- **Markdown contract**: `/en-reve/components/toggle-button.md` | **HTML playground**: `/en-reve/components/toggle-button/`
+- **Register**: `import '@en-reve/elements/define/toggle-button.js';`
+- **Summary**: A persistent toggle action. Native click covers pointer, Enter and Space.
+- **Attributes**: disabled, icon-only, loading, pressed, size, variant
+- **Events**: en-change
+- **Slots**: (default), label, prefix, suffix
+- **CSS Parts**: control, indicator, label
+
+### `en-toggle-group` — Toggle Group
+- **Markdown contract**: `/en-reve/components/toggle-group.md` | **HTML playground**: `/en-reve/components/toggle-group/`
+- **Register**: `import '@en-reve/elements/define/toggle-group.js';`
+- **Summary**: Named persistent actions with single or multiple selection and roving focus.
+- **Attributes**: allow-empty, cards, description, disabled, error, joined, label, multiple, name, orientation, readonly, required, size, validation-text, value
+- **Events**: en-change
+- **Slots**: description
+- **CSS Parts**: description, field, option, option-icon, options
+
+### `en-token-editor` — Token Editor
+- **Markdown contract**: `/en-reve/components/token-editor.md` | **HTML playground**: `/en-reve/components/token-editor/`
+- **Register**: `import '@en-reve/elements/define/token-editor.js';`
+- **Summary**: Optional multiline text and atomic-token editor. No triggers or token types are installed by default.
+- **Attributes**: description, disabled, label, readonly, size, value
+- **Events**: en-action, en-change, en-input
+- **Slots**: description, label
+- **CSS Parts**: control, description, label, option, popup, token, token-content, token-interactive
+
+### `en-toolbar` — Toolbar
+- **Markdown contract**: `/en-reve/components/toolbar.md` | **HTML playground**: `/en-reve/components/toolbar/`
+- **Register**: `import '@en-reve/elements/define/toolbar.js';`, `import '@en-reve/elements/define/button.js';`, `import '@en-reve/elements/define/toggle-button.js';`
+- **Summary**: A named action group with roving button navigation or ordinary mixed-control Tab order. Buttons retain their native click behavior; the toolbar dispatches no command.
+- **Attributes**: keyboard-navigation, label, orientation, size
+- **Events**: none
+- **Slots**: (default)
+- **CSS Parts**: base
+
+### `en-tooltip` — Tooltip
+- **Markdown contract**: `/en-reve/components/tooltip.md` | **HTML playground**: `/en-reve/components/tooltip/`
+- **Register**: `import '@en-reve/elements/define/tooltip.js';`, `import '@en-reve/elements/define/button.js';`
+- **Summary**: Supplemental text for a native button, en-button, or en-toggle-button, exposed on hover and keyboard focus. `for` identifies an external trigger in this element's Document or ShadowRoot. The trigger's aria-describedby references the real light-DOM content in that same tree. Put required instructions in persistent content, not exclusively in a tooltip. Content must be phrasing content without interactive descendants; use popover for interactive content. en-button and en-toggle-button forward the actual description elements to their native semantic control; arbitrary custom-element triggers are unsupported.
+- **Attributes**: arrow, arrow-path, block, for, hide-delay, inline, open, show-delay, size, transit-duration, warmup-group
+- **Events**: en-change
+- **Slots**: content
+- **CSS Parts**: arrow, arrow-shape, content, surface
+
+### `en-transcript` — Transcript
+- **Markdown contract**: `/en-reve/components/transcript.md` | **HTML playground**: `/en-reve/components/transcript/`
+- **Register**: `import '@en-reve/elements/define/transcript.js';`
+- **Summary**: Keyed streaming transcript. Following is opt-in, stops when a reader scrolls away, and resumes only at the end or through the visible Latest action.
+- **Attributes**: follow-latest, label, latest-label, size
+- **Events**: none
+- **Slots**: none
+- **CSS Parts**: latest, viewport
+
+### `en-tree` — Tree
+- **Markdown contract**: `/en-reve/components/tree.md` | **HTML playground**: `/en-reve/components/tree/`
+- **Register**: `import '@en-reve/elements/define/tree.js';`, `import '@en-reve/elements/define/tree-item.js';`
+- **Summary**: A finite vertical hierarchy with parent-owned single or multiple selection and expanded keys. Focus is independent of selection. Enter/Space or a row click select; chevrons and logical left/right arrows expand. Unknown author keys remain available for later children.
+- **Attributes**: label, multiple, reorderable, selected-key, size, value, virtualize
+- **Events**: en-change, en-load-state-change, en-reorder
+- **Slots**: (default)
+- **CSS Parts**: base, branch-controls, branch-loading, branch-status, drag-handle, drag-preview, drop-indicator, group, indicator, item, label, move-controls, move-status, option, viewport
+
+### `en-tree-item` — Tree Item
+- **Markdown contract**: `/en-reve/components/tree-item.md` | **HTML playground**: `/en-reve/components/tree-item/`
+- **Register**: `import '@en-reve/elements/define/tree-item.js';`, `import '@en-reve/elements/define/tree.js';`
+- **Summary**: A finite hierarchy item owned by en-tree. Selection and expansion belong to the parent. Label and decorative slots must contain noninteractive content.
+- **Attributes**: branch, disabled, key, label, size, value
+- **Events**: none
+- **Slots**: children, label, prefix, suffix
+- **CSS Parts**: base, drag-handle, group, indicator, label, option
+
+### `en-validation-summary` — Validation Summary
+- **Markdown contract**: `/en-reve/components/validation-summary.md` | **HTML playground**: `/en-reve/components/validation-summary/`
+- **Register**: `import '@en-reve/elements/define/validation-summary.js';`
+- **Summary**: Application-owned errors with native links and explicit focus. Does not validate or submit forms.
+- **Attributes**: description, heading, size
+- **Events**: en-action
+- **Slots**: (default), description, heading
+- **CSS Parts**: base, description, error, heading, item, link, list
