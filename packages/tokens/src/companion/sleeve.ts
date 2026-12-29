@@ -115,10 +115,24 @@ export const sleevePresentations = {
 				const primary = buttons.map(s => `${s}:not([variant="secondary"]):not([variant="ghost"]):not([variant="danger"])::part(control)`);
 				const primaryHover = buttons.map(s => `${s}:not([variant="secondary"]):not([variant="ghost"]):not([variant="danger"]):not([disabled])::part(control):hover`);
 				const primaryActive = buttons.map(s => `${s}:not([variant="secondary"]):not([variant="ghost"]):not([variant="danger"]):not([disabled])::part(control):active`);
-				const secondary = buttons.map(s => `${s}[variant="secondary"]::part(control)`);
-				const secondaryHover = buttons.map(s => `${s}[variant="secondary"]:not([disabled])::part(control):hover`);
-				const pressedToggle = toggles.map(s => `${s}[pressed]::part(control)`);
-				const pressedToggleHover = toggles.map(s => `${s}[pressed]:not([disabled])::part(control):hover`);
+				const secondary = [
+					...buttons.map(s => `${s}[variant="secondary"]::part(control)`),
+					...toggles.map(s => `${s}:not([pressed="true"]):not([pressed="mixed"])::part(control)`),
+				];
+				const secondaryHover = [
+					...buttons.map(s => `${s}[variant="secondary"]:not([disabled])::part(control):hover`),
+					...toggles.map(s => `${s}:not([pressed="true"]):not([pressed="mixed"]):not([disabled])::part(control):hover`),
+				];
+				const pressedToggle = toggles.flatMap(s => [`${s}[pressed="true"]::part(control)`, `${s}[pressed="mixed"]::part(control)`]);
+				const pressedToggleHover = toggles.flatMap(s => [`${s}[pressed="true"]:not([disabled])::part(control):hover`, `${s}[pressed="mixed"]:not([disabled])::part(control):hover`]);
+				const joinedPressedToggle = toggles.flatMap(s => [
+					`en-button-group[joined] ${s}[pressed="true"]::part(control)`,
+					`en-button-group[joined] ${s}[pressed="mixed"]::part(control)`,
+				]);
+				const joinedPressedToggleHover = toggles.flatMap(s => [
+					`en-button-group[joined] ${s}[pressed="true"]:not([disabled])::part(control):hover`,
+					`en-button-group[joined] ${s}[pressed="mixed"]:not([disabled])::part(control):hover`,
+				]);
 				return authorPaint([
 					controls.length ? ctx.style(controls, [
 						'border-radius: 0;',
@@ -142,6 +156,9 @@ export const sleevePresentations = {
 						'box-shadow: 4px 4px 0 var(--en-color-text);',
 					].join(' ')) : '',
 					pressedToggleHover.length ? `@media (hover: hover) { ${ctx.style(pressedToggleHover, 'background: var(--en-color-action-hover); color: var(--en-color-on-action); rotate: -2.5deg; scale: 1.05;')} }` : '',
+					joinedPressedToggle.length ? ctx.style(joinedPressedToggle, 'rotate: 0deg; scale: 1; box-shadow: none;') : '',
+					joinedPressedToggleHover.length ? `@media (hover: hover) { ${ctx.style(joinedPressedToggleHover, 'rotate: 0deg; scale: 1; box-shadow: none;')} }` : '',
+					toggles.length ? `@media (hover: hover) { ${ctx.style(toggles.map(s => `en-button-group[joined] ${s}:not([pressed="true"]):not([pressed="mixed"]):not([disabled])::part(control):hover`), 'translate: 0 0; box-shadow: none; border-color: var(--en-color-action);')} }` : '',
 					controls.length ? `@media (prefers-reduced-motion: no-preference) { ${ctx.style(controls, 'transition: background-color 150ms ease, color 150ms ease, rotate 180ms cubic-bezier(0.2, 0.8, 0.2, 1), scale 180ms cubic-bezier(0.2, 0.8, 0.2, 1), translate 100ms ease, box-shadow 100ms ease;')} }` : '',
 				].filter(Boolean).join('\n'));
 			},

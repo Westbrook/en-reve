@@ -70,10 +70,16 @@ export const observatoryPresentations = {
 				const buttons = ctx.selectors.filter(s => /\ben-button\b/.test(s));
 				const toggles = ctx.selectors.filter(s => /\ben-toggle-button\b/.test(s));
 				const segmented = ctx.selectors.filter(s => /\ben-segmented-control\b/.test(s));
-				const meta = ctx.selectors.filter(s => /\ben-(?:badge|tag)\b/.test(s));
+				const badges = ctx.selectors.filter(s => /\ben-badge\b/.test(s));
+				const tags = ctx.selectors.filter(s => /\ben-tag\b/.test(s));
 				const fields = ctx.selectors.filter(s => /\ben-(?:text-field|select|textarea|combobox|search-input|number-field)\b/.test(s));
 				const primaryBtn = buttons.map(s => `${s}:not([variant="secondary"]):not([variant="ghost"]):not([variant="danger"])::part(control)`);
-				const secondaryBtn = [...buttons.map(s => `${s}[variant="secondary"]::part(control)`), ...toggles.map(s => `${s}::part(control)`)];
+				const secondaryBtn = [
+					...buttons.map(s => `${s}[variant="secondary"]::part(control)`),
+					...toggles.map(s => `${s}:not([pressed="true"]):not([pressed="mixed"])::part(control)`),
+				];
+				const pressedToggle = toggles.flatMap(s => [`${s}[pressed="true"]::part(control)`, `${s}[pressed="mixed"]::part(control)`]);
+				const pressedToggleHover = toggles.flatMap(s => [`${s}[pressed="true"]:not([disabled])::part(control):hover`, `${s}[pressed="mixed"]:not([disabled])::part(control):hover`]);
 				return authorPaint([
 					primaryBtn.length ? ctx.style(primaryBtn, [
 						'background-image: radial-gradient(120% 140% at 24% 0%, rgba(255, 255, 255, 0.34), transparent 58%);',
@@ -83,6 +89,12 @@ export const observatoryPresentations = {
 					secondaryBtn.length ? ctx.style(secondaryBtn, isDark
 						? 'background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03)); border-color: rgba(232, 237, 245, 0.2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);'
 						: 'background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(242, 234, 220, 0.56)); border-color: rgba(23, 26, 31, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);') : '',
+					pressedToggle.length ? ctx.style(pressedToggle, isDark
+						? 'background: radial-gradient(120% 140% at 30% 0%, rgba(255, 255, 255, 0.28), transparent 60%), var(--en-color-selected); color: var(--en-color-action-text); border-color: var(--en-color-action); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);'
+						: 'background: radial-gradient(120% 140% at 30% 0%, rgba(255, 255, 255, 0.5), transparent 60%), var(--en-color-selected); color: var(--en-color-action-text); border-color: var(--en-color-action); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);') : '',
+					pressedToggleHover.length ? `@media (hover: hover) { ${ctx.style(pressedToggleHover, isDark
+						? 'background: radial-gradient(120% 140% at 30% 0%, rgba(255, 255, 255, 0.34), transparent 60%), color-mix(in srgb, var(--en-color-selected) 84%, var(--en-color-action)); color: var(--en-color-action-text); border-color: var(--en-color-action-hover);'
+						: 'background: radial-gradient(120% 140% at 30% 0%, rgba(255, 255, 255, 0.58), transparent 60%), color-mix(in srgb, var(--en-color-selected) 84%, var(--en-color-action)); color: var(--en-color-action-text); border-color: var(--en-color-action-hover);')} }` : '',
 					segmented.length ? [
 						ctx.style(
 							segmented.map(s => `${s}::part(options)`),
@@ -99,11 +111,17 @@ export const observatoryPresentations = {
 							'background: radial-gradient(120% 140% at 30% 0%, rgba(255, 255, 255, 0.3), transparent 60%), var(--en-color-action); color: var(--en-color-on-action); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 14px -3px color-mix(in oklab, var(--en-color-action) 55%, transparent);',
 						),
 					].join('\n') : '',
-					meta.length ? ctx.style(
-						meta.map(s => `${s}::part(base)`),
+					badges.length ? ctx.style(
+						badges.map(s => `${s}::part(base)`),
 						isDark
 							? 'font-family: var(--en-font-metadata-family); letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(232, 237, 245, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);'
 							: 'font-family: var(--en-font-metadata-family); letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(23, 26, 31, 0.16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);',
+					) : '',
+					tags.length ? ctx.style(
+						tags.map(s => `${s}::part(base)`),
+						isDark
+							? 'background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(232, 237, 245, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);'
+							: 'background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(23, 26, 31, 0.16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);',
 					) : '',
 					fields.length ? ctx.style(
 						fields.map(s => `${s}::part(control)`),
