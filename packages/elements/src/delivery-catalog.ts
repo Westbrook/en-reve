@@ -42,7 +42,9 @@ export const deliveryCatalog: DeliveryCatalog = freezeDeliveryData<DeliveryCatal
     {
       "tag": "en-tag",
       "entry": "@en-reve/elements/definitions/tag.js",
-      "dependencies": [],
+      "dependencies": [
+        "en-icon"
+      ],
       "profiles": [
         "en-reve/eager",
         "en-reve/date-picker-single-deferred"
