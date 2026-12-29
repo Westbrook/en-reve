@@ -6,13 +6,18 @@
   NODE_VERSION = "26.13.1"
   NPM_VERSION = "12.2.3"
 
-# PR deploy previews and branch deploys serve the root-path (/) docs site
-# without the GitHub Pages /en-reve/ base path.
+# Headers below are applied to both Netlify Git builds and GitHub Actions
+# (`netlify deploy --no-build`) uploads. To avoid duplicate builds once
+# NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID secrets are added in GitHub, disable
+# builds in Netlify (Project configuration → Build & deploy → Stop builds) or
+# uncomment `ignore = "exit 0"` below.
 [context.deploy-preview]
   command = "npm run build"
+  # ignore = "exit 0"
 
 [context.branch-deploy]
   command = "npm run build"
+  # ignore = "exit 0"
 
 [[headers]]
   for = "/sw.js"
