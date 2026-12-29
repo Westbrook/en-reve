@@ -55,7 +55,9 @@ export class CommandPaletteInteractionController implements CommandPaletteEvents
 		}
 		// Escape belongs to native dialog cancellation. Home/End and editing shortcuts remain native.
 	};
-	readonly mousedown = (event: MouseEvent): void => { if (event.button === 0) event.preventDefault(); };
+	readonly mousedown = (event: MouseEvent): void => {
+		if (event.button === 0 && (event.target as Element | null)?.closest('[data-action]')) event.preventDefault();
+	};
 	readonly pointerDown = (event: PointerEvent): void => {
 		if (!event.isPrimary || event.button !== 0) { this.#gesture = undefined; return; }
 		const row = event.composedPath().find(node => isDOMElement(node) && node.hasAttribute('data-action')) as HTMLElement | undefined;
@@ -69,7 +71,8 @@ export class CommandPaletteInteractionController implements CommandPaletteEvents
 	readonly scroll = (): void => { if (this.#gesture) this.#gesture.moved = true; };
 	readonly click = (event: MouseEvent): void => {
 		if (event.defaultPrevented || !this.options.open() || this.#composing) return;
-		const row = event.currentTarget as HTMLElement;
+		const row = (event.target as Element | null)?.closest<HTMLElement>('[data-action]');
+		if (!row) return;
 		const action = row.dataset.action;
 		const gesture = this.#gesture;
 		this.#gesture = undefined;

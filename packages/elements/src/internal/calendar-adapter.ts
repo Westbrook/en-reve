@@ -25,6 +25,7 @@ export type CalendarAdapter = {
 };
 
 const adapterCache = new Map<string, CalendarAdapter>();
+const defaultResolvedOptions = Intl.DateTimeFormat.prototype.resolvedOptions;
 
 function optionsKey(options: Intl.DateTimeFormatOptions): string {
   return `${options.weekday ?? ''}|${options.era ?? ''}|${options.year ?? ''}|${options.month ?? ''}|${options.day ?? ''}`;
@@ -32,9 +33,12 @@ function optionsKey(options: Intl.DateTimeFormatOptions): string {
 
 export function calendarAdapter(id: string, locale = 'en'): CalendarAdapter {
   if (id !== 'gregory' && id !== 'buddhist') throw new RangeError(`Unsupported calendar: ${id}.`);
+  const canCache = Intl.DateTimeFormat.prototype.resolvedOptions === defaultResolvedOptions;
   const cacheKey = `${id}\0${locale}`;
-  const cached = adapterCache.get(cacheKey);
-  if (cached) return cached;
+  if (canCache) {
+    const cached = adapterCache.get(cacheKey);
+    if (cached) return cached;
+  }
   const formatters = new Map<string, Intl.DateTimeFormat>();
   const formatter = (options: Intl.DateTimeFormatOptions) => {
     const key = optionsKey(options), existing = formatters.get(key);
@@ -67,9 +71,9 @@ export function calendarAdapter(id: string, locale = 'en'): CalendarAdapter {
     return result;
   }
   function supported(date: CalendarDate): boolean {
-    if (date.year >= minYear && date.year <= 9999 && date.month >= 1 && date.month <= 12 && date.day >= 1 && date.day <= 31) return true;
-    const value = formatDate(date);
-    return value >= minimum && value <= maximum;
+    return Number.isInteger(date.year) && date.year >= minYear && date.year <= 9999
+      && Number.isInteger(date.month) && date.month >= 1 && date.month <= 12
+      && Number.isInteger(date.day) && date.day >= 1 && date.day <= daysInMonth(date.year, date.month);
   }
   function checked(date: CalendarDate): CalendarDate {
     if (!supported(date)) throw new RangeError(`${id} supports ISO ${minimum} through ${maximum}.`);
@@ -105,7 +109,7 @@ export function calendarAdapter(id: string, locale = 'en'): CalendarAdapter {
       return formatted;
     },
   };
-  if (adapterCache.size < 32) adapterCache.set(cacheKey, adapter);
+  if (canCache && adapterCache.size < 32) adapterCache.set(cacheKey, adapter);
   return adapter;
 }
 

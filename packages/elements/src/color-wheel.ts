@@ -3,7 +3,6 @@ import { ScopedContext } from './internal/context-consumer.js';
 import { colorMessagesContext, mergeMessageOverrides } from './messages-context.js';
 import type {ColorMessages} from './color-picker/messages.js';
 import { html, type PropertyValues } from 'lit';
-import { styleMap } from 'lit/directives/style-map.js';
 import { EnElement } from './internal/en-element.js';
 import { dispatchChange, dispatchDraftInput } from '@en-reve/primitives/interactions/events.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
@@ -11,6 +10,9 @@ import { colorWheelStyles } from '@en-reve/styles/color-wheel.js';
 import { parseColor, serializeColor, createColorValue, colorPaint, type ColorValue } from './color-picker/color-value.js';
 import { fromHSV, toHSV, type HSV } from './color-picker/hsv.js';
 import type { EnTextField } from './text-field.js';
+
+const SRGB_RING_STYLE = 'background-image:conic-gradient(#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000);';
+const P3_RING_STYLE = 'background-image:conic-gradient(in display-p3, color(display-p3 1 0 0),color(display-p3 1 1 0),color(display-p3 0 1 0),color(display-p3 0 1 1),color(display-p3 0 0 1),color(display-p3 1 0 1),color(display-p3 1 0 0));';
 
 /**
  * Standalone hue ring. Changes hue within the accepted encoded RGB space while
@@ -81,8 +83,12 @@ export class EnColorWheel extends EnElement {
     super(); this.validationText=''; this.disabled=false; this.label='Color wheel'; this.hueLabel='Hue';
     this.invalid=false; this.revealError=false; this.paintReady=false;
   }
-  protected override firstUpdated(changes:PropertyValues) {super.firstUpdated(changes);this.paintReady=true;}
-  protected override willUpdate(changes:PropertyValues) {super.willUpdate(changes);if(changes.has('disabled')&&this.disabled){this.cancelGesture();this.resetDraft();}}
+  protected override firstUpdated(changes:PropertyValues) {super.firstUpdated(changes);if(!this.paintReady)this.paintReady=true;}
+  protected override willUpdate(changes:PropertyValues) {
+    super.willUpdate(changes);
+    if(!this.hasUpdated&&this.shadowRoot&&!this.shadowRoot.firstChild)this.paintReady=true;
+    if(changes.has('disabled')&&this.disabled){this.cancelGesture();this.resetDraft();}
+  }
   override disconnectedCallback() {this.cancelGesture();this.composing=false;this.blurAfterComposition=false;super.disconnectedCallback();}
   override focus(options?:FocusOptions) {this.renderRoot?.querySelector<HTMLElement>('[part=control]')?.focus(options);}
   private get displayed() {return this.gesture ? fromHSV(this.colorValue,this.hsv) : this.colorValue;}
@@ -112,16 +118,16 @@ export class EnColorWheel extends EnElement {
     this.requestUpdate();this.preview('colorWheelCancel');
   }
   private escape=(event:KeyboardEvent)=>{if(event.key==='Escape'&&this.gesture){event.preventDefault();event.stopPropagation();this.cancelGesture();}};
-  private cancelPointer(event:PointerEvent) {if(event.pointerId===this.gesture?.id)this.cancelGesture();}
-  private point(event:PointerEvent) {
+  private cancelPointer=(event:PointerEvent)=>{if(event.pointerId===this.gesture?.id)this.cancelGesture();};
+  private point=(event:PointerEvent)=>{
     const gesture=this.gesture;if(!gesture||event.pointerId!==gesture.id)return;
     const box=gesture.target.getBoundingClientRect(),x=event.clientX-box.x-box.width/2,y=event.clientY-box.y-box.height/2;
     if(!box.width||!box.height||Math.hypot(x,y)<1)return;
     const hue=(Math.atan2(x,-y)*180/Math.PI+360)%360;
     this.hsv=[Math.round(hue*10)/10,this.hsv[1],this.hsv[2]];
     this.requestUpdate();this.preview();
-  }
-  private down(event:PointerEvent) {
+  };
+  private down=(event:PointerEvent)=>{
     if(this.disabled||this.gesture||!event.isPrimary||event.button!==0)return;
     const target=event.currentTarget as HTMLElement,box=target.getBoundingClientRect();
     const inner=target.querySelector<HTMLElement>('[part=center]')!.getBoundingClientRect();
@@ -130,12 +136,12 @@ export class EnColorWheel extends EnElement {
     event.preventDefault();target.focus({preventScroll:true});this.resetDraft();
     this.gesture={id:event.pointerId,target,hsv:[...this.hsv],revision:this.revision};
     target.setPointerCapture(event.pointerId);this.ownerDocument.addEventListener('keydown',this.escape,true);this.point(event);
-  }
-  private up(event:PointerEvent) {
+  };
+  private up=(event:PointerEvent)=>{
     const gesture=this.gesture;if(!gesture||event.pointerId!==gesture.id)return;
     this.point(event);if(this.gesture!==gesture)return;
     const hue=this.hsv[0];this.release();this.hsv=gesture.hsv;this.propose(hue);this.preview('colorWheelCommit');
-  }
+  };
   private propose(hue:number) {
     if(this.disabled)return;
     const previousHSV=this.hsv,nextHSV:HSV=[hue,this.hsv[1],this.hsv[2]],next=serializeColor(fromHSV(this.colorValue,nextHSV));
@@ -144,37 +150,47 @@ export class EnColorWheel extends EnElement {
     if(outcome==='committed'||outcome==='unchanged'){this.hsv=nextHSV;this.invalid=false;}
     this.resetDraft();this.requestUpdate();
   }
-  private key(event:KeyboardEvent) {
+  private key=(event:KeyboardEvent)=>{
     if(this.disabled||event.altKey||event.ctrlKey||event.metaKey||event.isComposing)return;
     const delta=event.key==='ArrowRight'||event.key==='ArrowUp'?1:event.key==='ArrowLeft'||event.key==='ArrowDown'?-1:event.key==='PageUp'?10:event.key==='PageDown'?-10:0;
     if(!delta&&event.key!=='Home'&&event.key!=='End')return;
     event.preventDefault();event.stopPropagation();this.cancelGesture();
     this.propose(event.key==='Home'?0:event.key==='End'?360:Math.min(360,Math.max(0,this.hsv[0]+delta)));
-  }
+  };
   private acceptExact() {
     if(this.disabled||this.composing)return;
     this.revealError=true;if(this.exactError)return;
     this.propose(Number(this.draft??this.hsv[0]));
   }
+  private stopEditorChange=(event:Event)=>event.stopPropagation();
+  private onEditorInput=(event:CustomEvent<{value:string;isComposing:boolean}>)=>{
+    event.stopPropagation();this.draft=event.detail.value;this.composing=event.detail.isComposing;this.revealError=false;
+    if(!this.composing&&this.blurAfterComposition){this.blurAfterComposition=false;queueMicrotask(()=>this.acceptExact());}
+  };
+  private onEditorFocusOut=()=>{if(this.composing)this.blurAfterComposition=true;else this.acceptExact();};
+  private onEditorKeyDown=(event:KeyboardEvent)=>{
+    if(event.isComposing||this.composing||event.altKey||event.ctrlKey||event.metaKey)return;
+    if(event.key==='Enter'){event.preventDefault();event.stopPropagation();this.acceptExact();}
+    else if(event.key==='Escape'){event.preventDefault();event.stopPropagation();this.resetDraft();}
+  };
   protected override render() {
     const model=this.displayed,hue=this.hsv[0],shown=Math.round(hue*10)/10;
     const supportsP3=this.paintReady&&typeof CSS!=='undefined'&&CSS.supports('color','color(display-p3 1 0 0)');
     const p3=model.space==='display-p3'&&supportsP3&&CSS.supports('background-image','conic-gradient(in display-p3, red, blue)');
-    const stops=Array.from({length:7},(_,i)=>colorPaint(fromHSV({...model,alpha:1},[i*60,100,100]),supportsP3));
     const paint=colorPaint(fromHSV({...model,alpha:1},[hue,100,100]),supportsP3);
     return html`<div part="base" role="group" aria-label=${this.label}>
       <span part="label" id="hue-label">${this.hueLabel}</span>
       <div part="control" role="slider" tabindex=${this.disabled?-1:0} aria-labelledby="hue-label" aria-valuemin="0" aria-valuemax="360" aria-valuenow=${shown} aria-valuetext=${`${shown}°`} aria-disabled=${String(this.disabled)}
-        style=${styleMap({'--_en-wheel-angle':`${hue}deg`,'--_en-wheel-thumb':paint.value})}
+        style=${`--_en-wheel-angle:${hue}deg;--_en-wheel-thumb:${paint.value}`}
         @keydown=${this.key} @pointerdown=${this.down} @pointermove=${this.point} @pointerup=${this.up} @pointercancel=${this.cancelPointer} @lostpointercapture=${this.cancelPointer}>
-        <span part="ring" aria-hidden="true" style=${styleMap({'background-image':`conic-gradient(${p3?'in display-p3, ':''}${stops.map(paint=>p3?paint.value:paint.fallback).join(',')})`})}></span>
+        <span part="ring" aria-hidden="true" style=${p3?P3_RING_STYLE:SRGB_RING_STYLE}></span>
         <span part="center" aria-hidden="true"></span><span class="arm" aria-hidden="true"><span part="thumb"></span></span>
       </div>
       <en-text-field part="editor-field" exportparts="control:editor,label:editor-label,error:error" size="small" inputmode="decimal" .label=${this.hueLabel} .value=${this.draft??String(shown)} ?disabled=${this.disabled} .error=${this.revealError?this.exactError:''}
-        @en-change=${(event:Event)=>event.stopPropagation()}
-        @en-input=${(event:CustomEvent<{value:string;isComposing:boolean}>)=>{event.stopPropagation();this.draft=event.detail.value;this.composing=event.detail.isComposing;this.revealError=false;if(!this.composing&&this.blurAfterComposition){this.blurAfterComposition=false;queueMicrotask(()=>this.acceptExact());}}}
-        @focusout=${()=>{if(this.composing)this.blurAfterComposition=true;else this.acceptExact();}}
-        @keydown=${(event:KeyboardEvent)=>{if(event.isComposing||this.composing||event.altKey||event.ctrlKey||event.metaKey)return;if(event.key==='Enter'){event.preventDefault();event.stopPropagation();this.acceptExact();}else if(event.key==='Escape'){event.preventDefault();event.stopPropagation();this.resetDraft();}}}></en-text-field>
+        @en-change=${this.stopEditorChange}
+        @en-input=${this.onEditorInput}
+        @focusout=${this.onEditorFocusOut}
+        @keydown=${this.onEditorKeyDown}></en-text-field>
       ${this.invalid?html`<p part="error" role="status">${this.effectiveMessages?.invalidColor ?? 'Unsupported color. The accepted color is unchanged.'}</p>`:''}
     </div>`;
   }

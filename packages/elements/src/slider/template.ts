@@ -34,7 +34,7 @@ export function sliderTemplate(view: SliderView, handlers: SliderHandlers, exact
   const editorDescription = view.editorError && view.showEditorError ? 'description editor-error' : 'description';
   return html`<div part="field" class="en-field">
     <label id="label" part="label" class="en-label" for="control"><slot name="label"><slot>${view.label}</slot></slot></label>
-    <div part="row" class="en-range-row" data-orientation=${view.orientation} data-editable=${view.editable ? '' : nothing}>
+    <div part="row" class="en-range-row" ?data-editable=${view.editable}>
       <input id="control" part="control" class="en-range" type="range"
         style=${`--en-slider-value-percent: ${rangeValuePercent(view.value, view.min, view.max)}%;`}
         value=${String(view.value)} min=${view.min} max=${view.max} step=${view.step}
@@ -53,6 +53,6 @@ export function sliderTemplate(view: SliderView, handlers: SliderHandlers, exact
     </div>
     ${descriptionTemplate(view.description)}
     ${view.editorError ? html`<p id="editor-error" part="error" class="en-error en-range-error"
-      data-pending=${!view.showEditorError ? '' : nothing} aria-hidden=${!view.showEditorError ? 'true' : nothing}>${view.editorError}</p>` : nothing}
+      ?data-pending=${!view.showEditorError} aria-hidden=${!view.showEditorError ? 'true' : nothing}>${view.editorError}</p>` : nothing}
   </div>`;
 }

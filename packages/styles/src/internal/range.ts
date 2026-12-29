@@ -41,7 +41,7 @@ export const rangeStyles = css`
     --_en-slider-fill-direction: to right;
   }
   .en-range:dir(rtl) { --_en-slider-fill-direction: to left; }
-  .en-range-row[data-orientation='vertical'] > .en-range { --_en-slider-fill-direction: to top; }
+  .en-range-row[data-orientation='vertical'] > .en-range, :where(:host([orientation='vertical'])) .en-range-row > .en-range { --_en-slider-fill-direction: to top; }
   @media (hover: hover) {
     .en-range:enabled:not([aria-disabled='true']):hover {
       --_en-slider-thumb-border: var(--en-slider-hover-thumb-border-color, var(--_en-source-slider-hover-thumb-border-color, var(--en-slider-thumb-border-color, var(--_en-source-slider-thumb-border-color, ${t('--en-color-action')}))));

@@ -4,8 +4,8 @@ import {resolveTheme,emitThemeCSS,managedEditors,stableStringify,tokenDocument,d
 const directory = fileURLToPath(new URL('../dist/',import.meta.url));
 await mkdir(`${directory}/themes`,{recursive:true});
 const theme = resolveTheme();
-const defaults = Object.fromEntries(Object.values(theme.tokens).filter(t => !t.id.startsWith('component.')).map(t => [t.cssName,t.cssValue]));
-await writeFile(`${directory}/defaults.js`,`/** Generated static data. No resolver or DOM dependency. */\nexport const defaultCSSValues = Object.freeze(${JSON.stringify(defaults,null,2)});\nexport function defaultCSSValue(name) { if (!Object.hasOwn(defaultCSSValues,name)) throw new RangeError('Unknown token ' + name); return defaultCSSValues[name]; }\n`);
+const defaults = Object.fromEntries(Object.values(theme.tokens).filter(t => !t.id.startsWith('component.')).map(t => [t.cssName.slice(5),t.cssValue]));
+await writeFile(`${directory}/defaults.js`,`/** Generated static data. No resolver or DOM dependency. */\nconst values = ${JSON.stringify(defaults)};\nexport const defaultCSSValues = /*#__PURE__*/ (() => Object.freeze(Object.fromEntries(Object.entries(values).map(([k,v]) => ['--en-' + k, v]))))();\nexport function defaultCSSValue(name) { const key = typeof name === 'string' && name.startsWith('--en-') ? name.slice(5) : ''; if (!key || !Object.hasOwn(values,key)) throw new RangeError('Unknown token ' + name); return values[key]; }\n`);
 await writeFile(`${directory}/defaults.d.ts`,'export declare const defaultCSSValues: Readonly<Record<string,string>>;\nexport declare function defaultCSSValue(name:string):string;\n');
 const defaultPair = createThemePair({name:'default',light:theme,dark:resolveTheme({mode:'dark'})});
 const registrations = emitPropertyRegistrations(theme);

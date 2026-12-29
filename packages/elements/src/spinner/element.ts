@@ -1,6 +1,6 @@
 import { EnElement } from '../internal/en-element.js';
 import { foundationStyles, inlineHostStyles } from '@en-reve/styles/foundations.js';
-import { activityStyles } from '@en-reve/styles/feedback.js';
+import { spinnerStyles } from '@en-reve/styles/activity.js';
 import { spinnerTemplate } from './template.js';
 
 /**
@@ -11,7 +11,7 @@ import { spinnerTemplate } from './template.js';
  */
 export class EnSpinner extends EnElement {
   static override properties = { label: { type: String } };
-  static override styles = [foundationStyles, inlineHostStyles, activityStyles];
+  static override styles = [foundationStyles, inlineHostStyles, spinnerStyles];
 
   /** Optional localized status name. Does not reannounce on animation frames. */
   declare label: string;

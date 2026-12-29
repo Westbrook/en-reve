@@ -14,7 +14,7 @@ export interface FieldTemplateOptions {
 
 /** Pure field layout. Callers own label/description IDs and the semantic control. */
 export function fieldTemplate({ label, control, description, error, invalid = false }: FieldTemplateOptions): TemplateResult {
-  return html`<div part="field" data-invalid=${invalid ? '' : nothing}>
+  return html`<div part="field" ?data-invalid=${invalid}>
     ${label == null ? nothing : html`<div part="label">${label}</div>`}
     <div part="control">${control}</div>
     ${description == null ? nothing : html`<div part="description">${description}</div>`}

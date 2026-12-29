@@ -128,9 +128,11 @@ export class EnAccordionItem extends EnElement {
     }
   }
 
+  private readonly onToggle = (): void => this.toggle();
+
   protected override render() {
     const headingLevel = Math.max(1, Math.min(6, Math.trunc(this.headingLevel) || 3));
-    return accordionItemTemplate({ open: this.presentedOpen, disabled: this.disabled, label: this.label, headingLevel }, () => this.toggle());
+    return accordionItemTemplate({ open: this.presentedOpen, disabled: this.disabled, label: this.label, headingLevel }, this.onToggle);
   }
 }
 

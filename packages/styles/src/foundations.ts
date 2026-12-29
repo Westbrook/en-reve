@@ -17,7 +17,7 @@ export const sizeStyles = css`
 `;
 
 /** Scoped baseline for a shadow root, or an explicitly opted-in .en-foundation region. */
-export const foundationStyles = sizedStyles(css`
+export const foundationStyles = /*#__PURE__*/ (() => sizedStyles(css`
   ${sizeStyles}
   :host, .en-foundation {
     box-sizing: border-box;
@@ -48,7 +48,7 @@ export const foundationStyles = sizedStyles(css`
   :host *, :host *::before, :host *::after,
   .en-foundation *, .en-foundation *::before, .en-foundation *::after { box-sizing: border-box; }
   :host([hidden]), :host [hidden], .en-foundation [hidden] { display: none !important; }
-  :host :where(button, input, textarea, select), .en-foundation :where(button, input, textarea, select) {
+  :where(:host, .en-foundation) :where(button, input, textarea, select) {
     font: inherit;
     letter-spacing: inherit;
     word-spacing: inherit;
@@ -75,7 +75,7 @@ export const foundationStyles = sizedStyles(css`
     :host, .en-foundation { color: CanvasText; }
     :host(:focus-visible), .en-foundation:focus-visible { outline-color: Highlight; }
   }
-`);
+`))();
 
 // Preserve the existing foundation entry while allowing isolated typography adoption.
 export { typographyStyles } from './typography.js';

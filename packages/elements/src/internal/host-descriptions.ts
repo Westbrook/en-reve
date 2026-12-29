@@ -9,21 +9,24 @@ export class HostDescriptions implements ReactiveController {
   private control: HTMLElement | null = null;
 
   constructor(
-    private readonly host: HTMLElement & ReactiveControllerHost,
+    private readonly host: HTMLElement & ReactiveControllerHost & { readonly hasUpdated?: boolean },
     private readonly getControl: () => HTMLElement | null,
   ) { host.addController(this); }
 
-  hostConnected(): void { this.host.requestUpdate(); }
+  hostConnected(): void {
+    if (this.host.hasUpdated && (this.host.hasAttribute('aria-describedby') || this.ids)) this.host.requestUpdate();
+  }
 
   hostUpdated(): void {
     if (!this.host.isConnected) return;
+    const ids = this.host.getAttribute('aria-describedby') ?? '';
+    if (!ids && !this.ids) return;
     const control = this.getControl();
     if (control !== this.control) {
       this.clearControl();
       this.control = control;
     }
     const root = referenceRoot(this.host);
-    const ids = this.host.getAttribute('aria-describedby') ?? '';
     if (root !== this.root || ids !== this.ids) {
       this.unsubscribe();
       this.root = root;

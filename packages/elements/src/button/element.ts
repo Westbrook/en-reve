@@ -1,7 +1,7 @@
 import { EnElement } from '../internal/en-element.js';
 import { foundationStyles, inlineHostStyles } from '@en-reve/styles/foundations.js';
 import { buttonStyles } from '@en-reve/styles/buttons.js';
-import { activityStyles } from '@en-reve/styles/activity.js';
+import { spinnerStyles } from '@en-reve/styles/activity.js';
 import { buttonTemplate } from './template.js';
 import { registerFocusParticipant } from '../internal/focus-participant.js';
 import { HostDescriptions } from '../internal/host-descriptions.js';
@@ -73,7 +73,7 @@ export class EnButton<Events extends { [K in keyof Events]: Event } = {}> extend
     labelSemantics: { attribute: 'aria-label' },
     descriptionIds: { attribute: 'aria-describedby', hasChanged: () => true },
   };
-  static override styles = [foundationStyles, inlineHostStyles, buttonStyles, activityStyles];
+  static override styles = [foundationStyles, inlineHostStyles, buttonStyles, spinnerStyles];
 
   /** Visual emphasis. */
   declare variant: 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -94,7 +94,14 @@ export class EnButton<Events extends { [K in keyof Events]: Event } = {}> extend
   private declare descriptionIds: string | null;
   private tabStop = 0;
   private warnedDefaultIcon = false;
+  private hydratedControl = false;
   private readonly descriptions = new HostDescriptions(this, () => this.renderRoot?.querySelector('button') ?? null);
+
+  private static preventDisabledClick(this: EnButton, event: Event): void {
+    if (this.getAttribute('aria-disabled') !== 'true') return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
 
   constructor() {
     super();
@@ -108,11 +115,7 @@ export class EnButton<Events extends { [K in keyof Events]: Event } = {}> extend
     this.disabledSemantics = null;
     this.invalidSemantics = null;
     this.labelSemantics = null;
-    this.addEventListener('click', event => {
-      if (this.getAttribute('aria-disabled') !== 'true') return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    }, { capture: true });
+    this.addEventListener('click', EnButton.preventDisabledClick, { capture: true });
     this.descriptionIds = null;
     registerFocusParticipant(this, value => {
       if (this.tabStop === value) return;
@@ -133,11 +136,8 @@ export class EnButton<Events extends { [K in keyof Events]: Event } = {}> extend
 
   protected override render() {
     return buttonTemplate({
-      variant: this.variant,
-      size: this.size,
       disabled: this.disabled,
       loading: this.loading,
-      iconOnly: this.iconOnly,
       popupRole: this.popupRole,
       popupExpanded: this.popupExpanded,
       ariaDisabled: this.disabledSemantics,
@@ -149,22 +149,25 @@ export class EnButton<Events extends { [K in keyof Events]: Event } = {}> extend
   }
 
   protected override updated(): void {
-    const control = this.renderRoot.querySelector<HTMLButtonElement>('button');
-    if (!control) return;
-    // A containing component can change availability before this button hydrates.
-    // Hydration claims current bindings while retaining the SSR native attribute.
-    const disabled = this.disabled || this.loading;
-    if (control.disabled !== disabled) control.disabled = disabled;
-    // Composite tab-stop ownership can precede the native control's hydration.
-    if (control.tabIndex !== this.tabStop) control.tabIndex = this.tabStop;
-    // A menu can attach popup semantics before this button hydrates. Hydration
-    // may treat that new property as committed while retaining the SSR attribute.
-    // Reconcile the native control without replacing it or dispatching a change.
-    for (const [attribute, value] of [['aria-pressed', this.buttonPressed], ['aria-haspopup', this.popupRole], ['aria-expanded', this.popupExpanded], ['aria-disabled', this.disabledSemantics], ['aria-invalid', this.invalidSemantics], ['aria-label', this.labelSemantics]] as const) {
-      if (value === null) {
-        if (control.hasAttribute(attribute)) control.removeAttribute(attribute);
-      } else if (control.getAttribute(attribute) !== value) {
-        control.setAttribute(attribute, value);
+    if (!this.hydratedControl) {
+      const control = this.renderRoot.querySelector<HTMLButtonElement>('button');
+      if (!control) return;
+      this.hydratedControl = true;
+      // A containing component can change availability before this button hydrates.
+      // Hydration claims current bindings while retaining the SSR native attribute.
+      const disabled = this.disabled || this.loading;
+      if (control.disabled !== disabled) control.disabled = disabled;
+      // Composite tab-stop ownership can precede the native control's hydration.
+      if (control.tabIndex !== this.tabStop) control.tabIndex = this.tabStop;
+      // A menu can attach popup semantics before this button hydrates. Hydration
+      // may treat that new property as committed while retaining the SSR attribute.
+      // Reconcile the native control without replacing it or dispatching a change.
+      for (const [attribute, value] of [['aria-pressed', this.buttonPressed], ['aria-haspopup', this.popupRole], ['aria-expanded', this.popupExpanded], ['aria-disabled', this.disabledSemantics], ['aria-invalid', this.invalidSemantics], ['aria-label', this.labelSemantics]] as const) {
+        if (value === null) {
+          if (control.hasAttribute(attribute)) control.removeAttribute(attribute);
+        } else if (control.getAttribute(attribute) !== value) {
+          control.setAttribute(attribute, value);
+        }
       }
     }
     if (this.iconOnly && !this.warnedDefaultIcon) {

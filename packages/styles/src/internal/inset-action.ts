@@ -38,12 +38,12 @@ export const insetButtonStyles = css`
     border-end-start-radius: var(--_en-group-radius-es, var(--_en-button-resolved-radius));
     border-end-end-radius: var(--_en-group-radius-ee, var(--_en-button-resolved-radius));
   }
-  .en-button:not(.en-icon-button) { min-block-size: var(--_en-inset-action-size, var(--_en-text-control-block-size)); }
+  .en-button:not(.en-icon-button):not(:where(:host([icon-only]) .en-button)) { min-block-size: var(--_en-inset-action-size, var(--_en-text-control-block-size)); }
   .en-button.en-icon-button:not([data-icon-only]) {
     min-block-size: var(--_en-inset-action-size, ${controlTargetSize()});
     min-inline-size: var(--_en-inset-action-size, ${controlTargetSize()});
   }
-  .en-button[data-icon-only] {
+  .en-button[data-icon-only], :where(:host([icon-only])) .en-button {
     min-block-size: var(--_en-inset-action-size, var(--_en-icon-button-side));
     min-inline-size: var(--_en-inset-action-size, var(--_en-icon-button-side));
   }

@@ -8,7 +8,7 @@ import type { EnSplitter } from '../splitter/splitter.js';
 import { setSplitterOwner } from '../splitter/owner.js';
 import { SignalController } from '@en-reve/primitives/interactions/signal-controller.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { layoutStyles } from '@en-reve/styles/surfaces.js';
+import { splitViewStyles } from '@en-reve/styles/surfaces.js';
 import { composedContains, focusedElement } from '../dialog/focus.js';
 import type { ChangeOutcome } from '@en-reve/primitives/interactions/events.js';
 
@@ -46,13 +46,12 @@ export class EnSplitView extends EnElement {
     collapseLabel: { attribute: 'collapse-label' }, restoreLabel: { attribute: 'restore-label' },
     controlsLabel: { attribute: 'controls-label' },
   };
-  static override styles = [foundationStyles, blockHostStyles, layoutStyles, css`
-    :host { display: block; min-inline-size: 0; min-block-size: 0; }
-    .en-split-shell { display: flex; flex-direction: column; block-size: 100%; min-block-size: 0; }
+  static override styles = [foundationStyles, blockHostStyles, splitViewStyles, css`
+    :host { display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 0; }
     .en-split-view { flex: 1; }
     .en-split-controls { display:flex; flex-wrap:wrap; gap:var(--en-space-actions, .5rem); padding-block-end:var(--en-space-2, .5rem); }
     [hidden] { display: none !important; }
-    .en-split-view[data-collapsed]:not([data-collapsed='none']) { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr); }
+    :host(:is([collapsed='primary'], [collapsed='secondary'])) .en-split-view { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr); }
   `];
   declare min: number;
   declare max: number;
@@ -122,7 +121,6 @@ export class EnSplitView extends EnElement {
       commit: () => { const previous = this.presentedCollapsed; this.model.set(this.presentedValue); this.presentedCollapsed = this.collapsedState; this.requestUpdate('collapsed', previous); },
     }, { eventName: 'en-collapse' });
   }
-  private readonly action = (pane: SplitPane) => { this.changeCollapsed(this.collapsed === pane ? 'none' : pane, 'button'); };
   private readonly handleKey = (event: KeyboardEvent) => {
     if (event.target !== this.handle || event.key !== 'Enter' || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || this.disabled) return;
     const pane = this.allowed('primary') ? 'primary' : this.allowed('secondary') ? 'secondary' : undefined;
@@ -209,11 +207,14 @@ export class EnSplitView extends EnElement {
     if (restored && this.collapsed === 'none') this.renderRoot.querySelector<HTMLElement>(`[part='${restored}']`)?.focus();
   }
 
+  private readonly onPrimaryAction = () => { this.changeCollapsed(this.collapsed === 'primary' ? 'none' : 'primary', 'button'); };
+  private readonly onSecondaryAction = () => { this.changeCollapsed(this.collapsed === 'secondary' ? 'none' : 'secondary', 'button'); };
+
   protected override render() {
     return splitViewTemplate({ value: this.presentedValue, ...this.bounds, step: this.step, label: this.label, disabled: this.disabled, orientation: this.orientation,
       collapsed: this.presentedCollapsed, primaryAction: this.allowed('primary'), secondaryAction: this.allowed('secondary'),
       primaryLabel: this.primaryLabel, secondaryLabel: this.secondaryLabel, collapseLabel: this.collapseLabel, restoreLabel: this.restoreLabel, controlsLabel: this.controlsLabel,
-    }, this.setHandle, this.action, this.handleKey);
+    }, this.setHandle, this.onPrimaryAction, this.onSecondaryAction, this.handleKey);
   }
 }
 

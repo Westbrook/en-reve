@@ -21,16 +21,28 @@ class RootReferences {
     const Observer = document?.defaultView?.MutationObserver;
     this.observer = Observer ? new Observer(records => {
       const changed = new Set<string>();
-      for (const record of records) {
-        if (record.type === 'childList') {
-          if (![...record.addedNodes, ...record.removedNodes].some(node => node.nodeType === 1)) continue;
-          // Insertion, removal, or reordering may change which duplicate ID wins.
-          for (const id of this.subscribers.keys()) changed.add(id);
-          break;
+      const collectNodeIds = (nodes: NodeList): void => {
+        for (const node of nodes) {
+          if (node.nodeType !== 1) continue;
+          const el = node as Element;
+          if (el.id && this.subscribers.has(el.id)) changed.add(el.id);
+          if (el.childElementCount > 0 && changed.size < this.subscribers.size) {
+            for (const descendant of el.querySelectorAll('[id]')) {
+              if (this.subscribers.has(descendant.id)) changed.add(descendant.id);
+            }
+          }
         }
-        if (record.oldValue) changed.add(record.oldValue);
+      };
+      for (const record of records) {
+        if (changed.size >= this.subscribers.size) break;
+        if (record.type === 'childList') {
+          collectNodeIds(record.addedNodes);
+          collectNodeIds(record.removedNodes);
+          continue;
+        }
+        if (record.oldValue && this.subscribers.has(record.oldValue)) changed.add(record.oldValue);
         const id = (record.target as Element).id;
-        if (id) changed.add(id);
+        if (id && this.subscribers.has(id)) changed.add(id);
       }
       for (const id of changed) this.notify(id);
     }) : undefined;

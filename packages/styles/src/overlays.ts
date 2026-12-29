@@ -65,13 +65,13 @@ export const overlayStyles = /*#__PURE__*/ (() => sizedStyles(css`
   [popover].en-popover:not(:popover-open), [popover].en-tooltip:not(:popover-open) { display: none; }
   .en-tooltip { position: fixed; inline-size: max-content; margin: 0; row-gap: ${t('--en-space-2')}; padding: ${o('--en-overlay-padding', t('--en-space-2'))}; border-radius: ${o('--en-overlay-radius', t('--en-radius-control'))}; overflow-wrap: break-word; transform-origin: var(--en-overlay-transform-origin, var(--_en-overlay-transform-origin, center)); }
   .en-overlay-content { display:contents; }
-  [data-arrow].en-popover, [data-arrow].en-tooltip { overflow:visible; padding:0; }
-  [data-arrow] > .en-overlay-content {
+  [data-arrow].en-popover, [data-arrow].en-tooltip, :host([arrow]) :is(.en-popover, .en-tooltip) { overflow:visible; padding:0; }
+  [data-arrow] > .en-overlay-content, :host([arrow]) :is(.en-popover, .en-tooltip) > .en-overlay-content {
     display:flex; flex-direction:column; gap:inherit; min-block-size:0; min-inline-size:0;
     max-block-size:inherit; box-sizing:border-box; overflow:auto; border-radius:inherit;
     padding:${o('--en-overlay-padding', t('--en-space-panel'))};
   }
-  .en-tooltip[data-arrow] > .en-overlay-content { display:block; padding:${o('--en-overlay-padding', t('--en-space-2'))}; }
+  .en-tooltip[data-arrow] > .en-overlay-content, :host([arrow]) .en-tooltip > .en-overlay-content { display:block; padding:${o('--en-overlay-padding', t('--en-space-2'))}; }
   .en-overlay-arrow {
     position:absolute; width:calc(2 * ${o('--en-overlay-arrow-size', t('--en-space-2'))});
     height:${o('--en-overlay-arrow-size', t('--en-space-2'))};
@@ -113,7 +113,7 @@ export const overlayStyles = /*#__PURE__*/ (() => sizedStyles(css`
 `))();
 
 /** Scoped modal dialog and drawer styles for EnDialog/EnDrawer shadow roots. */
-export const dialogOverlayStyles = /*#__PURE__*/ sizedStyles(css`
+export const dialogOverlayStyles = /*#__PURE__*/ (() => sizedStyles(css`
   .en-dialog, .en-drawer {
     --_en-source-overlay-max-inline-size: initial;
     box-sizing: border-box;
@@ -186,40 +186,26 @@ export const dialogOverlayStyles = /*#__PURE__*/ sizedStyles(css`
     :where(.en-drawer) { outline-color: CanvasText; }
     :where(.en-dialog, .en-drawer):focus-visible { outline-color: Highlight; }
   }
-`);
+`))();
 
-/** Scoped floating surface styles for EnPopover/EnTooltip shadow roots. */
-export const popoverOverlayStyles = /*#__PURE__*/ sizedStyles(css`
-  .en-popover, .en-tooltip {
-    --_en-source-overlay-max-inline-size: initial;
-    box-sizing: border-box;
-    min-inline-size: 0;
-    max-inline-size: min(${o('--en-overlay-max-inline-size', css`var(--_en-source-overlay-max-inline-size, ${t('--en-layout-form-max')})`)}, calc(100% - ${t('--en-space-8')}));
-    max-block-size: ${o('--en-overlay-max-block-size', css`calc(100dvh - ${t('--en-space-8')})`)};
-    padding: ${o('--en-overlay-padding', t('--en-space-panel'))};
-    border: ${t('--en-border-width')} solid ${o('--en-overlay-border-color', t('--en-color-boundary'))};
-    border-radius: ${o('--en-overlay-radius', t('--en-radius-dialog'))};
-    background: ${o('--en-overlay-background', t('--en-color-surface-raised'))};
-    color: ${o('--en-overlay-color', t('--en-color-text'))};
-    font: inherit;
-    text-align: start;
-    overflow: auto;
-    overscroll-behavior: contain;
-    box-shadow: ${t('--en-shadow-overlay')};
-  }
-  ${nativeSurfaceMotion(css`.en-popover[popover]`, css`.en-popover:popover-open`, css`.en-popover[popover]:not(:popover-open)`, 'fade')}
-  ${nativeSurfaceMotion(css`.en-tooltip[popover]`, css`.en-tooltip:popover-open`, css`.en-tooltip[popover]:not(:popover-open)`, 'fade')}
-  .en-popover { position: fixed; display: flex; flex-direction: column; margin: 0; row-gap: ${t('--en-space-4')}; border-radius: ${o('--en-overlay-radius', t('--en-radius-container'))}; }
-  [popover].en-popover:not(:popover-open), [popover].en-tooltip:not(:popover-open) { display: none; }
-  .en-tooltip { position: fixed; inline-size: max-content; margin: 0; row-gap: ${t('--en-space-2')}; padding: ${o('--en-overlay-padding', t('--en-space-2'))}; border-radius: ${o('--en-overlay-radius', t('--en-radius-control'))}; overflow-wrap: break-word; }
+const floatingBaseProps = () => css`
+  --_en-source-overlay-max-inline-size: initial;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: min(${o('--en-overlay-max-inline-size', css`var(--_en-source-overlay-max-inline-size, ${t('--en-layout-form-max')})`)}, calc(100% - ${t('--en-space-8')}));
+  max-block-size: ${o('--en-overlay-max-block-size', css`calc(100dvh - ${t('--en-space-8')})`)};
+  border: ${t('--en-border-width')} solid ${o('--en-overlay-border-color', t('--en-color-boundary'))};
+  background: ${o('--en-overlay-background', t('--en-color-surface-raised'))};
+  color: ${o('--en-overlay-color', t('--en-color-text'))};
+  font: inherit;
+  text-align: start;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: ${t('--en-shadow-overlay')};
+`;
+
+const floatingArrowRules = () => css`
   .en-overlay-content { display:contents; }
-  [data-arrow].en-popover, [data-arrow].en-tooltip { overflow:visible; padding:0; }
-  [data-arrow] > .en-overlay-content {
-    display:flex; flex-direction:column; gap:inherit; min-block-size:0; min-inline-size:0;
-    max-block-size:inherit; box-sizing:border-box; overflow:auto; border-radius:inherit;
-    padding:${o('--en-overlay-padding', t('--en-space-panel'))};
-  }
-  .en-tooltip[data-arrow] > .en-overlay-content { display:block; padding:${o('--en-overlay-padding', t('--en-space-2'))}; }
   .en-overlay-arrow {
     position:absolute; width:calc(2 * ${o('--en-overlay-arrow-size', t('--en-space-2'))});
     height:${o('--en-overlay-arrow-size', t('--en-space-2'))};
@@ -228,9 +214,77 @@ export const popoverOverlayStyles = /*#__PURE__*/ sizedStyles(css`
     stroke:${o('--en-overlay-border-color', t('--en-color-boundary'))}; stroke-width:${t('--en-border-width')};
   }
   @media (forced-colors:active) { .en-overlay-arrow { fill:Canvas; stroke:CanvasText; } }
+`;
+
+/** Scoped floating surface styles for EnPopover shadow roots without tooltip rules. */
+export const popoverSurfaceStyles = /*#__PURE__*/ (() => sizedStyles(css`
+  .en-popover {
+    ${floatingBaseProps()}
+    position: fixed; display: flex; flex-direction: column; margin: 0; row-gap: ${t('--en-space-4')};
+    padding: ${o('--en-overlay-padding', t('--en-space-panel'))};
+    border-radius: ${o('--en-overlay-radius', t('--en-radius-container'))};
+  }
+  ${nativeSurfaceMotion(css`.en-popover[popover]`, css`.en-popover:popover-open`, css`.en-popover[popover]:not(:popover-open)`, 'fade')}
+  [popover].en-popover:not(:popover-open) { display: none; }
+  ${floatingArrowRules()}
+  [data-arrow].en-popover, :host([arrow]) .en-popover { overflow:visible; padding:0; }
+  [data-arrow] > .en-overlay-content, :host([arrow]) .en-popover > .en-overlay-content {
+    display:flex; flex-direction:column; gap:inherit; min-block-size:0; min-inline-size:0;
+    max-block-size:inherit; box-sizing:border-box; overflow:auto; border-radius:inherit;
+    padding:${o('--en-overlay-padding', t('--en-space-panel'))};
+  }
+  ${focusStylesFor(css`.en-popover`,{family:'overlay',baseShadow:t('--en-shadow-overlay'),baseTransitions:surfaceTransitions})}
+  @media (forced-colors: active) {
+    .en-popover { color: CanvasText; background: Canvas; border-color: CanvasText; box-shadow: none; }
+    :where(.en-popover):focus-visible { outline-color: Highlight; }
+  }
+`))();
+
+/** Scoped floating surface styles for EnTooltip shadow roots without popover focus rules. */
+export const tooltipSurfaceStyles = /*#__PURE__*/ (() => sizedStyles(css`
+  .en-tooltip {
+    ${floatingBaseProps()}
+    position: fixed; inline-size: max-content; margin: 0; row-gap: ${t('--en-space-2')};
+    padding: ${o('--en-overlay-padding', t('--en-space-2'))};
+    border-radius: ${o('--en-overlay-radius', t('--en-radius-control'))};
+    overflow-wrap: break-word;
+  }
+  ${nativeSurfaceMotion(css`.en-tooltip[popover]`, css`.en-tooltip:popover-open`, css`.en-tooltip[popover]:not(:popover-open)`, 'fade')}
+  [popover].en-tooltip:not(:popover-open) { display: none; }
+  ${floatingArrowRules()}
+  [data-arrow].en-tooltip, :host([arrow]) .en-tooltip { overflow:visible; padding:0; }
+  .en-tooltip[data-arrow] > .en-overlay-content, :host([arrow]) .en-tooltip > .en-overlay-content {
+    display:block; min-block-size:0; min-inline-size:0; max-block-size:inherit; box-sizing:border-box; overflow:auto; border-radius:inherit;
+    padding:${o('--en-overlay-padding', t('--en-space-2'))};
+  }
+  @media (forced-colors: active) {
+    .en-tooltip { color: CanvasText; background: Canvas; border-color: CanvasText; box-shadow: none; }
+  }
+`))();
+
+/** Combined floating surface styles for EnPopover/EnTooltip shadow roots. */
+export const popoverOverlayStyles = /*#__PURE__*/ (() => sizedStyles(css`
+  .en-popover, .en-tooltip {
+    ${floatingBaseProps()}
+    padding: ${o('--en-overlay-padding', t('--en-space-panel'))};
+    border-radius: ${o('--en-overlay-radius', t('--en-radius-dialog'))};
+  }
+  ${nativeSurfaceMotion(css`.en-popover[popover]`, css`.en-popover:popover-open`, css`.en-popover[popover]:not(:popover-open)`, 'fade')}
+  ${nativeSurfaceMotion(css`.en-tooltip[popover]`, css`.en-tooltip:popover-open`, css`.en-tooltip[popover]:not(:popover-open)`, 'fade')}
+  .en-popover { position: fixed; display: flex; flex-direction: column; margin: 0; row-gap: ${t('--en-space-4')}; border-radius: ${o('--en-overlay-radius', t('--en-radius-container'))}; }
+  [popover].en-popover:not(:popover-open), [popover].en-tooltip:not(:popover-open) { display: none; }
+  .en-tooltip { position: fixed; inline-size: max-content; margin: 0; row-gap: ${t('--en-space-2')}; padding: ${o('--en-overlay-padding', t('--en-space-2'))}; border-radius: ${o('--en-overlay-radius', t('--en-radius-control'))}; overflow-wrap: break-word; }
+  ${floatingArrowRules()}
+  [data-arrow].en-popover, [data-arrow].en-tooltip, :host([arrow]) :is(.en-popover, .en-tooltip) { overflow:visible; padding:0; }
+  [data-arrow] > .en-overlay-content, :host([arrow]) :is(.en-popover, .en-tooltip) > .en-overlay-content {
+    display:flex; flex-direction:column; gap:inherit; min-block-size:0; min-inline-size:0;
+    max-block-size:inherit; box-sizing:border-box; overflow:auto; border-radius:inherit;
+    padding:${o('--en-overlay-padding', t('--en-space-panel'))};
+  }
+  .en-tooltip[data-arrow] > .en-overlay-content, :host([arrow]) .en-tooltip > .en-overlay-content { display:block; padding:${o('--en-overlay-padding', t('--en-space-2'))}; }
   ${focusStylesFor(css`.en-popover`,{family:'overlay',baseShadow:t('--en-shadow-overlay'),baseTransitions:surfaceTransitions})}
   @media (forced-colors: active) {
     .en-popover, .en-tooltip { color: CanvasText; background: Canvas; border-color: CanvasText; box-shadow: none; }
     :where(.en-popover):focus-visible { outline-color: Highlight; }
   }
-`);
+`))();

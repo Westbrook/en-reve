@@ -76,6 +76,16 @@ export class EnValidationSummary extends EnElement {
 		if (!item || !link || link.parentElement !== this || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
 		this.activate(event, {target:item.target, message:item.label});
 	}
+	private onListClick = (event: MouseEvent) => {
+		if (this.childErrors.view.active) {
+			const slot = event.composedPath().find(node => (node as Element).localName === 'slot' && (node as HTMLSlotElement).name.startsWith(FORM_SLOT_PREFIX)) as HTMLSlotElement | undefined;
+			if (slot) this.activateChild(event, slot.name.slice(FORM_SLOT_PREFIX.length));
+			return;
+		}
+		const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-issue-index]');
+		const item = link?.dataset.issueIndex === undefined ? undefined : this.items[Number(link.dataset.issueIndex)];
+		if (item) this.activate(event, item);
+	};
 	protected override render() {
 		const children = this.childErrors.view;
 		const items = children.items.filter(item => !item.hidden);
@@ -83,7 +93,7 @@ export class EnValidationSummary extends EnElement {
 		return html`<section class="en-validation-summary" part="base" tabindex="-1" aria-labelledby="summary-heading">
 			<h2 class="en-validation-summary__title" id="summary-heading" part="heading"><slot name="heading">${this.heading}</slot></h2>
 			<slot name="description" part="description">${this.description || nothing}</slot>
-			<ul class="en-validation-summary__list" part="list">${children.active ? repeat(items, item => item.key, item => html`<li part="item"><slot name=${`${FORM_SLOT_PREFIX}${item.key}`} @click=${(event: MouseEvent) => this.activateChild(event, item.key)}></slot></li>`) : repeat(this.items, (item, index) => `${item.target}-${index}`, item => html`<li part="item"><a part="link" href=${`#${encodeURIComponent(item.target)}`} @click=${(event: MouseEvent) => this.activate(event, item)}>${item.message}</a></li>`)}</ul>${children.error ? html`<p part="error">${children.error}</p>` : nothing}
+			<ul class="en-validation-summary__list" part="list" @click=${this.onListClick}>${children.active ? repeat(items, item => item.key, item => html`<li part="item"><slot name=${`${FORM_SLOT_PREFIX}${item.key}`}></slot></li>`) : repeat(this.items, (item, index) => `${item.target}-${index}`, (item, index) => html`<li part="item"><a part="link" data-issue-index=${index} href=${`#${encodeURIComponent(item.target)}`}>${item.message}</a></li>`)}</ul>${children.error ? html`<p part="error">${children.error}</p>` : nothing}
 		</section>`;
 	}
 }

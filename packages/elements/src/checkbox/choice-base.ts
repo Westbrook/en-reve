@@ -9,7 +9,7 @@ import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import { FormController } from '@en-reve/primitives/interactions/form-controller.js';
 import type { FormValidation } from '@en-reve/primitives/interactions/form-controller.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { choiceControlStyles, formStyles } from '@en-reve/styles/controls.js';
+import { choiceControlStyles, choiceFormStyles } from '@en-reve/styles/controls.js';
 import { choiceTemplate } from './template.js';
 
 /** Shared native toggle adapter. Element classes own their public names and metadata. */
@@ -21,7 +21,7 @@ export abstract class ChoiceBase extends EnElement {
     disabled: { type: Boolean, reflect: true },
     required: { type: Boolean, reflect: true }, name: { reflect: true }, value: {}, label: {}, description: {},
   };
-  static override styles = [foundationStyles, blockHostStyles, choiceControlStyles, formStyles];
+  static override styles = [foundationStyles, blockHostStyles, choiceControlStyles, choiceFormStyles];
   static formAssociated = true;
   /** @internal Reference routing and SSR share the owned native choice target. */
   static override shadowRootOptions = { ...EnElement.shadowRootOptions, referenceTarget: 'control' };
@@ -51,7 +51,7 @@ export abstract class ChoiceBase extends EnElement {
   protected formDisabled = false;
   protected readonly internals = typeof this.attachInternals === 'function' ? this.attachInternals() : undefined;
   protected readonly formController = this.internals ? new FormController(this, {
-    internals: this.internals, control: () => this.nativeControl,
+    internals: this.internals, syncOnUpdate: false, control: () => this.nativeControl,
     value: () => this.formValue, state: () => this.checked ? 'checked' : 'unchecked',
     disabled: () => this.effectiveDisabled,
     onReset: () => { this.feedback.reset(); this.checkedDefaults.reset(); this.syncControl(); },
@@ -160,13 +160,14 @@ export abstract class ChoiceBase extends EnElement {
     this.syncControl();
   }
 
+  private readonly onControlChange = (event: Event): void => this.handleChange(event);
   protected didCommit(): void { /* Checkbox additionally clears its mixed state. */ }
-  protected override updated(_changes: PropertyValues): void { this.syncForm(); this.syncControl(); }
+  protected override updated(_changes: PropertyValues): void { this.syncControl(); this.syncForm(); }
   protected override render() {
     return choiceTemplate({
       kind: this.kind, checked: this.checked, indeterminate: this.mixed,
       disabled: this.effectiveDisabled, required: this.required, value: this.value,
       label: this.label, description: this.description, error: this.visibleError, tabIndex: this.controlTabIndex,
-    }, (event) => this.handleChange(event));
+    }, this.onControlChange);
   }
 }

@@ -328,13 +328,14 @@ export class EnPagination extends EnElement {
 		this.focusFrame = undefined; this.windowPage = undefined; this.recoveryControl = undefined; this.jumpTrigger = undefined;
 		super.disconnectedCallback();
 	}
+	private readonly onRequestPage = (page: number, reason: PaginationReason): boolean => this.requestPage(page, reason);
 	protected override render() {
 		return paginationTemplate({
 			page: this.page, pageCount: this.pageCount, managedJumpValue: true, jumpDefaultValue: this.hasUpdated ? undefined : String(this.page), hasNext: this.hasNext, disabled: this.disabled,
 			label: this.label, previousLabel: this.previousLabel, nextLabel: this.nextLabel,
 			pageLabel: this.pageLabel, statusLabel: this.statusLabel, unknownStatusLabel: this.unknownStatusLabel,
 			windowPage: this.windowPage, directLabel: this.directLabel, pageNumberLabel: this.pageNumberLabel, goLabel: this.goLabel, cancelLabel: this.cancelLabel,
-		}, (page, reason) => this.requestPage(page, reason), this.toggleJump, this.observeJump, this.dismissJump, this.closeJump, this.prepareJump);
+		}, this.onRequestPage, this.toggleJump, this.observeJump, this.dismissJump, this.closeJump, this.prepareJump);
 	}
 }
 

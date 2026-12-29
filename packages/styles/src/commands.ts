@@ -64,7 +64,7 @@ function commandFocus(active: CSSResult, rest: CSSResult): CSSResult {
 }
 
 /** Menu surface only. The controller owns native-popover state and coordinates. */
-export const menuStyles = sizedStyles(css`
+export const menuStyles = /*#__PURE__*/ (() => sizedStyles(css`
   .en-menu {
     position: fixed;
     inset: auto;
@@ -119,10 +119,10 @@ export const menuStyles = sizedStyles(css`
     .en-menu { color: CanvasText; background: Canvas; border-color: CanvasText; box-shadow: none; }
     .en-menu:focus-visible { outline-color: Highlight; }
   }
-`);
+`))();
 
 /** Native menu-item focus and action paint; no checked/selected state is implied. */
-export const menuItemStyles = sizedStyles(css`
+export const menuItemStyles = /*#__PURE__*/ (() => sizedStyles(css`
   :host(:focus-within) { position: relative; z-index: 1; }
   ${rowGeometry(css`.en-menu-item`)}
   ${commandPaint(css`.en-menu-item`, css`.en-menu-item:not([aria-disabled='true']):focus-visible`)}
@@ -144,10 +144,10 @@ export const menuItemStyles = sizedStyles(css`
   @media (forced-colors: active) {
     .en-menu-item[aria-disabled='true']:focus-visible { color: GrayText; background: Canvas; outline-color: CanvasText; }
   }
-`);
+`))();
 
 /** Group layout only. Buttons retain their own appearance, names and target floors. */
-export const toolbarStyles = sizedStyles(css`
+export const toolbarStyles = /*#__PURE__*/ (() => sizedStyles(css`
   .en-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -157,16 +157,16 @@ export const toolbarStyles = sizedStyles(css`
     max-inline-size: 100%;
   }
   .en-toolbar > slot { display: contents; }
-  .en-toolbar[aria-orientation='vertical'], .en-toolbar[data-orientation='vertical'] {
+  .en-toolbar[aria-orientation='vertical'], .en-toolbar[data-orientation='vertical'], :host([orientation='vertical']) .en-toolbar {
     flex-direction: column;
     align-items: stretch;
   }
   .en-toolbar > :not(slot) { min-inline-size: 0; max-inline-size: 100%; }
   .en-toolbar > slot::slotted(*) { min-inline-size: 0; max-inline-size: 100%; }
-`);
+`))();
 
 /** Compose with overlayStyles/controlStyles; only result rows normally scroll. */
-export const commandPaletteStyles = sizedStyles(css`
+export const commandPaletteStyles = /*#__PURE__*/ (() => sizedStyles(css`
   .en-command-palette {
     position: fixed;
     inset: auto;
@@ -271,4 +271,4 @@ export const commandPaletteStyles = sizedStyles(css`
     .en-command-option[aria-disabled='true'] { color: GrayText; }
   }
   ${commandFocus(css`.en-command-option:not([aria-disabled='true'])[data-active]`,css`.en-command-option`)}
-`);
+`))();

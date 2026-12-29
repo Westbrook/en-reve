@@ -4,7 +4,7 @@ import { sizedStyles } from './internal/sizing.js';
 import { focusStylesFor } from './internal/focus.js';
 
 /** Encapsulated scroll shell. Native authored cells are styled separately in their own root. */
-export const tableHostStyles = sizedStyles(css`
+export const tableHostStyles = /*#__PURE__*/ (() => sizedStyles(css`
 	:host {
 		display: block;
 		min-inline-size: 0;
@@ -35,10 +35,10 @@ export const tableHostStyles = sizedStyles(css`
 	@media (forced-colors: active) {
 		.en-table { border-color: CanvasText; background: Canvas; color: CanvasText; }
 	}
-`);
+`))();
 
 /** Opt-in authored native-table styling. Use an en-table or .en-table-native wrapper in the same Document/ShadowRoot. */
-export const tableStyles = sizedStyles(css`
+export const tableStyles = /*#__PURE__*/ (() => sizedStyles(css`
 	:where(:is(en-table, .en-table-native) > table) {
 		box-sizing: border-box;
 		inline-size: 100%;
@@ -142,4 +142,4 @@ export const tableStyles = sizedStyles(css`
 		:where(:is(en-table, .en-table-native) > table > tbody > tr[data-selected] > :is(th, td)) { background: Highlight; color: HighlightText; }
 		:where(:is(en-table, .en-table-native) > table > tbody > tr[data-selected] > :is(th, td):first-child)::after { background: HighlightText; }
 	}
-`);
+`))();

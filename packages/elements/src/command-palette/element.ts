@@ -2,7 +2,7 @@ import type { PropertyValues } from 'lit';
 import { dispatchAction } from '@en-reve/primitives/interactions/events.js';
 import { SignalController } from '@en-reve/primitives/interactions/signal-controller.js';
 import { commandPaletteStyles } from '@en-reve/styles/commands.js';
-import { fieldControlStyles } from '@en-reve/styles/controls.js';
+import { textInputControlStyles } from '@en-reve/styles/controls.js';
 import { EnDialog } from '../dialog/dialog.js';
 import { dialogTemplate } from '../dialog/template.js';
 import { createCommandPaletteModel, type CommandPaletteCommand } from './model.js';
@@ -88,7 +88,7 @@ export class EnCommandPalette extends EnDialog {
 		placeholder: { type: String , useDefault: true},
 		emptyText: { type: String, attribute: 'empty-text' },
 	};
-	static override styles = [...EnDialog.styles, fieldControlStyles, commandPaletteStyles];
+	static override styles = [...EnDialog.styles, textInputControlStyles, commandPaletteStyles];
 
 	#model = createCommandPaletteModel();
 	#signals = new SignalController(this, () => this.#model.view.get());
@@ -146,11 +146,12 @@ export class EnCommandPalette extends EnDialog {
 		// Native autofocus must observe expanded combobox semantics. Closing still
 		// completes before its collapsed ARIA projection in willUpdate().
 		if (this.open && this.input?.getAttribute('aria-expanded') !== 'true') return;
+		if (this.open) this.#viewport.sync();
 		super.syncDialog();
 		const shown = Boolean(this.dialog?.open);
 		if (this.#shown && !shown) { this.#model.reset(); this.#interaction.reset(); }
 		this.#shown = shown;
-		this.#viewport.sync();
+		if (!this.open) this.#viewport.sync();
 	}
 	protected override updated(changes: PropertyValues): void {
 		super.updated(changes);
@@ -189,14 +190,21 @@ export class EnCommandPalette extends EnDialog {
 			else if (row.bottom > bounds.bottom) list.scrollTop += row.bottom - bounds.bottom;
 		});
 	}
+	#onDialogCancel = (event: Event): void => {
+		if (this.#interaction.composing) event.preventDefault();
+		else this.dialogView.cancel(event);
+	};
+	#onDialogKeyDown = (event: KeyboardEvent): void => {
+		if (!this.#interaction.composing) this.dialogView.keyDown(event);
+	};
 	protected override render() {
 		const view = this.#model.view.get();
 		const dialog = this.dialogView;
 		const initialInput = !this.hasUpdated ? this.input : null;
 		const renderedOpen = initialInput ? initialInput.getAttribute('aria-expanded') === 'true' : this.open;
 		return dialogTemplate({ ...dialog, surfaceClass: `${dialog.surfaceClass} en-command-palette`, surfacePart: 'surface',
-			cancel: event => { if (this.#interaction.composing) event.preventDefault(); else dialog.cancel(event); },
-			keyDown: event => { if (!this.#interaction.composing) dialog.keyDown(event); },
+			cancel: this.#onDialogCancel,
+			keyDown: this.#onDialogKeyDown,
 			body: commandPaletteTemplate({ searchLabel: this.searchLabel, placeholder: this.placeholder,
 				emptyText: this.emptyText, open: renderedOpen, commands: view.commands, active: view.active }, this.#interaction),
 		});

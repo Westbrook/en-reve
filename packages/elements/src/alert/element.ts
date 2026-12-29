@@ -1,6 +1,6 @@
 import { EnElement } from '../internal/en-element.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { feedbackStyles, mediaStyles } from '@en-reve/styles/feedback.js';
+import { alertStyles, iconStyles } from '@en-reve/styles/feedback.js';
 import { buttonStyles } from '@en-reve/styles/buttons.js';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import { OPTIONAL_SLOT_PRESENCE_ATTRIBUTE, recoverOptionalSlotPresence } from '@en-reve/primitives/interactions/optional-slot-presence.js';
@@ -32,7 +32,7 @@ export class EnAlert extends EnElement {
     open: { type: Boolean, reflect: true, noAccessor: true },
     hasIcon: { state: true },
   };
-  static override styles = [foundationStyles, blockHostStyles, buttonStyles, feedbackStyles, mediaStyles];
+  static override styles = [foundationStyles, blockHostStyles, buttonStyles, alertStyles, iconStyles];
 
   /** Announcement policy: static callouts use none; status is the compatible default. */
   declare announcement: 'none' | 'polite' | 'assertive';
@@ -93,6 +93,15 @@ export class EnAlert extends EnElement {
     if (this.hasUpdated) return;
     const presence = recoverOptionalSlotPresence(this, ['icon']);
     if (presence) this.hasIcon = presence.icon;
+    else if (this.shadowRoot && !this.shadowRoot.firstChild) {
+      let hasForwardedSlot = false;
+      let icon = false;
+      for (const child of this.children) {
+        if (child.localName === 'slot' && child.getAttribute('slot') === 'icon') { hasForwardedSlot = true; break; }
+        if (child.getAttribute('slot') === 'icon') { icon = true; break; }
+      }
+      if (!hasForwardedSlot) this.hasIcon = icon;
+    }
   }
 
   protected override firstUpdated(): void {
@@ -116,7 +125,6 @@ export class EnAlert extends EnElement {
     return alertTemplate({
       open: this.open,
       announcement: this.announcement,
-      variant: this.variant,
       dismissible: this.dismissible,
       dismissLabel: this.dismissLabel || 'Dismiss notification',
       onDismiss: this.onDismiss,

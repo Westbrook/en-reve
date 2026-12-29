@@ -1,7 +1,7 @@
 import type { PropertyValues } from 'lit';
 import type { FormValidation } from '@en-reve/primitives/interactions/form-controller.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { formStyles } from '@en-reve/styles/controls.js';
+import { choiceFormStyles } from '@en-reve/styles/controls.js';
 import { radioStyles } from '@en-reve/styles/radio.js';
 import { ChoiceBase } from '../checkbox/choice-base.js';
 import { declareElementKind } from '../internal/element-kind.js';
@@ -42,7 +42,7 @@ export interface RadioOwner {
  * @fires {import('@en-reve/primitives/interactions/events.js').ChangeEvent<boolean>} en-change - Tentative, cancelable change; the property and form data expose the proposed state during dispatch. Grouped options route selection to their group.
  */
 export class EnRadio extends ChoiceBase {
-  static override styles = [foundationStyles, blockHostStyles, radioStyles, formStyles];
+  static override styles = [foundationStyles, blockHostStyles, radioStyles, choiceFormStyles];
   private owner?: RadioOwner;
   private groupDisabled = false;
   private groupTabIndex = 0;

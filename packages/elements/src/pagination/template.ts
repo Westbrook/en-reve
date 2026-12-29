@@ -1,5 +1,4 @@
 import { html, nothing, noChange } from 'lit';
-import { styleMap } from 'lit/directives/style-map.js';
 import { repeat } from 'lit/directives/repeat.js';
 import { paginationItems, paginationText } from './state.js';
 import { iconTemplate } from '../icon/template.js';
@@ -49,17 +48,21 @@ export function paginationTemplate(view: PaginationView, change: (page: number, 
 		const input = container?.querySelector('input');
 		if (input?.reportValidity() && change(input.valueAsNumber, 'page')) closeJump();
 	};
+	const onPagesClick = (event: MouseEvent) => {
+		const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-page]');
+		if (button?.dataset.page) change(Number(button.dataset.page), 'page');
+	};
 	return html`
 		<nav class="en-pagination" part="base" aria-label=${view.label} tabindex="-1">
 			<div class="en-pagination__actions" part="actions">
 			<button class="en-button" part="control previous" data-variant="secondary" type="button"
 				aria-label=${view.previousLabel} ?disabled=${view.disabled || view.page <= 1} @click=${() => change(view.page - 1, 'previous')}><slot name="previous"><span class="en-pagination__previous-icon" aria-hidden="true">${iconTemplate('chevron-down', '')}</span></slot></button>
-			${view.pageCount ? html`<span class="en-pagination__pages" part="pages" ?data-intermediate=${view.pageCount > 5} ?data-omitted=${view.pageCount > 7} style=${styleMap({ '--_en-pagination-digits': `${String(view.pageCount).length}ch` })}>
+			${view.pageCount ? html`<span class="en-pagination__pages" part="pages" ?data-intermediate=${view.pageCount > 5} ?data-omitted=${view.pageCount > 7} style=${`--_en-pagination-digits:${String(view.pageCount).length}ch`} @click=${onPagesClick}>
 				${repeat(items, item => item.key, item => item.kind === 'gap'
 					? nothing
 					: html`${item.page === view.pageCount ? intermediateGap('end') : nothing}<button class="en-button" part="control page" data-page=${item.page} data-intermediate-column=${intermediateColumn(item.page) ?? nothing} data-variant=${item.page === view.page ? 'primary' : 'ghost'}
 						type="button" ?disabled=${view.disabled} aria-current=${item.page === view.page ? 'page' : nothing}
-						aria-label=${paginationText(view.pageLabel, item.page, view.pageCount)} @click=${() => change(item.page, 'page')}>${item.page}</button>${item.page === 1 ? intermediateGap('start') : nothing}`)}
+						aria-label=${paginationText(view.pageLabel, item.page, view.pageCount)}>${item.page}</button>${item.page === 1 ? intermediateGap('start') : nothing}`)}
 			</span>` : nothing}
 			<span class="en-pagination__middle" part="middle">
 				<span class="en-pagination__status en-pagination__compact-status" part="status compact-status">${status}</span>

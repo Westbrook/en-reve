@@ -43,7 +43,7 @@ export function virtualTableRows<T>(model: VirtualCollection<T>, options: Virtua
 		? html`<tr data-en-virtual-gap aria-hidden="true" style="border:0;pointer-events:none"><td colspan=${options.columns} style=${`height:${entry.size}px;min-height:0;padding:0;border:0;font-size:0;line-height:0`}>${nothing}</td></tr>`
 		: html`
 			<tr data-en-virtual-key=${entry.key} aria-rowindex=${entry.index + headerRows + 1}
-				data-selected=${ifDefined(options.rowSelected?.(entry.item, entry.index) ? '' : undefined)}
+				?data-selected=${Boolean(options.rowSelected?.(entry.item, entry.index))}
 				class=${ifDefined(options.rowClass?.(entry.item, entry.index))}
 			>${options.renderCells(entry.item, entry.index)}</tr>
 		`);

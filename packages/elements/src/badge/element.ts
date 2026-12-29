@@ -28,7 +28,7 @@ export class EnBadge extends EnElement {
   }
 
   protected override render() {
-    return badgeTemplate(this.variant);
+    return badgeTemplate();
   }
 }
 

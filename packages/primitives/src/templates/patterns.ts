@@ -28,7 +28,7 @@ export function choiceCardTemplate(options: {
     .checked=${isServer || options.checked === undefined ? noChange : live(options.checked)} ?disabled=${options.disabled} @change=${options.onChange}><span>${options.label}${options.description ? html `<small>${options.description}</small>` : nothing}</span></label>`;
 }
 /** Joined actions retain individual native button semantics and focus targets. */
-export function buttonGroupTemplate(label: string, actions: TemplateResult, options: { joined?: boolean; orientation?: 'horizontal' | 'vertical' } = {}): TemplateResult { return html `<div class="en-button-group" data-joined=${String(options.joined ?? true)} data-orientation=${options.orientation ?? 'horizontal'} role="group" aria-label=${label}>${actions}</div>`; }
+export function buttonGroupTemplate(label: string, actions: TemplateResult, options: { joined?: boolean; orientation?: 'horizontal' | 'vertical' } = {}): TemplateResult { return html `<div class="en-button-group" data-joined=${options.joined === false ? 'false' : nothing} data-orientation=${options.orientation === 'vertical' ? 'vertical' : nothing} role="group" aria-label=${label}>${actions}</div>`; }
 /** Download and optional removal are separate actions, never nested links. */
 export function attachmentTemplate(options: {
     name: string;
@@ -49,6 +49,14 @@ export function appShellTemplate(options: {
 }): TemplateResult {
     return html `<div class="en-app-shell">${options.header ? html `<header>${options.header}</header>` : nothing}<nav aria-label=${options.navigationLabel}>${options.navigation}</nav>${options.embedded?html`<section>${options.main}</section>`:html`<main>${options.main}</main>`}</div>`;
 }
+function handleFlyoutKeyDown(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+        const details = event.currentTarget as HTMLDetailsElement;
+        details.open = false;
+        details.querySelector('summary')?.focus();
+        event.preventDefault();
+    }
+}
 /** Native website disclosure; normal links and Tab order, with Escape restoration. */
 export function navigationFlyoutTemplate(options: {
     label: string;
@@ -57,12 +65,7 @@ export function navigationFlyoutTemplate(options: {
         href: string;
         current?: boolean;
     }[];
-}): TemplateResult { return html `<details class="en-navigation-flyout" @keydown=${(event: KeyboardEvent) => { if (event.key === 'Escape') {
-    const details = event.currentTarget as HTMLDetailsElement;
-    details.open = false;
-    details.querySelector('summary')?.focus();
-    event.preventDefault();
-} }}><summary class="en-button" data-variant="ghost">${options.label}</summary><ul>${options.links.map(link => html `<li><a class="en-link" href=${link.href} aria-current=${link.current ? 'page' : nothing}>${link.label}</a></li>`)}</ul></details>`; }
+}): TemplateResult { return html `<details class="en-navigation-flyout" @keydown=${handleFlyoutKeyDown}><summary class="en-button" data-variant="ghost">${options.label}</summary><ul>${options.links.map(link => html `<li><a class="en-link" href=${link.href} aria-current=${link.current ? 'page' : nothing}>${link.label}</a></li>`)}</ul></details>`; }
 /** The label names only the native field; adjacent actions keep their own names. */
 export function joinedFieldTemplate(options: {
     label: string;

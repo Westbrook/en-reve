@@ -78,14 +78,29 @@ export class EnMediaViewer extends EnDialog<{'en-change': import('@en-reve/primi
         }
     }
     override disconnectedCallback() { this.gesture = undefined; super.disconnectedCallback(); }
-    private image = (item: CarouselItem) => { const media = this.items.find(i => i.key === item.key)!; const active = media.key === this.activeKey; return html `<figure><div class="frame" data-current=${String(active)} style=${`touch-action:${active && this.zoom > 1 ? 'none' : 'auto'};`} @pointerdown=${this.down} @pointermove=${this.move} @pointerup=${this.end} @pointercancel=${this.end}><img src=${media.src} alt=${media.alt} draggable="false" style=${active ? `transform:translate(${this.x}px,${this.y}px) scale(${this.zoom});` : ''}></div><figcaption>${media.caption ?? media.alt}</figcaption></figure>`; };
+    private onCarouselChange = (event: CustomEvent) => {
+        if (!hasElementKind(event.target, 'carousel')) return;
+        event.stopPropagation();
+        const next = this.items[event.detail.proposed];
+        if (!next || !['committed', 'unchanged'].includes(this.select(next.key))) event.preventDefault();
+    };
+    private onZoomInput = (event: Event) => {
+        this.zoom = Number((event.target as HTMLInputElement).value);
+        this.pan(0, 0);
+        this.requestUpdate();
+    };
+    private onFitClick = () => this.resetView();
+    private onToolsClick = (event: MouseEvent) => {
+        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-dx]');
+        if (!button) return;
+        this.pan(Number(button.dataset.dx), Number(button.dataset.dy));
+    };
+    private image = (item: CarouselItem) => { const media = this.items.find(i => i.key === item.key)!; const active = media.key === this.activeKey; return html `<figure><div class="frame" data-current=${active ? 'true' : nothing} style=${`touch-action:${active && this.zoom > 1 ? 'none' : 'auto'};`} @pointerdown=${this.down} @pointermove=${this.move} @pointerup=${this.end} @pointercancel=${this.end}><img src=${media.src} alt=${media.alt} draggable="false" style=${active ? `transform:translate(${this.x}px,${this.y}px) scale(${this.zoom});` : ''}></div><figcaption>${media.caption ?? media.alt}</figcaption></figure>`; };
     protected override render() {
         const view = this.dialogView;
         if (!view.mounted) return dialogTemplate({ ...view, body: html `${nothing}` });
         const item = this.items.find(i => i.key === this.activeKey);
-        return dialogTemplate({ ...view, body: html `${item ? html `<en-carousel label="Images" navigation="thumbnails" controls="always" .index=${Math.max(0, this.items.findIndex(i => i.key === this.activeKey))} @en-change=${(event: CustomEvent) => { if (!hasElementKind(event.target, 'carousel'))
-            return; event.stopPropagation(); const next = this.items[event.detail.proposed]; if (!next || !['committed', 'unchanged'].includes(this.select(next.key)))
-            event.preventDefault(); }}>${repeat(this.items, i => i.key, i => html `<en-carousel-slide label=${i.caption ?? i.alt} thumbnail=${i.thumbnail ?? i.src}>${this.image({ key: i.key, label: i.alt })}</en-carousel-slide>`)}</en-carousel><div class="tools" role="group" aria-label="Image view"><label>Zoom<input type="range" min="1" max="4" step=".25" .value=${String(this.zoom)} @input=${(event: Event) => { this.zoom = Number((event.target as HTMLInputElement).value); this.pan(0, 0); this.requestUpdate(); }}></label><output>${Math.round(this.zoom * 100)}%</output><button class="en-button" data-variant="secondary" type="button" @click=${() => this.resetView()}>Fit image</button>${[['Left', 40, 0], ['Right', -40, 0], ['Up', 0, 40], ['Down', 0, -40]].map(([name, x, y]) => html `<button class="en-button" data-variant="ghost" type="button" ?disabled=${this.zoom === 1} @click=${() => this.pan(Number(x), Number(y))}>${name}</button>`)}<a class="en-link" href=${item.src} target="_blank" rel="noopener">Open original image</a></div>` : html `<p>No media available.</p>`}` });
+        return dialogTemplate({ ...view, body: html `${item ? html `<en-carousel label="Images" navigation="thumbnails" controls="always" .index=${Math.max(0, this.items.findIndex(i => i.key === this.activeKey))} @en-change=${this.onCarouselChange}>${repeat(this.items, i => i.key, i => html `<en-carousel-slide label=${i.caption ?? i.alt} thumbnail=${i.thumbnail ?? i.src}>${this.image({ key: i.key, label: i.alt })}</en-carousel-slide>`)}</en-carousel><div class="tools" role="group" aria-label="Image view" @click=${this.onToolsClick}><label>Zoom<input type="range" min="1" max="4" step=".25" .value=${String(this.zoom)} @input=${this.onZoomInput}></label><output>${Math.round(this.zoom * 100)}%</output><button class="en-button" data-variant="secondary" type="button" @click=${this.onFitClick}>Fit image</button>${[['Left', 40, 0], ['Right', -40, 0], ['Up', 0, 40], ['Down', 0, -40]].map(([name, x, y]) => html `<button class="en-button" data-variant="ghost" type="button" data-dx=${x} data-dy=${y} ?disabled=${this.zoom === 1}>${name}</button>`)}<a class="en-link" href=${item.src} target="_blank" rel="noopener">Open original image</a></div>` : html `<p>No media available.</p>`}` });
     }
 }
 declare global {

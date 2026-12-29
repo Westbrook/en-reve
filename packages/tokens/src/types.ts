@@ -98,4 +98,6 @@ export interface ThemeCSSOptions {
   tokenIds?: readonly string[];
   /** Public component variables supplied by a consuming component manifest. */
   componentOverrides?: readonly string[];
+  /** Omit `: initial` component override resets when emitting a standalone `:root` theme (defaults to true). */
+  resetRootOverrides?: boolean;
 }

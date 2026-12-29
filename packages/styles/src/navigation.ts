@@ -125,7 +125,7 @@ export const navigationStyles = /*#__PURE__*/ (() => sizedStyles(css`
 `))();
 
 /** Host layout and authored links for en-navigation; excluded from native navigation.css. */
-export const navigationHostStyles = css`
+export const navigationHostStyles = /*#__PURE__*/ (() => css`
   :host { margin-block: ${t('--en-space-6')}; }
   .en-section-nav { margin-block: 0; }
   .en-section-nav > slot:not([hidden]) { display: contents; }
@@ -198,10 +198,10 @@ export const navigationHostStyles = css`
       color: HighlightText;
     } }
   }
-`;
+`)();
 
 /** Native disclosure chrome shared by sidebar navigation and its authored groups. */
-export const navigationDisclosureStyles = css`
+export const navigationDisclosureStyles = /*#__PURE__*/ (() => css`
   :host([layout='sidebar']), :host(en-navigation-group) { margin: 0; }
   :host([layout='sidebar']) .en-section-nav {
     display: grid;
@@ -250,10 +250,10 @@ export const navigationDisclosureStyles = css`
   ${focusVisibleStylesFor(css`summary:focus-visible`)}
   @media (any-pointer: coarse) { summary { min-block-size: ${controlTargetSize(true)}; } }
   @media (forced-colors: active) { summary { color: ButtonText; } .group-content { border-color: CanvasText; } }
-`;
+`)();
 
 /** Direct light-DOM breadcrumb content; intentionally excluded from navigation.css. */
-export const breadcrumbHostStyles = css`
+export const breadcrumbHostStyles = /*#__PURE__*/ (() => css`
   ::slotted(a), ::slotted(span) {
     box-sizing: border-box;
     min-inline-size: 0;
@@ -300,10 +300,10 @@ export const breadcrumbHostStyles = css`
   @media (hover: hover) { ::slotted(a[href]:hover) { color: LinkText; } }
     ::slotted(span), ::slotted(a:not([href])) { color: CanvasText; }
   }
-`;
+`)();
 
 /** Scoped breadcrumb shadow-root styles; excludes section-nav and skip-link recipes. */
-export const breadcrumbStyles = /*#__PURE__*/ sizedStyles(css`
+export const breadcrumbStyles = /*#__PURE__*/ (() => sizedStyles(css`
   .en-breadcrumbs, .en-breadcrumbs__label {
     box-sizing: border-box;
     min-inline-size: 0;
@@ -322,10 +322,10 @@ export const breadcrumbStyles = /*#__PURE__*/ sizedStyles(css`
   @media (forced-colors: active) {
     .en-breadcrumbs, .en-breadcrumbs__label, .en-breadcrumbs__separator { color: CanvasText; }
   }
-`);
+`))();
 
 /** Scoped section-navigation shadow-root styles; excludes breadcrumb and skip-link recipes. */
-export const sectionNavigationStyles = /*#__PURE__*/ sizedStyles(css`
+export const sectionNavigationStyles = /*#__PURE__*/ (() => sizedStyles(css`
   .en-section-nav {
     box-sizing: border-box;
     min-inline-size: 0;
@@ -353,4 +353,4 @@ export const sectionNavigationStyles = /*#__PURE__*/ sizedStyles(css`
   @media (forced-colors: active) {
     .en-section-nav { background: Canvas; border-color: CanvasText; }
   }
-`);
+`))();

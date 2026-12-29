@@ -8,7 +8,7 @@ import { SignalController } from '@en-reve/primitives/interactions/signal-contro
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import { FormController } from '@en-reve/primitives/interactions/form-controller.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { formStyles } from '@en-reve/styles/controls.js';
+import { fieldFormStyles } from '@en-reve/styles/controls.js';
 import { segmentedControlStyles } from '@en-reve/styles/selection.js';
 import { radioNavigationIndex } from '../radio-group/navigation.js';
 import { segmentedTemplate } from './template.js';
@@ -62,7 +62,7 @@ export class EnSegmentedControl extends EnElement {
     disabled: { type: Boolean, reflect: true }, required: { type: Boolean, reflect: true }, name: { reflect: true }, label: {}, description: {},
     validationText: { attribute: 'validation-text' },
   };
-  static override styles = [foundationStyles, blockHostStyles, formStyles, segmentedControlStyles];
+  static override styles = [foundationStyles, blockHostStyles, fieldFormStyles, segmentedControlStyles];
   static formAssociated = true;
   protected readonly valueDefaults = new DefaultState<string>(this, 'value',
     attribute => attribute ?? '', value => String(value), value => { this.value = value; });
@@ -94,7 +94,7 @@ export class EnSegmentedControl extends EnElement {
   private fieldsetDisabled = false;
   private focusedValue?: string;
   private readonly formController = this.internals ? new FormController(this, {
-    internals: this.internals,
+    internals: this.internals, syncOnUpdate: false,
     value: () => this.selectedItem && !this.selectedItem.disabled && !this.selectedItem.hidden ? this.value : null,
     state: () => this.value, disabled: () => this.effectiveDisabled,
     onReset: () => { this.feedback.reset(); this.valueDefaults.reset(); this.focusedValue = undefined; this.syncControls(); },

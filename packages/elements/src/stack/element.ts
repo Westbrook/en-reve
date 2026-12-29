@@ -36,7 +36,7 @@ export class EnStack extends EnElement {
   }
 
   protected override render() {
-    return stackTemplate(this);
+    return stackTemplate();
   }
 }
 

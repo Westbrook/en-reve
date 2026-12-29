@@ -7,10 +7,10 @@ export const joinedButtonStyles = css`
 .en-button-group[data-orientation="vertical"] { flex-direction:column; align-items:stretch; }
 .en-button-group[data-justified="true"] { display:flex; inline-size:100%; }
 .en-button-group[data-justified="true"] > :not([hidden]):not(.en-button-group-separator):not(hr) { flex:1 1 0; --_en-group-item-inline-size:100%; }
-:is(.en-button-group:not([data-joined="false"]):not([data-nested="true"]), :host([joined]) .en-choice-group) { gap:0; flex-wrap:nowrap; isolation:isolate; --_en-group-pressed-scale:1; }
+:is(.en-button-group:not([data-joined="false"]):not([data-nested]), :host([joined]) .en-choice-group) { gap:0; flex-wrap:nowrap; isolation:isolate; --_en-group-pressed-scale:1; }
 :host([joined]) .en-choice-group { display:flex; }
 :is(.en-button-group:not([data-joined="false"]), :host([joined]) .en-choice-group) > :not([hidden]) { position:relative; }
-:is(.en-button-group:not([data-joined="false"]), :host([joined]) .en-choice-group) > :is([pressed="true"], [aria-pressed="true"]) { z-index:1; }
+:is(.en-button-group:not([data-joined="false"]), :host([joined]) .en-choice-group) > :is([pressed]:where(:not([pressed="false"])), [aria-pressed="true"]) { z-index:1; }
 @media (hover: hover) {
   :is(.en-button-group:not([data-joined="false"]), :host([joined]) .en-choice-group) > :hover { z-index:2; }
 }

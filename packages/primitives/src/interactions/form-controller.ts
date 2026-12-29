@@ -16,6 +16,8 @@ export interface FormOptions {
   onReset: () => void;
   onRestore?: (state: FormValue, mode: 'restore' | 'autocomplete') => void;
   validate?: () => FormValidation;
+  /** When false, the host runs sync() explicitly after its own updated() DOM reconciliation. */
+  syncOnUpdate?: boolean;
 }
 
 const validityKeys = ['badInput', 'customError', 'patternMismatch', 'rangeOverflow', 'rangeUnderflow', 'stepMismatch', 'tooLong', 'tooShort', 'typeMismatch', 'valueMissing'] as const;
@@ -33,7 +35,7 @@ export class FormController implements ReactiveController {
   }
 
   get disabled(): boolean { return this.#fieldsetDisabled || (this.#options.disabled?.() ?? false); }
-  hostUpdated(): void { this.sync(); }
+  hostUpdated(): void { if (this.#options.syncOnUpdate !== false) this.sync(); }
 
   sync(): void {
     const { internals } = this.#options;

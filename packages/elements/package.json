@@ -58,7 +58,7 @@
     "prosemirror-view": "^1.42.3"
   },
   "scripts": {
-    "build": "node ../../tooling/metadata/lazy-manifest.ts && node ../../node_modules/typescript/bin/tsc -b",
+    "build": "node ../../tooling/metadata/lazy-manifest.ts && node ../../node_modules/typescript/bin/tsc -b && node ../../tooling/minify/minify-dist.mjs dist",
     "clean": "node ../../node_modules/typescript/bin/tsc -b --clean"
   }
 }

@@ -12,14 +12,9 @@ import { dialogTemplate, type DialogView } from './template.js';
 import { ModalTriggerController } from './trigger-controller.js';
 import { composedContains, focusedElement, restoreFocus } from './focus.js';
 import { releaseModalScrollLock, retainModalScrollLock } from './scroll-lock.js';
-import type { ScopedSubtreeController } from '../internal/scoped-subtree.js';
+import { registerDefinitions } from '@en-reve/primitives/interactions/registration.js';
 import type { DialogClosedBy, OverlayReason } from './types.js';
 export type { DialogClosedBy, OverlayReason } from './types.js';
-
-const dialogCloseControlLoaders = Object.freeze({
-  'en-button': () => import('../definitions/button.js').then(module => module.buttonDefinition),
-  'en-icon': () => import('../definitions/icon.js').then(module => module.iconDefinition),
-});
 
 /**
  * A modal dialog using native focus containment and background inertness.
@@ -109,7 +104,6 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
   #responsiveMedia: MediaQueryList | null = null;
   #responsiveQuery = '';
   #compactPresentation = false;
-  #closeControlSubtree?: ScopedSubtreeController;
   #loadingCloseControls = false;
 
   /** Open state, including a tentative value during en-change. Author writes are silent. */
@@ -246,13 +240,19 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
     super.disconnectedCallback();
   }
 
+  protected override willUpdate(_changes: PropertyValues): void {
+    if (!this.hasUpdated && this.shadowRoot && !this.shadowRoot.firstChild && this.presentation === 'responsive') {
+      this.observePresentation();
+    }
+  }
+
   protected override updated(_changes: PropertyValues): void {
     if (this.presentation === 'responsive' || this.#responsiveMedia || this.#compactPresentation) {
       this.observePresentation();
     }
     if (this.open || this.#nativeOpen) {
       this.syncDialog();
-      if (this.dismissible) {
+      if (this.dismissible && this.ownerDocument?.defaultView?.HTMLElement.prototype.isPrototypeOf(this)) {
         const registry = this.getRenderCreationRegistry();
         if (registry && (!registry.get('en-button') || !registry.get('en-icon'))) {
           void this.#activateCloseControls();
@@ -262,23 +262,22 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
   }
 
   async #activateCloseControls(): Promise<void> {
-    if (this.#closeControlSubtree) {
-      await this.#closeControlSubtree.activate().catch(() => {});
-      return;
-    }
     if (this.#loadingCloseControls) return;
     this.#loadingCloseControls = true;
     try {
-      const { ScopedSubtreeController } = await import('../internal/scoped-subtree.js');
-      if (!this.isConnected) return;
-      this.#closeControlSubtree = new ScopedSubtreeController(this, {
-        loaders: dialogCloseControlLoaders,
-        tags: ['en-button', 'en-icon'],
-        target: () => this.renderRoot.querySelector('dialog'),
-        preferScoped: false,
-        fallbackRegistry: () => this.getRenderCreationRegistry(),
-      });
-      await this.#closeControlSubtree.activate();
+      const doc = this.ownerDocument;
+      const definitions = await Promise.all([
+        import('../definitions/button.js').then(module => module.buttonDefinition),
+        import('../definitions/icon.js').then(module => module.iconDefinition),
+      ]);
+      const view = doc.defaultView;
+      if (!this.isConnected || this.ownerDocument !== doc || !view?.HTMLElement.prototype.isPrototypeOf(this)) return;
+      const registry = this.getRenderCreationRegistry() ?? view.customElements;
+      if (!registry) return;
+      registerDefinitions(registry, definitions);
+      const dialog = this.renderRoot.querySelector('dialog');
+      if (dialog && typeof registry.upgrade === 'function') registry.upgrade(dialog);
+      this.requestUpdate();
     } catch {
       // Optional lazy close-control upgrade failures remain non-fatal.
     } finally {
@@ -336,8 +335,14 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
       this.#opener = requested?.revision === this.#openRevision && requested.element.isConnected
         ? requested.element : this.#nativeOpener;
       setNativeSurfaceOpen(dialog, true);
-      dialog.showModal();
       retainModalScrollLock(dialog);
+      try {
+        dialog.showModal();
+      } catch (error) {
+        releaseModalScrollLock(dialog);
+        setNativeSurfaceOpen(dialog, false);
+        throw error;
+      }
       let target: HTMLElement | null = null;
       if (this.initialFocus) {
         const escape = this.ownerDocument.defaultView?.CSS?.escape;

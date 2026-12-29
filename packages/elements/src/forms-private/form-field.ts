@@ -9,7 +9,7 @@ import { SignalController } from '@en-reve/primitives/interactions/signal-contro
 import { FormController } from '@en-reve/primitives/interactions/form-controller.js';
 import type { FormValidation } from '@en-reve/primitives/interactions/form-controller.js';
 import { foundationStyles } from '@en-reve/styles/foundations.js';
-import { formStyles, fieldControlStyles } from '@en-reve/styles/controls.js';
+import { fieldFormStyles, fieldControlStyles } from '@en-reve/styles/controls.js';
 import { EnElement } from '../internal/en-element.js';
 
 export type NativeField = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
@@ -35,7 +35,7 @@ export abstract class FormFieldElement extends EnElement {
     super.attributeChangedCallback(name, old, value);
   }
 
-  static styles = [foundationStyles, formStyles, fieldControlStyles, css`:host { display: block; }`];
+  static styles = [foundationStyles, fieldFormStyles, fieldControlStyles, css`:host { display: block; }`];
   static properties = {
     label: { type: String },
     description: { type: String },
@@ -83,7 +83,6 @@ export abstract class FormFieldElement extends EnElement {
     super();
     this.label = '';
     this.description = '';
-    this.error = '';
     this.validationText = '';
     this.name = '';
     this.disabled = false;
@@ -92,6 +91,7 @@ export abstract class FormFieldElement extends EnElement {
     this.internals = typeof this.attachInternals === 'function' ? this.attachInternals() : undefined;
     if (this.internals) this.formAdapter = new FormController(this, {
       internals: this.internals,
+      syncOnUpdate: false,
       control: () => this.controlNode,
       value: () => this.submissionValue,
       state: () => this.submissionState,
@@ -105,11 +105,17 @@ export abstract class FormFieldElement extends EnElement {
         if (typeof state === 'string') this.value = state;
       },
     });
-    this.addEventListener('en-input', () => this.valueDefaults.markDirty(), { capture: true });
-    this.addEventListener('invalid', () => {
-      this.showNativeError = true;
-      this.requestUpdate();
-    });
+    this.addEventListener('en-input', FormFieldElement.markDirtyOnInput, { capture: true });
+    this.addEventListener('invalid', FormFieldElement.handleInvalid);
+  }
+
+  private static markDirtyOnInput(this: FormFieldElement): void {
+    this.valueDefaults.markDirty();
+  }
+
+  private static handleInvalid(this: FormFieldElement): void {
+    this.showNativeError = true;
+    this.requestUpdate();
   }
 
   /** Accepted string value. Assigning even the same value explicitly reconciles a different draft. */
@@ -266,7 +272,7 @@ export abstract class FormFieldElement extends EnElement {
   protected errorPart = 'error';
 
   protected override render(): TemplateResult {
-    return html`<div class="en-field" part="field" data-invalid=${this.visibleError ? '' : nothing}>
+    return html`<div class="en-field" part="field" ?data-invalid=${Boolean(this.visibleError)}>
       <label class="en-label" part="label" for="control"><slot name="label">${this.label}</slot></label>
       ${this.renderControlFrame()}
       ${descriptionTemplate(this.description,this.descriptionPart)}

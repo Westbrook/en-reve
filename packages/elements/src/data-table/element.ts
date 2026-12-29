@@ -160,16 +160,25 @@ export class EnDataTable<T = {id: string}> extends EnElement<DataTableEventMap> 
       commit:next=>{const previous=this.presented[key];this.presented={...this.presented,[key]:next};this.state=this.presented;this.requestUpdate(key,previous);},
     },{eventName});
   }
-  private choose(item:T,event:CustomEvent<{proposed:boolean}>){
+  private onBodySelectionChange = (event: CustomEvent<{proposed: boolean}>) => {
+    const target = event.target as HTMLElement | null;
+    const key = target?.dataset?.selectionKey;
+    if (key === undefined) return;
     // The generated checkbox is an implementation detail; the owner proposes the
     // keyed selection. Cancel its local default and reconcile after settlement.
-    event.stopPropagation();event.preventDefault();
-    const key=this.getKey(item), next=new Set(this.presented.selectedKeys);
-    if(event.detail.proposed)next.add(key);else next.delete(key);
-    this.propose('selectedKeys',Object.freeze([...next]),'en-selection-change','checkbox');
-  }
+    event.stopPropagation(); event.preventDefault();
+    const next = new Set(this.presented.selectedKeys);
+    if (event.detail.proposed) next.add(key); else next.delete(key);
+    this.propose('selectedKeys', Object.freeze([...next]), 'en-selection-change', 'checkbox');
+  };
+  private onSort = (sort: TableSort) => this.propose('sort', Object.freeze(sort), 'en-sort', 'sort');
+  private isRowSelected = (item: T) => this.presented.selectedKeys.includes(this.getKey(item));
+  private onPaginationChange = (event: CustomEvent<{proposed: number}>) => {
+    event.stopPropagation(); event.preventDefault();
+    this.propose('page', event.detail.proposed, 'en-page-change', 'pagination');
+  };
   private get renderedColumns():readonly TableColumn<T>[] {
-    return this.selection!=='multiple'?this.columns:[{key:'_en_selection',label:this.selectionColumnLabel,headerLabelHidden:true,className:'en-table-selection',width:'var(--_en-selection-width)',renderCell:item=>html`<en-checkbox size="inherit" .disabled=${this.disabled} label=${this.selectionLabel.replaceAll('{row}',this.rowLabel(item))} .checked=${this.presented.selectedKeys.includes(this.getKey(item))} @en-change=${(e:CustomEvent<{proposed:boolean}>)=>this.choose(item,e)}></en-checkbox>`},...this.columns];
+    return this.selection!=='multiple'?this.columns:[{key:'_en_selection',label:this.selectionColumnLabel,headerLabelHidden:true,className:'en-table-selection',width:'var(--_en-selection-width)',renderCell:item=>{const key=this.getKey(item);return html`<en-checkbox data-selection-key=${key} size="inherit" .disabled=${this.disabled} label=${this.selectionLabel.replaceAll('{row}',this.rowLabel(item))} .checked=${this.presented.selectedKeys.includes(key)}></en-checkbox>`;}} ,...this.columns];
   }
   protected override willUpdate(changed:PropertyValues){
     const columns=this.renderedColumns;
@@ -202,12 +211,12 @@ export class EnDataTable<T = {id: string}> extends EnElement<DataTableEventMap> 
         <table part="table" aria-rowcount=${!this.model.items.length||!this.columns.length?2:this.model.rowCount()}>
           <caption part="caption">${this.caption||this.label}</caption>
           ${tableColgroup(columns)}
-          <thead part="header">${tableHeader(columns,{sort:this.presented.sort,sortLabel:this.sortLabel,onSort:this.disabled?undefined:sort=>this.propose('sort',Object.freeze(sort),'en-sort','sort')})}</thead>
-          <tbody part="body">${!this.model.items.length||!this.columns.length?html`<tr><td part="empty" colspan=${Math.max(1,columns.length)}>${this.emptyLabel}</td></tr>`:tableRows(this.model,columns,{rowSelected:item=>this.presented.selectedKeys.includes(this.getKey(item))})}</tbody>
+          <thead part="header">${tableHeader(columns,{sort:this.presented.sort,sortLabel:this.sortLabel,onSort:this.disabled?undefined:this.onSort})}</thead>
+          <tbody part="body" @en-change=${this.onBodySelectionChange}>${!this.model.items.length||!this.columns.length?html`<tr><td part="empty" colspan=${Math.max(1,columns.length)}>${this.emptyLabel}</td></tr>`:tableRows(this.model,columns,{rowSelected:this.isRowSelected})}</tbody>
         </table>
       </en-table>
       ${showPagination ? html`<en-pagination part="pagination" exportparts="control:pagination-control,previous:pagination-previous,page:pagination-page,next:pagination-next" label=${this.pageLabel} .page=${this.presented.page} .pageCount=${this.model.pageCount} .disabled=${this.disabled}
-        @en-change=${(event:CustomEvent<{proposed:number}>)=>{event.stopPropagation();event.preventDefault();this.propose('page',event.detail.proposed,'en-page-change','pagination');}}></en-pagination>` : nothing}
+        @en-change=${this.onPaginationChange}></en-pagination>` : nothing}
       <slot name="after"></slot>`;
   }
 }

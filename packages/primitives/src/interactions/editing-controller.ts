@@ -17,11 +17,10 @@ export interface EditingOptions {
 }
 
 /** Native editing bridge. Templates must not independently bind the editable value. */
-export class EditingController implements ReactiveController {
+export class EditingController implements ReactiveController, EventListenerObject {
   readonly #host: ReactiveControllerHost & EventTarget;
   readonly #options: EditingOptions;
   #control: EditableControl | null = null;
-  #abort?: AbortController;
   #connected = false;
   #composedValue?: string;
   readonly #initialized = new WeakSet<EditableControl>();
@@ -37,9 +36,7 @@ export class EditingController implements ReactiveController {
   hostDisconnected(): void {
     this.#connected = false;
     this.#finishOrphanedComposition();
-    this.#abort?.abort();
-    this.#abort = undefined;
-    this.#control = null;
+    this.#detach();
   }
 
   /** Reconcile an explicit accepted-value write without touching active native composition. */
@@ -53,6 +50,52 @@ export class EditingController implements ReactiveController {
     }
   }
 
+  handleEvent(event: Event): void {
+    const control = this.#control;
+    if (!control) return;
+    const model = this.#options.model;
+    switch (event.type) {
+      case 'compositionstart':
+        this.#composedValue = undefined;
+        model.startComposition();
+        model.setDraft(control.value);
+        this.#host.requestUpdate();
+        return;
+      case 'compositionend': {
+        const value = control.value;
+        const deferred = model.hasDeferredValue.get();
+        model.endComposition(value);
+        this.#composedValue = value;
+        const unchanged = this.#notify(value, false, 'insertCompositionText');
+        if (unchanged && !deferred && value !== model.value.get()) this.#options.onCommit?.(value, 'compositionend');
+        this.sync();
+        this.#host.requestUpdate();
+        return;
+      }
+      case 'input': {
+        const input = event as InputEvent;
+        if (input.isComposing && !model.isComposing.get()) model.startComposition();
+        const value = control.value;
+        model.setDraft(value);
+        const composing = model.isComposing.get();
+        const unchanged = this.#notify(value, composing, input.inputType ?? '');
+        const duplicateCompositionCommit = !composing && value === this.#composedValue;
+        if (!composing) this.#composedValue = undefined;
+        if (unchanged && !composing && !duplicateCompositionCommit && value !== model.value.get()) this.#options.onCommit?.(value, 'input');
+        this.sync();
+        this.#host.requestUpdate();
+        return;
+      }
+      case 'change':
+        if (model.isComposing.get()) return;
+        model.setDraft(control.value);
+        if (control.value !== model.value.get()) this.#options.onCommit?.(control.value, 'change');
+        this.sync();
+        this.#host.requestUpdate();
+        return;
+    }
+  }
+
   #notify(value: string, isComposing: boolean, inputType: string): boolean {
     const revision = this.#options.model.view.get().revision;
     const detail = Object.freeze({ value, isComposing, inputType });
@@ -63,54 +106,29 @@ export class EditingController implements ReactiveController {
     return this.#options.model.view.get().revision === revision;
   }
 
+  #detach(): void {
+    const control = this.#control;
+    if (!control) return;
+    control.removeEventListener('compositionstart', this);
+    control.removeEventListener('compositionend', this);
+    control.removeEventListener('input', this);
+    control.removeEventListener('change', this);
+    this.#control = null;
+  }
+
   #attach(): void {
     if (!this.#connected) return;
     const control = this.#options.control();
     if (control === this.#control) return;
     this.#finishOrphanedComposition();
-    this.#abort?.abort();
+    this.#detach();
     this.#control = control;
     if (!control) return;
-    const Abort = control.ownerDocument.defaultView?.AbortController ?? globalThis.AbortController;
-    this.#abort = new Abort();
-    const options = { signal: this.#abort.signal };
+    control.addEventListener('compositionstart', this);
+    control.addEventListener('compositionend', this);
+    control.addEventListener('input', this);
+    control.addEventListener('change', this);
     const model = this.#options.model;
-    control.addEventListener('compositionstart', () => {
-      this.#composedValue = undefined;
-      model.startComposition();
-      model.setDraft(control.value);
-      this.#host.requestUpdate();
-    }, options);
-    control.addEventListener('compositionend', () => {
-      const value = control.value;
-      const deferred = model.hasDeferredValue.get();
-      model.endComposition(value);
-      this.#composedValue = value;
-      const unchanged = this.#notify(value, false, 'insertCompositionText');
-      if (unchanged && !deferred && value !== model.value.get()) this.#options.onCommit?.(value, 'compositionend');
-      this.sync();
-      this.#host.requestUpdate();
-    }, options);
-    control.addEventListener('input', (event) => {
-      const input = event as InputEvent;
-      if (input.isComposing && !model.isComposing.get()) model.startComposition();
-      const value = control.value;
-      model.setDraft(value);
-      const composing = model.isComposing.get();
-      const unchanged = this.#notify(value, composing, input.inputType ?? '');
-      const duplicateCompositionCommit = !composing && value === this.#composedValue;
-      if (!composing) this.#composedValue = undefined;
-      if (unchanged && !composing && !duplicateCompositionCommit && value !== model.value.get()) this.#options.onCommit?.(value, 'input');
-      this.sync();
-      this.#host.requestUpdate();
-    }, options);
-    control.addEventListener('change', () => {
-      if (model.isComposing.get()) return;
-      model.setDraft(control.value);
-      if (control.value !== model.value.get()) this.#options.onCommit?.(control.value, 'change');
-      this.sync();
-      this.#host.requestUpdate();
-    }, options);
     if (!this.#initialized.has(control)) {
       this.#initialized.add(control);
       const adopt = this.#options.adoptInitialValue?.(control) ?? control.value !== control.defaultValue;

@@ -69,8 +69,8 @@ export class ComboboxInteractionController implements ReactiveController {
   };
   readonly optionClick = (event: MouseEvent): void => {
     if (event.defaultPrevented || this.options.disabled() || this.options.composing()) return;
-    const option = event.currentTarget as HTMLElement;
-    if (option.getAttribute('aria-disabled') === 'true') return;
+    const option = (event.target as Element | null)?.closest<HTMLElement>('[data-value]');
+    if (!option || option.getAttribute('aria-disabled') === 'true') return;
     const value = option.dataset.value;
     if (value !== undefined) this.options.choose(value);
   };
