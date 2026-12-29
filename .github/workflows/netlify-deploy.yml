@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 concurrency:
   group: netlify-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'prod' }}
@@ -17,9 +16,14 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    name: Build & Deploy Docs to Netlify
+    name: Build & Deploy Docs
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    permissions:
+      # Required to push gh-pages on main pushes; GitHub automatically downgrades
+      # GITHUB_TOKEN to read-only on fork pull requests.
+      contents: write
+      pull-requests: write
 
     steps:
       - name: Checkout
@@ -30,6 +34,9 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            showcases/performance-results/package-lock.json
 
       - name: Install pinned npm
         run: npm install -g "npm@$(node -p "require('./package.json').packageManager.split('@')[1]")"
@@ -43,6 +50,8 @@ jobs:
       - name: Deploy to Netlify
         id: netlify
         if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        # Keep gh-pages publishing independent on main pushes; a final step re-raises failure.
+        continue-on-error: true
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
@@ -131,3 +140,196 @@ jobs:
             } else {
               await github.rest.issues.createComment({ owner, repo, issue_number, body });
             }
+
+      - name: Verify clean working tree for gh-pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if [[ -n "$(git status --porcelain)" ]]; then
+            echo "::error::Build mutated tracked files; commit updated generated or evidence files before publishing to gh-pages."
+            git status --short
+            exit 1
+          fi
+
+      - name: Setup Python
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+
+      - name: Install performance reader dependencies
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: npm --prefix showcases/performance-results ci --workspaces=false
+
+      - name: Build /en-reve/ docs site
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        working-directory: apps/docs
+        env:
+          EN_DOCS_BASE_PATH: /en-reve/
+          EN_DOCS_OUTPUT: ${{ runner.temp }}/github-dist
+        # Reuses packages built and typechecked by `npm run build`.
+        run: node scripts/build-ssr.mjs
+
+      - name: Resolve Playwright version
+        id: pw-version
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/@playwright/test'].version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        id: pw-cache
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw-version.outputs.version }}
+
+      - name: Install Playwright browsers
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          PW_CACHE_HIT: ${{ steps.pw-cache.outputs.cache-hit }}
+        run: |
+          if [[ "$PW_CACHE_HIT" == "true" ]]; then
+            node node_modules/@playwright/test/cli.js install-deps chromium firefox webkit
+          else
+            node node_modules/@playwright/test/cli.js install --with-deps chromium firefox webkit
+          fi
+
+      - name: Run publisher, path, and style tests
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          python3 tooling/publishing/publish-github-build.test.py
+          node --test \
+            apps/docs/scripts/deployment-paths.test.mjs \
+            apps/docs/scripts/dsd-styles.test.mjs \
+            apps/docs/scripts/service-worker.test.mjs \
+            tooling/minify/document-styles.test.mjs \
+            apps/docs/tests/web-app.test.mjs
+
+      - name: Qualify /en-reve/ build in Chromium, Firefox, and WebKit
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          EN_GITHUB_PAGES_BUILD: ${{ runner.temp }}/github-dist
+          EN_EXECUTION_OUTPUT: ${{ runner.temp }}/gh-pages-pw-output
+          EN_WORKFLOW_BASE_URL: https://westbrook.github.io
+        run: npm run test:workflows -w @en-reve/docs -- github-pages.spec.ts
+
+      - name: Write qualification receipt and publish to gh-pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          BUILD_DIR="$RUNNER_TEMP/github-dist"
+          PW_DIR="$RUNNER_TEMP/gh-pages-pw-output"
+          RECEIPT_PATH="$RUNNER_TEMP/gh-pages-receipt.json"
+          RESULT_PATH="$RUNNER_TEMP/gh-pages-publish-result.json"
+
+          python3 - "$BUILD_DIR" "$PW_DIR" "$RECEIPT_PATH" <<'PY'
+          import hashlib, json, subprocess, sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          source = Path.cwd().resolve()
+          build = Path(sys.argv[1]).resolve()
+          pw_dir = Path(sys.argv[2]).resolve()
+          out = Path(sys.argv[3]).resolve()
+
+          pw_matches = sorted(pw_dir.glob('browser/*/playwright.json'))
+          if len(pw_matches) != 1:
+              raise SystemExit(f'Expected exactly one playwright.json under {pw_dir}, found {len(pw_matches)}')
+          pw_json = pw_matches[0]
+          pw_data = json.loads(pw_json.read_text())
+          stats = pw_data['stats']
+          assert stats['unexpected'] == 0 and stats['skipped'] == 0 and stats['expected'] > 0, stats
+
+          def sha256(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          head = subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD']).decode().strip()
+
+          files = {}
+          html_count = 0
+          for path in sorted(build.rglob('*')):
+              assert not path.is_symlink(), f'Symlink in build: {path}'
+              if path.is_file():
+                  files[path.relative_to(build).as_posix()] = sha256(path)
+                  if path.suffix.lower() in {'.html', '.htm'}:
+                      html_count += 1
+
+          dist_manifest = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
+          review = json.loads((build / 'review-build.json').read_text())
+
+          inputs = {}
+          tracked = subprocess.check_output([
+              'git', '-C', str(source), 'ls-files',
+              'apps/docs', 'packages', 'tooling/publishing', 'tooling/customization/evidence',
+              'plans/native-showcase-performance-results.md',
+              'showcases/performance-results/scripts', 'package.json', 'package-lock.json',
+          ]).decode().splitlines()
+          for name in tracked:
+              if name.startswith('apps/docs/tests/verification-'):
+                  continue
+              path = source / name
+              if path.is_file():
+                  inputs[name] = sha256(path)
+          inputs = dict(sorted(inputs.items()))
+
+          generated = {}
+          for path in sorted((source / 'apps/docs/src/generated').rglob('*')):
+              if path.is_file():
+                  generated[path.relative_to(source).as_posix()] = sha256(path)
+          assert generated, 'No generated modules found'
+
+          receipt = {
+              'schemaVersion': 1,
+              'recordedAt': datetime.now(timezone.utc).isoformat(),
+              'sourceBase': head,
+              'status': 'passed',
+              'scope': 'Automated GitHub Actions /en-reve/ project-path docs build from main; exact HTML base and review hashes; performance reader; Chromium/Firefox/WebKit github-pages.spec.ts qualification.',
+              'inputs': inputs,
+              'generatedModules': generated,
+              'productionBuild': {
+                  'SSRBuild': 'passed',
+                  'distFiles': len(files),
+                  'htmlFiles': html_count,
+                  'distManifestSHA256': dist_manifest,
+                  'deployment': review['deployment'],
+                  'reviewFingerprint': review['fingerprint'],
+              },
+              'browser': {
+                  'github': {
+                      'passed': stats['expected'],
+                      'failed': stats['unexpected'],
+                      'skipped': stats['skipped'],
+                      'flaky': stats['flaky'],
+                      'receiptSHA256': sha256(pw_json),
+                      'engines': ['chromium', 'firefox', 'webkit'],
+                  }
+              },
+              'limitations': [
+                  'Project-site browser requests were routed to exact local qualified bytes; live GitHub Pages availability is checked after publication.',
+                  'Focused GitHub Pages qualification only; no broad component or manual assistive-technology requalification claimed.',
+              ],
+          }
+          out.write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+
+          python3 tooling/publishing/publish-github-build.py \
+            --source "$PWD" \
+            --repository "$PWD" \
+            --build "$BUILD_DIR" \
+            --receipt "$RECEIPT_PATH" | tee "$RESULT_PATH"
+
+          {
+            echo "### GitHub Pages published"
+            echo "- **Source commit**: \`$(jq -r '.sourceCommit' "$RESULT_PATH")\`"
+            echo "- **gh-pages commit**: \`$(jq -r '.commit' "$RESULT_PATH")\` (unchanged: \`$(jq -r '.unchanged' "$RESULT_PATH")\`)"
+            echo "- **Files**: $(jq -r '.buildFiles' "$RESULT_PATH") (\`$(jq -r '.htmlFilesWithBase' "$RESULT_PATH")\` HTML with \`<base>\`)"
+            echo "- **Manifest SHA-256**: \`$(jq -r '.buildManifestSHA256' "$RESULT_PATH")\`"
+            echo "- **Base URL**: $(jq -r '.baseURL' "$RESULT_PATH")"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail if Netlify deploy failed
+        if: always() && steps.netlify.outcome == 'failure'
+        run: exit 1
