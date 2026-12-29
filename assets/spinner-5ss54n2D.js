@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{a as t,o as n}from"./registration-DO-xSYBj.js";import{n as r,t as i}from"./spinner-BObEp1FY.js";function a(){return(a=e((()=>{t(),i(),n(customElements,r)})))()}a();
+//# sourceMappingURL=spinner-5ss54n2D.js.map

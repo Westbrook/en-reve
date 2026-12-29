@@ -135,7 +135,7 @@
 ### `en-button-group` — Button Group
 - **Markdown contract**: `/en-reve/components/button-group.md` | **HTML playground**: `/en-reve/components/button-group/`
 - **Register**: `import '@en-reve/elements/define/button-group.js';`, `import '@en-reve/elements/define/toggle-button.js';`
-- **Summary**: Groups related actions with shared joined corners, hairline separators, and optional vertical or justified layout.
+- **Summary**: Groups related actions with optional joined corners, hairline separators, and vertical or justified layout.
 - **Attributes**: joined, justified, label, orientation, size
 - **Events**: none
 - **Slots**: (default)
@@ -523,10 +523,10 @@
 - **Markdown contract**: `/en-reve/components/progress-bar.md` | **HTML playground**: `/en-reve/components/progress-bar/`
 - **Register**: `import '@en-reve/elements/define/progress-bar.js';`
 - **Summary**: Native task progress; omitting value produces indeterminate progress. Provide a localized label naming the task. Progress updates do not create a live region.
-- **Attributes**: label, max, shape, size, value
+- **Attributes**: label, max, shape, show-label, show-value, size, value, value-text
 - **Events**: none
 - **Slots**: none
-- **CSS Parts**: circle, track
+- **CSS Parts**: circle, field, label, meta, output, track
 
 ### `en-progress-step` — Progress Step
 - **Markdown contract**: `/en-reve/components/progress-step.md` | **HTML playground**: `/en-reve/components/progress-step/`

@@ -1,2 +1,0 @@
-import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{n as t,t as n}from"./deployment-fragments-C3Yo3Per.js";import"./site-Ddnem2pA.js";import{t as r}from"./main-DS-bbRcK.js";function i(){return(i=e((async()=>{t(),n(),await r()})))()}await i();
-//# sourceMappingURL=api-example-calendar-DR2RZT5J.js.map

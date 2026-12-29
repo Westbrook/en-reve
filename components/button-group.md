@@ -1,6 +1,6 @@
 # Button Group (`en-button-group`)
 
-> Groups related actions with shared joined corners, hairline separators, and optional vertical or justified layout.
+> Groups related actions with optional joined corners, hairline separators, and vertical or justified layout.
 
 - **Package**: `@en-reve/elements@0.1.0`
 - **HTML docs & live playground**: [/en-reve/components/button-group/](/en-reve/components/button-group/)
@@ -25,7 +25,7 @@ import '@en-reve/elements/define/toggle-button.js';
 
 ## When to Use
 
-- Delivering groups related actions with shared joined corners, hairline separators, and optional vertical or justified layout. with built-in theme token inheritance and SSR/DSD hydration parity.
+- Delivering groups related actions with optional joined corners, hairline separators, and vertical or justified layout. with built-in theme token inheritance and SSR/DSD hydration parity.
 - Composing accessible creative and collaborative interfaces without coupling to internal shadow markup.
 
 ## When Not to Use
@@ -50,7 +50,7 @@ import '@en-reve/elements/define/toggle-button.js';
 
 | Attribute | Type | Default | Notes | Description |
 | --- | --- | --- | --- | --- |
-| `joined` | `boolean` | `true` | Property: joined | Join adjacent controls with shared borders and outer-only corner radii. Set `joined="false"` to space items apart. |
+| `joined` | `boolean` | `false` | Property: joined | Join adjacent controls with shared borders and outer-only corner radii. |
 | `justified` | `boolean` | `false` | Property: justified | Stretch the group to full inline width with equal-width items. |
 | `label` | `string` | `''` | Property: label | Accessible group name exposed via `aria-label` on `role="group"`. |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Property: orientation | Axis along which grouped actions are arranged. |
@@ -60,7 +60,7 @@ import '@en-reve/elements/define/toggle-button.js';
 
 | Property | Type | Default | Notes | Description |
 | --- | --- | --- | --- | --- |
-| `joined` | `boolean` | `true` | Attribute: joined; Reflects to attribute | Join adjacent controls with shared borders and outer-only corner radii. Set `joined="false"` to space items apart. |
+| `joined` | `boolean` | `false` | Attribute: joined; Reflects to attribute | Join adjacent controls with shared borders and outer-only corner radii. |
 | `justified` | `boolean` | `false` | Attribute: justified; Reflects to attribute | Stretch the group to full inline width with equal-width items. |
 | `label` | `string` | `''` | Attribute: label | Accessible group name exposed via `aria-label` on `role="group"`. |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Attribute: orientation; Reflects to attribute | Axis along which grouped actions are arranged. |

@@ -46,8 +46,11 @@ import '@en-reve/elements/define/progress-bar.js';
 | `label` | `string` | `''` | Property: label | Localized accessible task name. |
 | `max` | `number` | `100` | Property: max | Total work; nonpositive or nonfinite values normalize to 100. |
 | `shape` | `'bar' \| 'circle'` | `'bar'` | Property: shape | Linear bar or determinate/indeterminate circular presentation. |
+| `show-label` | `boolean` | `false` | Property: showLabel | Display the label visibly above the linear progress track. |
+| `show-value` | `boolean` | `false` | Property: showValue | Display the formatted progress value above the linear progress track. |
 | `size` | `ElementSize` | `"medium"` | Property: size | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |
 | `value` | `number \| undefined` | `undefined` | Property: value | Completed work. Undefined indicates an indeterminate task. |
+| `value-text` | `string` | `''` | Property: valueText | Optional custom value text shown in the output and exposed as aria-valuetext. |
 
 ## Properties
 
@@ -56,8 +59,11 @@ import '@en-reve/elements/define/progress-bar.js';
 | `label` | `string` | `''` | Attribute: label | Localized accessible task name. |
 | `max` | `number` | `100` | Attribute: max | Total work; nonpositive or nonfinite values normalize to 100. |
 | `shape` | `'bar' \| 'circle'` | `'bar'` | Attribute: shape; Reflects to attribute | Linear bar or determinate/indeterminate circular presentation. |
+| `showLabel` | `boolean` | `false` | Attribute: show-label | Display the label visibly above the linear progress track. |
+| `showValue` | `boolean` | `false` | Attribute: show-value | Display the formatted progress value above the linear progress track. |
 | `size` | `ElementSize` | `"medium"` | Attribute: size; Reflects to attribute | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |
 | `value` | `number \| undefined` | `undefined` | Attribute: value | Completed work. Undefined indicates an indeterminate task. |
+| `valueText` | `string` | `''` | Attribute: value-text | Optional custom value text shown in the output and exposed as aria-valuetext. |
 
 ## Events
 
@@ -72,6 +78,10 @@ _None._
 | Part | Description |
 | --- | --- |
 | `::part(circle)` | Decorative circular visual surrounding the accessible native progress element. |
+| `::part(field)` | Outer layout wrapper when show-label or show-value is enabled. |
+| `::part(label)` | Visible task label when show-label is enabled. |
+| `::part(meta)` | Header row containing optional visible label and value output. |
+| `::part(output)` | Formatted progress output when show-value is enabled. |
 | `::part(track)` | The native progress surface. |
 
 ## CSS Custom Properties

@@ -1,2 +1,0 @@
-import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{n as t,t as n}from"./multiple-choice-DFDtz_O0.js";import{n as r,t as i}from"./choice-option-BkSjGvW-.js";var a;function o(){return(o=e((()=>{t(),a=class extends n{get projectsChoiceChildren(){return!0}choiceKind=`checkbox`}})))()}var s;function c(){return(c=e((()=>{o(),r(),s={tagName:`en-checkbox-group`,elementClass:a,dependencies:[i]}})))()}export{c as n,s as t};
-//# sourceMappingURL=checkbox-group--LZC9HIP.js.map

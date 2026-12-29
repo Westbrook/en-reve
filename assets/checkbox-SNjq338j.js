@@ -1,0 +1,1 @@
+import{n as e,t}from"./checkbox-YGm8Gtap.js";e();export{t as checkboxDefinition};

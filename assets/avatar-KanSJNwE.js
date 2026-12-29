@@ -1,0 +1,1 @@
+import{t as e}from"./avatar-BU6MMtOG.js";e();

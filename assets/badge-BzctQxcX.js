@@ -1,1 +1,0 @@
-import{t as e}from"./badge-C8kynllJ.js";e();
