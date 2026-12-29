@@ -23,26 +23,26 @@ test('joined action recipe reaches custom button surfaces and ignores hidden edg
 test('en-button-group joins horizontal, vertical, justified, tooltip-wrapped, separator and nested actions',async({page})=>{
  await mount(page,`
   <div style="width:480px">
-   <en-button-group id="horiz" size="small" label="Small group">
+   <en-button-group id="horiz" joined size="small" label="Small group">
     <en-button hidden size="inherit" variant="secondary">Hidden</en-button>
     <en-button size="inherit" variant="secondary">Small</en-button>
     <span style="display:inline-flex"><en-button size="inherit" variant="secondary">Button</en-button></span>
     <en-button id="add-btn" size="inherit" variant="secondary" icon-only><en-icon slot="prefix" name="plus"></en-icon><span slot="label">Add</span></en-button>
     <en-tooltip for="add-btn"><span slot="content">Add item</span></en-tooltip>
    </en-button-group>
-   <en-button-group id="vert" orientation="vertical" label="Zoom controls">
+   <en-button-group id="vert" joined orientation="vertical" label="Zoom controls">
     <en-button variant="secondary" icon-only><en-icon slot="prefix" name="plus"></en-icon><span slot="label">Zoom in</span></en-button>
     <en-button variant="secondary" icon-only><en-icon slot="prefix" name="minus"></en-icon><span slot="label">Zoom out</span></en-button>
    </en-button-group>
-   <en-button-group id="split" label="Publish actions">
+   <en-button-group id="split" joined label="Publish actions">
     <span class="en-button-group-text">v1</span>
     <en-button>Publish</en-button>
     <hr class="en-button-group-separator">
     <en-button icon-only><en-icon slot="prefix" name="chevron-down"></en-icon><span slot="label">More options</span></en-button>
    </en-button-group>
    <en-button-group id="nested" label="Clustered actions">
-    <en-button-group label="Step"><en-button variant="secondary">Prev</en-button><en-button variant="secondary">Next</en-button></en-button-group>
-    <en-button-group label="Extra"><en-button variant="secondary">Save</en-button></en-button-group>
+    <en-button-group joined label="Step"><en-button variant="secondary">Prev</en-button><en-button variant="secondary">Next</en-button></en-button-group>
+    <en-button-group joined label="Extra"><en-button variant="secondary">Save</en-button></en-button-group>
    </en-button-group>
   </div>
  `);
@@ -77,9 +77,12 @@ test('en-button-group joins horizontal, vertical, justified, tooltip-wrapped, se
  const ga=await innerGroups.nth(0).boundingBox(),gb=await innerGroups.nth(1).boundingBox();
  expect(gb!.x).toBeGreaterThan(ga!.x+ga!.width);
  expect(await innerGroups.nth(1).locator('en-button button').evaluate(el=>getComputedStyle(el).borderStartStartRadius)).not.toBe('0px');
- // joined="false" restores all corners
+ // CSS ::slotted() enforces joined geometry with zero --_en-group-* inline styles on children
+ expect(await page.locator('#horiz > *').evaluateAll(els=>els.some(el=>(el as HTMLElement).style.cssText.includes('--_en-group-')))).toBe(false);
+ // Setting joined=false removes the boolean attribute and restores all corners
  await page.locator('#horiz').evaluate((el:any)=>{el.joined=false;});
  await expect.poll(()=>hBtns.nth(1).evaluate(el=>getComputedStyle(el).borderStartStartRadius)).not.toBe('0px');
+ await expect(page.locator('#horiz')).not.toHaveAttribute('joined');
  // justified stretches to container width
  await page.locator('#horiz').evaluate((el:any)=>{el.joined=true;el.justified=true;});
  const jBox=await page.locator('#horiz').boundingBox();

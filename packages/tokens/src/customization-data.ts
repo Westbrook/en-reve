@@ -374,7 +374,7 @@ export const hookDeclarations = [
   hook('--en-badge-color','feedback',color,['color.text','color.action-text','color.success-text','color.warning-text','color.danger-text']),
   hook('--en-badge-radius','feedback',radius,['radius.control']),
   hook('--en-progress-color','feedback',color,['color.action']),
-  hook('--en-progress-track-color','feedback',color,['color.surface-subtle']),
+  hook('--en-progress-track-color','feedback',color,['color.line']),
   hook('--en-progress-size','feedback',length,['size.progress']),
   hook('--en-avatar-size','feedback',length,['size.avatar']),
   hook('--en-avatar-radius','feedback',radius,['radius.pill']),

@@ -5,23 +5,6 @@ import { buttonGroupStyles } from '@en-reve/styles/button-group.js';
 import { buttonGroupTemplate } from './template.js';
 import { declareElementKind, hasElementKind } from '../internal/element-kind.js';
 
-const GROUP_PROPS = [
-  '--_en-group-radius-ss',
-  '--_en-group-radius-se',
-  '--_en-group-radius-es',
-  '--_en-group-radius-ee',
-  '--_en-group-margin-is',
-  '--_en-group-margin-bs',
-  '--_en-group-flex',
-  '--_en-group-item-inline-size',
-  '--_en-group-item-block-size',
-  '--_en-group-pressed-scale',
-] as const;
-
-function isSeparator(element: Element): boolean {
-  return element.localName === 'hr' || element.classList.contains('en-button-group-separator');
-}
-
 function isNestedGroup(element: Element): boolean {
   return hasElementKind(element, 'button-group') || element.classList.contains('en-button-group');
 }
@@ -30,12 +13,8 @@ function isOverlayHost(element: Element): boolean {
   return hasElementKind(element, 'overlay');
 }
 
-function clearGroupProps(element: HTMLElement): void {
-  for (const prop of GROUP_PROPS) element.style.removeProperty(prop);
-}
-
 /**
- * Groups related actions with shared joined corners, hairline separators, and optional vertical or justified layout.
+ * Groups related actions with optional joined corners, hairline separators, and vertical or justified layout.
  * @tagname en-button-group
  * @slot - Buttons, toggle buttons, tooltip-wrapped buttons, static text segments (`.en-button-group-text`), separators (`hr` / `.en-button-group-separator`), or nested `en-button-group` clusters.
  * @csspart base - The `role="group"` flex container.
@@ -44,13 +23,7 @@ export class EnButtonGroup extends EnElement {
   static override properties = {
     label: {},
     orientation: { reflect: true },
-    joined: {
-      reflect: true,
-      converter: {
-        fromAttribute: (value: string | null) => value !== 'false',
-        toAttribute: (value: boolean) => (value ? null : 'false'),
-      },
-    },
+    joined: { type: Boolean, reflect: true },
     justified: { type: Boolean, reflect: true },
   };
   static override styles = [foundationStyles, buttonGroupStyles];
@@ -59,20 +32,20 @@ export class EnButtonGroup extends EnElement {
   declare label: string;
   /** Axis along which grouped actions are arranged. */
   declare orientation: 'horizontal' | 'vertical';
-  /** Join adjacent controls with shared borders and outer-only corner radii. Set `joined="false"` to space items apart. */
+  /** Join adjacent controls with shared borders and outer-only corner radii. */
   declare joined: boolean;
   /** Stretch the group to full inline width with equal-width items. */
   declare justified: boolean;
 
   private nested = false;
-  private managed = new Set<HTMLElement>();
+  private skipped = new Set<HTMLElement>();
   private observer?: MutationObserver;
 
   constructor() {
     super();
     this.label = '';
     this.orientation = 'horizontal';
-    this.joined = true;
+    this.joined = false;
     this.justified = false;
   }
 
@@ -80,15 +53,15 @@ export class EnButtonGroup extends EnElement {
     super.connectedCallback();
     if (typeof MutationObserver === 'function' && !this.observer) {
       this.observer = new MutationObserver(() => this.syncChildren());
-      this.observer.observe(this, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+      this.observer.observe(this, { childList: true, attributes: true, attributeFilter: ['hidden'] });
     }
   }
 
   override disconnectedCallback(): void {
     this.observer?.disconnect();
     this.observer = undefined;
-    for (const element of this.managed) clearGroupProps(element);
-    this.managed.clear();
+    for (const element of this.skipped) element.removeAttribute('data-en-group-skip');
+    this.skipped.clear();
     super.disconnectedCallback();
   }
 
@@ -100,64 +73,24 @@ export class EnButtonGroup extends EnElement {
     const slot = this.renderRoot?.querySelector('slot') as HTMLSlotElement | null;
     if (!slot || typeof slot.assignedElements !== 'function') return;
     const assigned = slot.assignedElements({ flatten: true }).filter((node): node is HTMLElement => node instanceof HTMLElement);
-    const nextManaged = new Set<HTMLElement>(assigned);
-    for (const previous of this.managed) {
-      if (!nextManaged.has(previous)) clearGroupProps(previous);
+    const nextSkipped = new Set<HTMLElement>();
+    let hasNested = false;
+    for (const el of assigned) {
+      if (isOverlayHost(el)) {
+        nextSkipped.add(el);
+        if (!el.hasAttribute('data-en-group-skip')) el.setAttribute('data-en-group-skip', '');
+      } else if (!el.hidden && isNestedGroup(el)) {
+        hasNested = true;
+      }
     }
-    this.managed = nextManaged;
+    for (const previous of this.skipped) {
+      if (!nextSkipped.has(previous)) previous.removeAttribute('data-en-group-skip');
+    }
+    this.skipped = nextSkipped;
 
-    const visible = assigned.filter(el => !el.hidden && !isOverlayHost(el));
-    const hasNested = visible.some(isNestedGroup);
     if (this.nested !== hasNested) {
       this.nested = hasNested;
       this.requestUpdate();
-    }
-
-    for (const el of assigned) clearGroupProps(el);
-    if (hasNested) return;
-
-    const vertical = this.orientation === 'vertical';
-    for (let index = 0; index < visible.length; index++) {
-      const el = visible[index];
-      const separator = isSeparator(el);
-      if (!vertical && !separator) {
-        el.style.setProperty('--_en-group-item-block-size', '100%');
-      }
-      if (this.justified && !separator) {
-        el.style.setProperty('--_en-group-flex', '1 1 0');
-        el.style.setProperty('--_en-group-item-inline-size', '100%');
-      }
-      if (!this.joined) continue;
-      if (vertical) el.style.setProperty('--_en-group-item-inline-size', '100%');
-      el.style.setProperty('--_en-group-pressed-scale', '1');
-      if (separator) continue;
-
-      const isFirst = index === 0;
-      const isLast = index === visible.length - 1;
-      const prev = index > 0 ? visible[index - 1] : undefined;
-      const overlap = !isFirst && (!prev || !isSeparator(prev));
-
-      if (vertical) {
-        if (overlap) el.style.setProperty('--_en-group-margin-bs', 'calc(0px - var(--en-border-width))');
-        if (!isFirst) {
-          el.style.setProperty('--_en-group-radius-ss', '0');
-          el.style.setProperty('--_en-group-radius-se', '0');
-        }
-        if (!isLast) {
-          el.style.setProperty('--_en-group-radius-es', '0');
-          el.style.setProperty('--_en-group-radius-ee', '0');
-        }
-      } else {
-        if (overlap) el.style.setProperty('--_en-group-margin-is', 'calc(0px - var(--en-border-width))');
-        if (!isFirst) {
-          el.style.setProperty('--_en-group-radius-ss', '0');
-          el.style.setProperty('--_en-group-radius-es', '0');
-        }
-        if (!isLast) {
-          el.style.setProperty('--_en-group-radius-se', '0');
-          el.style.setProperty('--_en-group-radius-ee', '0');
-        }
-      }
     }
   }
 

@@ -21,10 +21,14 @@ const badgeRules = css`
 `;
 
 const progressRules = css`
-  .en-progress, .en-progress-track { display: block; inline-size: 100%; block-size: ${o('--en-progress-size', t('--en-size-progress'))}; overflow: hidden; border: 0; border-radius: ${t('--en-radius-pill')}; background: ${o('--en-progress-track-color', css`var(--_en-source-progress-track-color, ${t('--en-color-surface-subtle')})`)}; }
+  .en-progress-field { display: grid; gap: ${t('--en-space-label-control')}; min-inline-size: 0; }
+  .en-progress-meta { display: flex; align-items: baseline; justify-content: space-between; gap: ${t('--en-space-2')}; min-inline-size: 0; font-size: ${t('--en-font-ui-size')}; line-height: ${t('--en-font-ui-line-height')}; }
+  .en-progress-label { color: ${t('--en-color-text')}; font-weight: ${t('--en-font-label-strong-weight')}; min-inline-size: 0; overflow-wrap: break-word; }
+  .en-progress-output { color: ${t('--en-color-text-muted')}; font-variant-numeric: tabular-nums; flex: none; }
+  .en-progress, .en-progress-track { display: block; inline-size: 100%; block-size: ${o('--en-progress-size', t('--en-size-progress'))}; overflow: hidden; border: 0; border-radius: ${t('--en-radius-pill')}; background: ${o('--en-progress-track-color', css`var(--_en-source-progress-track-color, ${t('--en-color-line')})`)}; }
   .en-progress { appearance: none; accent-color: ${o('--en-progress-color', t('--en-color-action'))}; }
   .en-progress-fill { display: block; inline-size: clamp(0%, var(--en-progress-value, 0%), 100%); block-size: 100%; border-radius: inherit; background: ${o('--en-progress-color', t('--en-color-action'))}; }
-  .en-progress::-webkit-progress-bar { background: ${o('--en-progress-track-color', css`var(--_en-source-progress-track-color, ${t('--en-color-surface-subtle')})`)}; border-radius: inherit; }
+  .en-progress::-webkit-progress-bar { background: ${o('--en-progress-track-color', css`var(--_en-source-progress-track-color, ${t('--en-color-line')})`)}; border-radius: inherit; }
   .en-progress::-webkit-progress-value { background: ${o('--en-progress-color', t('--en-color-action'))}; border-radius: inherit; }
   .en-progress::-moz-progress-bar { background: ${o('--en-progress-color', t('--en-color-action'))}; border-radius: inherit; }
   @media (forced-colors: active) {

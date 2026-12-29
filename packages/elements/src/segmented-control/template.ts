@@ -42,7 +42,7 @@ export function segmentedTemplate(view: SegmentedView, onChange: (event: Event) 
             value=${item.value} ?checked=${item.value === view.value} ?disabled=${view.disabled || item.disabled || item.hidden}
             ?required=${view.required} tabindex=${!view.disabled && !item.disabled && !item.hidden && item.value === view.tabValue ? 0 : -1}
             aria-describedby=${view.error ? 'description child-error' : 'description'} aria-invalid=${view.error ? 'true' : nothing} @change=${onChange}>
-          <span class="en-segmented-label" part="option-label" ?data-rich=${item.projected}>${item.projected
+          <span class="en-segmented-label" part="option-label" ?data-rich=${item.projected} data-text=${item.projected ? nothing : item.label || nothing}>${item.projected
             ? html`<slot name=${`${SELECTION_SLOT_PREFIX}${item.key}`}></slot>`
             : item.label || nothing}</span>
         </label>`)}

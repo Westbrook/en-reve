@@ -1,0 +1,133 @@
+name: Netlify Deploy
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: netlify-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'prod' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-and-deploy:
+    name: Build & Deploy Docs to Netlify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install pinned npm
+        run: npm install -g "npm@$(node -p "require('./package.json').packageManager.split('@')[1]")"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build workspace and docs site
+        run: npm run build
+
+      - name: Deploy to Netlify
+        id: netlify
+        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NO_UPDATE_NOTIFIER: '1'
+          NETLIFY_CLI_TELEMETRY_DISABLED: '1'
+          npm_config_update_notifier: 'false'
+          EVENT_NAME: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          COMMIT_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [[ -z "$NETLIFY_AUTH_TOKEN" || -z "$NETLIFY_SITE_ID" ]]; then
+            echo "::warning::Skipping Netlify deploy: add NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID repository secrets."
+            {
+              echo "### Netlify deploy skipped"
+              echo "Add \`NETLIFY_AUTH_TOKEN\` and \`NETLIFY_SITE_ID\` in **Settings → Secrets and variables → Actions** to deploy from GitHub Actions."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "deployed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          DEPLOY_JSON="$RUNNER_TEMP/netlify-deploy.json"
+          STAGE_DIR="$RUNNER_TEMP/netlify-stage"
+          rm -rf "$STAGE_DIR"
+          mkdir -p "$STAGE_DIR"
+          mv dist "$STAGE_DIR/dist"
+          cp netlify.toml "$STAGE_DIR/netlify.toml"
+
+          ARGS=(--dir=dist --site="$NETLIFY_SITE_ID" --no-build --json)
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            ARGS+=(--alias="deploy-preview-${PR_NUMBER}" --message="PR #${PR_NUMBER} (${COMMIT_SHA:0:7})")
+          else
+            ARGS+=(--prod --message="main (${COMMIT_SHA:0:7})")
+          fi
+
+          if ! env -C "$STAGE_DIR" npx --yes --quiet netlify-cli deploy "${ARGS[@]}" > "$DEPLOY_JSON"; then
+            cat "$DEPLOY_JSON" || true
+            exit 1
+          fi
+
+          URL="$(jq -r '.deploy_url // .url // empty' "$DEPLOY_JSON")"
+          PROD_URL="$(jq -r '.url // empty' "$DEPLOY_JSON")"
+          LOGS="$(jq -r '.logs // empty' "$DEPLOY_JSON")"
+
+          echo "deployed=true" >> "$GITHUB_OUTPUT"
+          echo "url=${URL}" >> "$GITHUB_OUTPUT"
+          echo "logs=${LOGS}" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "### Netlify deploy ready"
+            echo "- **URL**: ${URL:-$PROD_URL}"
+            if [[ -n "$LOGS" ]]; then echo "- **Logs**: ${LOGS}"; fi
+            echo "- **Commit**: \`${COMMIT_SHA:0:7}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment preview URL on PR
+        if: github.event_name == 'pull_request' && steps.netlify.outputs.deployed == 'true'
+        uses: actions/github-script@v9
+        env:
+          PREVIEW_URL: ${{ steps.netlify.outputs.url }}
+          DEPLOY_LOGS: ${{ steps.netlify.outputs.logs }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        with:
+          script: |
+            const marker = '<!-- en-reve-netlify-gh-action-preview -->';
+            const shortSha = process.env.HEAD_SHA.slice(0, 7);
+            const url = process.env.PREVIEW_URL;
+            const logs = process.env.DEPLOY_LOGS;
+            const body = [
+              marker,
+              '### Netlify Deploy Preview (GitHub Actions)',
+              '',
+              '| Name | Link |',
+              '| :- | :- |',
+              `| Commit | \`${shortSha}\` |`,
+              `| Preview | ${url ? `[${url}](${url})` : 'N/A'} |`,
+              ...(logs ? [`| Deploy log | [View log](${logs}) |`] : []),
+            ].join('\n');
+
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find(c => c.user?.type === 'Bot' && c.body?.includes(marker));
+
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }

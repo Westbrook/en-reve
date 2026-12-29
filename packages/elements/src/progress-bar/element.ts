@@ -8,6 +8,10 @@ import { progressBarTemplate } from './template.js';
  * Native task progress; omitting value produces indeterminate progress.
  * Provide a localized label naming the task. Progress updates do not create a live region.
  * @csspart circle - Decorative circular visual surrounding the accessible native progress element.
+ * @csspart field - Outer layout wrapper when show-label or show-value is enabled.
+ * @csspart meta - Header row containing optional visible label and value output.
+ * @csspart label - Visible task label when show-label is enabled.
+ * @csspart output - Formatted progress output when show-value is enabled.
  * @tagname en-progress-bar
  * @cssprop --en-progress-color - Completed progress color.
  * @cssprop --en-progress-track-color - Progress track color.
@@ -20,6 +24,9 @@ export class EnProgressBar extends EnElement {
     shape: { reflect: true },
     max: { type: Number },
     label: { type: String },
+    showLabel: { type: Boolean, attribute: 'show-label' },
+    showValue: { type: Boolean, attribute: 'show-value' },
+    valueText: { type: String, attribute: 'value-text' },
   };
   static override styles = [foundationStyles, blockHostStyles, progressStyles, css`
     .circle { display:inline-grid; place-items:center; inline-size:var(--en-size-control-min); block-size:var(--en-size-control-min); position:relative; color:var(--en-progress-color,var(--en-color-action)); }
@@ -42,12 +49,21 @@ export class EnProgressBar extends EnElement {
   declare max: number;
   /** Localized accessible task name. */
   declare label: string;
+  /** Display the label visibly above the linear progress track. */
+  declare showLabel: boolean;
+  /** Display the formatted progress value above the linear progress track. */
+  declare showValue: boolean;
+  /** Optional custom value text shown in the output and exposed as aria-valuetext. */
+  declare valueText: string;
 
   constructor() {
     super();
     this.value = undefined; this.shape = 'bar';
     this.max = 100;
     this.label = '';
+    this.showLabel = false;
+    this.showValue = false;
+    this.valueText = '';
   }
 
   protected override render() {
@@ -55,8 +71,16 @@ export class EnProgressBar extends EnElement {
     const value = this.value === undefined || !Number.isFinite(this.value)
       ? undefined
       : Math.max(0, Math.min(max, this.value));
-    const progress = progressBarTemplate({ value, max, label: this.label });
-    if (this.shape !== 'circle') return progress;
+    const isCircle = this.shape === 'circle';
+    const progress = progressBarTemplate({
+      value,
+      max,
+      label: this.label,
+      showLabel: isCircle ? false : this.showLabel,
+      showValue: isCircle ? false : this.showValue,
+      valueText: this.valueText,
+    });
+    if (!isCircle) return progress;
     return html`<span class="circle" part="circle">${progress}<svg viewBox="0 0 40 40" aria-hidden="true" class=${value === undefined ? 'indeterminate' : nothing}><circle class="track" cx="20" cy="20" r="16"></circle><circle class="value" cx="20" cy="20" r="16" pathLength="100" stroke-dasharray=${`${value === undefined ? 25 : value / max * 100} 100`}></circle></svg></span>`;
   }
 }
