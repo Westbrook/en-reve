@@ -607,7 +607,7 @@
     "packages/styles/src/navigation.ts": "e9a3a491d75a3aadd6a76407a998855e763859a8325ac71ec0078e854215bb5e",
     "packages/styles/src/overlays.ts": "c42bcbd81cda569e94d90fd5681fa5227177dc2f39398982e7e7baec96f88e99",
     "packages/styles/src/pagination.ts": "becd01190a4f95878fa7a28526a994276cf3528465bb9f3dc29913154dfa8d01",
-    "packages/styles/src/patterns.ts": "3b10fa70df5adabf59f7248eeec38f1f1217c9c4102c78150a3face3273f7605",
+    "packages/styles/src/patterns.ts": "99d47d9700f50533232ec8b60015e636a9e31f043dedcf6ac438cfdde247c93d",
     "packages/styles/src/radio.ts": "95d073cca188f45cbc5e163527b4efaac19fc5fb26d23b1ceba7d9fad46dbd57",
     "packages/styles/src/recipes.ts": "012c4dc23dcdc8824b90648c68438d1173fa57511ccbb4a95fbcb7cbd3c51e84",
     "packages/styles/src/rich-text-editor.ts": "e5694bb11b7fa4392a71e7d9cf54ab2cc9a96730c64b7bc6d0638ecca07afd3c",
@@ -630,7 +630,7 @@
     "productionFiles": 616,
     "registryContracts": 793,
     "discoveredNames": 722,
-    "sourceReferences": 2757,
+    "sourceReferences": 2765,
     "authoredAnnotations": 1015,
     "cemAssociations": 1257,
     "reviewedFindings": 16,
@@ -6541,15 +6541,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/patterns.ts",
-          "line": 51,
-          "form": "token",
-          "expression": "t('--en-border-width')",
-          "fallback": "defaultCSSValue(\"--en-border-width\")"
-        },
-        {
-          "cssName": "--en-border-width",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 56,
+          "line": 53,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6565,7 +6557,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/patterns.ts",
-          "line": 68,
+          "line": 60,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6573,7 +6565,15 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/patterns.ts",
-          "line": 73,
+          "line": 70,
+          "form": "token",
+          "expression": "t('--en-border-width')",
+          "fallback": "defaultCSSValue(\"--en-border-width\")"
+        },
+        {
+          "cssName": "--en-border-width",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 75,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -15240,7 +15240,7 @@
         {
           "cssName": "--en-color-action",
           "file": "packages/styles/src/patterns.ts",
-          "line": 45,
+          "line": 43,
           "form": "token",
           "expression": "t('--en-color-action')",
           "fallback": "defaultCSSValue(\"--en-color-action\")"
@@ -15256,7 +15256,23 @@
         {
           "cssName": "--en-color-action",
           "file": "packages/styles/src/patterns.ts",
-          "line": 50,
+          "line": 47,
+          "form": "token",
+          "expression": "t('--en-color-action')",
+          "fallback": "defaultCSSValue(\"--en-color-action\")"
+        },
+        {
+          "cssName": "--en-color-action",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 49,
+          "form": "token",
+          "expression": "t('--en-color-action')",
+          "fallback": "defaultCSSValue(\"--en-color-action\")"
+        },
+        {
+          "cssName": "--en-color-action",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 52,
           "form": "token",
           "expression": "t('--en-color-action')",
           "fallback": "defaultCSSValue(\"--en-color-action\")"
@@ -15518,6 +15534,14 @@
           "form": "token",
           "expression": "t('--en-color-action-hover')",
           "fallback": "defaultCSSValue(\"--en-color-action-hover\")"
+        },
+        {
+          "cssName": "--en-color-action-hover",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 43,
+          "form": "token",
+          "expression": "t('--en-color-action-hover')",
+          "fallback": "defaultCSSValue(\"--en-color-action-hover\")"
         }
       ],
       "declarations": [],
@@ -15628,6 +15652,14 @@
           "cssName": "--en-color-action-pressed",
           "file": "packages/styles/src/internal/radio-rules.ts",
           "line": 27,
+          "form": "token",
+          "expression": "t('--en-color-action-pressed')",
+          "fallback": "defaultCSSValue(\"--en-color-action-pressed\")"
+        },
+        {
+          "cssName": "--en-color-action-pressed",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 49,
           "form": "token",
           "expression": "t('--en-color-action-pressed')",
           "fallback": "defaultCSSValue(\"--en-color-action-pressed\")"
@@ -15792,7 +15824,7 @@
         {
           "cssName": "--en-color-action-text",
           "file": "packages/styles/src/patterns.ts",
-          "line": 45,
+          "line": 43,
           "form": "token",
           "expression": "t('--en-color-action-text')",
           "fallback": "defaultCSSValue(\"--en-color-action-text\")"
@@ -15801,6 +15833,22 @@
           "cssName": "--en-color-action-text",
           "file": "packages/styles/src/patterns.ts",
           "line": 46,
+          "form": "token",
+          "expression": "t('--en-color-action-text')",
+          "fallback": "defaultCSSValue(\"--en-color-action-text\")"
+        },
+        {
+          "cssName": "--en-color-action-text",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 47,
+          "form": "token",
+          "expression": "t('--en-color-action-text')",
+          "fallback": "defaultCSSValue(\"--en-color-action-text\")"
+        },
+        {
+          "cssName": "--en-color-action-text",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 49,
           "form": "token",
           "expression": "t('--en-color-action-text')",
           "fallback": "defaultCSSValue(\"--en-color-action-text\")"
@@ -16329,7 +16377,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/patterns.ts",
-          "line": 51,
+          "line": 53,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -16337,7 +16385,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/patterns.ts",
-          "line": 56,
+          "line": 58,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -16345,7 +16393,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/patterns.ts",
-          "line": 68,
+          "line": 70,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -16353,7 +16401,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/patterns.ts",
-          "line": 73,
+          "line": 75,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -17444,7 +17492,7 @@
         {
           "cssName": "--en-color-line",
           "file": "packages/styles/src/patterns.ts",
-          "line": 58,
+          "line": 60,
           "form": "token",
           "expression": "t('--en-color-line')",
           "fallback": "defaultCSSValue(\"--en-color-line\")"
@@ -19003,7 +19051,7 @@
         {
           "cssName": "--en-color-selected",
           "file": "packages/styles/src/patterns.ts",
-          "line": 45,
+          "line": 43,
           "form": "token",
           "expression": "t('--en-color-selected')",
           "fallback": "defaultCSSValue(\"--en-color-selected\")"
@@ -19012,6 +19060,22 @@
           "cssName": "--en-color-selected",
           "file": "packages/styles/src/patterns.ts",
           "line": 46,
+          "form": "token",
+          "expression": "t('--en-color-selected')",
+          "fallback": "defaultCSSValue(\"--en-color-selected\")"
+        },
+        {
+          "cssName": "--en-color-selected",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 47,
+          "form": "token",
+          "expression": "t('--en-color-selected')",
+          "fallback": "defaultCSSValue(\"--en-color-selected\")"
+        },
+        {
+          "cssName": "--en-color-selected",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 49,
           "form": "token",
           "expression": "t('--en-color-selected')",
           "fallback": "defaultCSSValue(\"--en-color-selected\")"
@@ -20130,7 +20194,7 @@
         {
           "cssName": "--en-color-surface",
           "file": "packages/styles/src/patterns.ts",
-          "line": 73,
+          "line": 75,
           "form": "token",
           "expression": "t('--en-color-surface')",
           "fallback": "defaultCSSValue(\"--en-color-surface\")"
@@ -20703,7 +20767,7 @@
         {
           "cssName": "--en-color-surface-subtle",
           "file": "packages/styles/src/patterns.ts",
-          "line": 55,
+          "line": 57,
           "form": "token",
           "expression": "t('--en-color-surface-subtle')",
           "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
@@ -20711,7 +20775,7 @@
         {
           "cssName": "--en-color-surface-subtle",
           "file": "packages/styles/src/patterns.ts",
-          "line": 62,
+          "line": 64,
           "form": "token",
           "expression": "t('--en-color-surface-subtle')",
           "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
@@ -22079,7 +22143,7 @@
         {
           "cssName": "--en-color-text-muted",
           "file": "packages/styles/src/patterns.ts",
-          "line": 60,
+          "line": 62,
           "form": "token",
           "expression": "t('--en-color-text-muted')",
           "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
@@ -22087,7 +22151,7 @@
         {
           "cssName": "--en-color-text-muted",
           "file": "packages/styles/src/patterns.ts",
-          "line": 62,
+          "line": 64,
           "form": "token",
           "expression": "t('--en-color-text-muted')",
           "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
@@ -36518,7 +36582,7 @@
         {
           "cssName": "--en-font-code-family",
           "file": "packages/styles/src/patterns.ts",
-          "line": 55,
+          "line": 57,
           "form": "token",
           "expression": "t('--en-font-code-family')",
           "fallback": "defaultCSSValue(\"--en-font-code-family\")"
@@ -71853,7 +71917,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/patterns.ts",
-          "line": 51,
+          "line": 53,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -71861,7 +71925,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/patterns.ts",
-          "line": 55,
+          "line": 57,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -71869,7 +71933,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/patterns.ts",
-          "line": 62,
+          "line": 64,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -71877,7 +71941,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/patterns.ts",
-          "line": 68,
+          "line": 70,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -71885,7 +71949,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/patterns.ts",
-          "line": 73,
+          "line": 75,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -87985,7 +88049,7 @@
         {
           "cssName": "--en-space-1",
           "file": "packages/styles/src/patterns.ts",
-          "line": 77,
+          "line": 79,
           "form": "token",
           "expression": "t('--en-space-1')",
           "fallback": "defaultCSSValue(\"--en-space-1\")"
@@ -88863,7 +88927,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/patterns.ts",
-          "line": 49,
+          "line": 51,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -88871,7 +88935,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/patterns.ts",
-          "line": 59,
+          "line": 61,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -88879,23 +88943,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/patterns.ts",
-          "line": 66,
-          "form": "token",
-          "expression": "t('--en-space-2')",
-          "fallback": "defaultCSSValue(\"--en-space-2\")"
-        },
-        {
-          "cssName": "--en-space-2",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 74,
-          "form": "token",
-          "expression": "t('--en-space-2')",
-          "fallback": "defaultCSSValue(\"--en-space-2\")"
-        },
-        {
-          "cssName": "--en-space-2",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 75,
+          "line": 68,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -88904,6 +88952,22 @@
           "cssName": "--en-space-2",
           "file": "packages/styles/src/patterns.ts",
           "line": 76,
+          "form": "token",
+          "expression": "t('--en-space-2')",
+          "fallback": "defaultCSSValue(\"--en-space-2\")"
+        },
+        {
+          "cssName": "--en-space-2",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 77,
+          "form": "token",
+          "expression": "t('--en-space-2')",
+          "fallback": "defaultCSSValue(\"--en-space-2\")"
+        },
+        {
+          "cssName": "--en-space-2",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 78,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -89442,15 +89506,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/patterns.ts",
-          "line": 51,
-          "form": "token",
-          "expression": "t('--en-space-3')",
-          "fallback": "defaultCSSValue(\"--en-space-3\")"
-        },
-        {
-          "cssName": "--en-space-3",
-          "file": "packages/styles/src/patterns.ts",
-          "line": 60,
+          "line": 53,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -89466,7 +89522,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/patterns.ts",
-          "line": 65,
+          "line": 64,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -89474,7 +89530,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/patterns.ts",
-          "line": 68,
+          "line": 67,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -89482,7 +89538,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/patterns.ts",
-          "line": 71,
+          "line": 70,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -89491,6 +89547,14 @@
           "cssName": "--en-space-3",
           "file": "packages/styles/src/patterns.ts",
           "line": 73,
+          "form": "token",
+          "expression": "t('--en-space-3')",
+          "fallback": "defaultCSSValue(\"--en-space-3\")"
+        },
+        {
+          "cssName": "--en-space-3",
+          "file": "packages/styles/src/patterns.ts",
+          "line": 75,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -89800,7 +89864,7 @@
         {
           "cssName": "--en-space-4",
           "file": "packages/styles/src/patterns.ts",
-          "line": 54,
+          "line": 56,
           "form": "token",
           "expression": "t('--en-space-4')",
           "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -89808,7 +89872,7 @@
         {
           "cssName": "--en-space-4",
           "file": "packages/styles/src/patterns.ts",
-          "line": 57,
+          "line": 59,
           "form": "token",
           "expression": "t('--en-space-4')",
           "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -90135,7 +90199,7 @@
         {
           "cssName": "--en-space-6",
           "file": "packages/styles/src/patterns.ts",
-          "line": 52,
+          "line": 54,
           "form": "token",
           "expression": "t('--en-space-6')",
           "fallback": "defaultCSSValue(\"--en-space-6\")"

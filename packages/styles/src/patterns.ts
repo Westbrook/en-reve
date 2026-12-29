@@ -39,12 +39,14 @@ export const patternStyles = sizedStyles(css`
   .en-picker-options { position: absolute; inset-inline: 0; inset-block-start: 100%; z-index: 10; background: ${t('--en-color-surface')}; max-block-size: 16rem; overflow: auto; border: ${t('--en-border-width')} solid ${t('--en-color-boundary')}; border-radius: ${t('--en-radius-control')}; padding: ${t('--en-space-1')}; }
   @media (hover: hover) {
     .en-option[aria-selected=true]:is(:disabled, [aria-disabled=true], :not(:hover):not(:active)) { background: ${t('--en-color-selected')}; color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action')}; }
-    .en-button[aria-pressed=true]:is(:disabled, [aria-disabled=true], :not(:hover):not(:active)), .en-button[aria-pressed=mixed]:is(:disabled, [aria-disabled=true], :not(:hover):not(:active)) { background: ${t('--en-color-selected')}; color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action')}; }
+    .en-button:is([aria-pressed=true], [aria-pressed=mixed]):is(:disabled, [aria-disabled=true], :not(:hover):not(:active)) { background: ${t('--en-color-selected')}; color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action')}; }
+    .en-button:is([aria-pressed=true], [aria-pressed=mixed]):not(:disabled):not([aria-disabled=true]):hover { background: color-mix(in srgb, ${t('--en-color-selected')} 84%, ${t('--en-color-action')}); color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action-hover')}; }
   }
   @media (hover: none) {
     .en-option[aria-selected=true]:is(:disabled, [aria-disabled=true], :not(:active)) { background: ${t('--en-color-selected')}; color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action')}; }
-    .en-button[aria-pressed=true]:is(:disabled, [aria-disabled=true], :not(:active)), .en-button[aria-pressed=mixed]:is(:disabled, [aria-disabled=true], :not(:active)) { background: ${t('--en-color-selected')}; color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action')}; }
+    .en-button:is([aria-pressed=true], [aria-pressed=mixed]):is(:disabled, [aria-disabled=true], :not(:active)) { background: ${t('--en-color-selected')}; color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action')}; }
   }
+  .en-button:is([aria-pressed=true], [aria-pressed=mixed]):not(:disabled):not([aria-disabled=true]):active { background: color-mix(in srgb, ${t('--en-color-selected')} 72%, ${t('--en-color-action')}); color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action-pressed')}; }
   ${joinedButtonStyles}
   .en-meter-label { display:grid; gap:${t('--en-space-2')}; }
   .en-meter { inline-size:100%; accent-color:${t('--en-color-action')}; }

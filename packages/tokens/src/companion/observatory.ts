@@ -79,6 +79,7 @@ export const observatoryPresentations = {
 					...toggles.map(s => `${s}:not([pressed="true"]):not([pressed="mixed"])::part(control)`),
 				];
 				const pressedToggle = toggles.flatMap(s => [`${s}[pressed="true"]::part(control)`, `${s}[pressed="mixed"]::part(control)`]);
+				const pressedToggleHover = toggles.flatMap(s => [`${s}[pressed="true"]:not([disabled])::part(control):hover`, `${s}[pressed="mixed"]:not([disabled])::part(control):hover`]);
 				return authorPaint([
 					primaryBtn.length ? ctx.style(primaryBtn, [
 						'background-image: radial-gradient(120% 140% at 24% 0%, rgba(255, 255, 255, 0.34), transparent 58%);',
@@ -91,6 +92,9 @@ export const observatoryPresentations = {
 					pressedToggle.length ? ctx.style(pressedToggle, isDark
 						? 'background: radial-gradient(120% 140% at 30% 0%, rgba(255, 255, 255, 0.28), transparent 60%), var(--en-color-selected); color: var(--en-color-action-text); border-color: var(--en-color-action); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);'
 						: 'background: radial-gradient(120% 140% at 30% 0%, rgba(255, 255, 255, 0.5), transparent 60%), var(--en-color-selected); color: var(--en-color-action-text); border-color: var(--en-color-action); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);') : '',
+					pressedToggleHover.length ? `@media (hover: hover) { ${ctx.style(pressedToggleHover, isDark
+						? 'background: radial-gradient(120% 140% at 30% 0%, rgba(255, 255, 255, 0.34), transparent 60%), color-mix(in srgb, var(--en-color-selected) 84%, var(--en-color-action)); color: var(--en-color-action-text); border-color: var(--en-color-action-hover);'
+						: 'background: radial-gradient(120% 140% at 30% 0%, rgba(255, 255, 255, 0.58), transparent 60%), color-mix(in srgb, var(--en-color-selected) 84%, var(--en-color-action)); color: var(--en-color-action-text); border-color: var(--en-color-action-hover);')} }` : '',
 					segmented.length ? [
 						ctx.style(
 							segmented.map(s => `${s}::part(options)`),
