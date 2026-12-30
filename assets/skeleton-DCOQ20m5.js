@@ -1,0 +1,1 @@
+import{t as e}from"./skeleton-_Ms-gFE0.js";e();

@@ -1,0 +1,1 @@
+import{t as e}from"./editor-trigger-aRk3Ro2m.js";e();

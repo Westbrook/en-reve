@@ -49,7 +49,7 @@ The browser owns picker presentation and locale-specific editing. with built-in 
 | `autocomplete` | `string` | `''` | Property: autocomplete | Native autocomplete purpose, such as email or current-password. |
 | `description` | `string` | `''` | Property: description | Supporting text read with the control. |
 | `disabled` | `boolean` | `false` | Property: disabled | — |
-| `error` | `string` | `''` | Property: error | Application-supplied error; sets custom validity until cleared. |
+| `error` | `string` | — | Property: error | Application-supplied error; sets custom validity until cleared. |
 | `inputmode` | `string` | `''` | Property: inputMode | — |
 | `label` | `string` | `''` | Property: label | Fallback visible label when no content is assigned to the label slot. |
 | `max` | `string` | `''` | Property: max | — |
@@ -71,7 +71,7 @@ The browser owns picker presentation and locale-specific editing. with built-in 
 | `defaultValue` | `string` | — | Attribute: value | Reset default, reflected synchronously to the value attribute. Pristine controls follow default changes. |
 | `description` | `string` | `''` | Attribute: description | Supporting text read with the control. |
 | `disabled` | `boolean` | `false` | Attribute: disabled; Reflects to attribute | — |
-| `error` | `string` | `''` | Attribute: error | Application-supplied error; sets custom validity until cleared. |
+| `error` | `string` | — | Attribute: error | Application-supplied error; sets custom validity until cleared. |
 | `form` | `HTMLFormElement \| null` | — | JavaScript property; Read only | — |
 | `inputMode` | `string` | `''` | Attribute: inputmode | — |
 | `label` | `string` | `''` | Attribute: label | Fallback visible label when no content is assigned to the label slot. |

@@ -1,1 +1,0 @@
-import{t as e}from"./editor-trigger-Dt5F-0tT.js";e();

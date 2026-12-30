@@ -61,7 +61,7 @@ if (el && 'items' in el) {
 | `description` | `string` | `''` | Property: description | Supporting text read with the control. |
 | `disabled` | `boolean` | `false` | Property: disabled | — |
 | `empty-text` | `string` | `'No matching options.'` | Property: emptyText | — |
-| `error` | `string` | `''` | Property: error | Application-supplied error; sets custom validity until cleared. |
+| `error` | `string` | — | Property: error | Application-supplied error; sets custom validity until cleared. |
 | `label` | `string` | `''` | Property: label | Fallback visible label when no content is assigned to the label slot. |
 | `load-error` | `string` | `''` | Property: loadError | External result failure; separate from the field's validation error. |
 | `loading` | `boolean` | `false` | Property: loading | External pending state; suggestions cannot be accepted while true. |
@@ -85,7 +85,7 @@ if (el && 'items' in el) {
 | `description` | `string` | `''` | Attribute: description | Supporting text read with the control. |
 | `disabled` | `boolean` | `false` | Attribute: disabled; Reflects to attribute | — |
 | `emptyText` | `string` | `'No matching options.'` | Attribute: empty-text | — |
-| `error` | `string` | `''` | Attribute: error | Application-supplied error; sets custom validity until cleared. |
+| `error` | `string` | — | Attribute: error | Application-supplied error; sets custom validity until cleared. |
 | `form` | `HTMLFormElement \| null` | — | JavaScript property; Read only | — |
 | `items` | `readonly ComboboxItem[]` | — | JavaScript property | Replace the finite catalog. Item values must be unique; an authored empty value permits clearing. |
 | `label` | `string` | `''` | Attribute: label | Fallback visible label when no content is assigned to the label slot. |

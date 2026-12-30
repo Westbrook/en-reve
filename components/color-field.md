@@ -52,7 +52,7 @@ Native picker support varies, including iOS. No open state or successful picker 
 | --- | --- | --- | --- | --- |
 | `description` | `string` | `''` | Property: description | Supporting text read with the control. |
 | `disabled` | `boolean` | `false` | Property: disabled | — |
-| `error` | `string` | `''` | Property: error | Application-supplied error; sets custom validity until cleared. |
+| `error` | `string` | — | Property: error | Application-supplied error; sets custom validity until cleared. |
 | `for` | `string` | `''` | Property: for | Literal ID of a native button, en-button or en-swatch in this field's Document or ShadowRoot. |
 | `label` | `string` | `''` | Property: label | Fallback visible label when no content is assigned to the label slot. |
 | `name` | `string` | `''` | Property: name | Successful form control name. |
@@ -69,7 +69,7 @@ Native picker support varies, including iOS. No open state or successful picker 
 | `defaultValue` | `string` | — | Attribute: value | Reset default, reflected synchronously to the value attribute. Pristine controls follow default changes. |
 | `description` | `string` | `''` | Attribute: description | Supporting text read with the control. |
 | `disabled` | `boolean` | `false` | Attribute: disabled; Reflects to attribute | — |
-| `error` | `string` | `''` | Attribute: error | Application-supplied error; sets custom validity until cleared. |
+| `error` | `string` | — | Attribute: error | Application-supplied error; sets custom validity until cleared. |
 | `for` | `string` | `''` | Attribute: for; Reflects to attribute | Literal ID of a native button, en-button or en-swatch in this field's Document or ShadowRoot. |
 | `form` | `HTMLFormElement \| null` | — | JavaScript property; Read only | — |
 | `label` | `string` | `''` | Attribute: label | Fallback visible label when no content is assigned to the label slot. |

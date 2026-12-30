@@ -56,7 +56,7 @@ import '@en-reve/elements/define/select-option.js';
 | --- | --- | --- | --- | --- |
 | `description` | `string` | `''` | Property: description | Supporting text read with the control. |
 | `disabled` | `boolean` | `false` | Property: disabled | — |
-| `error` | `string` | `''` | Property: error | Application-supplied error; sets custom validity until cleared. |
+| `error` | `string` | — | Property: error | Application-supplied error; sets custom validity until cleared. |
 | `label` | `string` | `''` | Property: label | Fallback visible label when no content is assigned to the label slot. |
 | `name` | `string` | `''` | Property: name | Successful form control name. |
 | `placeholder` | `string` | `''` | Property: placeholder | — |
@@ -72,7 +72,7 @@ import '@en-reve/elements/define/select-option.js';
 | `defaultValue` | `string` | — | Attribute: value | Reset default, reflected synchronously to the value attribute. Pristine controls follow default changes. |
 | `description` | `string` | `''` | Attribute: description | Supporting text read with the control. |
 | `disabled` | `boolean` | `false` | Attribute: disabled; Reflects to attribute | — |
-| `error` | `string` | `''` | Attribute: error | Application-supplied error; sets custom validity until cleared. |
+| `error` | `string` | — | Attribute: error | Application-supplied error; sets custom validity until cleared. |
 | `form` | `HTMLFormElement \| null` | — | JavaScript property; Read only | — |
 | `items` | `readonly SelectItem[]` | `[]` | JavaScript property | Native option descriptions; labels are rendered as text, never HTML. Values should be unique. |
 | `label` | `string` | `''` | Attribute: label | Fallback visible label when no content is assigned to the label slot. |

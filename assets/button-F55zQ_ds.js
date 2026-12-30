@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{n as t,t as n}from"./element-aJUJWKQl.js";var r;function i(){return(i=e((()=>{t(),r={tagName:`en-button`,elementClass:n}})))()}export{i as n,r as t};
+//# sourceMappingURL=button-F55zQ_ds.js.map

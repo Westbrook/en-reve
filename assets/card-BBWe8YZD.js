@@ -1,1 +1,0 @@
-import{t as e}from"./card-BfE7gmbO.js";e();

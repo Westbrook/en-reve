@@ -70,7 +70,7 @@ The clear choice shares a row with the stars when space permits. Stars keep thei
 | `labels` | `NodeList \| undefined` | — | JavaScript property; Read only | — |
 | `max` | `number` | `5` | Attribute: max | Maximum discrete score, constrained to 1–10. |
 | `name` | `string` | `''` | Attribute: name; Reflects to attribute | The form entry name. |
-| `optionLabel` | `(value: number, max: number) => string` | `(value, max) => value === 0 ? 'No rating' : `${value} of ${max} stars`` | JavaScript property | Localizable accessible label formatter for each score. |
+| `optionLabel` | `(value: number, max: number) => string` | `defaultRatingOptionLabel` | JavaScript property | Localizable accessible label formatter for each score. |
 | `size` | `ElementSize` | `"medium"` | Attribute: size; Reflects to attribute | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |
 | `validationMessage` | `string` | — | JavaScript property; Read only | — |
 | `validity` | `ValidityState \| undefined` | — | JavaScript property; Read only | — |

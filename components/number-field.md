@@ -53,7 +53,7 @@ Label slots prefer consumer content and fall back to the corresponding label pro
 | `decrement-label` | `string` | `'Decrease value'` | Property: decrementLabel | — |
 | `description` | `string` | `''` | Property: description | Supporting text read with the control. |
 | `disabled` | `boolean` | `false` | Property: disabled | — |
-| `error` | `string` | `''` | Property: error | Application-supplied error; sets custom validity until cleared. |
+| `error` | `string` | — | Property: error | Application-supplied error; sets custom validity until cleared. |
 | `increment-label` | `string` | `'Increase value'` | Property: incrementLabel | — |
 | `inputmode` | `string` | `''` | Property: inputMode | — |
 | `label` | `string` | `''` | Property: label | Fallback visible label when no content is assigned to the label slot. |
@@ -77,7 +77,7 @@ Label slots prefer consumer content and fall back to the corresponding label pro
 | `defaultValue` | `string` | — | Attribute: value | Reset default, reflected synchronously to the value attribute. Pristine controls follow default changes. |
 | `description` | `string` | `''` | Attribute: description | Supporting text read with the control. |
 | `disabled` | `boolean` | `false` | Attribute: disabled; Reflects to attribute | — |
-| `error` | `string` | `''` | Attribute: error | Application-supplied error; sets custom validity until cleared. |
+| `error` | `string` | — | Attribute: error | Application-supplied error; sets custom validity until cleared. |
 | `form` | `HTMLFormElement \| null` | — | JavaScript property; Read only | — |
 | `incrementLabel` | `string` | `'Increase value'` | Attribute: increment-label | — |
 | `inputMode` | `string` | `''` | Attribute: inputmode | — |

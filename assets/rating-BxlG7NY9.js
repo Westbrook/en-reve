@@ -1,0 +1,1 @@
+import{t as e}from"./rating-CM_yftMq.js";e();

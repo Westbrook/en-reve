@@ -1,1 +1,0 @@
-import{t as e}from"./rating-Bcvxsgv2.js";e();

@@ -1,0 +1,1 @@
+import{t as e}from"./switch-BHV56Xfh.js";e();

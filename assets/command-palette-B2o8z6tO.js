@@ -1,1 +1,0 @@
-import{n as e,t}from"./command-palette-CFkFDLra.js";e();export{t as commandPaletteDefinition};

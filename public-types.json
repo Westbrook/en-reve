@@ -325,6 +325,7 @@
     "@en-reve/elements/dialog/dialog.js": "src/dialog/dialog.ts",
     "@en-reve/elements/dialog/focus.js": "src/dialog/focus.ts",
     "@en-reve/elements/dialog/index.js": "src/dialog/index.ts",
+    "@en-reve/elements/dialog/modal-warmup.js": "src/dialog/modal-warmup.ts",
     "@en-reve/elements/dialog/scroll-lock.js": "src/dialog/scroll-lock.ts",
     "@en-reve/elements/dialog/template.js": "src/dialog/template.ts",
     "@en-reve/elements/dialog/trigger-controller.js": "src/dialog/trigger-controller.ts",
@@ -934,6 +935,7 @@
     "@en-reve/elements/dialog/index.js#DialogClosedBy": "src/dialog/types.ts#DialogClosedBy",
     "@en-reve/elements/dialog/index.js#EnDialog": "src/dialog/dialog.ts#EnDialog",
     "@en-reve/elements/dialog/index.js#OverlayReason": "src/dialog/types.ts#OverlayReason",
+    "@en-reve/elements/dialog/modal-warmup.js#warmFirstModal": "src/dialog/modal-warmup.ts#warmFirstModal",
     "@en-reve/elements/dialog/scroll-lock.js#releaseModalScrollLock": "src/dialog/scroll-lock.ts#releaseModalScrollLock",
     "@en-reve/elements/dialog/scroll-lock.js#retainModalScrollLock": "src/dialog/scroll-lock.ts#retainModalScrollLock",
     "@en-reve/elements/dialog/template.js#dialogTemplate": "src/dialog/template.ts#dialogTemplate",
@@ -1623,7 +1625,6 @@
     "@en-reve/elements/stack/element.js#EnStack": "src/stack/element.ts#EnStack",
     "@en-reve/elements/stack/index.js#EnStack": "src/stack/element.ts#EnStack",
     "@en-reve/elements/stack/template.js#stackTemplate": "src/stack/template.ts#stackTemplate",
-    "@en-reve/elements/stack/template.js#StackView": "src/stack/template.ts#StackView",
     "@en-reve/elements/swatch.js#EnSwatch": "src/swatch/element.ts#EnSwatch",
     "@en-reve/elements/swatch/element.js#EnSwatch": "src/swatch/element.ts#EnSwatch",
     "@en-reve/elements/swatch/index.js#EnSwatch": "src/swatch/element.ts#EnSwatch",
@@ -2370,6 +2371,7 @@
     "@en-reve/elements/dialog/index.js#DialogClosedBy": "type",
     "@en-reve/elements/dialog/index.js#EnDialog": "value",
     "@en-reve/elements/dialog/index.js#OverlayReason": "type",
+    "@en-reve/elements/dialog/modal-warmup.js#warmFirstModal": "value",
     "@en-reve/elements/dialog/scroll-lock.js#releaseModalScrollLock": "value",
     "@en-reve/elements/dialog/scroll-lock.js#retainModalScrollLock": "value",
     "@en-reve/elements/dialog/template.js#dialogTemplate": "value",
@@ -3059,7 +3061,6 @@
     "@en-reve/elements/stack/element.js#EnStack": "value",
     "@en-reve/elements/stack/index.js#EnStack": "value",
     "@en-reve/elements/stack/template.js#stackTemplate": "value",
-    "@en-reve/elements/stack/template.js#StackView": "type",
     "@en-reve/elements/swatch.js#EnSwatch": "value",
     "@en-reve/elements/swatch/element.js#EnSwatch": "value",
     "@en-reve/elements/swatch/index.js#EnSwatch": "value",
@@ -3741,7 +3742,7 @@
       "name": "AlertView",
       "source": "src/alert/template.ts",
       "kind": "InterfaceDeclaration",
-      "declaration": "export interface AlertView {\n    announcement?: 'none' | 'polite' | 'assertive';\n    open: boolean;\n    variant: string;\n    dismissible: boolean;\n    dismissLabel: string;\n    onDismiss: () => void;\n    hasIcon: boolean;\n    onIconChange: (event: Event) => void;\n}",
+      "declaration": "export interface AlertView {\n    open: boolean;\n    announcement?: 'none' | 'polite' | 'assertive';\n    dismissible: boolean;\n    dismissLabel: string;\n    onDismiss: () => void;\n    hasIcon: boolean;\n    onIconChange: (event: Event) => void;\n}",
       "references": [
         "external:@typescript/old/lib/lib.dom.d.ts#Event"
       ]
@@ -3773,7 +3774,7 @@
       "name": "AvatarView",
       "source": "src/avatar/template.ts",
       "kind": "InterfaceDeclaration",
-      "declaration": "export interface AvatarView {\n    name: string;\n    src: string;\n    initials: string;\n    size: string;\n    failed: boolean;\n    onError: () => void;\n}",
+      "declaration": "export interface AvatarView {\n    name: string;\n    src: string;\n    initials: string;\n    failed: boolean;\n    onError: () => void;\n}",
       "references": []
     },
     "src/badge/element.ts#EnBadge": {
@@ -3791,7 +3792,7 @@
       "name": "badgeTemplate",
       "source": "src/badge/template.ts",
       "kind": "FirstStatement",
-      "declaration": "export declare const badgeTemplate: (variant: string) => import(\"lit-html\").TemplateResult<1>;",
+      "declaration": "export declare const badgeTemplate: () => import(\"lit-html\").TemplateResult<1>;",
       "references": [
         "external:lit-html/development/lit-html.d.ts#TemplateResult"
       ]
@@ -3836,7 +3837,7 @@
       "name": "ButtonGroupView",
       "source": "src/button-group/template.ts",
       "kind": "InterfaceDeclaration",
-      "declaration": "export interface ButtonGroupView {\n    readonly label: string;\n    readonly orientation: 'horizontal' | 'vertical';\n    readonly joined: boolean;\n    readonly justified: boolean;\n    readonly nested: boolean;\n}",
+      "declaration": "export interface ButtonGroupView {\n    readonly label: string;\n    readonly nested: boolean;\n}",
       "references": []
     },
     "src/button/element.ts#EnButton": {
@@ -3870,7 +3871,7 @@
       "name": "ButtonView",
       "source": "src/button/template.ts",
       "kind": "InterfaceDeclaration",
-      "declaration": "export interface ButtonView {\n    variant: string;\n    size: string;\n    disabled: boolean;\n    loading: boolean;\n    iconOnly: boolean;\n    popupRole: string | null;\n    popupExpanded: string | null;\n    ariaInvalid?: string | null;\n    ariaDisabled?: string | null;\n    ariaLabel?: string | null;\n    tabIndex?: number;\n    pressed?: string | null;\n}",
+      "declaration": "export interface ButtonView {\n    disabled: boolean;\n    loading: boolean;\n    popupRole: string | null;\n    popupExpanded: string | null;\n    ariaInvalid?: string | null;\n    ariaDisabled?: string | null;\n    ariaLabel?: string | null;\n    tabIndex?: number;\n    pressed?: string | null;\n}",
       "references": []
     },
     "src/calendar/element.ts#EnCalendar": {
@@ -6069,7 +6070,7 @@
       "name": "EnDialog",
       "source": "src/dialog/dialog.ts",
       "kind": "ClassDeclaration",
-      "declaration": "export declare class EnDialog<Events extends {\n    [K in keyof Events]: Event;\n} = OverlayEventMap> extends EnElement<Events> {\n    static properties: {\n        for: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        kind: {\n            reflect: boolean;\n        };\n        description: {};\n        initialFocus: {\n            attribute: string;\n        };\n        open: {\n            type: BooleanConstructor;\n            reflect: boolean;\n            noAccessor: boolean;\n        };\n        label: {\n            type: StringConstructor;\n            useDefault: boolean;\n        };\n        closeLabel: {\n            type: StringConstructor;\n            attribute: string;\n            useDefault: boolean;\n        };\n        closedBy: {\n            type: StringConstructor;\n            attribute: string;\n            reflect: boolean;\n            noAccessor: boolean;\n        };\n        dismissible: {\n            type: BooleanConstructor;\n        };\n        backdropDismiss: {\n            type: BooleanConstructor;\n            attribute: string;\n            noAccessor: boolean;\n        };\n        presentation: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        responsiveQuery: {\n            type: StringConstructor;\n            attribute: string;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    get open(): boolean;\n    set open(value: boolean);\n    for: string;\n    kind: 'dialog' | 'alertdialog';\n    description: string;\n    initialFocus: string;\n    label: string;\n    closeLabel: string;\n    get closedBy(): DialogClosedBy;\n    set closedBy(value: DialogClosedBy);\n    dismissible: boolean;\n    get backdropDismiss(): boolean;\n    set backdropDismiss(value: boolean);\n    presentation: 'dialog' | 'responsive';\n    responsiveQuery: string;\n    constructor();\n    show(reason?: OverlayReason): ChangeOutcome;\n    hide(reason?: OverlayReason): ChangeOutcome;\n    protected requestOpen(proposed: boolean, reason: OverlayReason, canCommit?: () => boolean): ChangeOutcome;\n    protected get triggerToggles(): boolean;\n    protected get openRevision(): number;\n    protected get surfaceClass(): string;\n    protected get placement(): string;\n    protected get dialog(): HTMLDialogElement | null;\n    protected get effectiveClosedBy(): DialogClosedBy;\n    protected get supportsNativeClosedBy(): boolean;\n    connectedCallback(): void;\n    disconnectedCallback(): void;\n    protected updated(_changes: PropertyValues): void;\n    protected observePresentation(): void;\n    protected stopObservingPresentation(): void;\n    protected setCompactPresentation(compact: boolean): void;\n    protected syncDialog(): void;\n    protected get dialogView(): DialogView;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
+      "declaration": "export declare class EnDialog<Events extends {\n    [K in keyof Events]: Event;\n} = OverlayEventMap> extends EnElement<Events> {\n    static properties: {\n        for: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        kind: {\n            reflect: boolean;\n        };\n        description: {};\n        initialFocus: {\n            attribute: string;\n        };\n        open: {\n            type: BooleanConstructor;\n            reflect: boolean;\n            noAccessor: boolean;\n        };\n        label: {\n            type: StringConstructor;\n            useDefault: boolean;\n        };\n        closeLabel: {\n            type: StringConstructor;\n            attribute: string;\n            useDefault: boolean;\n        };\n        closedBy: {\n            type: StringConstructor;\n            attribute: string;\n            reflect: boolean;\n            noAccessor: boolean;\n        };\n        dismissible: {\n            type: BooleanConstructor;\n        };\n        backdropDismiss: {\n            type: BooleanConstructor;\n            attribute: string;\n            noAccessor: boolean;\n        };\n        presentation: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        responsiveQuery: {\n            type: StringConstructor;\n            attribute: string;\n        };\n    };\n    static styles: import(\"lit\").CSSResult[];\n    get open(): boolean;\n    set open(value: boolean);\n    for: string;\n    kind: 'dialog' | 'alertdialog';\n    description: string;\n    initialFocus: string;\n    label: string;\n    closeLabel: string;\n    get closedBy(): DialogClosedBy;\n    set closedBy(value: DialogClosedBy);\n    dismissible: boolean;\n    get backdropDismiss(): boolean;\n    set backdropDismiss(value: boolean);\n    presentation: 'dialog' | 'responsive';\n    responsiveQuery: string;\n    constructor();\n    show(reason?: OverlayReason): ChangeOutcome;\n    hide(reason?: OverlayReason): ChangeOutcome;\n    protected requestOpen(proposed: boolean, reason: OverlayReason, canCommit?: () => boolean): ChangeOutcome;\n    protected get triggerToggles(): boolean;\n    protected get openRevision(): number;\n    protected get surfaceClass(): string;\n    protected get placement(): string;\n    protected get dialog(): HTMLDialogElement | null;\n    protected get effectiveClosedBy(): DialogClosedBy;\n    protected get supportsNativeClosedBy(): boolean;\n    connectedCallback(): void;\n    disconnectedCallback(): void;\n    protected willUpdate(_changes: PropertyValues): void;\n    protected updated(_changes: PropertyValues): void;\n    protected observePresentation(): void;\n    protected stopObservingPresentation(): void;\n    protected setCompactPresentation(compact: boolean): void;\n    protected syncDialog(): void;\n    protected get dialogView(): DialogView;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
       "references": [
         "external:../primitives/dist/interactions/events.d.ts#ChangeOutcome",
         "external:@lit/reactive-element/development/css-tag.d.ts#CSSResult",
@@ -6113,6 +6114,15 @@
       "declaration": "export declare function restoreFocus(element: HTMLElement | null): void;",
       "references": [
         "external:@typescript/old/lib/lib.dom.d.ts#HTMLElement"
+      ]
+    },
+    "src/dialog/modal-warmup.ts#warmFirstModal": {
+      "name": "warmFirstModal",
+      "source": "src/dialog/modal-warmup.ts",
+      "kind": "FunctionDeclaration",
+      "declaration": "export declare function warmFirstModal(doc: Document): void;",
+      "references": [
+        "external:@typescript/old/lib/lib.dom.d.ts#Document"
       ]
     },
     "src/dialog/scroll-lock.ts#releaseModalScrollLock": {
@@ -6835,9 +6845,9 @@
       "name": "icons",
       "source": "src/icon/template.ts",
       "kind": "FirstStatement",
-      "declaration": "export declare const icons: {\n    bold: import(\"lit-html\").TemplateResult<2>;\n    italic: import(\"lit-html\").TemplateResult<2>;\n    underline: import(\"lit-html\").TemplateResult<2>;\n    'align-start': import(\"lit-html\").TemplateResult<2>;\n    'align-center': import(\"lit-html\").TemplateResult<2>;\n    'align-end': import(\"lit-html\").TemplateResult<2>;\n    heading: import(\"lit-html\").TemplateResult<2>;\n    paragraph: import(\"lit-html\").TemplateResult<2>;\n    'bullet-list': import(\"lit-html\").TemplateResult<2>;\n    'ordered-list': import(\"lit-html\").TemplateResult<2>;\n    link: import(\"lit-html\").TemplateResult<2>;\n    unlink: import(\"lit-html\").TemplateResult<2>;\n    undo: import(\"lit-html\").TemplateResult<2>;\n    redo: import(\"lit-html\").TemplateResult<2>;\n    file: import(\"lit-html\").TemplateResult<2>;\n    calendar: import(\"lit-html\").TemplateResult<2>;\n    check: import(\"lit-html\").TemplateResult<2>;\n    plus: import(\"lit-html\").TemplateResult<2>;\n    minus: import(\"lit-html\").TemplateResult<2>;\n    close: import(\"lit-html\").TemplateResult<2>;\n    'chevron-left': import(\"lit-html\").TemplateResult<2>;\n    'chevron-right': import(\"lit-html\").TemplateResult<2>;\n    'chevron-down': import(\"lit-html\").TemplateResult<2>;\n    'arrow-right': import(\"lit-html\").TemplateResult<2>;\n    search: import(\"lit-html\").TemplateResult<2>;\n    info: import(\"lit-html\").TemplateResult<2>;\n    warning: import(\"lit-html\").TemplateResult<2>;\n    sparkles: import(\"lit-html\").TemplateResult<2>;\n};",
+      "declaration": "export declare const icons: {\n    bold: SVGTemplateResult;\n    italic: SVGTemplateResult;\n    underline: SVGTemplateResult;\n    'align-start': SVGTemplateResult;\n    'align-center': SVGTemplateResult;\n    'align-end': SVGTemplateResult;\n    heading: SVGTemplateResult;\n    paragraph: SVGTemplateResult;\n    'bullet-list': SVGTemplateResult;\n    'ordered-list': SVGTemplateResult;\n    link: SVGTemplateResult;\n    unlink: SVGTemplateResult;\n    undo: SVGTemplateResult;\n    redo: SVGTemplateResult;\n    file: SVGTemplateResult;\n    calendar: SVGTemplateResult;\n    check: SVGTemplateResult;\n    plus: SVGTemplateResult;\n    minus: SVGTemplateResult;\n    close: SVGTemplateResult;\n    'chevron-left': SVGTemplateResult;\n    'chevron-right': SVGTemplateResult;\n    'chevron-down': SVGTemplateResult;\n    'arrow-right': SVGTemplateResult;\n    search: SVGTemplateResult;\n    info: SVGTemplateResult;\n    warning: SVGTemplateResult;\n    sparkles: SVGTemplateResult;\n};",
       "references": [
-        "external:lit-html/development/lit-html.d.ts#TemplateResult"
+        "external:lit-html/development/lit-html.d.ts#SVGTemplateResult"
       ]
     },
     "src/icon/template.ts#iconTemplate": {
@@ -7482,7 +7492,7 @@
       "name": "HostDescriptions",
       "source": "src/internal/host-descriptions.ts",
       "kind": "ClassDeclaration",
-      "declaration": "export declare class HostDescriptions implements ReactiveController {\n    constructor(host: HTMLElement & ReactiveControllerHost, getControl: () => HTMLElement | null);\n    hostConnected(): void;\n    hostUpdated(): void;\n    hostDisconnected(): void;\n}",
+      "declaration": "export declare class HostDescriptions implements ReactiveController {\n    constructor(host: HTMLElement & ReactiveControllerHost & {\n        readonly hasUpdated?: boolean;\n    }, getControl: () => HTMLElement | null);\n    hostConnected(): void;\n    hostUpdated(): void;\n    hostDisconnected(): void;\n}",
       "references": [
         "external:@lit/reactive-element/development/reactive-controller.d.ts#ReactiveController",
         "external:@lit/reactive-element/development/reactive-controller.d.ts#ReactiveControllerHost",
@@ -9336,7 +9346,7 @@
       "name": "skeletonTemplate",
       "source": "src/skeleton/template.ts",
       "kind": "FirstStatement",
-      "declaration": "export declare const skeletonTemplate: (shape: string) => import(\"lit-html\").TemplateResult<1>;",
+      "declaration": "export declare const skeletonTemplate: () => import(\"lit-html\").TemplateResult<1>;",
       "references": [
         "external:lit-html/development/lit-html.d.ts#TemplateResult"
       ]
@@ -9513,12 +9523,11 @@
       "name": "splitViewTemplate",
       "source": "src/split-view/template.ts",
       "kind": "FunctionDeclaration",
-      "declaration": "export declare function splitViewTemplate(view: SplitViewSnapshot, setHandle: (element?: Element) => void, action: (pane: SplitPane) => void, handleKey: (event: KeyboardEvent) => void): import(\"lit-html\").TemplateResult<1>;",
+      "declaration": "export declare function splitViewTemplate(view: SplitViewSnapshot, setHandle: (element?: Element) => void, onPrimaryAction: () => void, onSecondaryAction: () => void, handleKey: (event: KeyboardEvent) => void): import(\"lit-html\").TemplateResult<1>;",
       "references": [
         "external:@typescript/old/lib/lib.dom.d.ts#Element",
         "external:@typescript/old/lib/lib.dom.d.ts#KeyboardEvent",
         "external:lit-html/development/lit-html.d.ts#TemplateResult",
-        "src/split-view/split-view.ts#SplitPane",
         "src/split-view/template.ts#SplitViewSnapshot"
       ]
     },
@@ -9568,7 +9577,7 @@
       "name": "splitterTemplate",
       "source": "src/splitter/template.ts",
       "kind": "FunctionDeclaration",
-      "declaration": "export declare function splitterTemplate(orientation: 'horizontal' | 'vertical'): import(\"lit-html\").TemplateResult<1>;",
+      "declaration": "export declare function splitterTemplate(): import(\"lit-html\").TemplateResult<1>;",
       "references": [
         "external:lit-html/development/lit-html.d.ts#TemplateResult"
       ]
@@ -9589,18 +9598,10 @@
       "name": "stackTemplate",
       "source": "src/stack/template.ts",
       "kind": "FirstStatement",
-      "declaration": "export declare const stackTemplate: (view: StackView) => import(\"lit-html\").TemplateResult<1>;",
+      "declaration": "export declare const stackTemplate: () => import(\"lit-html\").TemplateResult<1>;",
       "references": [
-        "external:lit-html/development/lit-html.d.ts#TemplateResult",
-        "src/stack/template.ts#StackView"
+        "external:lit-html/development/lit-html.d.ts#TemplateResult"
       ]
-    },
-    "src/stack/template.ts#StackView": {
-      "name": "StackView",
-      "source": "src/stack/template.ts",
-      "kind": "InterfaceDeclaration",
-      "declaration": "export interface StackView {\n    direction: string;\n    gap: string;\n    align: string;\n    justify: string;\n    wrap: boolean;\n}",
-      "references": []
     },
     "src/swatch/element.ts#EnSwatch": {
       "name": "EnSwatch",
@@ -10077,9 +10078,10 @@
       "name": "EnTooltip",
       "source": "src/tooltip/tooltip.ts",
       "kind": "ClassDeclaration",
-      "declaration": "export declare class EnTooltip extends FloatingSurface {\n    static properties: {\n        arrow: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        arrowPath: {\n            type: StringConstructor;\n            attribute: string;\n        };\n        warmupGroup: {\n            type: StringConstructor;\n            attribute: string;\n        };\n        showDelay: {\n            type: NumberConstructor;\n            attribute: string;\n        };\n        hideDelay: {\n            type: NumberConstructor;\n            attribute: string;\n        };\n        transitDuration: {\n            type: NumberConstructor;\n            attribute: string;\n        };\n        inline: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        block: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        open: {\n            type: BooleanConstructor;\n            reflect: boolean;\n            noAccessor: boolean;\n        };\n        for: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n    };\n    warmupGroup: string;\n    showDelay: number;\n    hideDelay: number;\n    transitDuration: number;\n    inline: 'start' | 'center' | 'end';\n    block: 'start' | 'center' | 'end';\n    arrow: boolean;\n    arrowPath: string;\n    constructor();\n    protected position: () => void;\n    protected get movesFocus(): boolean;\n    protected get triggerAttributes(): Readonly<Record<string, string>>;\n    protected acceptsTrigger(element: Element): boolean;\n    protected startListening(): void;\n    protected stopListening(): void;\n    show(reason?: OverlayReason): ChangeOutcome;\n    protected syncPopover(): void;\n    hide(reason?: OverlayReason): ChangeOutcome;\n    protected connectTrigger(trigger: OverlayTrigger): void;\n    protected disconnectTrigger(trigger: OverlayTrigger): void;\n    disconnectedCallback(): void;\n    protected triggerChanged(): void;\n    protected readContent: () => void;\n    protected observeDescription(): void;\n    protected clearContent(): void;\n    protected clearDescription(): void;\n    protected clearTimers(): void;\n    protected clearTransit(): void;\n    protected beginTransit(event: PointerEvent, destination: HTMLElement | null, previous: Point | null): boolean;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
+      "declaration": "export declare class EnTooltip extends FloatingSurface {\n    static styles: import(\"lit\").CSSResult[];\n    static properties: {\n        arrow: {\n            type: BooleanConstructor;\n            reflect: boolean;\n        };\n        arrowPath: {\n            type: StringConstructor;\n            attribute: string;\n        };\n        warmupGroup: {\n            type: StringConstructor;\n            attribute: string;\n        };\n        showDelay: {\n            type: NumberConstructor;\n            attribute: string;\n        };\n        hideDelay: {\n            type: NumberConstructor;\n            attribute: string;\n        };\n        transitDuration: {\n            type: NumberConstructor;\n            attribute: string;\n        };\n        inline: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        block: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n        open: {\n            type: BooleanConstructor;\n            reflect: boolean;\n            noAccessor: boolean;\n        };\n        for: {\n            type: StringConstructor;\n            reflect: boolean;\n        };\n    };\n    warmupGroup: string;\n    showDelay: number;\n    hideDelay: number;\n    transitDuration: number;\n    inline: 'start' | 'center' | 'end';\n    block: 'start' | 'center' | 'end';\n    arrow: boolean;\n    arrowPath: string;\n    constructor();\n    protected position: () => void;\n    protected get movesFocus(): boolean;\n    protected get triggerAttributes(): Readonly<Record<string, string>>;\n    protected acceptsTrigger(element: Element): boolean;\n    protected startListening(): void;\n    protected stopListening(): void;\n    show(reason?: OverlayReason): ChangeOutcome;\n    protected syncPopover(): void;\n    hide(reason?: OverlayReason): ChangeOutcome;\n    protected connectTrigger(trigger: OverlayTrigger): void;\n    protected disconnectTrigger(trigger: OverlayTrigger): void;\n    disconnectedCallback(): void;\n    protected triggerChanged(): void;\n    protected readContent: () => void;\n    protected observeDescription(): void;\n    protected clearContent(): void;\n    protected clearDescription(): void;\n    protected clearTimers(): void;\n    protected clearTransit(): void;\n    protected beginTransit(event: PointerEvent, destination: HTMLElement | null, previous: Point | null): boolean;\n    protected render(): import(\"lit-html\").TemplateResult<1>;\n}",
       "references": [
         "external:../primitives/dist/interactions/events.d.ts#ChangeOutcome",
+        "external:@lit/reactive-element/development/css-tag.d.ts#CSSResult",
         "external:@typescript/old/lib/lib.dom.d.ts#Element",
         "external:@typescript/old/lib/lib.dom.d.ts#HTMLElement",
         "external:@typescript/old/lib/lib.dom.d.ts#PointerEvent",
@@ -10565,6 +10567,7 @@
     "external:@typescript/old/lib/lib.es5.d.ts#ReturnType",
     "external:@typescript/old/lib/lib.es5.d.ts#StringConstructor",
     "external:lit-element/development/lit-element.d.ts#LitElement",
+    "external:lit-html/development/lit-html.d.ts#SVGTemplateResult",
     "external:lit-html/development/lit-html.d.ts#TemplateResult",
     "external:lit-html/development/lit-html.d.ts#nothing",
     "external:orderedmap/dist/index.d.ts#OrderedMap",

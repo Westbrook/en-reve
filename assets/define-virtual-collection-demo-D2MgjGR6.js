@@ -1,2 +1,0 @@
-import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{n as t,t as n}from"./virtual-collection-demo-DMFmsBoN.js";function r(){return(r=e((()=>{t(),customElements.get(`en-virtual-collection-demo`)||customElements.define(`en-virtual-collection-demo`,n)})))()}r();
-//# sourceMappingURL=define-virtual-collection-demo-D2MgjGR6.js.map

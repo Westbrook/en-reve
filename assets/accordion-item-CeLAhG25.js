@@ -1,0 +1,1 @@
+import{t as e}from"./accordion-item-BeqWt_Sv.js";e();

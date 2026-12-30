@@ -1,1 +1,0 @@
-import{i as e,r as t}from"./webmcp-B2pyTFsI.js";t();export{e as registerSiteWebMCP};

@@ -1,0 +1,1 @@
+import{t as e}from"./breadcrumbs-DJv2_HMh.js";e();

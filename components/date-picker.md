@@ -57,7 +57,7 @@ import '@en-reve/elements/define/date-picker.js';
 | `edit-label` | `string` | `'Edit Gregorian date (ISO YYYY-MM-DD value; input layout follows your browser).'` | Property: editLabel | Explanation of the native Gregorian edit route when using another display calendar. |
 | `end-label` | `string` | `'End date'` | Property: endLabel | — |
 | `end-name` | `string` | `''` | Property: endName | — |
-| `error` | `string` | `''` | Property: error | Application-supplied error; sets custom validity until cleared. |
+| `error` | `string` | — | Property: error | Application-supplied error; sets custom validity until cleared. |
 | `first-day-of-week` | `number` | `0` | Property: firstDayOfWeek | First weekday: Sunday=0 through Saturday=6. |
 | `inputmode` | `string` | `''` | Property: inputMode | — |
 | `label` | `string` | `''` | Property: label | Fallback visible label when no content is assigned to the label slot. |
@@ -103,7 +103,7 @@ import '@en-reve/elements/define/date-picker.js';
 | `editLabel` | `string` | `'Edit Gregorian date (ISO YYYY-MM-DD value; input layout follows your browser).'` | Attribute: edit-label | Explanation of the native Gregorian edit route when using another display calendar. |
 | `endLabel` | `string` | `'End date'` | Attribute: end-label | — |
 | `endName` | `string` | `''` | Attribute: end-name | — |
-| `error` | `string` | `''` | Attribute: error | Application-supplied error; sets custom validity until cleared. |
+| `error` | `string` | — | Attribute: error | Application-supplied error; sets custom validity until cleared. |
 | `firstDayOfWeek` | `number` | `0` | Attribute: first-day-of-week | First weekday: Sunday=0 through Saturday=6. |
 | `form` | `HTMLFormElement \| null` | — | JavaScript property; Read only | — |
 | `inputMode` | `string` | `''` | Attribute: inputmode | — |

@@ -48,7 +48,7 @@ import '@en-reve/elements/define/time-field.js';
 | `configuration-label` | `string` | `'Time format is unavailable. Check locale and hour-cycle.'` | Property: configurationLabel | — |
 | `description` | `string` | `''` | Property: description | Supporting text read with the control. |
 | `disabled` | `boolean` | `false` | Property: disabled | — |
-| `error` | `string` | `''` | Property: error | Application-supplied error; sets custom validity until cleared. |
+| `error` | `string` | — | Property: error | Application-supplied error; sets custom validity until cleared. |
 | `format-label` | `string` | `'Example'` | Property: formatLabel | — |
 | `hour-cycle` | `'auto'\|'12'\|'24'` | `'auto'` | Property: hourCycle | auto follows locale; 12 or 24 selects a display cycle without changing the value. |
 | `invalid-label` | `string` | `'Enter a valid time in the displayed format.'` | Property: invalidLabel | — |
@@ -76,7 +76,7 @@ import '@en-reve/elements/define/time-field.js';
 | `defaultValue` | `string` | — | Attribute: value | Reset default, reflected synchronously to the value attribute. Pristine controls follow default changes. |
 | `description` | `string` | `''` | Attribute: description | Supporting text read with the control. |
 | `disabled` | `boolean` | `false` | Attribute: disabled; Reflects to attribute | — |
-| `error` | `string` | `''` | Attribute: error | Application-supplied error; sets custom validity until cleared. |
+| `error` | `string` | — | Attribute: error | Application-supplied error; sets custom validity until cleared. |
 | `form` | `HTMLFormElement \| null` | — | JavaScript property; Read only | — |
 | `formatLabel` | `string` | `'Example'` | Attribute: format-label | — |
 | `hourCycle` | `'auto'\|'12'\|'24'` | `'auto'` | Attribute: hour-cycle | auto follows locale; 12 or 24 selects a display cycle without changing the value. |

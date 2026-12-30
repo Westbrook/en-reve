@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{n as t,t as n}from"./element-DDDNQ6GC.js";var r;function i(){return(i=e((()=>{t(),r={tagName:`en-menu`,elementClass:n}})))()}export{r as n,i as t};
+//# sourceMappingURL=menu-6xnJXw7z.js.map

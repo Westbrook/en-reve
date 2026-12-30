@@ -1,0 +1,1 @@
+import{n as e,t}from"./checkbox-H-12gr-R.js";e();export{t as checkboxDefinition};

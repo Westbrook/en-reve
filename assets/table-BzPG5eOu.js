@@ -1,0 +1,1 @@
+import{t as e}from"./table-Pm40AUqb.js";e();

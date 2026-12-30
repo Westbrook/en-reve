@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{n as t,t as n}from"./dialog-Cem28CiE.js";var r;function i(){return(i=e((()=>{t(),r=class extends n{static properties={...n.properties,placement:{type:String,reflect:!0,noAccessor:!0}};#e=`end`;get placement(){return this.#e}set placement(e){let t=this.#e;this.#e=[`start`,`end`,`left`,`right`,`top`,`bottom`].includes(e)?e:`end`,this.requestUpdate(`placement`,t)}get surfaceClass(){return`en-drawer`}}})))()}export{i as n,r as t};
+//# sourceMappingURL=drawer-BGe7VaE4.js.map

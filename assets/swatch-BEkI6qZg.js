@@ -1,0 +1,1 @@
+import{t as e}from"./swatch-6_OPY_h9.js";e();

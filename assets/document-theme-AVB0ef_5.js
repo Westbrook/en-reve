@@ -1,1 +1,0 @@
-import{n as e,t}from"./document-theme-CQ59FRJi.js";e();export{t as attachDocumentTheme};

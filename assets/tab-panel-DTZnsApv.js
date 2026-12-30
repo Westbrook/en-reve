@@ -1,1 +1,0 @@
-import{t as e}from"./tab-panel-FACWkQ_A.js";e();
