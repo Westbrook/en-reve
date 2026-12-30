@@ -389,14 +389,24 @@ export class SiteHomeApp extends EnSitePage {
 							const scale = Math.max(0.04, value / maxVal).toFixed(4);
 							return html`
 								<div class="bench-row" role="listitem" data-highlight=${String(Boolean(row.highlight))}>
-									<div class="bench-sys">
-										<span class="bench-sys-name">${row.name}</span>
-										<span class="bench-sys-ver">${row.version} · ${row.componentCount} components</span>
-									</div>
+									<span class="bench-sys-name">${row.name}</span>
+									<span class="bench-val">${value.toFixed(metric.unit === 'ms' ? 0 : 1)} ${metric.unit}</span>
+									<span class="bench-sys-ver">
+										<span>${row.version}</span>
+										<span aria-hidden="true">·</span>
+										<details class="bench-comp-details">
+											<summary class="bench-comp-trigger">${row.componentCount} components</summary>
+											<div class="bench-comp-panel" role="region" aria-label=${`${row.name} components`}>
+												<span class="bench-comp-title">${row.name} (${row.componentCount})</span>
+												<ul class="bench-comp-list">
+													${row.components.map(name => html`<li>${name}</li>`)}
+												</ul>
+											</div>
+										</details>
+									</span>
 									<div class="bench-bar-track" aria-hidden="true">
 										<div class="bench-bar-fill" style=${`--bench-scale:${scale}`}></div>
 									</div>
-									<span class="bench-val">${value.toFixed(metric.unit === 'ms' ? 0 : 1)} ${metric.unit}</span>
 								</div>
 							`;
 						})}

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Counts the distinct library components each native showcase delivers, so the
-// docs benchmark charts can show how much surface each system is carrying.
+// Counts and lists the distinct library components each native showcase delivers,
+// so the docs benchmark charts can show how much surface each system is carrying.
 //
 // Method (kept deliberately simple and auditable):
 // - Web components: one per side-effect definition import from the library in
@@ -11,7 +11,7 @@
 //   Theme/provider and layout/text wrappers are excluded so composite parts
 //   (DialogTitle, MenuItem…) count like their custom-element counterparts.
 //
-// Usage: node tooling/benchmarks/count-showcase-components.mjs [--json]
+// Usage: node tooling/benchmarks/count-showcase-components.mjs [--json] [--list]
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -30,40 +30,63 @@ const SYSTEMS = {
 };
 const NON_COMPONENTS = new Set(['Theme', 'FluentProvider', 'Provider', 'Flex', 'Text', 'Fragment']);
 
-function countWeb(source) {
-	const imports = [...source.matchAll(/^import\s+["']([^"']+)["'];?/gm)].map((m) => m[1]);
-	return new Set(imports.filter((s) => !s.endsWith('.css') && !s.includes('shared/'))).size;
+function webLabel(spec) {
+	return spec
+		.replace(/^@[^/]+\/[^/]+\//, '')
+		.replace(/^(dist\/components\/|components\/|define\/)/, '')
+		.replace(/\/define\.js$/, '')
+		.replace(/\.js$/, '')
+		.replace(/^([^/]+)\/\1$/, '$1');
 }
 
-function countReact(source) {
-	const local = new Map(); // local name -> kind ('named' | 'namespace')
+function listWeb(source) {
+	const imports = [...source.matchAll(/^import\s+["']([^"']+)["'];?/gm)].map((m) => m[1]);
+	const unique = [...new Set(imports.filter((s) => !s.endsWith('.css') && !s.includes('shared/')))];
+	return unique.map(webLabel).sort((a, b) => a.localeCompare(b));
+}
+
+function listReact(source) {
+	const local = new Map(); // local name -> { kind: 'named' | 'namespace', name: string }
 	for (const m of source.matchAll(/^import\s+([\s\S]*?)\s+from\s+["']([^"']+)["']/gm)) {
 		const [, clause, spec] = m;
 		if (spec === 'react' || spec.startsWith('react/') || spec.endsWith('.css')) continue;
 		const ns = clause.match(/\*\s+as\s+(\w+)/);
-		if (ns) { local.set(ns[1], 'namespace'); continue; }
+		if (ns) {
+			const file = spec.split('/').pop().replace(/\.[^.]+$/, '');
+			local.set(ns[1], { kind: 'namespace', name: file });
+			continue;
+		}
 		const named = clause.match(/\{([\s\S]*)\}/);
 		for (const part of named ? named[1].split(',') : []) {
 			const [imported, alias] = part.trim().split(/\s+as\s+/);
-			if (imported && /^[A-Z]/.test(imported) && !NON_COMPONENTS.has(imported)) local.set((alias ?? imported).trim(), 'named');
+			if (imported && /^[A-Z]/.test(imported) && !NON_COMPONENTS.has(imported)) {
+				local.set((alias ?? imported).trim(), { kind: 'named', name: imported.trim() });
+			}
 		}
 	}
 	const tags = new Set();
 	for (const m of source.matchAll(/<([A-Z]\w*)(?:\.(\w+))?[\s/>]/g)) {
 		const [, base, member] = m;
-		const kind = local.get(base);
-		if (kind === 'named') tags.add(member ? `${base}.${member}` : base);
-		else if (kind === 'namespace' && member && !NON_COMPONENTS.has(member)) tags.add(`${base}.${member}`);
+		const info = local.get(base);
+		if (!info) continue;
+		if (info.kind === 'named') tags.add(member ? `${info.name}.${member}` : info.name);
+		else if (info.kind === 'namespace' && member && !NON_COMPONENTS.has(member)) tags.add(`${info.name}.${member}`);
 	}
-	return tags.size;
+	return [...tags].sort((a, b) => a.localeCompare(b));
 }
 
-const counts = {};
+const lists = {};
 for (const [id, folder] of Object.entries(SYSTEMS)) {
 	const main = join(showcases, folder, 'src/main.js');
 	const ui = join(showcases, folder, 'src/ui.jsx');
-	if (existsSync(ui)) counts[id] = countReact(readFileSync(ui, 'utf8'));
-	else if (existsSync(main)) counts[id] = countWeb(readFileSync(main, 'utf8'));
+	if (existsSync(ui)) lists[id] = listReact(readFileSync(ui, 'utf8'));
+	else if (existsSync(main)) lists[id] = listWeb(readFileSync(main, 'utf8'));
 }
-if (process.argv.includes('--json')) console.log(JSON.stringify(counts, null, 2));
-else for (const [id, n] of Object.entries(counts)) console.log(`${id.padEnd(16)} ${n}`);
+
+if (process.argv.includes('--list')) {
+	console.log(JSON.stringify(lists, null, 2));
+} else if (process.argv.includes('--json')) {
+	console.log(JSON.stringify(Object.fromEntries(Object.entries(lists).map(([k, v]) => [k, v.length])), null, 2));
+} else {
+	for (const [id, items] of Object.entries(lists)) console.log(`${id.padEnd(16)} ${items.length}`);
+}

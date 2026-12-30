@@ -12,6 +12,8 @@ export interface SystemBenchmarkRow {
 	readonly highlight?: boolean;
 	/** Distinct library components the showcase delivers; see tooling/benchmarks/count-showcase-components.mjs. */
 	readonly componentCount: number;
+	/** Sorted list of library components delivered by the showcase. */
+	readonly components: readonly string[];
 	readonly jsGzKiB: number;
 	readonly jsBrKiB: number;
 	readonly cssBrKiB: number;
@@ -58,6 +60,7 @@ export const SYSTEM_BENCHMARKS: readonly SystemBenchmarkRow[] = Object.freeze([
 	{
 		id: 'fluent-wc',
 		componentCount: 28,
+		components: Object.freeze(["accordion", "accordion-item", "avatar", "badge", "button", "checkbox", "dialog", "dialog-body", "drawer", "drawer-body", "dropdown", "field", "link", "listbox", "menu", "menu-button", "menu-item", "menu-list", "option", "progress-bar", "radio", "radio-group", "slider", "switch", "tab", "tablist", "text-input", "textarea"]),
 		name: 'Fluent Web Components',
 		version: '3.3.0',
 		family: 'web-components',
@@ -75,6 +78,7 @@ export const SYSTEM_BENCHMARKS: readonly SystemBenchmarkRow[] = Object.freeze([
 	{
 		id: 'en-reve',
 		componentCount: 38,
+		components: Object.freeze(["accordion", "accordion-item", "avatar", "badge", "breadcrumbs", "button", "card", "checkbox", "color-field", "combobox", "command-palette", "date-picker", "dialog", "drawer", "icon", "menu", "menu-item", "navigation", "number-field", "popover", "progress-bar", "radio", "radio-group", "rating", "segmented-control", "segmented-item", "select", "select-option", "slider", "stack", "swatch", "switch", "tab", "tab-panel", "tabs", "text-field", "textarea", "toolbar"]),
 		name: 'En Reve',
 		version: '0.1.0 (2026-12-29)',
 		family: 'web-components',
@@ -93,6 +97,7 @@ export const SYSTEM_BENCHMARKS: readonly SystemBenchmarkRow[] = Object.freeze([
 	{
 		id: 'web-awesome',
 		componentCount: 28,
+		components: Object.freeze(["avatar", "badge", "breadcrumb", "breadcrumb-item", "button", "card", "checkbox", "color-picker", "details", "dialog", "drawer", "dropdown", "dropdown-item", "input", "number-input", "option", "popover", "progress-bar", "radio", "radio-group", "rating", "select", "slider", "switch", "tab", "tab-group", "tab-panel", "textarea"]),
 		name: 'Web Awesome',
 		version: '3.16.0',
 		family: 'web-components',
@@ -110,6 +115,7 @@ export const SYSTEM_BENCHMARKS: readonly SystemBenchmarkRow[] = Object.freeze([
 	{
 		id: 'fluent-react',
 		componentCount: 45,
+		components: Object.freeze(["Accordion", "AccordionHeader", "AccordionItem", "AccordionPanel", "Breadcrumb", "BreadcrumbButton", "BreadcrumbDivider", "BreadcrumbItem", "Button", "Card", "Checkbox", "Combobox", "Dialog", "DialogActions", "DialogBody", "DialogContent", "DialogSurface", "DialogTitle", "DrawerBody", "DrawerHeader", "DrawerHeaderTitle", "Field", "Input", "Menu", "MenuButton", "MenuItem", "MenuList", "MenuPopover", "MenuTrigger", "Option", "OverlayDrawer", "Popover", "PopoverSurface", "PopoverTrigger", "ProgressBar", "Radio", "RadioGroup", "Rating", "Select", "Slider", "SpinButton", "Switch", "Tab", "TabList", "Textarea"]),
 		name: 'Fluent React',
 		version: '9.75.3',
 		family: 'react',
@@ -127,6 +133,7 @@ export const SYSTEM_BENCHMARKS: readonly SystemBenchmarkRow[] = Object.freeze([
 	{
 		id: 'shadcn-react',
 		componentCount: 56,
+		components: Object.freeze(["accordion.Accordion", "accordion.AccordionContent", "accordion.AccordionItem", "accordion.AccordionTrigger", "avatar.Avatar", "avatar.AvatarFallback", "breadcrumb.Breadcrumb", "breadcrumb.BreadcrumbItem", "breadcrumb.BreadcrumbLink", "breadcrumb.BreadcrumbList", "breadcrumb.BreadcrumbPage", "breadcrumb.BreadcrumbSeparator", "Button", "Card", "CardContent", "Checkbox", "combobox.Combobox", "combobox.ComboboxContent", "combobox.ComboboxEmpty", "combobox.ComboboxInput", "combobox.ComboboxItem", "combobox.ComboboxList", "dialog.Dialog", "dialog.DialogContent", "dialog.DialogDescription", "dialog.DialogHeader", "dialog.DialogTitle", "dropdown-menu.DropdownMenu", "dropdown-menu.DropdownMenuContent", "dropdown-menu.DropdownMenuItem", "dropdown-menu.DropdownMenuTrigger", "Input", "Label", "popover.Popover", "popover.PopoverContent", "popover.PopoverTrigger", "Progress", "radio-group.RadioGroup", "radio-group.RadioGroupItem", "select.Select", "select.SelectContent", "select.SelectItem", "select.SelectTrigger", "select.SelectValue", "sheet.Sheet", "sheet.SheetContent", "sheet.SheetDescription", "sheet.SheetHeader", "sheet.SheetTitle", "Slider", "Switch", "tabs.Tabs", "tabs.TabsContent", "tabs.TabsList", "tabs.TabsTrigger", "Textarea"]),
 		name: 'shadcn React (Base UI)',
 		version: '1.10.0',
 		family: 'react',
@@ -144,6 +151,7 @@ export const SYSTEM_BENCHMARKS: readonly SystemBenchmarkRow[] = Object.freeze([
 	{
 		id: 'spectrum-wc',
 		componentCount: 28,
+		components: Object.freeze(["accordion/swc-accordion", "accordion/swc-accordion-item", "action-button/swc-action-button", "avatar/swc-avatar", "badge/swc-badge", "button/swc-button", "overlay-trigger", "popover/swc-popover", "progress-bar/swc-progress-bar", "sp-checkbox", "sp-color-field", "sp-combobox", "sp-dialog", "sp-field-label", "sp-menu", "sp-menu-item", "sp-number-field", "sp-overlay", "sp-picker", "sp-popover", "sp-radio", "sp-radio-group", "sp-slider", "sp-switch", "sp-textfield", "tabs/swc-tab", "tabs/swc-tab-panel", "tabs/swc-tabs"]),
 		name: 'Spectrum WC (Gen2 + Gen1)',
 		version: '2.0.0-b8 / 1.12.6',
 		family: 'web-components',
@@ -161,6 +169,7 @@ export const SYSTEM_BENCHMARKS: readonly SystemBenchmarkRow[] = Object.freeze([
 	{
 		id: 'radix-react',
 		componentCount: 34,
+		components: Object.freeze(["Avatar", "Button", "Card", "Checkbox", "Dialog.Close", "Dialog.Content", "Dialog.Root", "Dialog.Title", "DropdownMenu.Content", "DropdownMenu.Item", "DropdownMenu.Root", "DropdownMenu.Trigger", "DropdownMenu.TriggerIcon", "Link", "Popover.Content", "Popover.Root", "Popover.Trigger", "Progress", "RadioGroup.Item", "RadioGroup.Root", "SegmentedControl.Item", "SegmentedControl.Root", "Select.Content", "Select.Item", "Select.Root", "Select.Trigger", "Slider", "Switch", "Tabs.Content", "Tabs.List", "Tabs.Root", "Tabs.Trigger", "TextArea", "TextField.Root"]),
 		name: 'Radix React',
 		version: '3.3.0',
 		family: 'react',
@@ -178,6 +187,7 @@ export const SYSTEM_BENCHMARKS: readonly SystemBenchmarkRow[] = Object.freeze([
 	{
 		id: 'astryx-react',
 		componentCount: 19,
+		components: Object.freeze(["Badge", "BottomSheet", "BreadcrumbItem", "Breadcrumbs", "Button", "Card", "CheckboxInput", "Collapsible", "Dialog", "DropdownMenu", "Popover", "RadioList", "RadioListItem", "SegmentedControl", "SegmentedControlItem", "Selector", "Switch", "Tab", "TabList"]),
 		name: 'Astryx React',
 		version: '0.7.35',
 		family: 'react',
@@ -195,6 +205,7 @@ export const SYSTEM_BENCHMARKS: readonly SystemBenchmarkRow[] = Object.freeze([
 	{
 		id: 'spectrum-react',
 		componentCount: 39,
+		components: Object.freeze(["Accordion", "AccordionItem", "AccordionItemHeader", "AccordionItemPanel", "AccordionItemTitle", "ActionButton", "Avatar", "Badge", "Button", "Checkbox", "ColorField", "ComboBox", "ComboBoxItem", "Content", "DatePicker", "Dialog", "DialogContainer", "DialogTrigger", "Heading", "Link", "Menu", "MenuItem", "MenuTrigger", "NumberField", "Picker", "PickerItem", "Popover", "ProgressBar", "Radio", "RadioGroup", "SegmentedControl", "SegmentedControlItem", "Switch", "Tab", "TabList", "TabPanel", "Tabs", "TextArea", "TextField"]),
 		name: 'Spectrum React S2',
 		version: '1.9.0',
 		family: 'react',
