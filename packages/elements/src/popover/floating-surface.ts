@@ -7,7 +7,7 @@ import type { PropertyValues } from 'lit';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import type { ChangeOutcome } from '@en-reve/primitives/interactions/events.js';
 import { foundationStyles } from '@en-reve/styles/foundations.js';
-import { popoverOverlayStyles } from '@en-reve/styles/overlays.js';
+import { popoverSurfaceStyles } from '@en-reve/styles/overlays.js';
 import { focusedElement, restoreFocus } from '../dialog/focus.js';
 import type { OverlayReason } from '../dialog/types.js';
 import { observeIdReference, referenceRoot } from '../internal/id-reference.js';
@@ -36,7 +36,7 @@ export class FloatingSurface extends EnElement<OverlayEventMap> {
     open: { type: Boolean, reflect: true, noAccessor: true },
     for: { type: String, reflect: true },
   };
-  static override styles = [foundationStyles, popoverOverlayStyles];
+  static override styles = [foundationStyles, popoverSurfaceStyles];
 
   #open = false;
   #revision = 0;
@@ -159,11 +159,13 @@ export class FloatingSurface extends EnElement<OverlayEventMap> {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    this.updateComplete.then(() => {
-      if (!this.isConnected) return;
-      this.observeTrigger();
-      this.syncPopover();
-    });
+    if (this.hasUpdated) {
+      this.updateComplete.then(() => {
+        if (!this.isConnected) return;
+        this.observeTrigger();
+        this.syncPopover();
+      });
+    }
   }
 
   override disconnectedCallback(): void {

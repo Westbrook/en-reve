@@ -1,7 +1,6 @@
 import { css } from 'lit';
 import { token as t } from './internal/values.js';
 import { focusScrollStylesFor } from './internal/focus-core.js';
-import { sizedStyles } from './internal/sizing.js';
 
 export const blockHostStyles = css`:host { display: block; min-inline-size: 0; }`;
 export const inlineHostStyles = css`:host { display: inline-block; vertical-align: middle; max-inline-size: 100%; }`;
@@ -17,8 +16,7 @@ export const sizeStyles = css`
 `;
 
 /** Scoped baseline for a shadow root, or an explicitly opted-in .en-foundation region. */
-export const foundationStyles = sizedStyles(css`
-  ${sizeStyles}
+export const foundationStyles = /*#__PURE__*/ (() => css`
   :host, .en-foundation {
     box-sizing: border-box;
     color: ${t('--en-color-text')};
@@ -33,22 +31,8 @@ export const foundationStyles = sizedStyles(css`
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  @media (forced-colors: none) {
-    :host::selection, .en-foundation::selection {
-      background: ${t('--en-color-selection-background')};
-      color: ${t('--en-color-text')};
-    }
-    @supports (-moz-appearance: none) {
-      :host ::selection, .en-foundation ::selection {
-        background: ${t('--en-color-selection-background')};
-        color: ${t('--en-color-text')};
-      }
-    }
-  }
-  :host *, :host *::before, :host *::after,
-  .en-foundation *, .en-foundation *::before, .en-foundation *::after { box-sizing: border-box; }
   :host([hidden]), :host [hidden], .en-foundation [hidden] { display: none !important; }
-  :host :where(button, input, textarea, select), .en-foundation :where(button, input, textarea, select) {
+  :where(:host, .en-foundation) :where(button, input, textarea, select) {
     font: inherit;
     letter-spacing: inherit;
     word-spacing: inherit;
@@ -75,7 +59,7 @@ export const foundationStyles = sizedStyles(css`
     :host, .en-foundation { color: CanvasText; }
     :host(:focus-visible), .en-foundation:focus-visible { outline-color: Highlight; }
   }
-`);
+`)();
 
 // Preserve the existing foundation entry while allowing isolated typography adoption.
 export { typographyStyles } from './typography.js';

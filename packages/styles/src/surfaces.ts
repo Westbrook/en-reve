@@ -2,11 +2,11 @@ import { controlTargetSize } from './internal/target-size.js';
 import { css } from 'lit';
 import { sizedStyles } from './internal/sizing.js';
 import { token as t, override as o } from './internal/values.js';
-import { focusStyles } from './internal/focus.js';
+import { focusStyles, focusStylesFor } from './internal/focus.js';
 
 export { surfaceStyles } from './generated/surface.js';
 
-const stackRules = css`
+const stackRules = () => css`
   .en-stack { display: flex; flex-direction: column; gap: ${o('--en-stack-gap', t('--en-space-rows'))}; min-inline-size: 0; }
   .en-stack[data-direction='horizontal'] { flex-direction: row; align-items: center; }
   .en-stack[data-align='start'] { align-items: flex-start; }
@@ -25,14 +25,54 @@ const stackRules = css`
 `;
 
 export const stackStyles = /*#__PURE__*/ (() => sizedStyles(css`
-  ${stackRules}
+  ${stackRules()}
+  :host([direction='horizontal']) .en-stack { flex-direction: row; align-items: center; }
+  :host([align='start']) .en-stack { align-items: flex-start; }
+  :host([align='center']) .en-stack { align-items: center; }
+  :host([align='end']) .en-stack { align-items: flex-end; }
+  :host([align='stretch']) .en-stack { align-items: stretch; }
+  :host([justify='start']) .en-stack { justify-content: flex-start; }
+  :host([justify='center']) .en-stack { justify-content: center; }
+  :host([justify='end']) .en-stack { justify-content: flex-end; }
+  :host([justify='between']) .en-stack { justify-content: space-between; }
+  :host([wrap]) .en-stack { flex-wrap: wrap; }
+  :host([gap='small']) .en-stack { gap: ${o('--en-stack-gap', t('--en-space-2'))}; }
+  :host([gap='medium']) .en-stack { gap: ${o('--en-stack-gap', t('--en-space-4'))}; }
+  :host([gap='large']) .en-stack { gap: ${o('--en-stack-gap', t('--en-space-6'))}; }
   .en-stack > slot { display: contents; }
   .en-stack > * { min-inline-size: 0; }
 `))();
 
+/** Lean custom-element stylesheet for EnSplitView without unrelated layout or full focus rules. */
+export const splitViewStyles = /*#__PURE__*/ (() => sizedStyles(css`
+  .en-split-view {
+    --_en-split-target:max(${t('--en-size-splitter')},${controlTargetSize(false, t('--en-size-target-min'))});
+    display: grid;
+    isolation: isolate;
+    grid-template-columns: minmax(0, calc((100% - var(--_en-split-target)) * var(--en-split-ratio, 0.5))) var(--_en-split-target) minmax(0, 1fr);
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+  .en-split-view[data-orientation='vertical'], :host([orientation='vertical']) .en-split-view { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, calc((100% - var(--_en-split-target)) * var(--en-split-ratio, 0.5))) var(--_en-split-target) minmax(0, 1fr); }
+  @media (any-pointer: coarse) { .en-split-view { --_en-split-target:max(${t('--en-size-splitter')},${controlTargetSize(true, t('--en-size-target-min'))}); } }
+  .en-split-pane { min-inline-size: 0; min-block-size: 0; overflow: auto; }
+  .en-split-handle { display: block; min-inline-size: 0; min-block-size: 0; }
+  .en-split-view > .en-split-handle:focus-visible { z-index: 1; }
+  ${focusStylesFor(css`.en-split-handle`)}
+`))();
+
+/** Lean custom-element stylesheet for EnSplitter without unrelated layout or full focus rules. */
+export const splitterStyles = /*#__PURE__*/ (() => sizedStyles(css`
+  .en-split-separator { display: grid; place-items: center; inline-size: 100%; block-size: 100%; min-inline-size: 0; min-block-size: 0; cursor: col-resize; }
+  .en-split-grip { inline-size: ${t('--en-border-width')}; block-size: 100%; background: ${t('--en-color-boundary')}; }
+  .en-split-separator[data-orientation='horizontal'], :host([orientation='horizontal']) .en-split-separator, :host([role='separator'][aria-orientation='horizontal']) .en-split-separator { cursor: row-resize; }
+  .en-split-separator[data-orientation='horizontal'] .en-split-grip, :host([orientation='horizontal']) .en-split-grip, :host([role='separator'][aria-orientation='horizontal']) .en-split-grip { inline-size: 100%; block-size: ${t('--en-border-width')}; }
+  @media (forced-colors: active) { .en-split-grip { background: ButtonText; } }
+`))();
+
 /** Intrinsic layout recipes. Only .en-query-region opts into size containment. */
 export const layoutStyles = /*#__PURE__*/ (() => sizedStyles(css`
-  ${stackRules}
+  ${stackRules()}
   .en-cluster { display: flex; align-items: center; flex-wrap: wrap; gap: ${o('--en-cluster-gap', t('--en-space-actions'))}; min-inline-size: 0; }
   .en-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, ${o('--en-grid-item-min', t('--en-layout-form-max'))}), 1fr)); gap: ${o('--en-grid-gap', t('--en-space-4'))}; min-inline-size: 0; }
   .en-stack > slot, .en-cluster > slot, .en-grid > slot { display: contents; }

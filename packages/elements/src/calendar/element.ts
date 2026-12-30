@@ -275,6 +275,29 @@ export class EnCalendar extends EnElement {
       }
     }
   }
+  private readonly onPrevMonth = (): void => this.navigate(-1);
+  private readonly onNextMonth = (): void => this.navigate(1);
+  private readonly onGridPointerEnter = {
+    capture: true,
+    handleEvent: (event: PointerEvent): void => {
+      const button = event.target as HTMLButtonElement | null;
+      if (button?.localName === 'button' && button.dataset.date !== undefined) this.previewDate(button.dataset.date);
+    },
+  };
+  private readonly onGridFocus = {
+    capture: true,
+    handleEvent: (event: FocusEvent): void => {
+      const button = event.target as HTMLButtonElement | null;
+      const value = button?.localName === 'button' ? button.dataset.date : undefined;
+      if (value === undefined) return;
+      this.previewDate(value);
+      if (this.active !== value) { this.active = value; this.requestUpdate(); }
+    },
+  };
+  private readonly onGridClick = (event: MouseEvent): void => {
+    const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-date]');
+    if (button?.dataset.date !== undefined) this.choose(button.dataset.date);
+  };
   protected override render() {
     const shown = this.shown;
     const { adapter, error } = this.configuration;
@@ -282,24 +305,25 @@ export class EnCalendar extends EnElement {
     const days = adapter.grid(shown, { firstDayOfWeek: this.weekStart, min: this.min, max: this.max });
     const entry = days.some(day => day.value === this.active) ? this.active : days.find(day => day.inMonth)?.value;
     const weekdays = weekdayLabels(this.locale, this.weekStart);
-    return html`<div part="base" class="en-calendar" data-selection=${this.selection}>
+    const childSize = this.hasAttribute('size') ? 'inherit' : nothing;
+    return html`<div part="base" class="en-calendar">
       <div part="calendar-label">${this.calendarLabel || (this.calendar === 'buddhist' ? 'Buddhist calendar · BE' : 'Gregorian calendar · CE')}</div>
       <div part="header" class="en-calendar-header">
-        <en-button variant="secondary" icon-only size="inherit" exportparts="control:previous"
-          ?disabled=${this.disabled} aria-disabled=${String(!this.canNavigate(-1))} @click=${() => this.navigate(-1)}>
-          <span slot="prefix"><slot name="previous"><en-icon name="chevron-left" size="inherit"></en-icon></slot></span>
+        <en-button variant="secondary" icon-only size=${childSize} exportparts="control:previous"
+          ?disabled=${this.disabled} aria-disabled=${String(!this.canNavigate(-1))} @click=${this.onPrevMonth}>
+          <span slot="prefix"><slot name="previous"><en-icon name="chevron-left" size=${childSize}></en-icon></slot></span>
           <span slot="label">${this.previousLabel}</span>
         </en-button>
         <div id="month" part="heading" aria-live="polite" aria-atomic="true">${adapter.format(shown, { month: 'long', year: 'numeric', era: this.calendar === 'buddhist' ? 'short' : undefined })}</div>
-        <en-button variant="secondary" icon-only size="inherit" exportparts="control:next"
-          ?disabled=${this.disabled} aria-disabled=${String(!this.canNavigate(1))} @click=${() => this.navigate(1)}>
-          <span slot="prefix"><slot name="next"><en-icon name="chevron-right" size="inherit"></en-icon></slot></span>
+        <en-button variant="secondary" icon-only size=${childSize} exportparts="control:next"
+          ?disabled=${this.disabled} aria-disabled=${String(!this.canNavigate(1))} @click=${this.onNextMonth}>
+          <span slot="prefix"><slot name="next"><en-icon name="chevron-right" size=${childSize}></en-icon></slot></span>
           <span slot="label">${this.nextLabel}</span>
         </en-button>
       </div>
       <table role="grid" aria-label=${this.label} aria-describedby=${this.selection === 'range' ? 'month range-status' : 'month'} aria-multiselectable=${this.selection === 'range' ? 'true' : nothing} part="grid" @keydown=${this.keydown}>
         <thead><tr>${weekdays.map(day => html`<th scope="col" abbr=${day.long} part="weekday"><span class="en-calendar-weekday">${day.short}</span></th>`)}</tr></thead>
-        <tbody>${Array.from({ length: 6 }, (_, week) => html`<tr>${days.slice(week * 7, week * 7 + 7).map(day => html`<td class="en-calendar-cell" aria-selected=${String(!!day.value && this.selected(day.value))}>${day.date ? this.rangeBand(day.value) : nothing}${day.date ? html`<button type="button" part=${this.dayParts(day.value)} class="en-calendar-day" data-date=${day.value} data-outside=${!day.inMonth ? '' : nothing} tabindex=${!this.disabled && day.value === entry ? 0 : -1} ?disabled=${this.disabled} aria-disabled=${String(day.disabled || !this.allowed(day.value))} aria-current=${day.value === this.today ? 'date' : nothing} aria-label=${adapter.format(day.date, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', era: this.calendar === 'buddhist' ? 'short' : undefined }) + (this.selection === 'range' && day.value === this.rangeDraft.start ? ', start date' : '') + (this.selection === 'range' && day.value === this.rangeDraft.end ? ', end date' : '')} @pointerenter=${() => this.previewDate(day.value)} @focus=${() => { this.previewDate(day.value); if (this.active !== day.value) { this.active = day.value; this.requestUpdate(); } }} @click=${() => this.choose(day.value)}>${adapter.format(day.date, { day: 'numeric' })}</button>` : nothing}</td>`)}</tr>`)}</tbody>
+        <tbody @pointerenter=${this.onGridPointerEnter} @focus=${this.onGridFocus} @click=${this.onGridClick}>${Array.from({ length: 6 }, (_, week) => html`<tr>${days.slice(week * 7, week * 7 + 7).map(day => html`<td class="en-calendar-cell" aria-selected=${String(!!day.value && this.selected(day.value))}>${day.date ? this.rangeBand(day.value) : nothing}${day.date ? html`<button type="button" part=${this.dayParts(day.value)} class="en-calendar-day" data-date=${day.value} ?data-outside=${!day.inMonth} tabindex=${!this.disabled && day.value === entry ? 0 : -1} ?disabled=${this.disabled} aria-disabled=${String(day.disabled || !this.allowed(day.value))} aria-current=${day.value === this.today ? 'date' : nothing} aria-label=${adapter.format(day.date, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', era: this.calendar === 'buddhist' ? 'short' : undefined }) + (this.selection === 'range' && day.value === this.rangeDraft.start ? ', start date' : '') + (this.selection === 'range' && day.value === this.rangeDraft.end ? ', end date' : '')}>${adapter.format(day.date, { day: 'numeric' })}</button>` : nothing}</td>`)}</tr>`)}</tbody>
       </table>${this.selection === 'range' ? html`<div id="range-status" part="range-status" role="status" aria-atomic="true">${this.rangeMessage || (this.rangeDraft.start ? `Range ${this.rangeDraft.start}${this.rangeDraft.end ? ` to ${this.rangeDraft.end}` : ' — choose an end date'}.` : 'Choose a start date.')}</div>` : nothing}
     </div>`;
   }

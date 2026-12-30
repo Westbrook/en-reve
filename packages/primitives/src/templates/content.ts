@@ -102,7 +102,7 @@ export function contentCollectionTemplate<Item>({ label, layout = 'grid', type =
 /** Native content surface. It adds no link, button, selection behavior or heading hierarchy. */
 export function fileCardTemplate({ name, description, media, mediaFallback, availability, metadata, selection, actions, selected = false, placeholders = false }: FileCardOptions): TemplateResult {
 	const preview = present(media) ? media : mediaFallback;
-	return html`<div class="en-card en-file-card" data-selected=${selected ? '' : nothing}>
+	return html`<div class="en-card en-file-card" ?data-selected=${selected}>
 		${present(preview) ? html`<div class="en-file-card__media">${placeholderContent(preview, placeholders, 'rectangle')}</div>` : nothing}
 		<div class="en-file-card__body">
 			${present(selection) ? html`<div class="en-file-card__selection">${placeholderContent(selection, placeholders, 'rectangle')}</div>` : nothing}

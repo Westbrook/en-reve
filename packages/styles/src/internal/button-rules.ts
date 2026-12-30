@@ -42,25 +42,25 @@ export const buttonAppearanceStyles = css`
   }
   @media (hover: hover) { .en-button:where(:not(:disabled):not([aria-disabled='true']):hover) { background: var(--_en-button-state-background, ${o('--en-button-background', t('--en-color-action-hover'))}); } }
   .en-button:where(:not(:disabled):not([aria-disabled='true']):active) { background: var(--_en-button-state-background, ${o('--en-button-background', t('--en-color-action-pressed'))}); }
-  .en-button--secondary, .en-button[data-variant='secondary'] {
+  .en-button--secondary, .en-button[data-variant='secondary'], :where(:host([variant='secondary'])) .en-button {
     background: var(--_en-button-state-background, ${o('--en-button-background', t('--en-color-surface-subtle'))});
     color: var(--_en-button-state-color, ${o('--en-button-color', t('--en-color-text'))});
     border-color: ${o('--en-button-border-color', t('--en-color-boundary'))};
   }
-  .en-button--quiet, .en-button[data-variant='ghost'] {
+  .en-button--quiet, .en-button[data-variant='ghost'], :where(:host([variant='ghost'])) .en-button {
     background: var(--_en-button-state-background, none);
     color: var(--_en-button-state-color, ${o('--en-button-color', t('--en-color-action-text'))});
     border-color: ${o('--en-button-border-color', t('--en-color-line'))};
   }
-  @media (hover: hover) { :is(.en-button--secondary, .en-button--quiet, .en-button[data-variant='secondary'], .en-button[data-variant='ghost']):not(:disabled):not([aria-disabled='true']):hover {
+  @media (hover: hover) { :is(.en-button--secondary, .en-button--quiet, .en-button[data-variant='secondary'], .en-button[data-variant='ghost'], :where(:host([variant='secondary']) .en-button), :where(:host([variant='ghost']) .en-button)):not(:disabled):not([aria-disabled='true']):hover {
     background: var(--_en-button-state-background, ${o('--en-button-background', t('--en-color-selected'))});
   } }
-  .en-button--danger, .en-button[data-variant='danger'] {
+  .en-button--danger, .en-button[data-variant='danger'], :where(:host([variant='danger'])) .en-button {
     background: var(--_en-button-state-background, ${o('--en-button-background', t('--en-color-surface'))});
     color: var(--_en-button-state-color, ${o('--en-button-color', t('--en-color-danger-text'))});
     border-color: ${o('--en-button-border-color', t('--en-color-danger-text'))};
   }
-  @media (hover: hover) { :is(.en-button--danger, .en-button[data-variant='danger']):not(:disabled):not([aria-disabled='true']):hover {
+  @media (hover: hover) { :is(.en-button--danger, .en-button[data-variant='danger'], :where(:host([variant='danger']) .en-button)):not(:disabled):not([aria-disabled='true']):hover {
     background: var(--_en-button-state-background, ${o('--en-button-background', t('--en-color-surface-subtle'))});
   } }
   /* Explicit state refinements have a shared order across variants. Clearing an
@@ -76,10 +76,10 @@ export const buttonAppearanceStyles = css`
     --_en-button-state-color: var(--en-button-pressed-color);
   }
   /* Held feedback is distinct on neutral variants, including no-hover pointers. */
-  :is(.en-button--secondary, .en-button--quiet, .en-button--danger, .en-button[data-variant='secondary'], .en-button[data-variant='ghost'], .en-button[data-variant='danger']):not(:disabled):not([aria-disabled='true']):active {
+  :is(.en-button--secondary, .en-button--quiet, .en-button--danger, .en-button[data-variant='secondary'], .en-button[data-variant='ghost'], .en-button[data-variant='danger'], :where(:host([variant='secondary']) .en-button), :where(:host([variant='ghost']) .en-button), :where(:host([variant='danger']) .en-button)):not(:disabled):not([aria-disabled='true']):active {
     background: var(--en-button-pressed-background, var(--en-button-background, color-mix(in srgb, ${t('--en-color-surface')} 82%, currentColor)));
   }
-  :is(.en-button--danger, .en-button[data-variant='danger']):not(:disabled):not([aria-disabled='true']):active {
+  :is(.en-button--danger, .en-button[data-variant='danger'], :where(:host([variant='danger']) .en-button)):not(:disabled):not([aria-disabled='true']):active {
     background: var(--en-button-pressed-background, var(--en-button-background, ${t('--en-color-danger-text')}));
     color: var(--en-button-pressed-color, var(--en-button-color, ${t('--en-color-surface')}));
   }
@@ -95,7 +95,7 @@ export const buttonAppearanceStyles = css`
     press: css`var(--en-button-press-duration, ${t('--en-duration-press')})`,
     release: css`var(--en-button-release-duration, ${t('--en-duration-release')})`,
   })}
-  .en-button[data-icon-only]:not(:disabled):not([aria-disabled='true']):not([data-press='none']):is(:active, [data-pressed='true']) {
+  :is(.en-button[data-icon-only], :where(:host([icon-only]) .en-button)):not(:disabled):not([aria-disabled='true']):not([data-press='none']):is(:active, [data-pressed='true']) {
     scale: clamp(.95, var(--en-button-pressed-scale, var(--_en-group-pressed-scale, ${t('--en-motion-press-scale-icon')})), 1);
   }
   .en-button[aria-haspopup]:not([aria-haspopup='false']):not(:disabled):not([aria-disabled='true']):not([data-press='none']):is(:active, [data-pressed='true']) {
@@ -113,9 +113,9 @@ export const buttonAppearanceStyles = css`
   .en-button__label { min-inline-size: 0; }
   /* Give raw slotted label text an inline box for native touch hit testing. */
   .en-button__label slot { display: inline; }
-  .en-icon-button { padding-inline: ${t('--en-space-2')}; min-inline-size: max(${o('--en-control-min-size', t('--en-size-control-min'))}, ${t('--en-size-target-min')}); }
+  .en-icon-button, :where(:host([icon-only])) .en-button { padding-inline: ${t('--en-space-2')}; min-inline-size: max(${o('--en-control-min-size', t('--en-size-control-min'))}, ${t('--en-size-target-min')}); }
   /* Explicit button mode; existing stepper/overlay icon recipes retain their layout. */
-  .en-button[data-icon-only] {
+  .en-button[data-icon-only], :where(:host([icon-only])) .en-button {
     position: relative;
     --_en-icon-button-side: max(var(--_en-text-control-block-size), calc(max(${o('--en-icon-size', t('--en-size-icon'))}, ${t('--en-size-spinner')}) + 2 * ${t('--en-space-control-block')} + 2 * ${t('--en-border-width')}));
     min-inline-size: var(--_en-icon-button-side);
@@ -126,7 +126,7 @@ export const buttonAppearanceStyles = css`
     gap: 0;
     flex-shrink: 0;
   }
-  .en-button[data-icon-only] > .en-button__label {
+  :is(.en-button[data-icon-only], :where(:host([icon-only]) .en-button)) > .en-button__label {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
@@ -138,9 +138,9 @@ export const buttonAppearanceStyles = css`
     white-space: nowrap;
   }
   /* Keep one visual glyph while busy. The label and slotted nodes remain intact. */
-  .en-button[data-icon-only][aria-busy='true'] > :is(.en-button__prefix, .en-button__suffix) { display: none; }
+  :is(.en-button[data-icon-only], :where(:host([icon-only]) .en-button))[aria-busy='true'] > :is(.en-button__prefix, .en-button__suffix) { display: none; }
 
 `;
 const buttonTransitions = css`background-color ${t('--en-duration-hover-out')} ${t('--en-ease-standard')}, border-color ${t('--en-duration-hover-out')} ${t('--en-ease-standard')}, ${buttonMotionTransitions}`;
-export const buttonFocusStyles = focusStylesFor(css`.en-button`, {family:'button',baseTransitions:buttonTransitions,baseShadow:css`var(--_en-button-shadow, 0 0 0 0 transparent)`});
+export const buttonFocusStyles = /*#__PURE__*/ (() => focusStylesFor(css`.en-button`, {family:'button',baseTransitions:buttonTransitions,baseShadow:css`var(--_en-button-shadow, 0 0 0 0 transparent)`}))();
 export const buttonForcedHoverStyles = css`@media (hover: hover) { .en-button:not(:disabled):not([aria-disabled='true']):hover { background: Highlight !important; color: HighlightText !important; } }`;

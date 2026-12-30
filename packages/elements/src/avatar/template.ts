@@ -4,7 +4,6 @@ export interface AvatarView {
   name: string;
   src: string;
   initials: string;
-  size: string;
   failed: boolean;
   onError: () => void;
 }
@@ -13,7 +12,6 @@ export const avatarTemplate = (view: AvatarView) => html`
   <span
     class="en-avatar"
     part="base"
-    data-size=${view.size}
     role=${view.name ? 'img' : nothing}
     aria-label=${view.name || nothing}
     aria-hidden=${view.name ? nothing : 'true'}

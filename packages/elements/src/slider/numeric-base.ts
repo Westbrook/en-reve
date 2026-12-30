@@ -8,7 +8,11 @@ import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import { FormController } from '@en-reve/primitives/interactions/form-controller.js';
 import type { FormValidation } from '@en-reve/primitives/interactions/form-controller.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { fieldControlStyles, rangeControlStyles, formStyles } from '@en-reve/styles/controls.js';
+import { textInputControlStyles, rangeControlStyles, fieldFormStyles } from '@en-reve/styles/controls.js';
+
+function markNumericDirtyOnInput(this: NumericChoiceBase): void {
+  this.valueDefaults.markDirty();
+}
 
 /** Form and state plumbing shared by scalar selection controls. */
 export abstract class NumericChoiceBase extends EnElement {
@@ -18,7 +22,7 @@ export abstract class NumericChoiceBase extends EnElement {
     defaultValue: { attribute: 'value', noAccessor: true },
     disabled: { type: Boolean, reflect: true }, name: { reflect: true }, label: {}, description: {},
   };
-  static override styles = [foundationStyles, blockHostStyles, fieldControlStyles, rangeControlStyles, formStyles];
+  static override styles = [foundationStyles, blockHostStyles, textInputControlStyles, rangeControlStyles, fieldFormStyles];
   static formAssociated = true;
   protected readonly valueDefaults = new DefaultState<number>(this, 'value',
     attribute => Number(attribute ?? 0), value => String(value), value => { this.value = value; });
@@ -45,7 +49,7 @@ export abstract class NumericChoiceBase extends EnElement {
   protected authorRevision = 0;
   protected formDisabled = false;
   protected readonly formController = this.internals ? new FormController(this, {
-    internals: this.internals, value: () => String(this.value), disabled: () => this.effectiveDisabled,
+    internals: this.internals, syncOnUpdate: false, value: () => String(this.value), disabled: () => this.effectiveDisabled,
     control: () => this.validationControl,
     validate: () => applicationValidation({ anchor: this.validationAnchor ?? undefined, ...this.validateForm() }, this.error),
     onReset: () => { this.feedback.reset(); this.valueDefaults.reset(); this.syncControl(); },
@@ -63,7 +67,7 @@ export abstract class NumericChoiceBase extends EnElement {
   constructor() {
     super(); this.disabled = false;
     this.name = ''; this.label = ''; this.description = '';
-    this.addEventListener('en-input', () => this.valueDefaults.markDirty(), { capture: true });
+    this.addEventListener('en-input', markNumericDirtyOnInput, { capture: true });
   }
   /** Current numeric value; user changes are tentative during en-change. The value attribute defines the reset default. */
   get value(): number { return this.model.value.get(); }

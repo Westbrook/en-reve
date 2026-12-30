@@ -1,4 +1,4 @@
-import { patternStyles } from '@en-reve/styles/patterns.js';
+import { toggleButtonStyles } from '@en-reve/styles/patterns.js';
 import { EnButton } from './button/element.js';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import { declareElementKind } from './internal/element-kind.js';
@@ -14,7 +14,7 @@ export class EnToggleButton extends EnButton<{'en-change': import('@en-reve/prim
                 toAttribute: (value: boolean | 'mixed') => String(value),
             } },
     };
-    static override styles = [...EnButton.styles, patternStyles];
+    static override styles = [...EnButton.styles, toggleButtonStyles];
     private pressedValue: boolean | 'mixed' = false;
     private pressedRevision = 0;
     /** Persistent state. Mixed activates to true. Author assignments are silent. */
@@ -28,15 +28,16 @@ export class EnToggleButton extends EnButton<{'en-change': import('@en-reve/prim
     constructor() {
         super();
         this.variant = 'secondary';
-        this.addEventListener('click', () => {
-            if (this.disabled || this.loading || this.getAttribute('aria-disabled') === 'true')
-                return;
-            const previous = this.pressed;
-            const stage = (value: boolean | 'mixed') => { this.pressedValue = value; this.requestUpdate('pressed', previous); };
-            dispatchChange(this, { previous, proposed: this.pressed !== true, reason: 'toggle',
-                getRevision: () => this.pressedRevision, stage, rollback: stage,
-                canCommit: () => this.isConnected && !this.disabled && !this.loading && this.getAttribute('aria-disabled') !== 'true',
-            });
+        this.addEventListener('click', this.handleToggleClick);
+    }
+    private handleToggleClick(this: EnToggleButton): void {
+        if (this.disabled || this.loading || this.getAttribute('aria-disabled') === 'true')
+            return;
+        const previous = this.pressed;
+        const stage = (value: boolean | 'mixed') => { this.pressedValue = value; this.requestUpdate('pressed', previous); };
+        dispatchChange(this, { previous, proposed: this.pressed !== true, reason: 'toggle',
+            getRevision: () => this.pressedRevision, stage, rollback: stage,
+            canCommit: () => this.isConnected && !this.disabled && !this.loading && this.getAttribute('aria-disabled') !== 'true',
         });
     }
     protected override get buttonPressed(): string { return String(this.pressed); }

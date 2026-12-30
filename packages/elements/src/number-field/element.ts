@@ -93,6 +93,9 @@ export class EnNumberField extends EditableFieldElement {
     this.requestValue(candidate.value, direction < 0 ? 'decrement' : 'increment');
   }
 
+  private readonly onDecrement = (): void => this.stepValue(-1);
+  private readonly onIncrement = (): void => this.stepValue(1);
+
   /** The compound stepper is already the complete paint frame; avoid a second wrapper. */
   protected override renderControlFrame() { return this.renderControl(); }
 
@@ -101,16 +104,16 @@ export class EnNumberField extends EditableFieldElement {
     const numeric = draft === '' ? undefined : Number(draft);
     const decrementDisabled = this.isDisabled || this.readOnly || (numeric !== undefined && this.min !== undefined && numeric <= this.min);
     const incrementDisabled = this.isDisabled || this.readOnly || (numeric !== undefined && this.max !== undefined && numeric >= this.max);
-    return html`<div class="en-input-group en-number-group en-field-focus-frame" part=${this.visibleError ? 'stepper focus-frame stepper-invalid' : 'stepper focus-frame'} data-invalid=${this.visibleError ? '' : nothing}>
+    return html`<div class="en-input-group en-number-group en-field-focus-frame" part=${this.visibleError ? 'stepper focus-frame stepper-invalid' : 'stepper focus-frame'} ?data-invalid=${Boolean(this.visibleError)}>
       <button class="en-button en-button--quiet en-icon-button en-number-step en-number-decrement" part="decrement" type="button"
-        ?disabled=${decrementDisabled} @click=${() => this.stepValue(-1)}><span class="en-sr-only"><slot name="decrement-label">${this.decrementLabel}</slot></span><span aria-hidden="true">−</span></button>
+        ?disabled=${decrementDisabled} @click=${this.onDecrement}><span class="en-sr-only"><slot name="decrement-label">${this.decrementLabel}</slot></span><span aria-hidden="true">−</span></button>
       <input id="control" class="en-input en-number-input" part=${this.visibleError ? 'control control-invalid' : 'control'} type="number" name=${this.name}
         value=${this.defaultControlValue} min=${this.min ?? nothing} max=${this.max ?? nothing} step=${this.step}
         placeholder=${this.placeholder || nothing} autocomplete=${this.autocomplete || nothing}
         inputmode=${this.inputMode || nothing} ?disabled=${this.isDisabled} ?readonly=${this.readOnly} ?required=${this.required}
         aria-describedby=${this.describedBy} aria-invalid=${this.controlAriaInvalid}>
       <button class="en-button en-button--quiet en-icon-button en-number-step en-number-increment" part="increment" type="button"
-        ?disabled=${incrementDisabled} @click=${() => this.stepValue(1)}><span class="en-sr-only"><slot name="increment-label">${this.incrementLabel}</slot></span><span aria-hidden="true">+</span></button>
+        ?disabled=${incrementDisabled} @click=${this.onIncrement}><span class="en-sr-only"><slot name="increment-label">${this.incrementLabel}</slot></span><span aria-hidden="true">+</span></button>
     </div>`;
   }
 }

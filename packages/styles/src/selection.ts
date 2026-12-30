@@ -8,7 +8,7 @@ import { token as t, override as o } from './internal/values.js';
 import { focusStyles, focusStylesFor, focusVisibleStylesFor } from './internal/focus.js';
 import { controlFrameInset, segmentedFramePadding, textControlBlockSize } from './internal/control-size.js';
 
-const interactiveBaseProps = css`
+const interactiveBaseProps = () => css`
   min-inline-size: ${t('--en-size-target-min')};
   min-block-size: ${controlTargetSize()};
   padding-block: ${t('--en-space-control-block')};
@@ -20,15 +20,15 @@ const interactiveBaseProps = css`
   cursor: pointer;
 `;
 
-const choiceGroupRules = css`
+const choiceGroupRules = () => css`
   .en-choice-group { display: flex; align-items: center; flex-wrap: wrap; gap: ${t('--en-space-actions')}; min-inline-size: 0; }
-  .en-choice-group[data-orientation='vertical'], .en-choice-group[aria-orientation='vertical'] { flex-direction: column; align-items: stretch; }
+  .en-choice-group[data-orientation='vertical'], .en-choice-group[aria-orientation='vertical'], :host([orientation='vertical']) .en-choice-group { flex-direction: column; align-items: stretch; }
   .en-choice-group > slot { display: contents; }
 `;
 
-const tabRules = css`
+const tabRules = () => css`
   .en-tab {
-    ${interactiveBaseProps}
+    ${interactiveBaseProps()}
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -49,16 +49,16 @@ const tabRules = css`
   .en-tab[aria-disabled='true'], :host([role='tab'][aria-disabled='true']) .en-tab { color: ${t('--en-color-text-muted')}; cursor: default; }
 `;
 
-const accordionItemRules = css`
+const accordionItemRules = () => css`
   .en-accordion-item { border-block-end: ${t('--en-border-width')} solid ${t('--en-color-line')}; min-inline-size: 0; }
-  .en-accordion-trigger { ${interactiveBaseProps} display: flex; align-items: center; justify-content: space-between; gap: ${t('--en-space-icon-label')}; inline-size: 100%; border: 0; background: ${t('--en-color-surface')}; font-weight: ${t('--en-font-label-strong-weight')}; }
+  .en-accordion-trigger { ${interactiveBaseProps()} display: flex; align-items: center; justify-content: space-between; gap: ${t('--en-space-icon-label')}; inline-size: 100%; border: 0; background: ${t('--en-color-surface')}; font-weight: ${t('--en-font-label-strong-weight')}; }
   @media (hover: hover) { .en-accordion-trigger:hover { background: ${t('--en-color-surface-subtle')}; } }
   .en-accordion-trigger:not(:disabled):not([aria-disabled='true']):active { background: ${t('--en-color-accent-subtle')}; }
   .en-accordion-trigger[aria-disabled='true'], .en-accordion-trigger:disabled { color: ${t('--en-color-text-muted')}; cursor: default; }
   .en-accordion-panel { padding-block: ${t('--en-space-3')} ${t('--en-space-4')}; padding-inline: ${t('--en-space-control-inline')}; }
 `;
 
-const segmentedRules = css`
+const segmentedRules = () => css`
   /* Recompute for both frame and item; descendant overrides stay effective. */
   .en-segmented-control, .en-segmented-item {
     --_en-text-control-block-size: ${textControlBlockSize(false, true)};
@@ -92,7 +92,7 @@ const segmentedRules = css`
   .en-segmented-label:not([data-rich]) { display: inline-grid; }
   .en-segmented-label:not([data-rich])::after {
     content: attr(data-text);
-    content: attr(data-text) / '';
+    content: attr(data-text) / ''; box-sizing: border-box;
     grid-area: 1 / 1;
     font-weight: ${t('--en-font-label-strong-weight')};
     block-size: 0;
@@ -103,7 +103,7 @@ const segmentedRules = css`
   }
 `;
 
-const ratingRules = css`
+const ratingRules = () => css`
   .en-rating { display: flex; align-items: center; flex-wrap: wrap; gap: ${t('--en-space-actions')}; min-inline-size: 0; }
   .en-rating > slot { display: contents; }
   .en-rating-item, .en-rating-clear {
@@ -146,11 +146,11 @@ const ratingRules = css`
 `;
 
 /** Focused choice-group container layout without tab, accordion, rating, or segmented rules. */
-export const choiceGroupStyles = /*#__PURE__*/ (() => sizedStyles(choiceGroupRules))();
+export const choiceGroupStyles = /*#__PURE__*/ (() => sizedStyles(choiceGroupRules()))();
 
 /** Focused tab item styles without accordion, rating, segmented, or option rules. */
 export const tabSelectionStyles = /*#__PURE__*/ (() => sizedStyles(css`
-  ${tabRules}
+  ${tabRules()}
   ${focusStylesFor(css`:where(.en-tab)`)}
   @media (any-pointer: coarse) {
     .en-tab { min-inline-size: ${pointerTargetSize(true)}; min-block-size: ${controlTargetSize(true)}; }
@@ -165,7 +165,7 @@ export const tabSelectionStyles = /*#__PURE__*/ (() => sizedStyles(css`
 
 /** Focused accordion item styles without tab, rating, segmented, or option rules. */
 export const accordionItemStyles = /*#__PURE__*/ (() => sizedStyles(css`
-  ${accordionItemRules}
+  ${accordionItemRules()}
   ${focusStylesFor(css`.en-accordion-trigger`, { family: 'button' })}
   @media (any-pointer: coarse) {
     .en-accordion-trigger { min-inline-size: ${pointerTargetSize(true)}; min-block-size: ${controlTargetSize(true)}; }
@@ -178,7 +178,7 @@ export const accordionItemStyles = /*#__PURE__*/ (() => sizedStyles(css`
 
 /** Focused segmented control styles without tab, accordion, rating, or option rules. */
 export const segmentedControlStyles = /*#__PURE__*/ (() => sizedStyles(css`
-  ${segmentedRules}
+  ${segmentedRules()}
   ${focusVisibleStylesFor(css`.en-segmented-item:has(:focus-visible)`)}
   @media (any-pointer: coarse) {
     .en-segmented-control, .en-segmented-item { --_en-text-control-block-size: ${textControlBlockSize(true, true)}; }
@@ -199,7 +199,7 @@ export const segmentedControlStyles = /*#__PURE__*/ (() => sizedStyles(css`
 
 /** Focused rating styles without tab, accordion, segmented, or option rules. */
 export const ratingSelectionStyles = /*#__PURE__*/ (() => sizedStyles(css`
-  ${ratingRules}
+  ${ratingRules()}
   ${focusStylesFor(css`:where(.en-rating-item)`)}
   ${focusVisibleStylesFor(css`.en-rating-item:has(:focus-visible), .en-rating-clear:has(:focus-visible)`)}
   @media (any-pointer: coarse) {
@@ -219,7 +219,7 @@ export const ratingSelectionStyles = /*#__PURE__*/ (() => sizedStyles(css`
 /** Visual states for semantic selection/disclosure patterns; no keyboard or selection behavior. */
 export const selectionStyles = /*#__PURE__*/ (() => sizedStyles(css`
   .en-option {
-    ${interactiveBaseProps}
+    ${interactiveBaseProps()}
     display: flex;
     align-items: center;
     gap: ${t('--en-space-icon-label')};
@@ -239,10 +239,10 @@ export const selectionStyles = /*#__PURE__*/ (() => sizedStyles(css`
   .en-tree-group { padding-inline-start: ${t('--en-space-4')}; }
   .en-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: ${t('--en-space-actions')}; min-inline-size: 0; }
   .en-toolbar > slot { display: contents; }
-  ${choiceGroupRules}
-  ${ratingRules}
+  ${choiceGroupRules()}
+  ${ratingRules()}
   ${focusVisibleStylesFor(css`.en-rating-item:has(:focus-visible), .en-rating-clear:has(:focus-visible), .en-segmented-item:has(:focus-visible)`)}
-  ${segmentedRules}
+  ${segmentedRules()}
   .en-tabs { min-inline-size: 0; isolation: isolate; }
   .en-tab-list { position: relative; display: flex; flex-wrap: wrap; gap: ${t('--en-space-1')}; min-inline-size: 0; border-block-end: ${t('--en-border-width')} solid ${t('--en-color-line')}; }
   .en-tab-list > slot { display: contents; }
@@ -251,14 +251,14 @@ export const selectionStyles = /*#__PURE__*/ (() => sizedStyles(css`
   .en-tab-list:focus-within { z-index: 1; }
   .en-tab-list > slot::slotted(:focus-within), .en-tab-list > .en-tab:focus-within { z-index: 1; }
   .en-tab-list[aria-orientation='vertical'], .en-tab-list[data-orientation='vertical'] { flex-direction: column; border-block-end: 0; border-inline-end: ${t('--en-border-width')} solid ${t('--en-color-line')}; }
-  ${tabRules}
+  ${tabRules()}
   .en-tab-panel { min-inline-size: 0; padding-block: ${t('--en-space-4')}; }
   .en-accordion { display: flex; flex-direction: column; min-inline-size: 0; isolation: isolate; }
   .en-accordion > slot { display: contents; }
   /* Keep the focused item's outline above adjacent surfaces within this group.
      Slotted hosts are flex items, so no positioned containing block is needed. */
   .en-accordion > slot::slotted(:focus-within) { z-index: 1; }
-  ${accordionItemRules}
+  ${accordionItemRules()}
   ${focusStyles}
   @media (any-pointer: coarse) {
     .en-option, .en-tab, .en-accordion-trigger, .en-rating-item, .en-rating-clear { min-inline-size: ${pointerTargetSize(true)}; min-block-size: ${controlTargetSize(true)}; }

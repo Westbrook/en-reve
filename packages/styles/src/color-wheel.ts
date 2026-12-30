@@ -3,7 +3,7 @@ import { css } from 'lit';
 import { token as t } from './internal/values.js';
 import { sizedStyles } from './internal/sizing.js';
 
-export const colorWheelStyles = sizedStyles(css`
+export const colorWheelStyles = /*#__PURE__*/ (() => sizedStyles(css`
   :host {display:block;min-inline-size:0;}
   [part=base] {display:grid;gap:var(--en-space-3,.75rem);grid-template-columns:minmax(0,1fr) auto;align-items:center;inline-size:min(100%,var(--en-color-wheel-size,14rem));}
   [part=label] {font-weight:${t('--en-font-label-strong-weight')};}
@@ -24,4 +24,4 @@ export const colorWheelStyles = sizedStyles(css`
     [part=thumb] {background:Highlight;border-color:HighlightText;box-shadow:0 0 0 1px CanvasText;forced-color-adjust:none;}
     [part=control]:focus-visible {outline-color:Highlight;}
   }
-`);
+`))();

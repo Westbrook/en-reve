@@ -1,7 +1,11 @@
 import type { PropertyValues } from 'lit';
+import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
+import { fieldFormStyles } from '@en-reve/styles/controls.js';
 import { ratingSelectionStyles } from '@en-reve/styles/selection.js';
 import { NumericChoiceBase } from '../slider/numeric-base.js';
 import { ratingTemplate } from './template.js';
+
+const defaultRatingOptionLabel = (value: number, max: number) => value === 0 ? 'No rating' : `${value} of ${max} stars`;
 
 /**
  * A discrete score with native radio keyboard behavior. Zero represents an explicitly cleared rating.
@@ -34,7 +38,7 @@ import { ratingTemplate } from './template.js';
  * @fires {import('@en-reve/primitives/interactions/events.js').ChangeEvent<number>} en-change - Tentative, cancelable change; the property and form data expose the proposed state during dispatch.
  */
 export class EnRating extends NumericChoiceBase {
-  static override styles = [...NumericChoiceBase.styles, ratingSelectionStyles];
+  static override styles = [foundationStyles, blockHostStyles, fieldFormStyles, ratingSelectionStyles];
   static override properties = { ...NumericChoiceBase.properties, max: { type: Number }, optionLabel: { attribute: false } };
   /** Maximum discrete score, constrained to 1–10. */
   declare max: number;
@@ -42,7 +46,7 @@ export class EnRating extends NumericChoiceBase {
   declare optionLabel: (value: number, max: number) => string;
   constructor() {
     super(); this.max = 5;
-    this.optionLabel = (value, max) => value === 0 ? 'No rating' : `${value} of ${max} stars`;
+    this.optionLabel = defaultRatingOptionLabel;
   }
   private get maximum(): number { return Math.max(1, Math.min(10, Math.round(Number.isFinite(this.max) ? this.max : 5))); }
   protected override normalizeValue(value: number): number { return Math.max(0, Math.min(this.maximum, Math.round(Number.isFinite(value) ? value : 0))); }
@@ -58,10 +62,13 @@ export class EnRating extends NumericChoiceBase {
   override focus(options?: FocusOptions): void {
     this.renderRoot?.querySelector<HTMLInputElement>(`input[value="${this.value}"]`)?.focus(options);
   }
+  private readonly handleChange = (event: Event): void => {
+    this.propose(Number((event.target as HTMLInputElement).value), 'select');
+  };
   protected override render() {
     return ratingTemplate({ value: this.value, max: this.maximum, disabled: this.effectiveDisabled,
       label: this.label, description: this.description, error: this.visibleError, optionLabel: this.optionLabel },
-    (event) => this.propose(Number((event.target as HTMLInputElement).value), 'select'));
+    this.handleChange);
   }
 }
 

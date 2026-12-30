@@ -1,6 +1,6 @@
 import { EnElement } from '../internal/en-element.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { feedbackStyles } from '@en-reve/styles/feedback.js';
+import { skeletonStyles } from '@en-reve/styles/activity.js';
 import { skeletonTemplate } from './template.js';
 
 /**
@@ -12,7 +12,7 @@ import { skeletonTemplate } from './template.js';
  */
 export class EnSkeleton extends EnElement {
   static override properties = { shape: { reflect: true } };
-  static override styles = [foundationStyles, blockHostStyles, feedbackStyles];
+  static override styles = [foundationStyles, blockHostStyles, skeletonStyles];
 
   declare shape: 'text' | 'circle' | 'rectangle';
 
@@ -22,7 +22,7 @@ export class EnSkeleton extends EnElement {
   }
 
   protected override render() {
-    return skeletonTemplate(this.shape);
+    return skeletonTemplate();
   }
 }
 

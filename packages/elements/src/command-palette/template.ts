@@ -36,11 +36,10 @@ export function commandPaletteTemplate(view: CommandPaletteView, events: Command
 				@input=${events.input} @compositionstart=${events.compositionStart} @compositionend=${events.compositionEnd} @keydown=${events.keydown}>
 		</div>
 		<div class="en-command-list" part="listbox" role="listbox" tabindex="-1" id="en-command-list" aria-labelledby="en-command-search-label"
-			@pointerdown=${events.pointerDown} @pointermove=${events.pointerMove} @pointercancel=${events.pointerCancel} @scroll=${events.scroll}>
+			@mousedown=${events.mousedown} @click=${events.click} @pointerdown=${events.pointerDown} @pointermove=${events.pointerMove} @pointercancel=${events.pointerCancel} @scroll=${events.scroll}>
 			${repeat(view.commands, command => command.action, command => html`<div class="en-command-option" part="option" role="option"
 				id=${command.id} data-action=${command.action} ?data-active=${command.action === view.active?.action}
-				aria-selected=${String(command.action === view.active?.action)} aria-disabled=${String(Boolean(command.disabled))}
-				@mousedown=${events.mousedown} @click=${events.click}>
+				aria-selected=${String(command.action === view.active?.action)} aria-disabled=${String(Boolean(command.disabled))}>
 				<span class="en-command-label">${command.label}</span>
 				${command.shortcut ? html`<span class="en-command-shortcut">${command.shortcut}</span>` : nothing}
 			</div>`)}

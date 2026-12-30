@@ -12,6 +12,8 @@ import { distanceToBounds, inHoverCorridor } from './hover-corridor.js';
 import type { Bounds, Point } from './hover-corridor.js';
 import { TooltipPositionController } from './position-controller.js';
 import { hasElementKind, isNativeButton } from '../internal/element-kind.js';
+import { foundationStyles } from '@en-reve/styles/foundations.js';
+import { tooltipSurfaceStyles } from '@en-reve/styles/overlays.js';
 export type { TooltipAxis } from './position-controller.js';
 
 let nextTooltipId = 0;
@@ -45,6 +47,7 @@ let nextTooltipId = 0;
  * @cssprop --en-ease-exit - Tooltip fade-out easing.
  */
 export class EnTooltip extends FloatingSurface {
+  static override styles = [foundationStyles, tooltipSurfaceStyles];
   static override properties = {
     ...FloatingSurface.properties,
     arrow: {type: Boolean, reflect: true},
@@ -187,6 +190,10 @@ export class EnTooltip extends FloatingSurface {
   }
 
   protected override syncPopover(): void {
+    if (!this.changingOpen && !this.open && !this.#pendingWarm && !this.surface?.matches(':popover-open')) {
+      if (!this.#group && (this.warmupGroup || this.trigger)) this.syncWarmupGroup();
+      return;
+    }
     this.syncWarmupGroup();
     if (!this.changingOpen && this.#pendingWarm?.revision === this.openRevision
       && this.#group?.hasFocusedPeer(this)) {
@@ -248,7 +255,7 @@ export class EnTooltip extends FloatingSurface {
 
   private reconcileWarmupGroup(): void {
     const trigger = this.trigger;
-    const candidate = this.#groupRoot?.getElementById(this.#groupId) ?? null;
+    const candidate = this.#groupId ? this.#groupRoot?.getElementById(this.#groupId) ?? null : null;
     const eligible = this.eligibleTrigger();
     const element = eligible && candidate?.isConnected && candidate.contains(trigger) ? candidate : null;
     const resolvedGroup = element ? tooltipWarmupGroup(element)

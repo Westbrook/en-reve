@@ -81,8 +81,9 @@ function sourceTemplates(source, { fileName }) {
 // value fragment. The full stylesheet optimizer cannot safely parse arbitrary
 // expression holes. Only collapse whitespace tokens here; preserve every token,
 // comment, string and escape (including a hexadecimal escape's terminator).
-function compactCSS(css) {
+function compactCSS(css, { stripComments = false } = {}) {
   let result = '';
+  let lastWasDelimiter = false;
   for (let i = 0; i < css.length;) {
     const char = css[i];
     if (char === '"' || char === "'") {
@@ -95,11 +96,22 @@ function compactCSS(css) {
         if (next === '\\' && i < css.length) result += css[i++];
         else if (next === quote) break;
       }
+      lastWasDelimiter = false;
     } else if (char === '/' && css[i + 1] === '*') {
       const end = css.indexOf('*/', i + 2);
       if (end < 0) throw new Error('Unclosed CSS comment in a Lit template.');
-      result += css.slice(i, end + 2);
+      const comment = css.slice(i, end + 2);
       i = end + 2;
+      if (stripComments && comment[2] !== '!') {
+        while (i < css.length && /[\t\n\f\r ]/.test(css[i])) i++;
+        const next = css[i] ?? '';
+        if (result.length > 0 && !lastWasDelimiter && !result.endsWith(' ') && next && !/[{};,]/.test(next)) {
+          result += ' ';
+        }
+      } else {
+        result += comment;
+        lastWasDelimiter = false;
+      }
     } else if (char === '\\') {
       result += char;
       i++;
@@ -113,11 +125,16 @@ function compactCSS(css) {
         result += css[i++];
         if (css[i - 1] === '\r' && css[i] === '\n') result += css[i++];
       }
+      lastWasDelimiter = false;
     } else if (/[\t\n\f\r ]/.test(char)) {
-      result += ' ';
       do { i++; } while (i < css.length && /[\t\n\f\r ]/.test(css[i]));
+      const next = css[i] ?? '';
+      if (!stripComments || (!lastWasDelimiter && !/[{};,]/.test(next) && !result.endsWith(' '))) {
+        result += ' ';
+      }
     } else {
       result += char;
+      lastWasDelimiter = stripComments && /[{};,]/.test(char);
       i++;
     }
   }
@@ -137,7 +154,7 @@ const strategy = {
   // Distinct holes are essential: HTML parsers discard repeated bare attributes.
   combineHTMLStrings: (parts, placeholder) => parts.map((part, index) =>
     `${index ? `${placeholder}${index - 1}${placeholder}` : ''}${part.text}`).join(''),
-  async minifyHTML(html, options) {
+  async minifyHTML(html, options, placeholder) {
     // The minifier repairs context-free table leaves (notably col) by inserting
     // groups. Supply the native parent context, then remove only our wrappers.
     const tag = /^\s*(?:<!--[\s\S]*?-->\s*)*<([\w-]+)\b/i.exec(html)?.[1]?.toLowerCase();
@@ -146,7 +163,16 @@ const strategy = {
     const context = contexts[tag] ?? [];
     const before = context.map(tag => `<${tag}>`).join('');
     const after = [...context].reverse().map(tag => `</${tag}>`).join('');
-    const result = await minify(before + html + after, { ...options, minifyCSS: false });
+    let keepPrefix = 'data-enrevekeep-';
+    while (html.includes(keepPrefix)) keepPrefix += 'x-';
+    const protectedHtml = placeholder
+      ? (before + html + after).replace(
+        /(\s)([A-Za-z][\w:-]*)(\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>"']+))/g,
+        (full, space, name, rhs) => rhs.includes(placeholder) ? `${space}${keepPrefix}${name}${rhs}` : full,
+      )
+      : before + html + after;
+    const rawResult = await minify(protectedHtml, { ...options, minifyCSS: false });
+    const result = placeholder ? rawResult.replaceAll(keepPrefix, '') : rawResult;
     if (!context.length) return result;
     if (!result.startsWith(before) || !result.endsWith(after)) throw new Error('Table fragment minification changed its parsing context.');
     return result.slice(before.length, -after.length);
@@ -167,7 +193,7 @@ const strategy = {
  * of absolute directory/file roots, URL roots, RegExp objects, or predicates.
  * Install this same plugin with the same include rules in client and SSR builds.
  */
-export function minifyLitTemplates({ include, exclude = [] } = {}) {
+export function minifyLitTemplates({ include, exclude = [], stripCSSComments = false } = {}) {
   const included = Array.isArray(include) ? include : [include];
   const excluded = Array.isArray(exclude) ? exclude : [exclude];
   if (!included.length || included.some((rule) => !rule)) throw new Error('minifyLitTemplates requires an explicit include scope.');
@@ -193,6 +219,7 @@ export function minifyLitTemplates({ include, exclude = [] } = {}) {
           // depend on external CSS, so preserve its literal content explicitly.
           ignoreCustomFragments: [/<code\b[^>]*>[\s\S]*?<\/code\s*>/gi],
           removeComments: false,
+          collapseBooleanAttributes: true,
           removeAttributeQuotes: false,
           removeEmptyAttributes: false,
           removeDefaultTypeAttributes: false,
@@ -206,8 +233,8 @@ export function minifyLitTemplates({ include, exclude = [] } = {}) {
         const placeholder = strategy.getPlaceholder(parts);
         const joined = strategy.combineHTMLStrings(parts, placeholder);
         const compact = tag === 'css'
-          ? strategy.minifyCSS(joined)
-          : await strategy.minifyHTML(joined, minifyOptions);
+          ? strategy.minifyCSS(joined, { stripComments: stripCSSComments })
+          : await strategy.minifyHTML(joined, minifyOptions, placeholder);
         const replacement = strategy.splitHTMLByPlaceholder(compact, placeholder);
         if (replacement.length !== parts.length) throw new Error('Template expression count changed during minification.');
         for (let index = 0; index < parts.length; index++) {

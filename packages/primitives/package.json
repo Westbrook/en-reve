@@ -44,7 +44,7 @@
     }
   },
   "scripts": {
-    "build": "node ../../node_modules/typescript/bin/tsc -b",
+    "build": "node ../../node_modules/typescript/bin/tsc -b && node ../../tooling/minify/minify-dist.mjs dist",
     "test": "node ../../tooling/testing/invoke.mjs public --view='packages/primitives#test' --",
     "test:types": "node ../../node_modules/typescript/bin/tsc --ignoreConfig --noEmit --strict --skipLibCheck --target ES2022 --module NodeNext tests/virtual-collection.consumer.types.ts",
     "test:browser": "node ../../tooling/testing/invoke.mjs public --view='packages/primitives#test:browser' --"

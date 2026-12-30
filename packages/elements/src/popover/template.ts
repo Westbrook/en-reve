@@ -14,7 +14,7 @@ export interface PopoverView {
 /** Nonmodal semantics are separate from the positioning and cancelable-state adapter. */
 export function popoverTemplate(view: PopoverView) {
   return html`
-    <div class="en-popover" part="surface" ?data-arrow=${view.arrow} popover="manual" role="dialog" aria-labelledby="en-popover-heading" tabindex="-1" inert @beforetoggle=${nativeSurfaceBeforeToggle} @toggle=${view.nativeToggle}>
+    <div class="en-popover" part="surface" popover="manual" role="dialog" aria-labelledby="en-popover-heading" tabindex="-1" inert @beforetoggle=${nativeSurfaceBeforeToggle} @toggle=${view.nativeToggle}>
       ${overlayArrowTemplate(!!view.arrow, view.arrowPath)}
       <div class="en-overlay-content" part="content">
       <h2 id="en-popover-heading" class="en-heading-small" part="heading"><slot name="label">${view.label}</slot></h2>

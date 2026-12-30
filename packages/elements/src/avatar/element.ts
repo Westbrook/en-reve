@@ -66,7 +66,6 @@ export class EnAvatar extends EnElement {
       name: this.name,
       src: this.src,
       initials: this.fallbackInitials,
-      size: this.size,
       failed: this.failed,
       onError: this.onError,
     });

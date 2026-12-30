@@ -72,9 +72,13 @@ export class EnPopover extends FloatingSurface {
     this.closeLabel = 'Close';
   }
 
+  private readonly handleDismiss = (): void => {
+    this.hide('close-button');
+  };
+
   protected override render() {
     return popoverTemplate({ arrow: this.arrow, arrowPath: this.arrowPath, label: this.label, closeLabel: this.closeLabel,
-      dismiss: () => this.hide('close-button'), nativeToggle: this.nativeToggle });
+      dismiss: this.handleDismiss, nativeToggle: this.nativeToggle });
   }
 }
 

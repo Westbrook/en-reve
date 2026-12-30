@@ -2,11 +2,8 @@ import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 export interface ButtonView {
-  variant: string;
-  size: string;
   disabled: boolean;
   loading: boolean;
-  iconOnly: boolean;
   popupRole: string | null;
   popupExpanded: string | null;
   ariaInvalid?: string | null;
@@ -19,13 +16,10 @@ export interface ButtonView {
 export const buttonTemplate = (view: ButtonView) => html`
   <button
     id="control"
-    class=${view.iconOnly ? 'en-button en-icon-button' : 'en-button'}
-    ?data-icon-only=${view.iconOnly}
+    class="en-button"
     part="control"
     type="button"
     tabindex=${view.tabIndex ?? 0}
-    data-variant=${view.variant}
-    data-size=${view.size}
     ?disabled=${view.disabled || view.loading}
     aria-pressed=${ifDefined(view.pressed ?? undefined)}
     aria-busy=${view.loading ? 'true' : 'false'}

@@ -9,7 +9,8 @@ import { DefaultState } from '../forms-private/default-state.js';
 import { FormController } from '@en-reve/primitives/interactions/form-controller.js';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { controlStyles, formStyles } from '@en-reve/styles/controls.js';
+import { buttonStyles } from '@en-reve/styles/buttons.js';
+import { textInputControlStyles, choiceControlStyles, choiceFormStyles } from '@en-reve/styles/controls.js';
 import { selectionStyles } from '@en-reve/styles/selection.js';
 import { patternStyles } from '@en-reve/styles/patterns.js';
 export interface ChoiceItem {
@@ -40,7 +41,7 @@ export abstract class MultipleChoice extends EnElement<{'en-change': import('@en
         cards: { type: Boolean, reflect: true }, orientation: { reflect: true },
     };
     static formAssociated = true;
-    static override styles = [foundationStyles, blockHostStyles, controlStyles, formStyles, selectionStyles, patternStyles];
+    static override styles = [foundationStyles, blockHostStyles, buttonStyles, textInputControlStyles, choiceControlStyles, choiceFormStyles, selectionStyles, patternStyles];
     declare items: readonly ChoiceItem[];
     declare name: string;
     declare label: string;
@@ -70,7 +71,7 @@ export abstract class MultipleChoice extends EnElement<{'en-change': import('@en
     private readonly defaults = new DefaultState<string[]>(this, 'value', parse, JSON.stringify, value => { this.value = value; });
     protected readonly internals = typeof this.attachInternals === 'function' ? this.attachInternals() : undefined;
     private readonly formAdapter = this.internals ? new FormController(this, {
-        internals: this.internals, value: () => {
+        internals: this.internals, syncOnUpdate: false, value: () => {
             if (!this.name)
                 return null;
             const data = new FormData();
@@ -98,12 +99,13 @@ export abstract class MultipleChoice extends EnElement<{'en-change': import('@en
         this.allowEmpty = true;
         this.cards = false;
         this.orientation = 'horizontal';
-        this.addEventListener('focusout', event => {
-            if (!event.relatedTarget || !this.contains(event.relatedTarget as Node) && !this.shadowRoot?.contains(event.relatedTarget as Node)) {
-                this.expanded = false;
-                this.requestUpdate();
-            }
-        });
+        this.addEventListener('focusout', MultipleChoice.handleHostFocusOut);
+    }
+    private static handleHostFocusOut(this: MultipleChoice, event: FocusEvent): void {
+        if (!event.relatedTarget || !this.contains(event.relatedTarget as Node) && !this.shadowRoot?.contains(event.relatedTarget as Node)) {
+            this.expanded = false;
+            this.requestUpdate();
+        }
     }
     /** Ordered unique keys. Values are copied; mutate by assigning a new array. */
     get value(): readonly string[] { return [...this.selected]; }
@@ -245,6 +247,48 @@ export abstract class MultipleChoice extends EnElement<{'en-change': import('@en
     }
     if(this.expanded){const list=this.renderRoot.querySelector<HTMLElement>('#choices'),active=this.renderRoot.querySelector<HTMLElement>('[data-active]');if(list&&active){const box=list.getBoundingClientRect(),row=active.getBoundingClientRect();if(row.bottom>box.bottom)list.scrollTop+=row.bottom-box.bottom;else if(row.top<box.top)list.scrollTop+=row.top-box.top;}}
     }
+    private onTagsClick = (event: MouseEvent): void => {
+        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-remove]');
+        if (button?.dataset.remove) this.toggle(button.dataset.remove, 'remove');
+    };
+    private onQueryClick = (): void => {
+        this.expanded = true;
+        this.requestUpdate();
+    };
+    private onQueryInput = (event: Event): void => {
+        this.query = (event.target as HTMLInputElement).value;
+        this.expanded = true;
+        this.requestUpdate();
+    };
+    private onChoicesMouseDown = (event: MouseEvent): void => {
+        if (this.choiceKind === 'picker' && (event.target as Element | null)?.closest('button[data-choice]')) {
+            event.preventDefault();
+        }
+    };
+    private onChoicesFocusIn = (event: FocusEvent): void => {
+        if (this.choiceKind === 'checkbox') return;
+        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-choice]');
+        if (button?.dataset.choice && this.activeValue !== button.dataset.choice) {
+            this.activeValue = button.dataset.choice;
+            this.requestUpdate();
+        }
+    };
+    private onChoicesClick = (event: MouseEvent): void => {
+        const target = event.target as Element | null;
+        if (this.choiceKind === 'checkbox') {
+            if (this.readOnly && target?.closest('input[data-choice]')) event.preventDefault();
+            return;
+        }
+        const button = target?.closest<HTMLButtonElement>('button[data-choice]');
+        if (button?.dataset.choice) this.toggle(button.dataset.choice);
+    };
+    private onChoicesChange = (event: Event): void => {
+        const input = event.target as HTMLInputElement;
+        const choice = input.dataset?.choice;
+        if (choice === undefined) return;
+        this.toggle(choice);
+        input.checked = this.value.includes(choice);
+    };
     protected renderChoiceLabel(item: ChoiceItem) { return html`${item.label}`; }
     private option(item: ChoiceItem, index: number) {
         const selected = this.value.includes(item.value);
@@ -252,19 +296,14 @@ export abstract class MultipleChoice extends EnElement<{'en-change': import('@en
         if (this.choiceKind === 'checkbox')
             return html `<label class=${this.cards ? 'en-choice en-choice-card' : 'en-choice'} part="option">
       <input class="en-checkbox" data-choice=${item.value} aria-label=${item.label} aria-description=${item.description || nothing} type="checkbox" ?checked=${selected} ?disabled=${this.effectiveDisabled || item.disabled}
-        aria-readonly=${String(this.readOnly)} @click=${(event: Event) => { if (this.readOnly)
-                event.preventDefault(); }}
-        @change=${(event: Event) => { this.toggle(item.value); (event.target as HTMLInputElement).checked = this.value.includes(item.value); }}>
+        aria-readonly=${String(this.readOnly)}>
       <span aria-hidden="true" part="option-content">${projected ? html`<slot name=${SELECTION_SLOT_PREFIX + projected.key}></slot>` : html`${item.label}${item.description ? html `<small>${item.description}</small>` : nothing}`}</span></label>`;
         const picker = this.choiceKind === 'picker';
         return html `<button id=${'choice-' + index} type="button" class=${picker ? 'en-option' : 'en-button'} data-variant="secondary"
       part="option" data-choice=${item.value} ?data-active=${picker && this.activeValue === item.value} role=${picker ? 'option' : nothing}
       aria-selected=${picker ? String(selected) : nothing} aria-pressed=${picker ? nothing : String(selected)}
       aria-disabled=${this.readOnly ? 'true' : nothing} ?disabled=${this.effectiveDisabled || item.disabled}
-      tabindex=${picker || this.activeValue !== item.value ? -1 : 0}
-      @mousedown=${(event: MouseEvent) => { if (picker)
-            event.preventDefault(); }}
-      @focus=${() => { this.activeValue = item.value; this.requestUpdate(); }} @click=${() => this.toggle(item.value)}>${this.renderChoiceLabel(item)}</button>`;
+      tabindex=${picker || this.activeValue !== item.value ? -1 : 0}>${this.renderChoiceLabel(item)}</button>`;
     }
     protected override render() {
         const picker = this.choiceKind === 'picker';
@@ -273,14 +312,15 @@ export abstract class MultipleChoice extends EnElement<{'en-change': import('@en
         return html `<div class="en-field" part="field" @keydown=${this.keydown}>
       ${picker ? html `<label class="en-label" for="query">${this.label}</label>` : html `<span class="en-label" id="heading">${this.label}</span>`}
       <div class=${picker ? 'en-picker' : 'en-choice-layout'}>
-      ${picker ? html `<div class="en-tags" part="tags">${repeat(this.value, value => value, value => html `<span class="en-tag">${this.choiceItems.find(item => item.value === value)?.label ?? value}<button type="button" class="en-button en-icon-button" data-variant="ghost" aria-label=${'Remove ' + (this.choiceItems.find(item => item.value === value)?.label ?? value)} ?disabled=${this.effectiveDisabled || this.readOnly || this.choiceItems.find(item => item.value === value)?.disabled} @click=${() => this.toggle(value, 'remove')}>×</button></span>`)}</div>
+      ${picker ? html `<div class="en-tags" part="tags" @click=${this.onTagsClick}>${repeat(this.value, value => value, value => html `<span class="en-tag">${this.choiceItems.find(item => item.value === value)?.label ?? value}<button type="button" class="en-button en-icon-button" data-variant="ghost" data-remove=${value} aria-label=${'Remove ' + (this.choiceItems.find(item => item.value === value)?.label ?? value)} ?disabled=${this.effectiveDisabled || this.readOnly || this.choiceItems.find(item => item.value === value)?.disabled}>×</button></span>`)}</div>
       <input id="query" class="en-input" role="combobox" aria-autocomplete="list" aria-controls="choices" aria-expanded=${String(this.expanded)}
         aria-required=${String(this.required)} aria-invalid=${message ? 'true' : nothing} aria-describedby="description" aria-activedescendant=${this.expanded && options.some(i => i.value === this.activeValue) ? 'choice-' + options.findIndex(i => i.value === this.activeValue) : nothing}
         .value=${live(this.query)} ?disabled=${this.effectiveDisabled} ?readonly=${this.readOnly}
-        @click=${() => { this.expanded = true; this.requestUpdate(); }} @input=${(event: Event) => { this.query = (event.target as HTMLInputElement).value; this.expanded = true; this.requestUpdate(); }}>` : nothing}
+        @click=${this.onQueryClick} @input=${this.onQueryInput}>` : nothing}
       <div id="choices" class=${picker ? 'en-listbox en-picker-options' : 'en-choice-group'} part="options"
         role=${picker ? 'listbox' : 'group'} aria-describedby="description error" aria-invalid=${message?'true':nothing} aria-label=${picker ? this.label : nothing} aria-labelledby=${picker ? nothing : 'heading'}
-        aria-multiselectable=${picker ? String(this.multiple) : nothing} ?hidden=${picker && !this.expanded}>
+        aria-multiselectable=${picker ? String(this.multiple) : nothing} ?hidden=${picker && !this.expanded}
+        @mousedown=${this.onChoicesMouseDown} @focusin=${this.onChoicesFocusIn} @click=${this.onChoicesClick} @change=${this.onChoicesChange}>
         ${repeat(options, item => item.value, (item, index) => this.option(item, index))}
       </div>
       ${picker && this.expanded && !options.length ? html `<p role="status">No matching options</p>` : nothing}

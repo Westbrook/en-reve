@@ -127,7 +127,7 @@ export function inspectCustomizationSource(file, code) {
           const fallback = tail.slice(0, end - 1).trim();
           for (const cssName of names) addReference(cssName, expression.getStart(source), 'interpolated-var', text, fallback.startsWith(',') ? fallback.slice(1).trim() : null);
         }
-        else if (file === 'packages/styles/src/internal/values.ts' && ['unsafeCSS(name)', 'unsafeCSS(sized)'].includes(text)) {
+        else if (file === 'packages/styles/src/internal/values.ts' && ['name', 'unsafeCSS(name)', 'unsafeCSS(sized)'].includes(text)) {
           dynamicInputs.push({ ...location(expression.getStart(source)), expression: text, reason: 'Shared token/override helper implementation; source call arguments are inventoried separately. Sized names are private implementation properties.' });
         } else if (file === 'packages/styles/src/internal/token-values.ts' && ['name', 'sized', 'entry.sized', 'entry.medium'].includes(text)) {
           dynamicInputs.push({ ...location(expression.getStart(source)), expression: text, reason: 'Shared token serializer; explicit TypeScript and CSS token call sites are inventoried separately.' });

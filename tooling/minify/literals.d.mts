@@ -4,4 +4,5 @@ export type TemplateSourceRule = string | URL | RegExp | ((id: string) => boolea
 export declare function minifyLitTemplates(options: {
   include: TemplateSourceRule | TemplateSourceRule[];
   exclude?: TemplateSourceRule | TemplateSourceRule[];
+  stripCSSComments?: boolean;
 }): Plugin;

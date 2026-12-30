@@ -701,45 +701,55 @@ export class EnCarousel extends EnElement {
         const end = Math.min(this.count, index + this.visibleCount);
         return (this.visibleCount > 1 ? this.rangeLabel : this.positionLabel).replaceAll('{current}', String(index + 1)).replaceAll('{end}', String(end)).replaceAll('{total}', String(this.count));
     }
+    private onPointerEnter = () => { this.hovering = true; this.scheduleRotation(); };
+    private onPointerLeave = () => { this.hovering = false; this.scheduleRotation(); };
+    private onRotationPointerDown = () => { this.rotationIntent = this.rotating; };
+    private onRotationClick = () => {
+        if (this.reduced || this.count <= this.visibleCount) return;
+        const stop = this.rotationIntent ?? this.rotating;
+        this.rotationIntent = undefined;
+        if (stop) this.pause(); else this.play();
+    };
+    private onPause = () => this.pause();
+    private onSlotChange = () => this.sync();
+    private onFirstClick = () => this.change(0, 'picker');
+    private onPreviousClick = () => this.previous();
+    private onNextClick = () => this.next();
+    private onLastClick = () => this.change(this.end, 'picker');
+    private onPickerFocusIn = (event: FocusEvent) => {
+        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-index]');
+        if (!button?.dataset.index) return;
+        const index = Number(button.dataset.index);
+        this.focusedPickerSlide = this.collection ? undefined : this.slides[index];
+        this.pickerFocus = index;
+    };
+    private onPickerClick = (event: MouseEvent) => {
+        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-index]');
+        if (button?.dataset.index !== undefined) this.change(Number(button.dataset.index), 'picker');
+    };
+    private stopTooltipChange = (event: Event) => event.stopPropagation();
     protected override render() {
         const entries = this.pickerEntries();
         const pickerRange = this.pickerRangeLabel.replaceAll('{start}', String((entries[0]?.index ?? 0) + 1))
             .replaceAll('{end}', String((entries.at(-1)?.index ?? 0) + 1)).replaceAll('{total}', String(this.end + 1));
-        return html `<section class="base" part="base" role="group" aria-roledescription=${this.listMode ? nothing : this.carouselLabel} aria-label=${this.label} @focusin=${this.focused} @focusout=${this.blurred} @pointerenter=${() => {
-            this.hovering = true;
-            this.scheduleRotation();
-        }} @pointerleave=${() => {
-            this.hovering = false;
-            this.scheduleRotation();
-        }}>
-  <en-button class="rotation" part="rotation" variant="secondary" ?hidden=${this.listMode || !this.autoplay || !this.ready} aria-disabled=${String(this.reduced || this.count <= this.visibleCount)} @pointerdown=${() => {
-            this.rotationIntent = this.rotating;
-        }} @click=${() => {
-            if (this.reduced || this.count <= this.visibleCount)
-                return;
-            const stop = this.rotationIntent ?? this.rotating;
-            this.rotationIntent = undefined;
-            if (stop)
-                this.pause();
-            else
-                this.play();
-        }}>${this.rotating ? this.stopLabel : this.startLabel}</en-button>
-  <div class="viewport" part="viewport" ?data-collection=${this.collection !== null} ?data-list=${this.listMode || this.collection !== null && !this.ready} ?data-controls-ready=${!this.listMode && (this.showControls || this.showPicker)} tabindex="0" role="group" aria-label=${this.listMode ? this.listLabel : this.viewportLabel} style=${`--_en-carousel-per-view:${Number.isFinite(this.slidesPerView) ? Math.max(1, Math.floor(this.slidesPerView)) : 1}`} @scroll=${this.scrolled} @keydown=${this.keydown} @pointerdown=${() => this.pause()} @wheel=${() => this.pause()}>${this.collection ? this.renderCollection() : html`<slot @slotchange=${() => this.sync()}></slot>`}</div>
+        return html `<section class="base" part="base" role="group" aria-roledescription=${this.listMode ? nothing : this.carouselLabel} aria-label=${this.label} @focusin=${this.focused} @focusout=${this.blurred} @pointerenter=${this.onPointerEnter} @pointerleave=${this.onPointerLeave}>
+  <en-button class="rotation" part="rotation" variant="secondary" ?hidden=${this.listMode || !this.autoplay || !this.ready} aria-disabled=${String(this.reduced || this.count <= this.visibleCount)} @pointerdown=${this.onRotationPointerDown} @click=${this.onRotationClick}>${this.rotating ? this.stopLabel : this.startLabel}</en-button>
+  <div class="viewport" part="viewport" ?data-collection=${this.collection !== null} ?data-list=${this.listMode || this.collection !== null && !this.ready} ?data-controls-ready=${!this.listMode && (this.showControls || this.showPicker)} tabindex="0" role="group" aria-label=${this.listMode ? this.listLabel : this.viewportLabel} style=${`--_en-carousel-per-view:${Number.isFinite(this.slidesPerView) ? Math.max(1, Math.floor(this.slidesPerView)) : 1}`} @scroll=${this.scrolled} @keydown=${this.keydown} @pointerdown=${this.onPause} @wheel=${this.onPause}>${this.collection ? this.renderCollection() : html`<slot @slotchange=${this.onSlotChange}></slot>`}</div>
   ${this.showControls ? html`<div class="controls" part="controls" ?data-boundaries=${this.boundaryControls}>
-   ${this.boundaryControls ? html`<en-button part="first" variant="secondary" aria-disabled=${String(!this.count || this.index === 0)} @click=${() => this.change(0, 'picker')}>${this.firstLabel}</en-button>` : nothing}
-   <en-button part="previous" variant="secondary" icon-only aria-disabled=${String(!this.count || this.end === 0 || (!this.loop && this.index === 0))} @click=${() => this.previous()}><span slot="prefix" class="arrow"><slot name="previous"><en-icon name="chevron-left"></en-icon></slot></span><span slot="label">${this.listMode ? this.previousPageLabel : this.previousLabel}</span></en-button>
+   ${this.boundaryControls ? html`<en-button part="first" variant="secondary" aria-disabled=${String(!this.count || this.index === 0)} @click=${this.onFirstClick}>${this.firstLabel}</en-button>` : nothing}
+   <en-button part="previous" variant="secondary" icon-only aria-disabled=${String(!this.count || this.end === 0 || (!this.loop && this.index === 0))} @click=${this.onPreviousClick}><span slot="prefix" class="arrow"><slot name="previous"><en-icon name="chevron-left"></en-icon></slot></span><span slot="label">${this.listMode ? this.previousPageLabel : this.previousLabel}</span></en-button>
    <span class="position" part="position">${this.position()}</span>
-   <en-button part="next" variant="secondary" icon-only aria-disabled=${String(!this.count || this.end === 0 || (!this.loop && this.index >= this.end))} @click=${() => this.next()}><span slot="prefix" class="arrow"><slot name="next"><en-icon name="chevron-right"></en-icon></slot></span><span slot="label">${this.listMode ? this.nextPageLabel : this.nextLabel}</span></en-button>
-   ${this.boundaryControls ? html`<en-button part="last" variant="secondary" aria-disabled=${String(!this.count || this.index >= this.end)} @click=${() => this.change(this.end, 'picker')}>${this.lastLabel}</en-button>` : nothing}
+   <en-button part="next" variant="secondary" icon-only aria-disabled=${String(!this.count || this.end === 0 || (!this.loop && this.index >= this.end))} @click=${this.onNextClick}><span slot="prefix" class="arrow"><slot name="next"><en-icon name="chevron-right"></en-icon></slot></span><span slot="label">${this.listMode ? this.nextPageLabel : this.nextLabel}</span></en-button>
+   ${this.boundaryControls ? html`<en-button part="last" variant="secondary" aria-disabled=${String(!this.count || this.index >= this.end)} @click=${this.onLastClick}>${this.lastLabel}</en-button>` : nothing}
   </div>` : nothing}
   ${this.showPicker ? html`
   ${this.collection ? html`<span class="picker-range" part="picker-range">${pickerRange}</span>` : nothing}
-  <div id="picker" class="picker" part="picker" ?data-bounded=${this.collection !== null} style=${this.collection ? `--_en-picker-count:${entries.length}` : nothing} role="group" aria-label=${this.pickerLabel} @keydown=${this.pickerKeydown}>
-   ${repeat(entries, entry => entry.key, ({ label, thumbnail, slide, index }) => html`<button type="button" class="en-button picker-button" id=${`picker-${index}`} data-variant="secondary" data-index=${index} part=${index === this.index ? 'picker-button picker-current' : 'picker-button'} aria-current=${index === this.index ? 'true' : nothing} aria-label=${this.pickLabel.replaceAll('{position}', this.position(index)).replaceAll('{label}', label || this.slideLabel)} tabindex=${index === this.pickerFocus ? 0 : -1} @focus=${() => { this.focusedPickerSlide = slide; this.pickerFocus = index; }} @click=${() => this.change(index, 'picker')}>
+  <div id="picker" class="picker" part="picker" ?data-bounded=${this.collection !== null} style=${this.collection ? `--_en-picker-count:${entries.length}` : nothing} role="group" aria-label=${this.pickerLabel} @keydown=${this.pickerKeydown} @focusin=${this.onPickerFocusIn} @click=${this.onPickerClick}>
+   ${repeat(entries, entry => entry.key, ({ label, thumbnail, index }) => html`<button type="button" class="en-button picker-button" id=${`picker-${index}`} data-variant="secondary" data-index=${index} part=${index === this.index ? 'picker-button picker-current' : 'picker-button'} aria-current=${index === this.index ? 'true' : nothing} aria-label=${this.pickLabel.replaceAll('{position}', this.position(index)).replaceAll('{label}', label || this.slideLabel)} tabindex=${index === this.pickerFocus ? 0 : -1}>
     ${this.navigation === 'thumbnails' && thumbnail ? html`<img class="thumbnail" part="thumbnail" src=${thumbnail} alt="" draggable="false">${this.collection ? html`<span class="picker-number" part="picker-number" aria-hidden="true">${index + 1}</span>` : nothing}` : html`<span aria-hidden="true">${this.visibleCount > 1 ? `${index + 1}–${Math.min(this.count, index + this.visibleCount)}` : index + 1}</span>`}
    </button>`)}
   </div>
-  ${this.collection ? repeat(entries, entry => entry.key, ({ index, label }) => html`<en-tooltip for=${`picker-${index}`} warmup-group="picker" exportparts="surface:picker-tooltip-surface" @en-change=${(event: Event) => event.stopPropagation()}><span slot="content">${this.position(index)}: ${label || this.slideLabel}</span></en-tooltip>`) : nothing}` : nothing}
+  ${this.collection ? repeat(entries, entry => entry.key, ({ index, label }) => html`<en-tooltip for=${`picker-${index}`} warmup-group="picker" exportparts="surface:picker-tooltip-surface" @en-change=${this.stopTooltipChange}><span slot="content">${this.position(index)}: ${label || this.slideLabel}</span></en-tooltip>`) : nothing}` : nothing}
   <span class="en-sr-only" part="announcement" role="status" aria-live=${this.rotating ? 'off' : 'polite'} aria-atomic="true">${this.announcement}</span>
  </section>`;
     }

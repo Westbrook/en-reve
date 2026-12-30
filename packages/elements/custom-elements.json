@@ -264,6 +264,16 @@
             },
             {
               "kind": "field",
+              "name": "onToggle",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(): void => this.toggle()",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "open",
               "description": "Whether section content is expanded. Author writes are silent.",
               "privacy": "public",
@@ -1446,6 +1456,24 @@
               "privacy": "private",
               "type": {
                 "text": "ResizeObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onDetailsKeyDown",
+              "privacy": "private",
+              "default": "(event: KeyboardEvent) => {\n        if (event.key === 'Escape') {\n            const details = event.currentTarget as HTMLDetailsElement;\n            details.open = false;\n            details.querySelector('summary')?.focus();\n            event.preventDefault();\n        }\n    }",
+              "type": {
+                "text": "(event: KeyboardEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onRowClick",
+              "privacy": "private",
+              "default": "(event: Event) => {\n        const button = (event.target as Element).closest?.<HTMLButtonElement>('button[data-action]');\n        if (!button || button.disabled) return;\n        const action = button.dataset.action;\n        const item = action !== undefined ? this.items.find(candidate => candidate.value === action) : undefined;\n        if (item && !item.disabled) dispatchAction(this, { action: item.value, data: undefined });\n    }",
+              "type": {
+                "text": "(event: Event) => void"
               }
             },
             {
@@ -4685,14 +4713,7 @@
         {
           "kind": "function",
           "name": "badgeTemplate",
-          "parameters": [
-            {
-              "name": "variant",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
+          "parameters": [],
           "return": {
             "type": {
               "text": "import(\"lit-html\").TemplateResult<1>"
@@ -5246,6 +5267,16 @@
             },
             {
               "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(): void => {\n    this.syncChildren();\n  }",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "joined",
               "description": "Join adjacent controls with shared borders and outer-only corner radii.",
               "privacy": "public",
@@ -5744,6 +5775,15 @@
             },
             {
               "kind": "field",
+              "name": "hydratedControl",
+              "privacy": "private",
+              "default": "false",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
               "name": "iconOnly",
               "description": "Square icon action with a visually hidden label. Place the visible icon in `slot=\"prefix\"` or `slot=\"suffix\"` (the default slot is visually hidden).",
               "privacy": "public",
@@ -5814,6 +5854,31 @@
               "attribute": "aria-pressed",
               "type": {
                 "text": "string | null"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "preventDisabledClick",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "EnButton"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
               }
             },
             {
@@ -7184,6 +7249,56 @@
               "attribute": "next-label",
               "type": {
                 "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onGridClick",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(event: MouseEvent): void => {\n    const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-date]');\n    if (button?.dataset.date !== undefined) this.choose(button.dataset.date);\n  }",
+              "type": {
+                "text": "(event: MouseEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onGridFocus",
+              "privacy": "private",
+              "readonly": true,
+              "default": "{\n    capture: true,\n    handleEvent: (event: FocusEvent): void => {\n      const button = event.target as HTMLButtonElement | null;\n      const value = button?.localName === 'button' ? button.dataset.date : undefined;\n      if (value === undefined) return;\n      this.previewDate(value);\n      if (this.active !== value) { this.active = value; this.requestUpdate(); }\n    },\n  }",
+              "type": {
+                "text": "{ capture: boolean; handleEvent: (event: FocusEvent) => void; }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onGridPointerEnter",
+              "privacy": "private",
+              "readonly": true,
+              "default": "{\n    capture: true,\n    handleEvent: (event: PointerEvent): void => {\n      const button = event.target as HTMLButtonElement | null;\n      if (button?.localName === 'button' && button.dataset.date !== undefined) this.previewDate(button.dataset.date);\n    },\n  }",
+              "type": {
+                "text": "{ capture: boolean; handleEvent: (event: PointerEvent) => void; }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onNextMonth",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(): void => this.navigate(1)",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onPrevMonth",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(): void => this.navigate(-1)",
+              "type": {
+                "text": "() => void"
               }
             },
             {
@@ -9756,9 +9871,117 @@
             },
             {
               "kind": "field",
+              "name": "onFirstClick",
+              "privacy": "private",
+              "default": "() => this.change(0, 'picker')",
+              "type": {
+                "text": "() => ChangeOutcome"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onLastClick",
+              "privacy": "private",
+              "default": "() => this.change(this.end, 'picker')",
+              "type": {
+                "text": "() => ChangeOutcome"
+              }
+            },
+            {
+              "kind": "field",
               "name": "onMotion",
               "privacy": "private",
               "default": "() => {\n        this.reduced = Boolean(this.motion?.matches);\n        if (this.reduced)\n            this.pause();\n        this.align();\n    }",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onNextClick",
+              "privacy": "private",
+              "default": "() => this.next()",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onPause",
+              "privacy": "private",
+              "default": "() => this.pause()",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onPickerClick",
+              "privacy": "private",
+              "default": "(event: MouseEvent) => {\n        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-index]');\n        if (button?.dataset.index !== undefined) this.change(Number(button.dataset.index), 'picker');\n    }",
+              "type": {
+                "text": "(event: MouseEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onPickerFocusIn",
+              "privacy": "private",
+              "default": "(event: FocusEvent) => {\n        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-index]');\n        if (!button?.dataset.index) return;\n        const index = Number(button.dataset.index);\n        this.focusedPickerSlide = this.collection ? undefined : this.slides[index];\n        this.pickerFocus = index;\n    }",
+              "type": {
+                "text": "(event: FocusEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onPointerEnter",
+              "privacy": "private",
+              "default": "() => { this.hovering = true; this.scheduleRotation(); }",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onPointerLeave",
+              "privacy": "private",
+              "default": "() => { this.hovering = false; this.scheduleRotation(); }",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onPreviousClick",
+              "privacy": "private",
+              "default": "() => this.previous()",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onRotationClick",
+              "privacy": "private",
+              "default": "() => {\n        if (this.reduced || this.count <= this.visibleCount) return;\n        const stop = this.rotationIntent ?? this.rotating;\n        this.rotationIntent = undefined;\n        if (stop) this.pause(); else this.play();\n    }",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onRotationPointerDown",
+              "privacy": "private",
+              "default": "() => { this.rotationIntent = this.rotating; }",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onSlotChange",
+              "privacy": "private",
+              "default": "() => this.sync()",
               "type": {
                 "text": "() => void"
               }
@@ -10286,6 +10509,15 @@
               "default": "false",
               "type": {
                 "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "stopTooltipChange",
+              "privacy": "private",
+              "default": "(event: Event) => event.stopPropagation()",
+              "type": {
+                "text": "(event: Event) => void"
               }
             },
             {
@@ -11108,6 +11340,15 @@
               "attribute": "label",
               "type": {
                 "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onLegendChange",
+              "privacy": "private",
+              "default": "(event: Event) => {\n        const input = event.target as HTMLInputElement;\n        const key = input.dataset?.key;\n        if (!key) return;\n        this.toggle(key);\n        input.checked = !this.hiddenValues.includes(key);\n    }",
+              "type": {
+                "text": "(event: Event) => void"
               }
             },
             {
@@ -12796,7 +13037,7 @@
               "name": "formAdapter",
               "privacy": "private",
               "readonly": true,
-              "default": "this.internals ? new FormController(this, {\n        internals: this.internals, value: () => {\n            if (!this.name)\n                return null;\n            const data = new FormData();\n            for (const value of this.value)\n                data.append(this.name, value);\n            return data;\n        }, state: () => JSON.stringify(this.value), disabled: () => this.effectiveDisabled,\n        onReset: () => { this.showError = false; this.query = ''; this.defaults.reset(); },\n        onRestore: state => { if (typeof state === 'string')\n            this.value = parse(state); },\n        validate: () => ({ flags: this.validationMessage ? { customError: true } : {}, message: this.validationMessage, anchor: this.focusControl ?? undefined }),\n    }) : undefined",
+              "default": "this.internals ? new FormController(this, {\n        internals: this.internals, syncOnUpdate: false, value: () => {\n            if (!this.name)\n                return null;\n            const data = new FormData();\n            for (const value of this.value)\n                data.append(this.name, value);\n            return data;\n        }, state: () => JSON.stringify(this.value), disabled: () => this.effectiveDisabled,\n        onReset: () => { this.showError = false; this.query = ''; this.defaults.reset(); },\n        onRestore: state => { if (typeof state === 'string')\n            this.value = parse(state); },\n        validate: () => ({ flags: this.validationMessage ? { customError: true } : {}, message: this.validationMessage, anchor: this.focusControl ?? undefined }),\n    }) : undefined",
               "inheritedFrom": {
                 "name": "MultipleChoice",
                 "module": "src/internal/multiple-choice.ts"
@@ -12899,6 +13140,35 @@
               }
             },
             {
+              "kind": "method",
+              "name": "handleHostFocusOut",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "MultipleChoice"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "FocusEvent"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "hydrationQuery",
               "privacy": "private",
@@ -12990,6 +13260,97 @@
               },
               "type": {
                 "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesChange",
+              "privacy": "private",
+              "default": "(event: Event): void => {\n        const input = event.target as HTMLInputElement;\n        const choice = input.dataset?.choice;\n        if (choice === undefined) return;\n        this.toggle(choice);\n        input.checked = this.value.includes(choice);\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesClick",
+              "privacy": "private",
+              "default": "(event: MouseEvent): void => {\n        const target = event.target as Element | null;\n        if (this.choiceKind === 'checkbox') {\n            if (this.readOnly && target?.closest('input[data-choice]')) event.preventDefault();\n            return;\n        }\n        const button = target?.closest<HTMLButtonElement>('button[data-choice]');\n        if (button?.dataset.choice) this.toggle(button.dataset.choice);\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: MouseEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesFocusIn",
+              "privacy": "private",
+              "default": "(event: FocusEvent): void => {\n        if (this.choiceKind === 'checkbox') return;\n        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-choice]');\n        if (button?.dataset.choice && this.activeValue !== button.dataset.choice) {\n            this.activeValue = button.dataset.choice;\n            this.requestUpdate();\n        }\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: FocusEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesMouseDown",
+              "privacy": "private",
+              "default": "(event: MouseEvent): void => {\n        if (this.choiceKind === 'picker' && (event.target as Element | null)?.closest('button[data-choice]')) {\n            event.preventDefault();\n        }\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: MouseEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onQueryClick",
+              "privacy": "private",
+              "default": "(): void => {\n        this.expanded = true;\n        this.requestUpdate();\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onQueryInput",
+              "privacy": "private",
+              "default": "(event: Event): void => {\n        this.query = (event.target as HTMLInputElement).value;\n        this.expanded = true;\n        this.requestUpdate();\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onTagsClick",
+              "privacy": "private",
+              "default": "(event: MouseEvent): void => {\n        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-remove]');\n        if (button?.dataset.remove) this.toggle(button.dataset.remove, 'remove');\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: MouseEvent) => void"
               }
             },
             {
@@ -13894,7 +14255,7 @@
               "name": "formController",
               "privacy": "protected",
               "readonly": true,
-              "default": "this.internals ? new FormController(this, {\n    internals: this.internals, control: () => this.nativeControl,\n    value: () => this.formValue, state: () => this.checked ? 'checked' : 'unchecked',\n    disabled: () => this.effectiveDisabled,\n    onReset: () => { this.feedback.reset(); this.checkedDefaults.reset(); this.syncControl(); },\n    onRestore: (state) => { if (typeof state === 'string') this.checked = state === 'checked'; this.syncControl(); },\n    validate: () => this.formValidation(),\n  }) : undefined",
+              "default": "this.internals ? new FormController(this, {\n    internals: this.internals, syncOnUpdate: false, control: () => this.nativeControl,\n    value: () => this.formValue, state: () => this.checked ? 'checked' : 'unchecked',\n    disabled: () => this.effectiveDisabled,\n    onReset: () => { this.feedback.reset(); this.checkedDefaults.reset(); this.syncControl(); },\n    onRestore: (state) => { if (typeof state === 'string') this.checked = state === 'checked'; this.syncControl(); },\n    validate: () => this.formValidation(),\n  }) : undefined",
               "type": {
                 "text": "FormController | undefined"
               }
@@ -14080,6 +14441,16 @@
               "readonly": true,
               "type": {
                 "text": "HTMLInputElement | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onControlChange",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(event: Event): void => this.handleChange(event)",
+              "type": {
+                "text": "(event: Event) => void"
               }
             },
             {
@@ -14735,7 +15106,7 @@
               "name": "formController",
               "privacy": "protected",
               "readonly": true,
-              "default": "this.internals ? new FormController(this, {\n    internals: this.internals, control: () => this.nativeControl,\n    value: () => this.formValue, state: () => this.checked ? 'checked' : 'unchecked',\n    disabled: () => this.effectiveDisabled,\n    onReset: () => { this.feedback.reset(); this.checkedDefaults.reset(); this.syncControl(); },\n    onRestore: (state) => { if (typeof state === 'string') this.checked = state === 'checked'; this.syncControl(); },\n    validate: () => this.formValidation(),\n  }) : undefined",
+              "default": "this.internals ? new FormController(this, {\n    internals: this.internals, syncOnUpdate: false, control: () => this.nativeControl,\n    value: () => this.formValue, state: () => this.checked ? 'checked' : 'unchecked',\n    disabled: () => this.effectiveDisabled,\n    onReset: () => { this.feedback.reset(); this.checkedDefaults.reset(); this.syncControl(); },\n    onRestore: (state) => { if (typeof state === 'string') this.checked = state === 'checked'; this.syncControl(); },\n    validate: () => this.formValidation(),\n  }) : undefined",
               "inheritedFrom": {
                 "name": "ChoiceBase",
                 "module": "src/checkbox/choice-base.ts"
@@ -14988,6 +15359,20 @@
               },
               "type": {
                 "text": "HTMLInputElement | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onControlChange",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(event: Event): void => this.handleChange(event)",
+              "inheritedFrom": {
+                "name": "ChoiceBase",
+                "module": "src/checkbox/choice-base.ts"
+              },
+              "type": {
+                "text": "(event: Event) => void"
               }
             },
             {
@@ -16283,7 +16668,6 @@
               "name": "error",
               "description": "Application-supplied error; sets custom validity until cleared.",
               "privacy": "public",
-              "default": "''",
               "attribute": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -16477,6 +16861,29 @@
               }
             },
             {
+              "kind": "method",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "internals",
               "privacy": "private",
@@ -16529,6 +16936,29 @@
               },
               "type": {
                 "text": "NodeList | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markDirtyOnInput",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
               }
             },
             {
@@ -16984,7 +17414,6 @@
               "type": {
                 "text": "string"
               },
-              "default": "''",
               "fieldName": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -18419,6 +18848,12 @@
                   "type": {
                     "text": "boolean"
                   }
+                },
+                {
+                  "name": "slider",
+                  "type": {
+                    "text": "HTMLElement & { value: number }"
+                  }
                 }
               ],
               "return": {
@@ -18694,6 +19129,96 @@
             },
             {
               "kind": "field",
+              "name": "onAlphaChange",
+              "privacy": "private",
+              "default": "(event: Event): void => { event.stopPropagation(); this.alpha = (event.currentTarget as HTMLElement & {checked: boolean}).checked; }",
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChannelsChange",
+              "privacy": "private",
+              "default": "(event: CustomEvent<{proposed: number}>): void => {\n    const slider = event.target as HTMLElement & { dataset: DOMStringMap; value: number };\n    const raw = slider.dataset?.channel;\n    if (raw === undefined) return;\n    this.channel(Number(raw), event, this.format === 'hsl', slider);\n  }",
+              "type": {
+                "text": "(event: CustomEvent<{ proposed: number; }>) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChannelsInput",
+              "privacy": "private",
+              "default": "(event: Event): void => {\n    if ((event.target as HTMLElement)?.dataset?.channel !== undefined) event.stopPropagation();\n  }",
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onConvertClick",
+              "privacy": "private",
+              "default": "(): void => { this.convertToSRGB(); }",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onFormatChange",
+              "privacy": "private",
+              "default": "(event: CustomEvent<{proposed: ColorFormat}>): void => { event.stopPropagation(); this.format = event.detail.proposed; }",
+              "type": {
+                "text": "(event: CustomEvent<{ proposed: ColorFormat; }>) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onHexFocusOut",
+              "privacy": "private",
+              "default": "(): void => { if (this.hexComposing) this.hexBlurPending = true; else this.acceptHex(); }",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onHexInput",
+              "privacy": "private",
+              "default": "(event: CustomEvent<{value:string;isComposing:boolean}>): void => {\n    event.stopPropagation(); this.draft = event.detail.value; this.hexComposing = event.detail.isComposing; this.invalid = false;\n    if (!this.hexComposing && this.hexBlurPending) { this.hexBlurPending = false; queueMicrotask(() => this.acceptHex()); }\n  }",
+              "type": {
+                "text": "(event: CustomEvent<{ value: string; isComposing: boolean; }>) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onHexKeyDown",
+              "privacy": "private",
+              "default": "(event: KeyboardEvent): void => {\n    if (event.key === 'Enter' && !event.isComposing && !this.hexComposing) { event.preventDefault(); event.stopPropagation(); this.acceptHex(); }\n  }",
+              "type": {
+                "text": "(event: KeyboardEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onPlaneChange",
+              "privacy": "private",
+              "default": "(event: CustomEvent<{proposed: string; reason: string}>): void => {\n    event.stopPropagation(); this.preview = undefined;\n    const outcome = this.change(event.detail.proposed, event.detail.reason);\n    if (outcome === 'canceled' || outcome === 'superseded') { event.preventDefault(); (event.currentTarget as EnColorPlane).value = this.color; }\n  }",
+              "type": {
+                "text": "(event: CustomEvent<{ proposed: string; reason: string; }>) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onPlaneInput",
+              "privacy": "private",
+              "default": "(event: CustomEvent<{value: string}>): void => { this.preview = event.detail.value; }",
+              "type": {
+                "text": "(event: CustomEvent<{ value: string; }>) => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "paintReady",
               "privacy": "private",
               "default": "false",
@@ -18821,6 +19346,15 @@
               },
               "type": {
                 "text": "StaticStylesController | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "stopEvent",
+              "privacy": "private",
+              "default": "(event: Event): void => event.stopPropagation()",
+              "type": {
+                "text": "(event: Event) => void"
               }
             },
             {
@@ -19601,45 +20135,12 @@
               }
             },
             {
-              "kind": "method",
+              "kind": "field",
               "name": "cancelPointer",
               "privacy": "private",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "PointerEvent"
-                  }
-                }
-              ],
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "channel",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "CustomEvent<{proposed:number}>"
-                  }
-                }
-              ],
-              "return": {
-                "type": {
-                  "text": "void"
-                }
+              "default": "(event:PointerEvent)=>{if(event.pointerId===this.gesture?.id)this.cancelGesture();}",
+              "type": {
+                "text": "(event: PointerEvent) => void"
               }
             },
             {
@@ -19684,21 +20185,12 @@
               }
             },
             {
-              "kind": "method",
+              "kind": "field",
               "name": "down",
               "privacy": "private",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "PointerEvent"
-                  }
-                }
-              ],
-              "return": {
-                "type": {
-                  "text": "void"
-                }
+              "default": "(event:PointerEvent)=>{if(this.disabled||this.gesture||!event.isPrimary||event.button!==0)return;event.preventDefault();const target=event.currentTarget as HTMLElement;this.gesture={id:event.pointerId,target,value:this.value,hsv:[...this.hsv],revision:this.revision};target.setPointerCapture(event.pointerId);this.ownerDocument.addEventListener('keydown',this.escape,true);this.point(event);}",
+              "type": {
+                "text": "(event: PointerEvent) => void"
               }
             },
             {
@@ -19847,6 +20339,24 @@
             },
             {
               "kind": "field",
+              "name": "onChannelsChange",
+              "privacy": "private",
+              "default": "(event:CustomEvent<{proposed:number}>)=>{\n    const slider = event.target as EnColorSlider;\n    const raw = slider.dataset?.channel;\n    if (raw === undefined) return;\n    const index = Number(raw);\n    event.stopPropagation();\n    this.cancelGesture();\n    const next=[...this.hsv] as [number,number,number];\n    if(index<3)next[index]=event.detail.proposed;\n    const model=index===3 ? {...this.colorValue,alpha:event.detail.proposed/100} : fromHSV(this.colorValue,next);\n    const outcome=this.propose(serializeColor(model),['hue','saturation','brightness','alpha'][index],next);\n    if(outcome==='canceled'||outcome==='superseded'){event.preventDefault();slider.value=index===3 ? this.colorValue.alpha*100 : this.hsv[index];}\n  }",
+              "type": {
+                "text": "(event: CustomEvent<{ proposed: number; }>) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChannelsInput",
+              "privacy": "private",
+              "default": "(event:Event)=>event.stopPropagation()",
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "paintReady",
               "privacy": "private",
               "default": "false",
@@ -19855,21 +20365,12 @@
               }
             },
             {
-              "kind": "method",
+              "kind": "field",
               "name": "point",
               "privacy": "private",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "PointerEvent"
-                  }
-                }
-              ],
-              "return": {
-                "type": {
-                  "text": "void"
-                }
+              "default": "(event:PointerEvent)=>{const gesture=this.gesture;if(!gesture||event.pointerId!==gesture.id)return;const box=gesture.target.getBoundingClientRect();if(!box.width||!box.height)return;const rtl=getComputedStyle(this).direction==='rtl';let saturation=Math.min(1,Math.max(0,(event.clientX-box.left)/box.width));if(rtl)saturation=1-saturation;this.hsv=[this.hsv[0],saturation*100,(1-Math.min(1,Math.max(0,(event.clientY-box.top)/box.height)))*100];this.requestUpdate();this.emitPreview(serializeColor(this.displayed));}",
+              "type": {
+                "text": "(event: PointerEvent) => void"
               }
             },
             {
@@ -19976,21 +20477,12 @@
               }
             },
             {
-              "kind": "method",
+              "kind": "field",
               "name": "up",
               "privacy": "private",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "PointerEvent"
-                  }
-                }
-              ],
-              "return": {
-                "type": {
-                  "text": "void"
-                }
+              "default": "(event:PointerEvent)=>{const gesture=this.gesture;if(!gesture||event.pointerId!==gesture.id)return;this.point(event);if(this.gesture!==gesture)return;const hsv=this.hsv,next=serializeColor(this.displayed);this.release();this.hsv=gesture.hsv;this.propose(next,'plane',hsv);this.emitPreview(this.value,'colorPlaneCommit');}",
+              "type": {
+                "text": "(event: PointerEvent) => void"
               }
             },
             {
@@ -20494,6 +20986,31 @@
             },
             {
               "kind": "field",
+              "name": "cachedGradientStyle",
+              "privacy": "private",
+              "default": "''",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "cachedP3",
+              "privacy": "private",
+              "type": {
+                "text": "boolean | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "cachedStops",
+              "privacy": "private",
+              "type": {
+                "text": "readonly string[] | undefined"
+              }
+            },
+            {
+              "kind": "field",
               "name": "checkerboard",
               "description": "Paint checker tiles behind the gradient to reveal transparency.",
               "privacy": "public",
@@ -20821,7 +21338,7 @@
               "name": "formController",
               "privacy": "protected",
               "readonly": true,
-              "default": "this.internals ? new FormController(this, {\n    internals: this.internals, value: () => String(this.value), disabled: () => this.effectiveDisabled,\n    control: () => this.validationControl,\n    validate: () => applicationValidation({ anchor: this.validationAnchor ?? undefined, ...this.validateForm() }, this.error),\n    onReset: () => { this.feedback.reset(); this.valueDefaults.reset(); this.syncControl(); },\n    onRestore: (state) => { if (typeof state === 'string') this.value = Number(state); this.syncControl(); },\n  }) : undefined",
+              "default": "this.internals ? new FormController(this, {\n    internals: this.internals, syncOnUpdate: false, value: () => String(this.value), disabled: () => this.effectiveDisabled,\n    control: () => this.validationControl,\n    validate: () => applicationValidation({ anchor: this.validationAnchor ?? undefined, ...this.validateForm() }, this.error),\n    onReset: () => { this.feedback.reset(); this.valueDefaults.reset(); this.syncControl(); },\n    onRestore: (state) => { if (typeof state === 'string') this.value = Number(state); this.syncControl(); },\n  }) : undefined",
               "inheritedFrom": {
                 "name": "NumericChoiceBase",
                 "module": "src/slider/numeric-base.ts"
@@ -21164,6 +21681,33 @@
               }
             },
             {
+              "kind": "field",
+              "name": "onEditorFocusOut",
+              "privacy": "private",
+              "default": "() => { if (this.composing) this.blurAfterComposition = true; else this.acceptExact(); }",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onEditorInput",
+              "privacy": "private",
+              "default": "(event:CustomEvent<{value:string;isComposing:boolean}>) => {\n    this.exactDraft=event.detail.value;this.composing=event.detail.isComposing;this.revealError=false;\n    this.formController?.sync();\n    if (!this.composing && this.blurAfterComposition) {this.blurAfterComposition=false;queueMicrotask(()=>this.acceptExact());}\n  }",
+              "type": {
+                "text": "(event: CustomEvent<{ value: string; isComposing: boolean; }>) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onEditorKeyDown",
+              "privacy": "private",
+              "default": "(event:KeyboardEvent) => {\n    if(event.isComposing || this.composing || event.altKey || event.ctrlKey || event.metaKey)return;\n    if(event.key==='Enter'){event.preventDefault();event.stopPropagation();this.acceptExact();}\n    else if(event.key==='Escape'){event.preventDefault();this.onValueWrite();}\n  }",
+              "type": {
+                "text": "(event: KeyboardEvent) => void"
+              }
+            },
+            {
               "kind": "method",
               "name": "onValueWrite",
               "description": "Reconcile any local editor on every authoritative write, including same-value writes.",
@@ -21408,6 +21952,15 @@
             },
             {
               "kind": "field",
+              "name": "stopEditorChange",
+              "privacy": "private",
+              "default": "(event:Event) => event.stopPropagation()",
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "stops",
               "description": "Two to 64 evenly spaced bounded literal CSS colors (hex, RGB, HSL, sRGB or Display-P3), from minimum to maximum. Invalid lists use black-to-white.",
               "privacy": "public",
@@ -21451,6 +22004,16 @@
               "default": "() => {\n    const root = this.exactField?.shadowRoot;\n    const control = root?.querySelector<HTMLInputElement>('#control');\n    if (!control || !('ariaDescribedByElements' in control)) return;\n    const references = [this.renderRoot.querySelector('#description'), root?.querySelector('#description'), root?.querySelector('#error')]\n      .filter((element): element is Element => Boolean(element));\n    const previous = control.ariaDescribedByElements;\n    if (previous?.length !== references.length || references.some((element, i) => previous[i] !== element)) {\n      control.ariaDescribedByElements = references;\n    }\n  }",
               "type": {
                 "text": "() => void"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncLabelObserver",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
               }
             },
             {
@@ -23057,21 +23620,12 @@
               }
             },
             {
-              "kind": "method",
+              "kind": "field",
               "name": "cancelPointer",
               "privacy": "private",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "PointerEvent"
-                  }
-                }
-              ],
-              "return": {
-                "type": {
-                  "text": "void"
-                }
+              "default": "(event:PointerEvent)=>{if(event.pointerId===this.gesture?.id)this.cancelGesture();}",
+              "type": {
+                "text": "(event: PointerEvent) => void"
               }
             },
             {
@@ -23125,21 +23679,12 @@
               }
             },
             {
-              "kind": "method",
+              "kind": "field",
               "name": "down",
               "privacy": "private",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "PointerEvent"
-                  }
-                }
-              ],
-              "return": {
-                "type": {
-                  "text": "void"
-                }
+              "default": "(event:PointerEvent)=>{\n    if(this.disabled||this.gesture||!event.isPrimary||event.button!==0)return;\n    const target=event.currentTarget as HTMLElement,box=target.getBoundingClientRect();\n    const inner=target.querySelector<HTMLElement>('[part=center]')!.getBoundingClientRect();\n    const x=event.clientX-(box.x+box.width/2),y=event.clientY-(box.y+box.height/2);\n    if((x*x+y*y)>box.width*box.width/4 || (inner.width>0 && x*x+y*y<inner.width*inner.width/4))return;\n    event.preventDefault();target.focus({preventScroll:true});this.resetDraft();\n    this.gesture={id:event.pointerId,target,hsv:[...this.hsv],revision:this.revision};\n    target.setPointerCapture(event.pointerId);this.ownerDocument.addEventListener('keydown',this.escape,true);this.point(event);\n  }",
+              "type": {
+                "text": "(event: PointerEvent) => void"
               }
             },
             {
@@ -23249,21 +23794,12 @@
               }
             },
             {
-              "kind": "method",
+              "kind": "field",
               "name": "key",
               "privacy": "private",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ],
-              "return": {
-                "type": {
-                  "text": "void"
-                }
+              "default": "(event:KeyboardEvent)=>{\n    if(this.disabled||event.altKey||event.ctrlKey||event.metaKey||event.isComposing)return;\n    const delta=event.key==='ArrowRight'||event.key==='ArrowUp'?1:event.key==='ArrowLeft'||event.key==='ArrowDown'?-1:event.key==='PageUp'?10:event.key==='PageDown'?-10:0;\n    if(!delta&&event.key!=='Home'&&event.key!=='End')return;\n    event.preventDefault();event.stopPropagation();this.cancelGesture();\n    this.propose(event.key==='Home'?0:event.key==='End'?360:Math.min(360,Math.max(0,this.hsv[0]+delta)));\n  }",
+              "type": {
+                "text": "(event: KeyboardEvent) => void"
               }
             },
             {
@@ -23298,6 +23834,33 @@
             },
             {
               "kind": "field",
+              "name": "onEditorFocusOut",
+              "privacy": "private",
+              "default": "()=>{if(this.composing)this.blurAfterComposition=true;else this.acceptExact();}",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onEditorInput",
+              "privacy": "private",
+              "default": "(event:CustomEvent<{value:string;isComposing:boolean}>)=>{\n    event.stopPropagation();this.draft=event.detail.value;this.composing=event.detail.isComposing;this.revealError=false;\n    if(!this.composing&&this.blurAfterComposition){this.blurAfterComposition=false;queueMicrotask(()=>this.acceptExact());}\n  }",
+              "type": {
+                "text": "(event: CustomEvent<{ value: string; isComposing: boolean; }>) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onEditorKeyDown",
+              "privacy": "private",
+              "default": "(event:KeyboardEvent)=>{\n    if(event.isComposing||this.composing||event.altKey||event.ctrlKey||event.metaKey)return;\n    if(event.key==='Enter'){event.preventDefault();event.stopPropagation();this.acceptExact();}\n    else if(event.key==='Escape'){event.preventDefault();event.stopPropagation();this.resetDraft();}\n  }",
+              "type": {
+                "text": "(event: KeyboardEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "paintReady",
               "privacy": "private",
               "default": "false",
@@ -23306,21 +23869,12 @@
               }
             },
             {
-              "kind": "method",
+              "kind": "field",
               "name": "point",
               "privacy": "private",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "PointerEvent"
-                  }
-                }
-              ],
-              "return": {
-                "type": {
-                  "text": "void"
-                }
+              "default": "(event:PointerEvent)=>{\n    const gesture=this.gesture;if(!gesture||event.pointerId!==gesture.id)return;\n    const box=gesture.target.getBoundingClientRect(),x=event.clientX-box.x-box.width/2,y=event.clientY-box.y-box.height/2;\n    if(!box.width||!box.height||Math.hypot(x,y)<1)return;\n    const hue=(Math.atan2(x,-y)*180/Math.PI+360)%360;\n    this.hsv=[Math.round(hue*10)/10,this.hsv[1],this.hsv[2]];\n    this.requestUpdate();this.preview();\n  }",
+              "type": {
+                "text": "(event: PointerEvent) => void"
               }
             },
             {
@@ -23441,21 +23995,21 @@
               }
             },
             {
-              "kind": "method",
+              "kind": "field",
+              "name": "stopEditorChange",
+              "privacy": "private",
+              "default": "(event:Event)=>event.stopPropagation()",
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "up",
               "privacy": "private",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "PointerEvent"
-                  }
-                }
-              ],
-              "return": {
-                "type": {
-                  "text": "void"
-                }
+              "default": "(event:PointerEvent)=>{\n    const gesture=this.gesture;if(!gesture||event.pointerId!==gesture.id)return;\n    this.point(event);if(this.gesture!==gesture)return;\n    const hue=this.hsv[0];this.release();this.hsv=gesture.hsv;this.propose(hue);this.preview('colorWheelCommit');\n  }",
+              "type": {
+                "text": "(event: PointerEvent) => void"
               }
             },
             {
@@ -24094,7 +24648,6 @@
               "name": "error",
               "description": "Application-supplied error; sets custom validity until cleared.",
               "privacy": "public",
-              "default": "''",
               "attribute": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -24273,6 +24826,29 @@
               }
             },
             {
+              "kind": "method",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "initialLabel",
               "privacy": "private",
@@ -24411,6 +24987,29 @@
               "attribute": "loading-text",
               "type": {
                 "text": "string"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markDirtyOnInput",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
               }
             },
             {
@@ -25070,7 +25669,6 @@
               "type": {
                 "text": "string"
               },
-              "default": "''",
               "fieldName": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -26743,7 +27341,7 @@
               "name": "optionClick",
               "privacy": "public",
               "readonly": true,
-              "default": "(event: MouseEvent): void => {\n    if (event.defaultPrevented || this.options.disabled() || this.options.composing()) return;\n    const option = event.currentTarget as HTMLElement;\n    if (option.getAttribute('aria-disabled') === 'true') return;\n    const value = option.dataset.value;\n    if (value !== undefined) this.options.choose(value);\n  }",
+              "default": "(event: MouseEvent): void => {\n    if (event.defaultPrevented || this.options.disabled() || this.options.composing()) return;\n    const option = (event.target as Element | null)?.closest<HTMLElement>('[data-value]');\n    if (!option || option.getAttribute('aria-disabled') === 'true') return;\n    const value = option.dataset.value;\n    if (value !== undefined) this.options.choose(value);\n  }",
               "type": {
                 "text": "(event: MouseEvent) => void"
               }
@@ -27410,6 +28008,20 @@
               }
             },
             {
+              "kind": "method",
+              "name": "#cancelIdleMount",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "#changeDepth",
               "privacy": "private",
@@ -27433,18 +28045,6 @@
               },
               "type": {
                 "text": "() => void"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#closeControlSubtree",
-              "privacy": "private",
-              "inheritedFrom": {
-                "name": "EnDialog",
-                "module": "src/dialog/dialog.ts"
-              },
-              "type": {
-                "text": "ScopedSubtreeController | undefined"
               }
             },
             {
@@ -27562,6 +28162,19 @@
             },
             {
               "kind": "field",
+              "name": "#idleMount",
+              "privacy": "private",
+              "default": "0",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#initializedInput",
               "privacy": "private",
               "default": "false",
@@ -27672,6 +28285,24 @@
               },
               "type": {
                 "text": "OverlayReason"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onDialogCancel",
+              "privacy": "private",
+              "default": "(event: Event): void => {\n\t\tif (this.#interaction.composing) event.preventDefault();\n\t\telse this.dialogView.cancel(event);\n\t}",
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onDialogKeyDown",
+              "privacy": "private",
+              "default": "(event: KeyboardEvent): void => {\n\t\tif (!this.#interaction.composing) this.dialogView.keyDown(event);\n\t}",
+              "type": {
+                "text": "(event: KeyboardEvent) => void"
               }
             },
             {
@@ -27827,6 +28458,21 @@
               },
               "type": {
                 "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#scheduleIdleMount",
+              "description": "Mount deferred modal chrome while the page is idle, keeping first open cheap.",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
               }
             },
             {
@@ -29981,7 +30627,7 @@
               "name": "click",
               "privacy": "public",
               "readonly": true,
-              "default": "(event: MouseEvent): void => {\n\t\tif (event.defaultPrevented || !this.options.open() || this.#composing) return;\n\t\tconst row = event.currentTarget as HTMLElement;\n\t\tconst action = row.dataset.action;\n\t\tconst gesture = this.#gesture;\n\t\tthis.#gesture = undefined;\n\t\tif (row.getAttribute('aria-disabled') === 'true' || action === undefined\n\t\t\t|| (event.detail !== 0 && gesture && (gesture.moved || gesture.action !== action))) return;\n\t\tthis.options.execute(action);\n\t}",
+              "default": "(event: MouseEvent): void => {\n\t\tif (event.defaultPrevented || !this.options.open() || this.#composing) return;\n\t\tconst row = (event.target as Element | null)?.closest<HTMLElement>('[data-action]');\n\t\tif (!row) return;\n\t\tconst action = row.dataset.action;\n\t\tconst gesture = this.#gesture;\n\t\tthis.#gesture = undefined;\n\t\tif (row.getAttribute('aria-disabled') === 'true' || action === undefined\n\t\t\t|| (event.detail !== 0 && gesture && (gesture.moved || gesture.action !== action))) return;\n\t\tthis.options.execute(action);\n\t}",
               "type": {
                 "text": "(event: MouseEvent) => void"
               }
@@ -30050,7 +30696,7 @@
               "name": "mousedown",
               "privacy": "public",
               "readonly": true,
-              "default": "(event: MouseEvent): void => { if (event.button === 0) event.preventDefault(); }",
+              "default": "(event: MouseEvent): void => {\n\t\tif (event.button === 0 && (event.target as Element | null)?.closest('[data-action]')) event.preventDefault();\n\t}",
               "type": {
                 "text": "(event: MouseEvent) => void"
               }
@@ -33338,30 +33984,6 @@
               }
             },
             {
-              "kind": "method",
-              "name": "choose",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "item",
-                  "type": {
-                    "text": "T"
-                  }
-                },
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "CustomEvent<{proposed:boolean}>"
-                  }
-                }
-              ],
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
               "kind": "field",
               "name": "columns",
               "description": "Native cell renderers, labels, widths and optional local sort comparators.",
@@ -33450,6 +34072,15 @@
             },
             {
               "kind": "field",
+              "name": "isRowSelected",
+              "privacy": "private",
+              "default": "(item: T) => this.presented.selectedKeys.includes(this.getKey(item))",
+              "type": {
+                "text": "(item: T) => boolean"
+              }
+            },
+            {
+              "kind": "field",
               "name": "items",
               "description": "Replace the array to update records; duplicate or blank string keys are rejected.",
               "privacy": "public",
@@ -33491,6 +34122,33 @@
               "default": "new TableModel<T>({items:[],columns:[{key:'_empty',label:''}],getKey:item=>{const key=this.getKey(item);if(!isCollectionKey(key))throw new TypeError('Data-table records require unique, nonblank string keys.');return key;},mode:'paginated',pageSize:20,estimateSize:56,initialCount:12,overscan:3})",
               "type": {
                 "text": "TableModel<T>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onBodySelectionChange",
+              "privacy": "private",
+              "default": "(event: CustomEvent<{proposed: boolean}>) => {\n    const target = event.target as HTMLElement | null;\n    const key = target?.dataset?.selectionKey;\n    if (key === undefined) return;\n    // The generated checkbox is an implementation detail; the owner proposes the\n    // keyed selection. Cancel its local default and reconcile after settlement.\n    event.stopPropagation(); event.preventDefault();\n    const next = new Set(this.presented.selectedKeys);\n    if (event.detail.proposed) next.add(key); else next.delete(key);\n    this.propose('selectedKeys', Object.freeze([...next]), 'en-selection-change', 'checkbox');\n  }",
+              "type": {
+                "text": "(event: CustomEvent<{ proposed: boolean; }>) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onPaginationChange",
+              "privacy": "private",
+              "default": "(event: CustomEvent<{proposed: number}>) => {\n    event.stopPropagation(); event.preventDefault();\n    this.propose('page', event.detail.proposed, 'en-page-change', 'pagination');\n  }",
+              "type": {
+                "text": "(event: CustomEvent<{ proposed: number; }>) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onSort",
+              "privacy": "private",
+              "default": "(sort: TableSort) => this.propose('sort', Object.freeze(sort), 'en-sort', 'sort')",
+              "type": {
+                "text": "(sort: TableSort) => void"
               }
             },
             {
@@ -34629,7 +35287,6 @@
               "name": "error",
               "description": "Application-supplied error; sets custom validity until cleared.",
               "privacy": "public",
-              "default": "''",
               "attribute": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -34811,6 +35468,29 @@
               }
             },
             {
+              "kind": "method",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "inputMode",
               "privacy": "public",
@@ -34877,6 +35557,29 @@
               },
               "type": {
                 "text": "NodeList | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markDirtyOnInput",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
               }
             },
             {
@@ -35385,7 +36088,6 @@
               "type": {
                 "text": "string"
               },
-              "default": "''",
               "fieldName": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -36687,7 +37389,6 @@
               "name": "error",
               "description": "Application-supplied error; sets custom validity until cleared.",
               "privacy": "public",
-              "default": "''",
               "attribute": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -36873,6 +37574,29 @@
             },
             {
               "kind": "method",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
+              }
+            },
+            {
+              "kind": "method",
               "name": "hidePicker",
               "description": "Dismiss the calendar without changing the field.",
               "privacy": "public",
@@ -37006,6 +37730,29 @@
               }
             },
             {
+              "kind": "method",
+              "name": "markDirtyOnInput",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "max",
               "privacy": "public",
@@ -37084,6 +37831,46 @@
               "attribute": "next-label",
               "type": {
                 "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onCalendarAction",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(event: CustomEvent<{action:string;data:string}>): void => {\n    if (this.selection === 'range') {\n      event.stopPropagation();\n      this.pickerDraft = this.calendarElement?.draftRange ?? this.rangeValue;\n      if (this.pickerDraft.start !== this.rangeValue.start || this.pickerDraft.end !== this.rangeValue.end) this.rangeDirty = true;\n      this.requestUpdate();\n    } else {\n      this.confirm(event);\n    }\n  }",
+              "type": {
+                "text": "(event: CustomEvent<{ action: string; data: string; }>) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onCancelRangeClick",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(): void => this.hidePicker()",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onEndRangeChange",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(event: Event): void => this.editRange(event, 'end')",
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onStartRangeChange",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(event: Event): void => this.editRange(event, 'start')",
+              "type": {
+                "text": "(event: Event) => void"
               }
             },
             {
@@ -37534,6 +38321,16 @@
             },
             {
               "kind": "field",
+              "name": "stopCalendarChange",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(event: Event): void => event.stopPropagation()",
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "submissionState",
               "privacy": "protected",
               "readonly": true,
@@ -37891,7 +38688,6 @@
               "type": {
                 "text": "string"
               },
-              "default": "''",
               "fieldName": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -42451,6 +43247,16 @@
               }
             },
             {
+              "kind": "method",
+              "name": "#cancelIdleMount",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
               "kind": "field",
               "name": "#changeDepth",
               "privacy": "private",
@@ -42466,14 +43272,6 @@
               "default": "(): void => {\n    if (!this.isConnected || !this.#nativeOpen || this.dialog?.open) return;\n    this.reconcileNativeClose();\n  }",
               "type": {
                 "text": "() => void"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#closeControlSubtree",
-              "privacy": "private",
-              "type": {
-                "text": "ScopedSubtreeController | undefined"
               }
             },
             {
@@ -42571,6 +43369,15 @@
               "default": "false",
               "type": {
                 "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#idleMount",
+              "privacy": "private",
+              "default": "0",
+              "type": {
+                "text": "number"
               }
             },
             {
@@ -42745,6 +43552,17 @@
               "default": "0",
               "type": {
                 "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#scheduleIdleMount",
+              "description": "Mount deferred modal chrome while the page is idle, keeping first open cheap.",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
               }
             },
             {
@@ -43954,6 +44772,40 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/dialog/modal-warmup.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "warmFirstModal",
+          "parameters": [
+            {
+              "name": "doc",
+              "type": {
+                "text": "Document"
+              }
+            }
+          ],
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "warmFirstModal",
+          "declaration": {
+            "name": "warmFirstModal",
+            "module": "src/dialog/modal-warmup.ts"
+          }
+        }
+      ],
+      "source": "src/dialog/modal-warmup.ts"
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/dialog/scroll-lock.ts",
       "declarations": [
         {
@@ -44341,6 +45193,20 @@
               }
             },
             {
+              "kind": "method",
+              "name": "#cancelIdleMount",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "#changeDepth",
               "privacy": "private",
@@ -44364,18 +45230,6 @@
               },
               "type": {
                 "text": "() => void"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#closeControlSubtree",
-              "privacy": "private",
-              "inheritedFrom": {
-                "name": "EnDialog",
-                "module": "src/dialog/dialog.ts"
-              },
-              "type": {
-                "text": "ScopedSubtreeController | undefined"
               }
             },
             {
@@ -44489,6 +45343,19 @@
               },
               "type": {
                 "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#idleMount",
+              "privacy": "private",
+              "default": "0",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "number"
               }
             },
             {
@@ -44740,6 +45607,21 @@
               },
               "type": {
                 "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#scheduleIdleMount",
+              "description": "Mount deferred modal chrome while the page is idle, keeping first open cheap.",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
               }
             },
             {
@@ -49537,7 +50419,6 @@
               "name": "error",
               "description": "Application-supplied error; sets custom validity until cleared.",
               "privacy": "public",
-              "default": "''",
               "attribute": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -49719,6 +50600,29 @@
               }
             },
             {
+              "kind": "method",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "inputMode",
               "privacy": "public",
@@ -49781,6 +50685,29 @@
               },
               "type": {
                 "text": "NodeList | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markDirtyOnInput",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
               }
             },
             {
@@ -50246,7 +51173,6 @@
               "type": {
                 "text": "string"
               },
-              "default": "''",
               "fieldName": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -50855,7 +51781,6 @@
               "name": "error",
               "description": "Application-supplied error; sets custom validity until cleared.",
               "privacy": "public",
-              "default": "''",
               "attribute": "error",
               "type": {
                 "text": "string"
@@ -50997,6 +51922,25 @@
               }
             },
             {
+              "kind": "method",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
               "kind": "field",
               "name": "internals",
               "privacy": "private",
@@ -51033,6 +51977,25 @@
               "readonly": true,
               "type": {
                 "text": "NodeList | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markDirtyOnInput",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
               }
             },
             {
@@ -51362,7 +52325,6 @@
               "type": {
                 "text": "string"
               },
-              "default": "''",
               "fieldName": "error"
             },
             {
@@ -52267,6 +53229,20 @@
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleDismiss",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(): void => {\n    this.hide('close-button');\n  }",
+              "inheritedFrom": {
+                "name": "EnPopover",
+                "module": "src/popover/popover.ts"
+              },
+              "type": {
+                "text": "() => void"
               }
             },
             {
@@ -53763,9 +54739,9 @@
           "kind": "variable",
           "name": "icons",
           "type": {
-            "text": "{ bold: import(\"lit-html\").TemplateResult<2>; italic: import(\"lit-html\").TemplateResult<2>; underline: import(\"lit-html\").TemplateResult<2>; 'align-start': import(\"lit-html\").TemplateResult<2>; 'align-center': import(\"lit-html\").TemplateResult<2>; 'align-end': import(\"lit-html\").TemplateResult<2>; heading: import(\"lit-html\").TemplateResult<2>; paragraph: import(\"lit-html\").TemplateResult<2>; 'bullet-list': import(\"lit-html\").TemplateResult<2>; 'ordered-list': import(\"lit-html\").TemplateResult<2>; link: import(\"lit-html\").TemplateResult<2>; unlink: import(\"lit-html\").TemplateResult<2>; undo: import(\"lit-html\").TemplateResult<2>; redo: import(\"lit-html\").TemplateResult<2>; file: import(\"lit-html\").TemplateResult<2>; calendar: import(\"lit-html\").TemplateResult<2>; check: import(\"lit-html\").TemplateResult<2>; plus: import(\"lit-html\").TemplateResult<2>; minus: import(\"lit-html\").TemplateResult<2>; close: import(\"lit-html\").TemplateResult<2>; 'chevron-left': import(\"lit-html\").TemplateResult<2>; 'chevron-right': import(\"lit-html\").TemplateResult<2>; 'chevron-down': import(\"lit-html\").TemplateResult<2>; 'arrow-right': import(\"lit-html\").TemplateResult<2>; search: import(\"lit-html\").TemplateResult<2>; info: import(\"lit-html\").TemplateResult<2>; warning: import(\"lit-html\").TemplateResult<2>; sparkles: import(\"lit-html\").TemplateResult<2>; }"
+            "text": "{ bold: SVGTemplateResult; italic: SVGTemplateResult; underline: SVGTemplateResult; 'align-start': SVGTemplateResult; 'align-center': SVGTemplateResult; 'align-end': SVGTemplateResult; heading: SVGTemplateResult; paragraph: SVGTemplateResult; 'bullet-list': SVGTemplateResult; 'ordered-list': SVGTemplateResult; link: SVGTemplateResult; unlink: SVGTemplateResult; undo: SVGTemplateResult; redo: SVGTemplateResult; file: SVGTemplateResult; calendar: SVGTemplateResult; check: SVGTemplateResult; plus: SVGTemplateResult; minus: SVGTemplateResult; close: SVGTemplateResult; 'chevron-left': SVGTemplateResult; 'chevron-right': SVGTemplateResult; 'chevron-down': SVGTemplateResult; 'arrow-right': SVGTemplateResult; search: SVGTemplateResult; info: SVGTemplateResult; warning: SVGTemplateResult; sparkles: SVGTemplateResult; }"
           },
-          "default": "{\n  bold: svg`<path d=\"M7 4h6a4 4 0 0 1 0 8H7V4Zm0 8h7a4 4 0 0 1 0 8H7v-8Z\" />`,\n  italic: svg`<path d=\"M10 4h9M5 20h9M15 4 9 20\" />`,\n  underline: svg`<path d=\"M6 3v8a6 6 0 0 0 12 0V3M4 21h16\" />`,\n  'align-start': svg`<path d=\"M4 5h16M4 10h10M4 15h16M4 20h10\" />`,\n  'align-center': svg`<path d=\"M4 5h16M7 10h10M4 15h16M7 20h10\" />`,\n  'align-end': svg`<path d=\"M4 5h16M10 10h10M4 15h16M10 20h10\" />`,\n  heading: svg`<path d=\"M5 4v16M19 4v16M5 12h14\" />`,\n  paragraph: svg`<path d=\"M13 4H9a5 5 0 0 0 0 10h4M13 4v16M18 4v16M9 4h12\" />`,\n  'bullet-list': svg`<circle cx=\"4\" cy=\"6\" r=\"1\" /><circle cx=\"4\" cy=\"12\" r=\"1\" /><circle cx=\"4\" cy=\"18\" r=\"1\" /><path d=\"M9 6h12M9 12h12M9 18h12\" />`,\n  'ordered-list': svg`<path d=\"m3 4 1-1v6M3 9h3M3 15a1.5 1.5 0 0 1 3 0c0 1-3 3-3 4h3M10 6h11M10 12h11M10 18h11\" />`,\n  link: svg`<path d=\"M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2\" />`,\n  unlink: svg`<path d=\"m12 5 2-2a4 4 0 0 1 6 6l-2 2M6 13l-2 2a4 4 0 0 0 6 6l2-2M3 3l18 18\" />`,\n  undo: svg`<path d=\"M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12\" transform=\"translate(0 -2)\" />`,\n  redo: svg`<path d=\"m15 4 6 6-6 6M21 10H10a6 6 0 0 0 0 12\" transform=\"translate(0 -2)\" />`,\n  file: svg`<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z\" /><path d=\"M14 2v6h6M8 13h8M8 17h5\" />`,\n  calendar: svg`<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"></rect><path d=\"M7 3v4m10-4v4M3 11h18\"></path>`,\n  check: svg`<path d=\"m5 12 4 4L19 6\" />`,\n  plus: svg`<path d=\"M12 5v14M5 12h14\" />`,\n  minus: svg`<path d=\"M5 12h14\" />`,\n  close: svg`<path d=\"m6 6 12 12M18 6 6 18\" />`,\n  'chevron-left': svg`<path d=\"m15 6-6 6 6 6\" />`,\n  'chevron-right': svg`<path d=\"m9 6 6 6-6 6\" />`,\n  'chevron-down': svg`<path d=\"m6 9 6 6 6-6\" />`,\n  'arrow-right': svg`<path d=\"M4 12h16m-6-6 6 6-6 6\" />`,\n  search: svg`<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\" /><path d=\"m16 16 4 4\" />`,\n  info: svg`<circle cx=\"12\" cy=\"12\" r=\"9\" /><path d=\"M12 11v6m0-10v1\" />`,\n  warning: svg`<path d=\"m12 3 10 18H2L12 3Zm0 6v5m0 3v1\" />`,\n  sparkles: svg`<path d=\"m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3ZM20 2v4m-2-2h4\" />`,\n}"
+          "default": "lazyIcons({\n  bold: () => svg`<path d=\"M7 4h6a4 4 0 0 1 0 8H7V4Zm0 8h7a4 4 0 0 1 0 8H7v-8Z\" />`,\n  italic: () => svg`<path d=\"M10 4h9M5 20h9M15 4 9 20\" />`,\n  underline: () => svg`<path d=\"M6 3v8a6 6 0 0 0 12 0V3M4 21h16\" />`,\n  'align-start': () => svg`<path d=\"M4 5h16M4 10h10M4 15h16M4 20h10\" />`,\n  'align-center': () => svg`<path d=\"M4 5h16M7 10h10M4 15h16M7 20h10\" />`,\n  'align-end': () => svg`<path d=\"M4 5h16M10 10h10M4 15h16M10 20h10\" />`,\n  heading: () => svg`<path d=\"M5 4v16M19 4v16M5 12h14\" />`,\n  paragraph: () => svg`<path d=\"M13 4H9a5 5 0 0 0 0 10h4M13 4v16M18 4v16M9 4h12\" />`,\n  'bullet-list': () => svg`<circle cx=\"4\" cy=\"6\" r=\"1\" /><circle cx=\"4\" cy=\"12\" r=\"1\" /><circle cx=\"4\" cy=\"18\" r=\"1\" /><path d=\"M9 6h12M9 12h12M9 18h12\" />`,\n  'ordered-list': () => svg`<path d=\"m3 4 1-1v6M3 9h3M3 15a1.5 1.5 0 0 1 3 0c0 1-3 3-3 4h3M10 6h11M10 12h11M10 18h11\" />`,\n  link: () => svg`<path d=\"M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2\" />`,\n  unlink: () => svg`<path d=\"m12 5 2-2a4 4 0 0 1 6 6l-2 2M6 13l-2 2a4 4 0 0 0 6 6l2-2M3 3l18 18\" />`,\n  undo: () => svg`<path d=\"M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12\" transform=\"translate(0 -2)\" />`,\n  redo: () => svg`<path d=\"m15 4 6 6-6 6M21 10H10a6 6 0 0 0 0 12\" transform=\"translate(0 -2)\" />`,\n  file: () => svg`<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z\" /><path d=\"M14 2v6h6M8 13h8M8 17h5\" />`,\n  calendar: () => svg`<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"></rect><path d=\"M7 3v4m10-4v4M3 11h18\"></path>`,\n  check: () => svg`<path d=\"m5 12 4 4L19 6\" />`,\n  plus: () => svg`<path d=\"M12 5v14M5 12h14\" />`,\n  minus: () => svg`<path d=\"M5 12h14\" />`,\n  close: () => svg`<path d=\"m6 6 12 12M18 6 6 18\" />`,\n  'chevron-left': () => svg`<path d=\"m15 6-6 6 6 6\" />`,\n  'chevron-right': () => svg`<path d=\"m9 6 6 6-6 6\" />`,\n  'chevron-down': () => svg`<path d=\"m6 9 6 6 6-6\" />`,\n  'arrow-right': () => svg`<path d=\"M4 12h16m-6-6 6 6-6 6\" />`,\n  search: () => svg`<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\" /><path d=\"m16 16 4 4\" />`,\n  info: () => svg`<circle cx=\"12\" cy=\"12\" r=\"9\" /><path d=\"M12 11v6m0-10v1\" />`,\n  warning: () => svg`<path d=\"m12 3 10 18H2L12 3Zm0 6v5m0 3v1\" />`,\n  sparkles: () => svg`<path d=\"m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3ZM20 2v4m-2-2h4\" />`,\n})"
         },
         {
           "kind": "function",
@@ -57632,7 +58608,7 @@
               "static": false,
               "readonly": true,
               "type": {
-                "text": "HTMLElement & ReactiveControllerHost"
+                "text": "HTMLElement & ReactiveControllerHost & { readonly hasUpdated?: boolean }"
               }
             },
             {
@@ -57797,7 +58773,7 @@
               "name": "observer",
               "privacy": "public",
               "readonly": true,
-              "default": "Observer ? new Observer(records => {\n      const changed = new Set<string>();\n      for (const record of records) {\n        if (record.type === 'childList') {\n          if (![...record.addedNodes, ...record.removedNodes].some(node => node.nodeType === 1)) continue;\n          // Insertion, removal, or reordering may change which duplicate ID wins.\n          for (const id of this.subscribers.keys()) changed.add(id);\n          break;\n        }\n        if (record.oldValue) changed.add(record.oldValue);\n        const id = (record.target as Element).id;\n        if (id) changed.add(id);\n      }\n      for (const id of changed) this.notify(id);\n    }) : undefined",
+              "default": "Observer ? new Observer(records => {\n      const changed = new Set<string>();\n      const collectNodeIds = (nodes: NodeList): void => {\n        for (const node of nodes) {\n          if (node.nodeType !== 1) continue;\n          const el = node as Element;\n          if (el.id && this.subscribers.has(el.id)) changed.add(el.id);\n          if (el.childElementCount > 0 && changed.size < this.subscribers.size) {\n            for (const descendant of el.querySelectorAll('[id]')) {\n              if (this.subscribers.has(descendant.id)) changed.add(descendant.id);\n            }\n          }\n        }\n      };\n      for (const record of records) {\n        if (changed.size >= this.subscribers.size) break;\n        if (record.type === 'childList') {\n          collectNodeIds(record.addedNodes);\n          collectNodeIds(record.removedNodes);\n          continue;\n        }\n        if (record.oldValue && this.subscribers.has(record.oldValue)) changed.add(record.oldValue);\n        const id = (record.target as Element).id;\n        if (id && this.subscribers.has(id)) changed.add(id);\n      }\n      for (const id of changed) this.notify(id);\n    }) : undefined",
               "type": {
                 "text": "MutationObserver | undefined"
               }
@@ -58423,7 +59399,7 @@
               "name": "formAdapter",
               "privacy": "private",
               "readonly": true,
-              "default": "this.internals ? new FormController(this, {\n        internals: this.internals, value: () => {\n            if (!this.name)\n                return null;\n            const data = new FormData();\n            for (const value of this.value)\n                data.append(this.name, value);\n            return data;\n        }, state: () => JSON.stringify(this.value), disabled: () => this.effectiveDisabled,\n        onReset: () => { this.showError = false; this.query = ''; this.defaults.reset(); },\n        onRestore: state => { if (typeof state === 'string')\n            this.value = parse(state); },\n        validate: () => ({ flags: this.validationMessage ? { customError: true } : {}, message: this.validationMessage, anchor: this.focusControl ?? undefined }),\n    }) : undefined",
+              "default": "this.internals ? new FormController(this, {\n        internals: this.internals, syncOnUpdate: false, value: () => {\n            if (!this.name)\n                return null;\n            const data = new FormData();\n            for (const value of this.value)\n                data.append(this.name, value);\n            return data;\n        }, state: () => JSON.stringify(this.value), disabled: () => this.effectiveDisabled,\n        onReset: () => { this.showError = false; this.query = ''; this.defaults.reset(); },\n        onRestore: state => { if (typeof state === 'string')\n            this.value = parse(state); },\n        validate: () => ({ flags: this.validationMessage ? { customError: true } : {}, message: this.validationMessage, anchor: this.focusControl ?? undefined }),\n    }) : undefined",
               "type": {
                 "text": "FormController | undefined"
               }
@@ -58506,6 +59482,31 @@
               }
             },
             {
+              "kind": "method",
+              "name": "handleHostFocusOut",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "MultipleChoice"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "FocusEvent"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
               "kind": "field",
               "name": "hydrationQuery",
               "privacy": "private",
@@ -58569,6 +59570,69 @@
               "attribute": "name",
               "type": {
                 "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesChange",
+              "privacy": "private",
+              "default": "(event: Event): void => {\n        const input = event.target as HTMLInputElement;\n        const choice = input.dataset?.choice;\n        if (choice === undefined) return;\n        this.toggle(choice);\n        input.checked = this.value.includes(choice);\n    }",
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesClick",
+              "privacy": "private",
+              "default": "(event: MouseEvent): void => {\n        const target = event.target as Element | null;\n        if (this.choiceKind === 'checkbox') {\n            if (this.readOnly && target?.closest('input[data-choice]')) event.preventDefault();\n            return;\n        }\n        const button = target?.closest<HTMLButtonElement>('button[data-choice]');\n        if (button?.dataset.choice) this.toggle(button.dataset.choice);\n    }",
+              "type": {
+                "text": "(event: MouseEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesFocusIn",
+              "privacy": "private",
+              "default": "(event: FocusEvent): void => {\n        if (this.choiceKind === 'checkbox') return;\n        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-choice]');\n        if (button?.dataset.choice && this.activeValue !== button.dataset.choice) {\n            this.activeValue = button.dataset.choice;\n            this.requestUpdate();\n        }\n    }",
+              "type": {
+                "text": "(event: FocusEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesMouseDown",
+              "privacy": "private",
+              "default": "(event: MouseEvent): void => {\n        if (this.choiceKind === 'picker' && (event.target as Element | null)?.closest('button[data-choice]')) {\n            event.preventDefault();\n        }\n    }",
+              "type": {
+                "text": "(event: MouseEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onQueryClick",
+              "privacy": "private",
+              "default": "(): void => {\n        this.expanded = true;\n        this.requestUpdate();\n    }",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onQueryInput",
+              "privacy": "private",
+              "default": "(event: Event): void => {\n        this.query = (event.target as HTMLInputElement).value;\n        this.expanded = true;\n        this.requestUpdate();\n    }",
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onTagsClick",
+              "privacy": "private",
+              "default": "(event: MouseEvent): void => {\n        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-remove]');\n        if (button?.dataset.remove) this.toggle(button.dataset.remove, 'remove');\n    }",
+              "type": {
+                "text": "(event: MouseEvent) => void"
               }
             },
             {
@@ -60846,6 +61910,20 @@
               }
             },
             {
+              "kind": "method",
+              "name": "#cancelIdleMount",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "#changeDepth",
               "privacy": "private",
@@ -60869,18 +61947,6 @@
               },
               "type": {
                 "text": "() => void"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#closeControlSubtree",
-              "privacy": "private",
-              "inheritedFrom": {
-                "name": "EnDialog",
-                "module": "src/dialog/dialog.ts"
-              },
-              "type": {
-                "text": "ScopedSubtreeController | undefined"
               }
             },
             {
@@ -60994,6 +62060,19 @@
               },
               "type": {
                 "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#idleMount",
+              "privacy": "private",
+              "default": "0",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "number"
               }
             },
             {
@@ -61236,6 +62315,21 @@
               },
               "type": {
                 "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#scheduleIdleMount",
+              "description": "Mount deferred modal chrome while the page is idle, keeping first open cheap.",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
               }
             },
             {
@@ -61515,7 +62609,7 @@
               "kind": "field",
               "name": "image",
               "privacy": "private",
-              "default": "(item: CarouselItem) => { const media = this.items.find(i => i.key === item.key)!; const active = media.key === this.activeKey; return html `<figure><div class=\"frame\" data-current=${String(active)} style=${`touch-action:${active && this.zoom > 1 ? 'none' : 'auto'};`} @pointerdown=${this.down} @pointermove=${this.move} @pointerup=${this.end} @pointercancel=${this.end}><img src=${media.src} alt=${media.alt} draggable=\"false\" style=${active ? `transform:translate(${this.x}px,${this.y}px) scale(${this.zoom});` : ''}></div><figcaption>${media.caption ?? media.alt}</figcaption></figure>`; }",
+              "default": "(item: CarouselItem) => { const media = this.items.find(i => i.key === item.key)!; const active = media.key === this.activeKey; return html `<figure><div class=\"frame\" data-current=${active ? 'true' : nothing} style=${`touch-action:${active && this.zoom > 1 ? 'none' : 'auto'};`} @pointerdown=${this.down} @pointermove=${this.move} @pointerup=${this.end} @pointercancel=${this.end}><img src=${media.src} alt=${media.alt} draggable=\"false\" style=${active ? `transform:translate(${this.x}px,${this.y}px) scale(${this.zoom});` : ''}></div><figcaption>${media.caption ?? media.alt}</figcaption></figure>`; }",
               "type": {
                 "text": "(item: CarouselItem) => import(\"lit-html\").TemplateResult<1>"
               }
@@ -61605,6 +62699,42 @@
               "inheritedFrom": {
                 "name": "EnDialog",
                 "module": "src/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onCarouselChange",
+              "privacy": "private",
+              "default": "(event: CustomEvent) => {\n        if (!hasElementKind(event.target, 'carousel')) return;\n        event.stopPropagation();\n        const next = this.items[event.detail.proposed];\n        if (!next || !['committed', 'unchanged'].includes(this.select(next.key))) event.preventDefault();\n    }",
+              "type": {
+                "text": "(event: CustomEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onFitClick",
+              "privacy": "private",
+              "default": "() => this.resetView()",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onToolsClick",
+              "privacy": "private",
+              "default": "(event: MouseEvent) => {\n        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-dx]');\n        if (!button) return;\n        this.pan(Number(button.dataset.dx), Number(button.dataset.dy));\n    }",
+              "type": {
+                "text": "(event: MouseEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onZoomInput",
+              "privacy": "private",
+              "default": "(event: Event) => {\n        this.zoom = Number((event.target as HTMLInputElement).value);\n        this.pan(0, 0);\n        this.requestUpdate();\n    }",
+              "type": {
+                "text": "(event: Event) => void"
               }
             },
             {
@@ -66461,6 +67591,26 @@
             },
             {
               "kind": "field",
+              "name": "onMenubarFocus",
+              "privacy": "private",
+              "readonly": true,
+              "default": "{\n        capture: true,\n        handleEvent: (event: FocusEvent): void => {\n            const button = event.target as HTMLButtonElement | null;\n            if (button?.localName === 'button' && button.dataset.key && this.active !== button.dataset.key) {\n                this.active = button.dataset.key;\n                this.requestUpdate();\n            }\n        },\n    }",
+              "type": {
+                "text": "{ capture: boolean; handleEvent: (event: FocusEvent) => void; }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onMenubarPointerEnter",
+              "privacy": "private",
+              "readonly": true,
+              "default": "{\n        capture: true,\n        handleEvent: (event: PointerEvent): void => {\n            if (event.pointerType === 'touch') return;\n            const button = event.target as HTMLButtonElement | null;\n            if (button?.localName === 'button' && !button.disabled && this.menus().some(m => m.open)) {\n                this.switchTo(button, true);\n            }\n        },\n    }",
+              "type": {
+                "text": "{ capture: boolean; handleEvent: (event: PointerEvent) => void; }"
+              }
+            },
+            {
+              "kind": "field",
               "name": "size",
               "description": "Requested size scope: inherit, small, medium, or large.\nDefaults to medium without adding an attribute. Explicit property writes\nreflect; removing the attribute or supplying an invalid value restores\nmedium. Inheritance is an explicit opt-in. Its effective size is resolved\nby CSS and is deliberately not returned by this property.",
               "privacy": "public",
@@ -67064,7 +68214,7 @@
               "name": "formAdapter",
               "privacy": "private",
               "readonly": true,
-              "default": "this.internals ? new FormController(this, {\n        internals: this.internals, value: () => {\n            if (!this.name)\n                return null;\n            const data = new FormData();\n            for (const value of this.value)\n                data.append(this.name, value);\n            return data;\n        }, state: () => JSON.stringify(this.value), disabled: () => this.effectiveDisabled,\n        onReset: () => { this.showError = false; this.query = ''; this.defaults.reset(); },\n        onRestore: state => { if (typeof state === 'string')\n            this.value = parse(state); },\n        validate: () => ({ flags: this.validationMessage ? { customError: true } : {}, message: this.validationMessage, anchor: this.focusControl ?? undefined }),\n    }) : undefined",
+              "default": "this.internals ? new FormController(this, {\n        internals: this.internals, syncOnUpdate: false, value: () => {\n            if (!this.name)\n                return null;\n            const data = new FormData();\n            for (const value of this.value)\n                data.append(this.name, value);\n            return data;\n        }, state: () => JSON.stringify(this.value), disabled: () => this.effectiveDisabled,\n        onReset: () => { this.showError = false; this.query = ''; this.defaults.reset(); },\n        onRestore: state => { if (typeof state === 'string')\n            this.value = parse(state); },\n        validate: () => ({ flags: this.validationMessage ? { customError: true } : {}, message: this.validationMessage, anchor: this.focusControl ?? undefined }),\n    }) : undefined",
               "inheritedFrom": {
                 "name": "MultipleChoice",
                 "module": "src/internal/multiple-choice.ts"
@@ -67167,6 +68317,35 @@
               }
             },
             {
+              "kind": "method",
+              "name": "handleHostFocusOut",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "MultipleChoice"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "FocusEvent"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "hydrationQuery",
               "privacy": "private",
@@ -67258,6 +68437,97 @@
               },
               "type": {
                 "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesChange",
+              "privacy": "private",
+              "default": "(event: Event): void => {\n        const input = event.target as HTMLInputElement;\n        const choice = input.dataset?.choice;\n        if (choice === undefined) return;\n        this.toggle(choice);\n        input.checked = this.value.includes(choice);\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesClick",
+              "privacy": "private",
+              "default": "(event: MouseEvent): void => {\n        const target = event.target as Element | null;\n        if (this.choiceKind === 'checkbox') {\n            if (this.readOnly && target?.closest('input[data-choice]')) event.preventDefault();\n            return;\n        }\n        const button = target?.closest<HTMLButtonElement>('button[data-choice]');\n        if (button?.dataset.choice) this.toggle(button.dataset.choice);\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: MouseEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesFocusIn",
+              "privacy": "private",
+              "default": "(event: FocusEvent): void => {\n        if (this.choiceKind === 'checkbox') return;\n        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-choice]');\n        if (button?.dataset.choice && this.activeValue !== button.dataset.choice) {\n            this.activeValue = button.dataset.choice;\n            this.requestUpdate();\n        }\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: FocusEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesMouseDown",
+              "privacy": "private",
+              "default": "(event: MouseEvent): void => {\n        if (this.choiceKind === 'picker' && (event.target as Element | null)?.closest('button[data-choice]')) {\n            event.preventDefault();\n        }\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: MouseEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onQueryClick",
+              "privacy": "private",
+              "default": "(): void => {\n        this.expanded = true;\n        this.requestUpdate();\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onQueryInput",
+              "privacy": "private",
+              "default": "(event: Event): void => {\n        this.query = (event.target as HTMLInputElement).value;\n        this.expanded = true;\n        this.requestUpdate();\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onTagsClick",
+              "privacy": "private",
+              "default": "(event: MouseEvent): void => {\n        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-remove]');\n        if (button?.dataset.remove) this.toggle(button.dataset.remove, 'remove');\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: MouseEvent) => void"
               }
             },
             {
@@ -68357,7 +69627,7 @@
                     "text": "DisclosureReason"
                   },
                   "parsedType": {
-                    "text": "\"escape\" | \"toggle\" | \"api\""
+                    "text": "\"escape\" | \"api\" | \"toggle\""
                   }
                 }
               ],
@@ -69767,7 +71037,6 @@
               "name": "error",
               "description": "Application-supplied error; sets custom validity until cleared.",
               "privacy": "public",
-              "default": "''",
               "attribute": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -69949,6 +71218,29 @@
               }
             },
             {
+              "kind": "method",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "incrementLabel",
               "privacy": "public",
@@ -70028,6 +71320,29 @@
               }
             },
             {
+              "kind": "method",
+              "name": "markDirtyOnInput",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "max",
               "privacy": "public",
@@ -70088,6 +71403,26 @@
               },
               "type": {
                 "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onDecrement",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(): void => this.stepValue(-1)",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onIncrement",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(): void => this.stepValue(1)",
+              "type": {
+                "text": "() => void"
               }
             },
             {
@@ -70554,7 +71889,6 @@
               "type": {
                 "text": "string"
               },
-              "default": "''",
               "fieldName": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -71715,7 +73049,6 @@
               "name": "error",
               "description": "Application-supplied error; sets custom validity until cleared.",
               "privacy": "public",
-              "default": "''",
               "attribute": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -71897,6 +73230,29 @@
               }
             },
             {
+              "kind": "method",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "inputMode",
               "privacy": "public",
@@ -71974,6 +73330,29 @@
               "attribute": "length",
               "type": {
                 "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markDirtyOnInput",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
               }
             },
             {
@@ -72520,7 +73899,6 @@
               "type": {
                 "text": "string"
               },
-              "default": "''",
               "fieldName": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -73819,6 +75197,16 @@
               "default": "(event: Event, focus = true): void => {\n\t\tconst open = (event as ToggleEvent).newState === 'open';\n\t\tconst panel = this.renderRoot.querySelector<HTMLElement>('[popover]');\n\t\tconst view = this.ownerDocument.defaultView;\n\t\t// Hydration may have initialized this opening before its queued native toggle.\n\t\t// A fresh beforetoggle clears the marker, including same-turn close/reopen.\n\t\tif (open && panel?.hasAttribute('data-positioned') && this.jumpAbort) { this.positionJump(); return; }\n\t\tthis.jumpAbort?.abort(); this.jumpAbort = undefined;\n\t\tthis.jumpObserver?.disconnect(); this.jumpObserver = undefined;\n\t\tif (this.jumpFrame !== undefined) view?.cancelAnimationFrame(this.jumpFrame);\n\t\tthis.jumpFrame = undefined; this.jumpOrigin = undefined;\n\t\tif (!open || !view || !panel) { panel?.removeAttribute('data-positioned'); this.renderRoot.querySelectorAll('[data-jump-invoker]').forEach(button => button.removeAttribute('data-jump-invoker')); return; }\n\t\tthis.jumpAbort = new view.AbortController();\n\t\tconst options = { signal: this.jumpAbort.signal, passive: true };\n\t\tview.addEventListener('resize', this.scheduleJump, options);\n\t\tview.addEventListener('scroll', this.scheduleJump, { ...options, capture: true });\n\t\tlet root = panel.getRootNode();\n\t\twhile ('host' in root) {\n\t\t\troot.addEventListener('scroll', this.scheduleJump, { ...options, capture: true });\n\t\t\troot = (root as ShadowRoot).host.getRootNode();\n\t\t}\n\t\tview.visualViewport?.addEventListener('resize', this.scheduleJump, options);\n\t\tview.visualViewport?.addEventListener('scroll', this.scheduleJump, options);\n\t\tif (view.ResizeObserver) {\n\t\t\tthis.jumpObserver = new view.ResizeObserver(this.scheduleJump);\n\t\t\tthis.jumpObserver.observe(panel); this.jumpObserver.observe(this);\n\t\t}\n\t\tthis.positionJump();\n\t\tpanel.setAttribute('data-positioned', '');\n\t\tconst input = panel.querySelector<HTMLInputElement>('input');\n\t\tif (focus && input && this.shadowRoot?.activeElement !== input) input.focus({ preventScroll: true });\n\t}",
               "type": {
                 "text": "(event: Event, focus?: boolean) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onRequestPage",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(page: number, reason: PaginationReason): boolean => this.requestPage(page, reason)",
+              "type": {
+                "text": "(page: number, reason: PaginationReason) => boolean"
               }
             },
             {
@@ -76240,6 +77628,16 @@
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleDismiss",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(): void => {\n    this.hide('close-button');\n  }",
+              "type": {
+                "text": "() => void"
               }
             },
             {
@@ -82394,7 +83792,7 @@
               "name": "formController",
               "privacy": "protected",
               "readonly": true,
-              "default": "this.internals ? new FormController(this, {\n    internals: this.internals, control: () => this.nativeControl,\n    value: () => this.formValue, state: () => this.checked ? 'checked' : 'unchecked',\n    disabled: () => this.effectiveDisabled,\n    onReset: () => { this.feedback.reset(); this.checkedDefaults.reset(); this.syncControl(); },\n    onRestore: (state) => { if (typeof state === 'string') this.checked = state === 'checked'; this.syncControl(); },\n    validate: () => this.formValidation(),\n  }) : undefined",
+              "default": "this.internals ? new FormController(this, {\n    internals: this.internals, syncOnUpdate: false, control: () => this.nativeControl,\n    value: () => this.formValue, state: () => this.checked ? 'checked' : 'unchecked',\n    disabled: () => this.effectiveDisabled,\n    onReset: () => { this.feedback.reset(); this.checkedDefaults.reset(); this.syncControl(); },\n    onRestore: (state) => { if (typeof state === 'string') this.checked = state === 'checked'; this.syncControl(); },\n    validate: () => this.formValidation(),\n  }) : undefined",
               "inheritedFrom": {
                 "name": "ChoiceBase",
                 "module": "src/checkbox/choice-base.ts"
@@ -82634,6 +84032,20 @@
               },
               "type": {
                 "text": "HTMLInputElement | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onControlChange",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(event: Event): void => this.handleChange(event)",
+              "inheritedFrom": {
+                "name": "ChoiceBase",
+                "module": "src/checkbox/choice-base.ts"
+              },
+              "type": {
+                "text": "(event: Event) => void"
               }
             },
             {
@@ -83506,6 +84918,15 @@
             },
             {
               "kind": "field",
+              "name": "editorChange",
+              "privacy": "private",
+              "default": "(event: Event) => { const input = event.target as HTMLInputElement; const thumb: 0 | 1 = input.dataset.thumb === '1' ? 1 : 0; this.move(thumb, input.valueAsNumber, 'editor'); input.value = String(this.value[thumb]); }",
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "effectiveDisabled",
               "privacy": "private",
               "readonly": true,
@@ -83906,6 +85327,15 @@
               "attribute": "step",
               "type": {
                 "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "thumbKey",
+              "privacy": "private",
+              "default": "(event: KeyboardEvent) => { const target = event.target as HTMLElement; const thumb = target.dataset.thumb === '1' ? 1 : target.dataset.thumb === '0' ? 0 : undefined; if (thumb !== undefined)\n        this.key(event, thumb); }",
+              "type": {
+                "text": "(event: KeyboardEvent) => void"
               }
             },
             {
@@ -84959,7 +86389,7 @@
               "name": "formController",
               "privacy": "protected",
               "readonly": true,
-              "default": "this.internals ? new FormController(this, {\n    internals: this.internals, value: () => String(this.value), disabled: () => this.effectiveDisabled,\n    control: () => this.validationControl,\n    validate: () => applicationValidation({ anchor: this.validationAnchor ?? undefined, ...this.validateForm() }, this.error),\n    onReset: () => { this.feedback.reset(); this.valueDefaults.reset(); this.syncControl(); },\n    onRestore: (state) => { if (typeof state === 'string') this.value = Number(state); this.syncControl(); },\n  }) : undefined",
+              "default": "this.internals ? new FormController(this, {\n    internals: this.internals, syncOnUpdate: false, value: () => String(this.value), disabled: () => this.effectiveDisabled,\n    control: () => this.validationControl,\n    validate: () => applicationValidation({ anchor: this.validationAnchor ?? undefined, ...this.validateForm() }, this.error),\n    onReset: () => { this.feedback.reset(); this.valueDefaults.reset(); this.syncControl(); },\n    onRestore: (state) => { if (typeof state === 'string') this.value = Number(state); this.syncControl(); },\n  }) : undefined",
               "inheritedFrom": {
                 "name": "NumericChoiceBase",
                 "module": "src/slider/numeric-base.ts"
@@ -85059,6 +86489,16 @@
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleChange",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(event: Event): void => {\n    this.propose(Number((event.target as HTMLInputElement).value), 'select');\n  }",
+              "type": {
+                "text": "(event: Event) => void"
               }
             },
             {
@@ -85191,7 +86631,7 @@
               "name": "optionLabel",
               "description": "Localizable accessible label formatter for each score.",
               "privacy": "public",
-              "default": "(value, max) => value === 0 ? 'No rating' : `${value} of ${max} stars`",
+              "default": "defaultRatingOptionLabel",
               "type": {
                 "text": "(value: number, max: number) => string"
               }
@@ -89093,7 +90533,6 @@
               "name": "error",
               "description": "Application-supplied error; sets custom validity until cleared.",
               "privacy": "public",
-              "default": "''",
               "attribute": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -89275,6 +90714,29 @@
               }
             },
             {
+              "kind": "method",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "inputMode",
               "privacy": "public",
@@ -89341,6 +90803,29 @@
               },
               "type": {
                 "text": "NodeList | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markDirtyOnInput",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
               }
             },
             {
@@ -89818,7 +91303,6 @@
               "type": {
                 "text": "string"
               },
-              "default": "''",
               "fieldName": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -90714,7 +92198,7 @@
               "name": "formController",
               "privacy": "private",
               "readonly": true,
-              "default": "this.internals ? new FormController(this, {\n    internals: this.internals,\n    value: () => this.selectedItem && !this.selectedItem.disabled && !this.selectedItem.hidden ? this.value : null,\n    state: () => this.value, disabled: () => this.effectiveDisabled,\n    onReset: () => { this.feedback.reset(); this.valueDefaults.reset(); this.focusedValue = undefined; this.syncControls(); },\n    onRestore: (state) => { if (typeof state === 'string') this.value = state; this.syncControls(); },\n    validate: () => applicationValidation({ flags: this.childOptions.current().error ? { customError: true } : this.required && (!this.selectedItem || this.selectedItem.disabled || this.selectedItem.hidden) ? { valueMissing: true } : {},\n      message: this.childOptions.current().error || this.validationText || 'Please select an option.', anchor: this.controls.find((control) => !control.disabled) }, this.error),\n  }) : undefined",
+              "default": "this.internals ? new FormController(this, {\n    internals: this.internals, syncOnUpdate: false,\n    value: () => this.selectedItem && !this.selectedItem.disabled && !this.selectedItem.hidden ? this.value : null,\n    state: () => this.value, disabled: () => this.effectiveDisabled,\n    onReset: () => { this.feedback.reset(); this.valueDefaults.reset(); this.focusedValue = undefined; this.syncControls(); },\n    onRestore: (state) => { if (typeof state === 'string') this.value = state; this.syncControls(); },\n    validate: () => applicationValidation({ flags: this.childOptions.current().error ? { customError: true } : this.required && (!this.selectedItem || this.selectedItem.disabled || this.selectedItem.hidden) ? { valueMissing: true } : {},\n      message: this.childOptions.current().error || this.validationText || 'Please select an option.', anchor: this.controls.find((control) => !control.disabled) }, this.error),\n  }) : undefined",
               "type": {
                 "text": "FormController | undefined"
               }
@@ -92526,7 +94010,6 @@
               "name": "error",
               "description": "Application-supplied error; sets custom validity until cleared.",
               "privacy": "public",
-              "default": "''",
               "attribute": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -92708,6 +94191,29 @@
               }
             },
             {
+              "kind": "method",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "hydrationChoice",
               "privacy": "private",
@@ -92788,6 +94294,29 @@
               },
               "type": {
                 "text": "NodeList | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markDirtyOnInput",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
               }
             },
             {
@@ -93241,7 +94770,6 @@
               "type": {
                 "text": "string"
               },
-              "default": "''",
               "fieldName": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -94908,7 +96436,7 @@
               "name": "formAdapter",
               "privacy": "private",
               "readonly": true,
-              "default": "this.internals ? new FormController(this, {\n        internals: this.internals, value: () => {\n            if (!this.name)\n                return null;\n            const data = new FormData();\n            for (const value of this.value)\n                data.append(this.name, value);\n            return data;\n        }, state: () => JSON.stringify(this.value), disabled: () => this.effectiveDisabled,\n        onReset: () => { this.showError = false; this.query = ''; this.defaults.reset(); },\n        onRestore: state => { if (typeof state === 'string')\n            this.value = parse(state); },\n        validate: () => ({ flags: this.validationMessage ? { customError: true } : {}, message: this.validationMessage, anchor: this.focusControl ?? undefined }),\n    }) : undefined",
+              "default": "this.internals ? new FormController(this, {\n        internals: this.internals, syncOnUpdate: false, value: () => {\n            if (!this.name)\n                return null;\n            const data = new FormData();\n            for (const value of this.value)\n                data.append(this.name, value);\n            return data;\n        }, state: () => JSON.stringify(this.value), disabled: () => this.effectiveDisabled,\n        onReset: () => { this.showError = false; this.query = ''; this.defaults.reset(); },\n        onRestore: state => { if (typeof state === 'string')\n            this.value = parse(state); },\n        validate: () => ({ flags: this.validationMessage ? { customError: true } : {}, message: this.validationMessage, anchor: this.focusControl ?? undefined }),\n    }) : undefined",
               "inheritedFrom": {
                 "name": "MultipleChoice",
                 "module": "src/internal/multiple-choice.ts"
@@ -95011,6 +96539,35 @@
               }
             },
             {
+              "kind": "method",
+              "name": "handleHostFocusOut",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "MultipleChoice"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "FocusEvent"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "hydrationQuery",
               "privacy": "private",
@@ -95102,6 +96659,97 @@
               },
               "type": {
                 "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesChange",
+              "privacy": "private",
+              "default": "(event: Event): void => {\n        const input = event.target as HTMLInputElement;\n        const choice = input.dataset?.choice;\n        if (choice === undefined) return;\n        this.toggle(choice);\n        input.checked = this.value.includes(choice);\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesClick",
+              "privacy": "private",
+              "default": "(event: MouseEvent): void => {\n        const target = event.target as Element | null;\n        if (this.choiceKind === 'checkbox') {\n            if (this.readOnly && target?.closest('input[data-choice]')) event.preventDefault();\n            return;\n        }\n        const button = target?.closest<HTMLButtonElement>('button[data-choice]');\n        if (button?.dataset.choice) this.toggle(button.dataset.choice);\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: MouseEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesFocusIn",
+              "privacy": "private",
+              "default": "(event: FocusEvent): void => {\n        if (this.choiceKind === 'checkbox') return;\n        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-choice]');\n        if (button?.dataset.choice && this.activeValue !== button.dataset.choice) {\n            this.activeValue = button.dataset.choice;\n            this.requestUpdate();\n        }\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: FocusEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesMouseDown",
+              "privacy": "private",
+              "default": "(event: MouseEvent): void => {\n        if (this.choiceKind === 'picker' && (event.target as Element | null)?.closest('button[data-choice]')) {\n            event.preventDefault();\n        }\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: MouseEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onQueryClick",
+              "privacy": "private",
+              "default": "(): void => {\n        this.expanded = true;\n        this.requestUpdate();\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onQueryInput",
+              "privacy": "private",
+              "default": "(event: Event): void => {\n        this.query = (event.target as HTMLInputElement).value;\n        this.expanded = true;\n        this.requestUpdate();\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onTagsClick",
+              "privacy": "private",
+              "default": "(event: MouseEvent): void => {\n        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-remove]');\n        if (button?.dataset.remove) this.toggle(button.dataset.remove, 'remove');\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: MouseEvent) => void"
               }
             },
             {
@@ -95754,6 +97402,20 @@
               }
             },
             {
+              "kind": "method",
+              "name": "#cancelIdleMount",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "#changeDepth",
               "privacy": "private",
@@ -95777,18 +97439,6 @@
               },
               "type": {
                 "text": "() => void"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#closeControlSubtree",
-              "privacy": "private",
-              "inheritedFrom": {
-                "name": "EnDialog",
-                "module": "src/dialog/dialog.ts"
-              },
-              "type": {
-                "text": "ScopedSubtreeController | undefined"
               }
             },
             {
@@ -95902,6 +97552,19 @@
               },
               "type": {
                 "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#idleMount",
+              "privacy": "private",
+              "default": "0",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "number"
               }
             },
             {
@@ -96157,6 +97820,21 @@
               },
               "type": {
                 "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#scheduleIdleMount",
+              "description": "Mount deferred modal chrome while the page is idle, keeping first open cheap.",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
               }
             },
             {
@@ -98032,14 +99710,7 @@
         {
           "kind": "function",
           "name": "skeletonTemplate",
-          "parameters": [
-            {
-              "name": "shape",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
+          "parameters": [],
           "return": {
             "type": {
               "text": "import(\"lit-html\").TemplateResult<1>"
@@ -98467,7 +100138,7 @@
               "name": "formController",
               "privacy": "protected",
               "readonly": true,
-              "default": "this.internals ? new FormController(this, {\n    internals: this.internals, value: () => String(this.value), disabled: () => this.effectiveDisabled,\n    control: () => this.validationControl,\n    validate: () => applicationValidation({ anchor: this.validationAnchor ?? undefined, ...this.validateForm() }, this.error),\n    onReset: () => { this.feedback.reset(); this.valueDefaults.reset(); this.syncControl(); },\n    onRestore: (state) => { if (typeof state === 'string') this.value = Number(state); this.syncControl(); },\n  }) : undefined",
+              "default": "this.internals ? new FormController(this, {\n    internals: this.internals, syncOnUpdate: false, value: () => String(this.value), disabled: () => this.effectiveDisabled,\n    control: () => this.validationControl,\n    validate: () => applicationValidation({ anchor: this.validationAnchor ?? undefined, ...this.validateForm() }, this.error),\n    onReset: () => { this.feedback.reset(); this.valueDefaults.reset(); this.syncControl(); },\n    onRestore: (state) => { if (typeof state === 'string') this.value = Number(state); this.syncControl(); },\n  }) : undefined",
               "inheritedFrom": {
                 "name": "NumericChoiceBase",
                 "module": "src/slider/numeric-base.ts"
@@ -100365,7 +102036,7 @@
               "name": "formController",
               "privacy": "protected",
               "readonly": true,
-              "default": "this.internals ? new FormController(this, {\n    internals: this.internals, value: () => String(this.value), disabled: () => this.effectiveDisabled,\n    control: () => this.validationControl,\n    validate: () => applicationValidation({ anchor: this.validationAnchor ?? undefined, ...this.validateForm() }, this.error),\n    onReset: () => { this.feedback.reset(); this.valueDefaults.reset(); this.syncControl(); },\n    onRestore: (state) => { if (typeof state === 'string') this.value = Number(state); this.syncControl(); },\n  }) : undefined",
+              "default": "this.internals ? new FormController(this, {\n    internals: this.internals, syncOnUpdate: false, value: () => String(this.value), disabled: () => this.effectiveDisabled,\n    control: () => this.validationControl,\n    validate: () => applicationValidation({ anchor: this.validationAnchor ?? undefined, ...this.validateForm() }, this.error),\n    onReset: () => { this.feedback.reset(); this.valueDefaults.reset(); this.syncControl(); },\n    onRestore: (state) => { if (typeof state === 'string') this.value = Number(state); this.syncControl(); },\n  }) : undefined",
               "type": {
                 "text": "FormController | undefined"
               }
@@ -101340,16 +103011,6 @@
               }
             },
             {
-              "kind": "field",
-              "name": "action",
-              "privacy": "private",
-              "readonly": true,
-              "default": "(pane: SplitPane) => { this.changeCollapsed(this.collapsed === pane ? 'none' : pane, 'button'); }",
-              "type": {
-                "text": "(pane: SplitPane) => void"
-              }
-            },
-            {
               "kind": "method",
               "name": "allowed",
               "privacy": "private",
@@ -101616,6 +103277,26 @@
               "default": "(proposed: number, reason: 'keyboard' | 'pointer'): void => {\n    if (!this.disabled) dispatchChange(this, {\n      previous: this.value, proposed, reason,\n      getRevision: () => this.authorRevision,\n      stage: next => { this.model.set(next); },\n      rollback: prior => { this.model.set(prior); },\n      canCommit: next => !this.disabled && next >= this.bounds.min && next <= this.bounds.max,\n      commit: () => {\n        this.collapsedState = this.presentedCollapsed;\n        const previous = this.presentedValue;\n        this.presentedValue = this.value;\n        this.requestUpdate('value', previous);\n      },\n    });\n    // The owner alone emits. Reconcile its private handle only after settlement,\n    // including any authoritative value or bounds written during dispatch.\n    if (this.handle) {\n      this.handle.min = this.bounds.min;\n      this.handle.max = this.bounds.max;\n      this.handle.value = this.presentedValue;\n    }\n  }",
               "type": {
                 "text": "(proposed: number, reason: \"keyboard\" | \"pointer\") => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onPrimaryAction",
+              "privacy": "private",
+              "readonly": true,
+              "default": "() => { this.changeCollapsed(this.collapsed === 'primary' ? 'none' : 'primary', 'button'); }",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onSecondaryAction",
+              "privacy": "private",
+              "readonly": true,
+              "default": "() => { this.changeCollapsed(this.collapsed === 'secondary' ? 'none' : 'secondary', 'button'); }",
+              "type": {
+                "text": "() => void"
               }
             },
             {
@@ -102032,9 +103713,15 @@
               }
             },
             {
-              "name": "action",
+              "name": "onPrimaryAction",
               "type": {
-                "text": "(pane: SplitPane) => void"
+                "text": "() => void"
+              }
+            },
+            {
+              "name": "onSecondaryAction",
+              "type": {
+                "text": "() => void"
               }
             },
             {
@@ -102693,14 +104380,7 @@
         {
           "kind": "function",
           "name": "splitterTemplate",
-          "parameters": [
-            {
-              "name": "orientation",
-              "type": {
-                "text": "'horizontal' | 'vertical'"
-              }
-            }
-          ],
+          "parameters": [],
           "return": {
             "type": {
               "text": "import(\"lit-html\").TemplateResult<1>"
@@ -103105,14 +104785,7 @@
         {
           "kind": "function",
           "name": "stackTemplate",
-          "parameters": [
-            {
-              "name": "view",
-              "type": {
-                "text": "StackView"
-              }
-            }
-          ],
+          "parameters": [],
           "return": {
             "type": {
               "text": "import(\"lit-html\").TemplateResult<1>"
@@ -104024,7 +105697,7 @@
               "name": "formController",
               "privacy": "protected",
               "readonly": true,
-              "default": "this.internals ? new FormController(this, {\n    internals: this.internals, control: () => this.nativeControl,\n    value: () => this.formValue, state: () => this.checked ? 'checked' : 'unchecked',\n    disabled: () => this.effectiveDisabled,\n    onReset: () => { this.feedback.reset(); this.checkedDefaults.reset(); this.syncControl(); },\n    onRestore: (state) => { if (typeof state === 'string') this.checked = state === 'checked'; this.syncControl(); },\n    validate: () => this.formValidation(),\n  }) : undefined",
+              "default": "this.internals ? new FormController(this, {\n    internals: this.internals, syncOnUpdate: false, control: () => this.nativeControl,\n    value: () => this.formValue, state: () => this.checked ? 'checked' : 'unchecked',\n    disabled: () => this.effectiveDisabled,\n    onReset: () => { this.feedback.reset(); this.checkedDefaults.reset(); this.syncControl(); },\n    onRestore: (state) => { if (typeof state === 'string') this.checked = state === 'checked'; this.syncControl(); },\n    validate: () => this.formValidation(),\n  }) : undefined",
               "inheritedFrom": {
                 "name": "ChoiceBase",
                 "module": "src/checkbox/choice-base.ts"
@@ -104266,6 +105939,20 @@
               },
               "type": {
                 "text": "HTMLInputElement | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onControlChange",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(event: Event): void => this.handleChange(event)",
+              "inheritedFrom": {
+                "name": "ChoiceBase",
+                "module": "src/checkbox/choice-base.ts"
+              },
+              "type": {
+                "text": "(event: Event) => void"
               }
             },
             {
@@ -106849,6 +108536,16 @@
             },
             {
               "kind": "field",
+              "name": "onSlotChange",
+              "privacy": "private",
+              "readonly": true,
+              "default": "(): void => this.readChildren()",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "orientation",
               "privacy": "public",
               "default": "'horizontal'",
@@ -106933,6 +108630,36 @@
               },
               "type": {
                 "text": "StaticStylesController | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncAttribute",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "Element"
+                  }
+                },
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string | null"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
               }
             },
             {
@@ -107289,6 +109016,15 @@
               "attribute": "label",
               "type": {
                 "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onRemove",
+              "privacy": "private",
+              "default": "() => {\n        if (!this.disabled)\n            dispatchAction(this, { action: 'remove', data: { value: this.value } }, { cancelable: true });\n    }",
+              "type": {
+                "text": "() => void"
               }
             },
             {
@@ -107842,7 +109578,6 @@
               "name": "error",
               "description": "Application-supplied error; sets custom validity until cleared.",
               "privacy": "public",
-              "default": "''",
               "attribute": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -108024,6 +109759,29 @@
               }
             },
             {
+              "kind": "method",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "inputMode",
               "privacy": "public",
@@ -108090,6 +109848,29 @@
               },
               "type": {
                 "text": "NodeList | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markDirtyOnInput",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
               }
             },
             {
@@ -108612,7 +110393,6 @@
               "type": {
                 "text": "string"
               },
-              "default": "''",
               "fieldName": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -109733,7 +111513,6 @@
               "name": "error",
               "description": "Application-supplied error; sets custom validity until cleared.",
               "privacy": "public",
-              "default": "''",
               "attribute": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -109915,6 +111694,29 @@
               }
             },
             {
+              "kind": "method",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "inputMode",
               "privacy": "public",
@@ -109981,6 +111783,29 @@
               },
               "type": {
                 "text": "NodeList | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markDirtyOnInput",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
               }
             },
             {
@@ -110488,7 +112313,6 @@
               "type": {
                 "text": "string"
               },
-              "default": "''",
               "fieldName": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -111493,7 +113317,6 @@
               "name": "error",
               "description": "Application-supplied error; sets custom validity until cleared.",
               "privacy": "public",
-              "default": "''",
               "attribute": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -111685,6 +113508,29 @@
               }
             },
             {
+              "kind": "method",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "hourCycle",
               "description": "auto follows locale; 12 or 24 selects a display cycle without changing the value.",
@@ -111814,6 +113660,29 @@
               "attribute": "locale",
               "type": {
                 "text": "string"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markDirtyOnInput",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "FormFieldElement"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormFieldElement",
+                "module": "src/forms-private/form-field.ts"
               }
             },
             {
@@ -112388,7 +114257,6 @@
               "type": {
                 "text": "string"
               },
-              "default": "''",
               "fieldName": "error",
               "inheritedFrom": {
                 "name": "FormFieldElement",
@@ -114030,6 +115898,24 @@
             },
             {
               "kind": "field",
+              "name": "onCloseClick",
+              "privacy": "private",
+              "default": "()=>{this.dismiss();}",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onKeyDown",
+              "privacy": "private",
+              "default": "(event:KeyboardEvent)=>{if(event.key==='Escape'&&!event.defaultPrevented){event.preventDefault();event.stopPropagation();this.dismiss('escape');}}",
+              "type": {
+                "text": "(event: KeyboardEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "open",
               "description": "Open state. Explicit property writes are silent; dismiss() proposes a cancelable change.",
               "privacy": "public",
@@ -115097,6 +116983,37 @@
               }
             },
             {
+              "kind": "method",
+              "name": "handleToggleClick",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "EnToggleButton"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hydratedControl",
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "EnButton",
+                "module": "src/button/element.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
               "kind": "field",
               "name": "iconOnly",
               "description": "Square icon action with a visually hidden label. Place the visible icon in `slot=\"prefix\"` or `slot=\"suffix\"` (the default slot is visually hidden).",
@@ -115225,6 +117142,35 @@
               "default": "false",
               "type": {
                 "text": "boolean | 'mixed'"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "preventDisabledClick",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "EnButton"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnButton",
+                "module": "src/button/element.ts"
               }
             },
             {
@@ -116634,7 +118580,7 @@
               "name": "formAdapter",
               "privacy": "private",
               "readonly": true,
-              "default": "this.internals ? new FormController(this, {\n        internals: this.internals, value: () => {\n            if (!this.name)\n                return null;\n            const data = new FormData();\n            for (const value of this.value)\n                data.append(this.name, value);\n            return data;\n        }, state: () => JSON.stringify(this.value), disabled: () => this.effectiveDisabled,\n        onReset: () => { this.showError = false; this.query = ''; this.defaults.reset(); },\n        onRestore: state => { if (typeof state === 'string')\n            this.value = parse(state); },\n        validate: () => ({ flags: this.validationMessage ? { customError: true } : {}, message: this.validationMessage, anchor: this.focusControl ?? undefined }),\n    }) : undefined",
+              "default": "this.internals ? new FormController(this, {\n        internals: this.internals, syncOnUpdate: false, value: () => {\n            if (!this.name)\n                return null;\n            const data = new FormData();\n            for (const value of this.value)\n                data.append(this.name, value);\n            return data;\n        }, state: () => JSON.stringify(this.value), disabled: () => this.effectiveDisabled,\n        onReset: () => { this.showError = false; this.query = ''; this.defaults.reset(); },\n        onRestore: state => { if (typeof state === 'string')\n            this.value = parse(state); },\n        validate: () => ({ flags: this.validationMessage ? { customError: true } : {}, message: this.validationMessage, anchor: this.focusControl ?? undefined }),\n    }) : undefined",
               "inheritedFrom": {
                 "name": "MultipleChoice",
                 "module": "src/internal/multiple-choice.ts"
@@ -116734,6 +118680,35 @@
               "inheritedFrom": {
                 "name": "EnElement",
                 "module": "src/internal/en-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleHostFocusOut",
+              "privacy": "private",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "MultipleChoice"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "FocusEvent"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
               }
             },
             {
@@ -116837,6 +118812,97 @@
               },
               "type": {
                 "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesChange",
+              "privacy": "private",
+              "default": "(event: Event): void => {\n        const input = event.target as HTMLInputElement;\n        const choice = input.dataset?.choice;\n        if (choice === undefined) return;\n        this.toggle(choice);\n        input.checked = this.value.includes(choice);\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesClick",
+              "privacy": "private",
+              "default": "(event: MouseEvent): void => {\n        const target = event.target as Element | null;\n        if (this.choiceKind === 'checkbox') {\n            if (this.readOnly && target?.closest('input[data-choice]')) event.preventDefault();\n            return;\n        }\n        const button = target?.closest<HTMLButtonElement>('button[data-choice]');\n        if (button?.dataset.choice) this.toggle(button.dataset.choice);\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: MouseEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesFocusIn",
+              "privacy": "private",
+              "default": "(event: FocusEvent): void => {\n        if (this.choiceKind === 'checkbox') return;\n        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-choice]');\n        if (button?.dataset.choice && this.activeValue !== button.dataset.choice) {\n            this.activeValue = button.dataset.choice;\n            this.requestUpdate();\n        }\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: FocusEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChoicesMouseDown",
+              "privacy": "private",
+              "default": "(event: MouseEvent): void => {\n        if (this.choiceKind === 'picker' && (event.target as Element | null)?.closest('button[data-choice]')) {\n            event.preventDefault();\n        }\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: MouseEvent) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onQueryClick",
+              "privacy": "private",
+              "default": "(): void => {\n        this.expanded = true;\n        this.requestUpdate();\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onQueryInput",
+              "privacy": "private",
+              "default": "(event: Event): void => {\n        this.query = (event.target as HTMLInputElement).value;\n        this.expanded = true;\n        this.requestUpdate();\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onTagsClick",
+              "privacy": "private",
+              "default": "(event: MouseEvent): void => {\n        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-remove]');\n        if (button?.dataset.remove) this.toggle(button.dataset.remove, 'remove');\n    }",
+              "inheritedFrom": {
+                "name": "MultipleChoice",
+                "module": "src/internal/multiple-choice.ts"
+              },
+              "type": {
+                "text": "(event: MouseEvent) => void"
               }
             },
             {
@@ -123258,6 +125324,15 @@
             },
             {
               "kind": "field",
+              "name": "onLatestClick",
+              "privacy": "private",
+              "default": "() => { this.scrollToLatest(); }",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "onScroll",
               "privacy": "private",
               "default": "() => { const v = this.viewport; if (!v)\n        return; const atEnd = v.scrollHeight - v.scrollTop - v.clientHeight < 4; if (this.followLatest)\n        this.following = atEnd;\n    else if (!atEnd)\n        this.following = false; if (atEnd)\n        this.seen = this.messages.length; this.requestUpdate(); }",
@@ -127312,6 +129387,15 @@
               "readonly": true,
               "type": {
                 "text": "HTMLAnchorElement[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onListClick",
+              "privacy": "private",
+              "default": "(event: MouseEvent) => {\n\t\tif (this.childErrors.view.active) {\n\t\t\tconst slot = event.composedPath().find(node => (node as Element).localName === 'slot' && (node as HTMLSlotElement).name.startsWith(FORM_SLOT_PREFIX)) as HTMLSlotElement | undefined;\n\t\t\tif (slot) this.activateChild(event, slot.name.slice(FORM_SLOT_PREFIX.length));\n\t\t\treturn;\n\t\t}\n\t\tconst link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-issue-index]');\n\t\tconst item = link?.dataset.issueIndex === undefined ? undefined : this.items[Number(link.dataset.issueIndex)];\n\t\tif (item) this.activate(event, item);\n\t}",
+              "type": {
+                "text": "(event: MouseEvent) => void"
               }
             },
             {

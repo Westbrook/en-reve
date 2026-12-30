@@ -23,11 +23,11 @@ const thumb = css`
   box-shadow:var(--_en-color-slider-thumb-shadow);
   opacity:var(--_en-color-slider-thumb-opacity,1);
 `;
-export const colorSliderStyles = sizedStyles(css`
+export const colorSliderStyles = /*#__PURE__*/ (() => sizedStyles(css`
   :host { display:block; min-inline-size:0; }
   :host([checkerboard]) { --_en-color-checker:repeating-conic-gradient(var(--en-color-slider-checker-light,#fff) 0% 25%,var(--en-color-slider-checker-dark,#b8b8b8) 0% 50%); }
   :host(:dir(rtl)) .en-range { --_en-color-gradient:var(--_en-color-gradient-rtl); --_en-color-gradient-fallback:var(--_en-color-gradient-fallback-rtl); }
-  .en-range-row[data-orientation='vertical'] .en-range { --_en-color-gradient:var(--_en-color-gradient-vertical); --_en-color-gradient-fallback:var(--_en-color-gradient-fallback-vertical); }
+  .en-range-row[data-orientation='vertical'] .en-range, :where(:host([orientation='vertical'])) .en-range-row .en-range { --_en-color-gradient:var(--_en-color-gradient-vertical); --_en-color-gradient-fallback:var(--_en-color-gradient-fallback-vertical); }
   /* Keep the specialized hollow thumb and continuous gradient authoritative.
      Meaningful inherited slider hooks remain explicit opt-in refinements. */
   .en-range {
@@ -78,10 +78,10 @@ export const colorSliderStyles = sizedStyles(css`
     .en-range:enabled:not([aria-disabled='true']):hover::-moz-range-thumb { ${thumb} }
   }
   .en-field { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; }
-  .en-range-row:not([data-orientation='vertical']) { display:contents; }
-  .en-range-row:not([data-orientation='vertical']) > .en-range { grid-column:1 / -1; grid-row:2; inline-size:calc(100% - 2px); }
-  .en-range-row:not([data-orientation='vertical']) > .en-range-editor { grid-column:2; grid-row:1; inline-size:5.5rem; min-inline-size:0; }
-  .en-range-row:not([data-orientation='vertical']) > output { grid-column:2; grid-row:1; }
+  .en-range-row:not([data-orientation='vertical']):not(:where(:host([orientation='vertical']) .en-range-row)) { display:contents; }
+  .en-range-row:not([data-orientation='vertical']):not(:where(:host([orientation='vertical']) .en-range-row)) > .en-range { grid-column:1 / -1; grid-row:2; inline-size:calc(100% - 2px); }
+  .en-range-row:not([data-orientation='vertical']):not(:where(:host([orientation='vertical']) .en-range-row)) > .en-range-editor { grid-column:2; grid-row:1; inline-size:5.5rem; min-inline-size:0; }
+  .en-range-row:not([data-orientation='vertical']):not(:where(:host([orientation='vertical']) .en-range-row)) > output { grid-column:2; grid-row:1; }
   en-text-field.en-range-editor::part(label) { position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   en-text-field.en-range-editor { --en-field-gap:0; }
   en-text-field.en-range-editor::part(control) { inline-size:100%; min-inline-size:0; }
@@ -101,4 +101,4 @@ export const colorSliderStyles = sizedStyles(css`
       .en-range:enabled:not([aria-disabled='true']):hover::-moz-range-thumb { background:Canvas; border-color:CanvasText; box-shadow:none; forced-color-adjust:none; }
     }
   }
-`);
+`))();

@@ -95,7 +95,7 @@ export class RovingFocusController implements ReactiveController {
         lease.set(tabIndex);
       } else {
         if (!this.#original.has(item)) this.#original.set(item, item.getAttribute('tabindex'));
-        item.tabIndex = tabIndex;
+        if (item.tabIndex !== tabIndex) item.tabIndex = tabIndex;
       }
     }
     if (displaced) this.#focusOwner = undefined;

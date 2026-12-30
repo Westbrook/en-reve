@@ -1,7 +1,7 @@
 import { isDOMElement } from '../internal/dom-kind.js';
 import { connectionDocument } from '../internal/element-registry.js';
 import { declareElementKind, hasElementKind } from '../internal/element-kind.js';
-import { html, css, type PropertyValues } from 'lit';
+import { html, css, nothing, type PropertyValues } from 'lit';
 import { EnElement } from '../internal/en-element.js';
 import { foundationStyles } from '@en-reve/styles/foundations.js';
 import { toastStyles } from '@en-reve/styles/toast.js';
@@ -140,10 +140,12 @@ export class EnToast extends EnElement {
 		if(changed.has('open')||changed.has('duration')||(changed.has('announcement')&&this.messageText!==this.timingText))this.resetBudget();
 		this.actionsChanged();
 	}
-	protected override render(){return html`<article class="en-toast" part="base" data-variant=${this.variant} ?hidden=${!this.open} @pointerdown=${this.swipeStart} @pointermove=${this.swipeMove} @pointerup=${this.swipeEnd} @pointercancel=${this.swipeCancel} @lostpointercapture=${this.swipeCancel} @keydown=${(event:KeyboardEvent)=>{if(event.key==='Escape'&&!event.defaultPrevented){event.preventDefault();event.stopPropagation();this.dismiss('escape');}}}>
+	private onKeyDown=(event:KeyboardEvent)=>{if(event.key==='Escape'&&!event.defaultPrevented){event.preventDefault();event.stopPropagation();this.dismiss('escape');}};
+	private onCloseClick=()=>{this.dismiss();};
+	protected override render(){return html`<article class="en-toast" part="base" ?hidden=${!this.open} @pointerdown=${this.swipeStart} @pointermove=${this.swipeMove} @pointerup=${this.swipeEnd} @pointercancel=${this.swipeCancel} @lostpointercapture=${this.swipeCancel} @keydown=${this.onKeyDown}>
 		<span class="en-toast__icon" part="icon" aria-hidden="true"><slot name="icon"><en-icon name=${this.variant==='success'?'check':this.variant==='warning'||this.variant==='danger'?'warning':'info'}></en-icon></slot></span>
 		<div class="en-toast__body"><div class="en-toast__content" part="content"><slot></slot></div><div part="actions" class="en-toast__actions"><slot name="actions" @slotchange=${this.actionsChanged}></slot></div></div>
-		<en-button class="en-toast__close" variant="ghost" icon-only size="inherit" exportparts="control:close" @click=${()=>this.dismiss()}><en-icon slot="prefix" name="close" aria-hidden="true"></en-icon><span slot="label">${this.dismissLabel}</span></en-button>
+		<en-button class="en-toast__close" variant="ghost" icon-only size=${this.hasAttribute('size') ? 'inherit' : nothing} exportparts="control:close" @click=${this.onCloseClick}><en-icon slot="prefix" name="close" aria-hidden="true"></en-icon><span slot="label">${this.dismissLabel}</span></en-button>
 	</article>`;}
 }
 declareElementKind(EnToast, 'toast');

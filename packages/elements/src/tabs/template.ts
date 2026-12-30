@@ -6,7 +6,7 @@ export interface TabsView {
 }
 
 export function tabsTemplate(view: TabsView, onSlotChange: () => void) {
-  return html`<div class="en-tabs" part="base" data-orientation=${view.orientation}>
+  return html`<div class="en-tabs" part="base">
     <div class="en-tab-list" part="tab-list" role="tablist" aria-label=${view.label} aria-orientation=${view.orientation}>
       <slot name="tab" @slotchange=${onSlotChange}></slot>
     </div>

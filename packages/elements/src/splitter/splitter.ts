@@ -7,7 +7,7 @@ import { createValueModel } from '@en-reve/primitives/state/value.js';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import { SignalController } from '@en-reve/primitives/interactions/signal-controller.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { layoutStyles } from '@en-reve/styles/surfaces.js';
+import { splitterStyles } from '@en-reve/styles/surfaces.js';
 
 interface DragSession {
   pointerId: number;
@@ -34,7 +34,7 @@ export class EnSplitter extends EnElement {
     label: { type: String },
     disabled: { type: Boolean, reflect: true },
   };
-  static override styles = [foundationStyles, blockHostStyles, layoutStyles, css`
+  static override styles = [foundationStyles, blockHostStyles, splitterStyles, css`
     :host { display: block; touch-action: none; user-select: none; min-inline-size: 0; min-block-size: 0; }
     :host([orientation="vertical"]) { cursor: col-resize; }
     :host([orientation="horizontal"]) { cursor: row-resize; }
@@ -211,7 +211,7 @@ export class EnSplitter extends EnElement {
   }
 
   protected override render() {
-    return splitterTemplate(this.orientation);
+    return splitterTemplate();
   }
 }
 

@@ -10,11 +10,17 @@ const restBorder = o('--en-input-border-color', o('--en-control-border-color', t
 const hoverBorder = o('--en-input-hover-border-color', restBorder);
 
 /** Frame-only refinements. Compound controls pass their outer frame, never steppers. */
-export function fieldPresentation(base: CSSResult, invalid: CSSResult): CSSResult {
+export function fieldPresentation(base: CSSResult, invalid: CSSResult, compound?: CSSResult): CSSResult {
+  const restSelector = compound ? css`${base}, ${compound}` : base;
+  const hoverRule = compound
+    ? css`
+      ${base}:hover:where(:not(:disabled):not([aria-disabled='true'])),
+      ${compound}:hover:where(:not([aria-disabled='true']):not(:has(:disabled)))`
+    : css`${base}:hover:where(:not(:disabled):not([aria-disabled='true']):not(:has(:disabled)))`;
   return css`
-    ${base} { border-radius: ${fieldRadius}; border-width: ${fieldBorderWidth}; border-color: ${restBorder}; --_en-field-bottom-fallback: ${restBorder}; }
+    ${restSelector} { border-radius: ${fieldRadius}; border-width: ${fieldBorderWidth}; border-color: ${restBorder}; --_en-field-bottom-fallback: ${restBorder}; }
     @media (hover: hover) {
-      ${base}:hover:where(:not(:disabled):not([aria-disabled='true']):not(:has(:disabled))) { border-color: ${hoverBorder}; --_en-field-bottom-fallback: ${hoverBorder}; }
+      ${hoverRule} { border-color: ${hoverBorder}; --_en-field-bottom-fallback: ${hoverBorder}; }
     }
     ${invalid} { border-color: ${o('--en-input-invalid-border-color', t('--en-color-danger-text'))}; }
   `;

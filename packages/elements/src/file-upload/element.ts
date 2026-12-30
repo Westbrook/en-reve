@@ -2,7 +2,7 @@ import { applicationValidation } from '../forms-private/validation-feedback.js';
 import type { PropertyValues } from 'lit';
 import { EnElement } from '../internal/en-element.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
-import { formStyles } from '@en-reve/styles/controls.js';
+import { fieldFormStyles } from '@en-reve/styles/controls.js';
 import { fileUploadStyles } from '@en-reve/styles/file-upload.js';
 import { FormController, type FormValue } from '@en-reve/primitives/interactions/form-controller.js';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
@@ -66,7 +66,7 @@ export class EnFileUpload extends EnElement {
     label: {}, description: {}, chooseLabel: {attribute:'choose-label'}, dropLabel: {attribute:'drop-label'},
     validationText: {attribute:'validation-text'}, constraintsText: {attribute:'constraints-text'}, removeLabel: {attribute:false}, rejectionText: {attribute:false},
   };
-  static override styles = [foundationStyles, blockHostStyles, formStyles, fileUploadStyles];
+  static override styles = [foundationStyles, blockHostStyles, fieldFormStyles, fileUploadStyles];
   static formAssociated = true;
   /** Repeated form entry name; each selected file is submitted under this name. */
   declare name: string;

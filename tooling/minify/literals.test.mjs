@@ -170,3 +170,17 @@ test('nonbreaking spaces retain adjacent word gaps, repeated spaces and expressi
     assert.deepEqual(elements(tree, 'p').map(text), expected);
   }
 });
+
+test('static boolean attributes stay collapsed while dynamic bindings on boolean-named attributes survive', async (t) => {
+  const source = "import {html} from 'lit'; const controls='auto'; const boundaries=true; export const output=html`<en-carousel controls=${controls} ?boundary-controls=${boundaries} loop><select><option value=\"\" selected disabled hidden></option></select></en-carousel>`;";
+  const { module } = await evaluate(t, source, true);
+  const tree = parseFragment(await collectResult(render(module.output)));
+  const carousel = elements(tree, 'en-carousel')[0];
+  assert.equal(carousel.attrs.find(a => a.name === 'controls')?.value, 'auto');
+  assert.equal(carousel.attrs.find(a => a.name === 'boundary-controls')?.value, '');
+  assert.equal(carousel.attrs.find(a => a.name === 'loop')?.value, '');
+  const option = elements(tree, 'option')[0];
+  assert.equal(option.attrs.find(a => a.name === 'disabled')?.value, '');
+  assert.equal(option.attrs.find(a => a.name === 'hidden')?.value, '');
+});
+

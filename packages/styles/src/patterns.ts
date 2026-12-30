@@ -3,8 +3,38 @@ import { insetActionContext } from './internal/inset-action.js';
 import { css } from 'lit';
 import { sizedStyles } from './internal/sizing.js';
 import { token as t, override as o } from './internal/values.js';
+const tagRules = () => css`
+  .en-tag { display: inline-flex; align-items: center; gap: 0; border: ${t('--en-border-width')} solid ${t('--en-color-boundary')}; border-radius: ${t('--en-radius-control')}; padding-inline: ${t('--en-space-2')}; background: ${t('--en-color-surface-subtle')}; }
+  .en-tag:has(> .en-button) { padding-inline-end: 0; }
+  ${insetActionContext(css`.en-tag`, css`.en-tag > .en-button`, t('--en-radius-control'), t('--en-border-width'))}
+  .en-tag > .en-button { padding-inline:${t('--en-space-1')}; }
+`;
+
+const toggleButtonRules = () => css`
+  @media (hover: hover) {
+    .en-button:is([aria-pressed=true], [aria-pressed=mixed]):is(:disabled, [aria-disabled=true], :not(:hover):not(:active)) { background: ${t('--en-color-selected')}; color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action')}; }
+    .en-button:is([aria-pressed=true], [aria-pressed=mixed]):not(:disabled):not([aria-disabled=true]):hover { background: color-mix(in srgb, ${t('--en-color-selected')} 84%, ${t('--en-color-action')}); color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action-hover')}; }
+  }
+  @media (hover: none) {
+    .en-button:is([aria-pressed=true], [aria-pressed=mixed]):is(:disabled, [aria-disabled=true], :not(:active)) { background: ${t('--en-color-selected')}; color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action')}; }
+  }
+  .en-button:is([aria-pressed=true], [aria-pressed=mixed]):not(:disabled):not([aria-disabled=true]):active { background: color-mix(in srgb, ${t('--en-color-selected')} 72%, ${t('--en-color-action')}); color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action-pressed')}; }
+`;
+
+/** Leaf stylesheet for EnTag without unrelated pattern compositions. */
+export const tagStyles = /*#__PURE__*/ (() => sizedStyles(css`
+  [hidden] { display: none !important; }
+  ${tagRules()}
+`))();
+
+/** Leaf stylesheet for EnToggleButton pressed states without unrelated pattern compositions. */
+export const toggleButtonStyles = /*#__PURE__*/ (() => sizedStyles(css`
+  ${toggleButtonRules()}
+  @media (forced-colors: active) { .en-button[aria-pressed=true] { border-color: Highlight; } }
+`))();
+
 /** Shared compositions built from existing semantic controls and theme families. */
-export const patternStyles = sizedStyles(css`
+export const patternStyles = /*#__PURE__*/ (() => sizedStyles(css`
   [hidden] { display: none !important; }
   .en-choice-group { display:flex; flex-wrap:wrap; gap:${t('--en-space-2')}; }
   :host([orientation=vertical]) .en-choice-group { flex-direction:column; }
@@ -30,23 +60,16 @@ export const patternStyles = sizedStyles(css`
   .en-selection-list .en-choice { flex:1; }
   .en-choice small, .en-choice-card small { display: block; color: ${t('--en-color-text-muted')}; }
   .en-tags { display: flex; flex-wrap: wrap; gap: ${t('--en-space-2')}; }
-  .en-tag { display: inline-flex; align-items: center; gap: ${t('--en-space-1')}; border: ${t('--en-border-width')} solid ${t('--en-color-boundary')}; border-radius: ${t('--en-radius-control')}; padding-inline: ${t('--en-space-2')}; background: ${t('--en-color-surface-subtle')}; }
-  .en-tag:has(> .en-button) { padding-inline-end: 0; }
-  ${insetActionContext(css`.en-tag`, css`.en-tag > .en-button`, t('--en-radius-control'), t('--en-border-width'))}
-  .en-tag { gap:0; }
-  .en-tag > .en-button { padding-inline:${t('--en-space-1')}; }
+  ${tagRules()}
   .en-picker { position: relative; display: grid; gap: ${t('--en-space-2')}; }
   .en-picker-options { position: absolute; inset-inline: 0; inset-block-start: 100%; z-index: 10; background: ${t('--en-color-surface')}; max-block-size: 16rem; overflow: auto; border: ${t('--en-border-width')} solid ${t('--en-color-boundary')}; border-radius: ${t('--en-radius-control')}; padding: ${t('--en-space-1')}; }
   @media (hover: hover) {
     .en-option[aria-selected=true]:is(:disabled, [aria-disabled=true], :not(:hover):not(:active)) { background: ${t('--en-color-selected')}; color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action')}; }
-    .en-button:is([aria-pressed=true], [aria-pressed=mixed]):is(:disabled, [aria-disabled=true], :not(:hover):not(:active)) { background: ${t('--en-color-selected')}; color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action')}; }
-    .en-button:is([aria-pressed=true], [aria-pressed=mixed]):not(:disabled):not([aria-disabled=true]):hover { background: color-mix(in srgb, ${t('--en-color-selected')} 84%, ${t('--en-color-action')}); color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action-hover')}; }
   }
   @media (hover: none) {
     .en-option[aria-selected=true]:is(:disabled, [aria-disabled=true], :not(:active)) { background: ${t('--en-color-selected')}; color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action')}; }
-    .en-button:is([aria-pressed=true], [aria-pressed=mixed]):is(:disabled, [aria-disabled=true], :not(:active)) { background: ${t('--en-color-selected')}; color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action')}; }
   }
-  .en-button:is([aria-pressed=true], [aria-pressed=mixed]):not(:disabled):not([aria-disabled=true]):active { background: color-mix(in srgb, ${t('--en-color-selected')} 72%, ${t('--en-color-action')}); color: ${t('--en-color-action-text')}; border-color: ${t('--en-color-action-pressed')}; }
+  ${toggleButtonRules()}
   ${joinedButtonStyles}
   .en-meter-label { display:grid; gap:${t('--en-space-2')}; }
   .en-meter { inline-size:100%; accent-color:${t('--en-color-action')}; }
@@ -79,4 +102,4 @@ export const patternStyles = sizedStyles(css`
   .en-joined-actions { display:flex; gap:${t('--en-space-1')}; }
   @media(max-width:42rem) { .en-app-shell { grid-template-columns:minmax(0,1fr); } }
   @media (forced-colors: active) { .en-choice-card:has(:checked), .en-option[aria-selected=true], .en-button[aria-pressed=true] { border-color: Highlight; } }
-`);
+`))();

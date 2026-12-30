@@ -3,7 +3,6 @@ import { ScopedContext } from './internal/context-consumer.js';
 import { colorMessagesContext, mergeMessageOverrides } from './messages-context.js';
 import type {ColorChannel, ColorMessages} from './color-picker/messages.js';
 import { html, type PropertyValues } from 'lit';
-import { styleMap } from 'lit/directives/style-map.js';
 import { EnElement } from './internal/en-element.js';
 import { dispatchChange, dispatchDraftInput } from '@en-reve/primitives/interactions/events.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
@@ -78,8 +77,12 @@ export class EnColorPlane extends EnElement {
   /** Localized alpha label. */
   declare alphaLabel:string;
   constructor(){super();this.validationText="";this.alpha=false;this.disabled=false;this.label='Color plane';this.hueLabel='Hue';this.saturationLabel='Saturation';this.brightnessLabel='Value';this.alphaLabel='Alpha';this.paintReady=false;this.invalid=false;}
-  protected override firstUpdated(changes:PropertyValues){super.firstUpdated(changes);this.paintReady=true;}
-  protected override willUpdate(changes:PropertyValues){super.willUpdate(changes);if(changes.has('disabled')&&this.disabled)this.cancelGesture();}
+  protected override firstUpdated(changes:PropertyValues){super.firstUpdated(changes);if(!this.paintReady)this.paintReady=true;}
+  protected override willUpdate(changes:PropertyValues){
+    super.willUpdate(changes);
+    if(!this.hasUpdated&&this.shadowRoot&&!this.shadowRoot.firstChild)this.paintReady=true;
+    if(changes.has('disabled')&&this.disabled)this.cancelGesture();
+  }
   override disconnectedCallback(){this.cancelGesture();super.disconnectedCallback();}
   override focus(options?:FocusOptions){this.renderRoot.querySelector<EnColorSlider>('en-color-slider')?.focus(options);}
   /** Validate authored color and exact numeric drafts. */
@@ -91,20 +94,34 @@ export class EnColorPlane extends EnElement {
   private emitPreview(value:string,inputType='colorPlane'){dispatchDraftInput(this,{value,isComposing:false,inputType});}
   private escape=(event:KeyboardEvent)=>{if(event.key==='Escape'&&this.gesture){event.preventDefault();event.stopPropagation();this.cancelGesture();}};
   private cancelGesture(){const gesture=this.gesture;if(!gesture)return;this.release();if(gesture.revision===this.revision)this.hsv=gesture.hsv;this.requestUpdate();this.emitPreview(this.value,'colorPlaneCancel');}
-  private cancelPointer(event:PointerEvent){if(event.pointerId===this.gesture?.id)this.cancelGesture();}
-  private point(event:PointerEvent){const gesture=this.gesture;if(!gesture||event.pointerId!==gesture.id)return;const box=gesture.target.getBoundingClientRect();if(!box.width||!box.height)return;const rtl=getComputedStyle(this).direction==='rtl';let saturation=Math.min(1,Math.max(0,(event.clientX-box.left)/box.width));if(rtl)saturation=1-saturation;this.hsv=[this.hsv[0],saturation*100,(1-Math.min(1,Math.max(0,(event.clientY-box.top)/box.height)))*100];this.requestUpdate();this.emitPreview(serializeColor(this.displayed));}
-  private down(event:PointerEvent){if(this.disabled||this.gesture||!event.isPrimary||event.button!==0)return;event.preventDefault();const target=event.currentTarget as HTMLElement;this.gesture={id:event.pointerId,target,value:this.value,hsv:[...this.hsv],revision:this.revision};target.setPointerCapture(event.pointerId);this.ownerDocument.addEventListener('keydown',this.escape,true);this.point(event);}
-  private up(event:PointerEvent){const gesture=this.gesture;if(!gesture||event.pointerId!==gesture.id)return;this.point(event);if(this.gesture!==gesture)return;const hsv=this.hsv,next=serializeColor(this.displayed);this.release();this.hsv=gesture.hsv;this.propose(next,'plane',hsv);this.emitPreview(this.value,'colorPlaneCommit');}
+  private cancelPointer=(event:PointerEvent)=>{if(event.pointerId===this.gesture?.id)this.cancelGesture();};
+  private point=(event:PointerEvent)=>{const gesture=this.gesture;if(!gesture||event.pointerId!==gesture.id)return;const box=gesture.target.getBoundingClientRect();if(!box.width||!box.height)return;const rtl=getComputedStyle(this).direction==='rtl';let saturation=Math.min(1,Math.max(0,(event.clientX-box.left)/box.width));if(rtl)saturation=1-saturation;this.hsv=[this.hsv[0],saturation*100,(1-Math.min(1,Math.max(0,(event.clientY-box.top)/box.height)))*100];this.requestUpdate();this.emitPreview(serializeColor(this.displayed));};
+  private down=(event:PointerEvent)=>{if(this.disabled||this.gesture||!event.isPrimary||event.button!==0)return;event.preventDefault();const target=event.currentTarget as HTMLElement;this.gesture={id:event.pointerId,target,value:this.value,hsv:[...this.hsv],revision:this.revision};target.setPointerCapture(event.pointerId);this.ownerDocument.addEventListener('keydown',this.escape,true);this.point(event);};
+  private up=(event:PointerEvent)=>{const gesture=this.gesture;if(!gesture||event.pointerId!==gesture.id)return;this.point(event);if(this.gesture!==gesture)return;const hsv=this.hsv,next=serializeColor(this.displayed);this.release();this.hsv=gesture.hsv;this.propose(next,'plane',hsv);this.emitPreview(this.value,'colorPlaneCommit');};
   private propose(next:string,reason:string,hsv?:HSV){if(this.disabled)return 'canceled';const previousHSV=this.hsv;const outcome=dispatchChange(this,{previous:this.value,proposed:next,reason,getRevision:()=>this.revision,stage:value=>{this.accepted=value;},rollback:value=>{this.accepted=value;this.hsv=previousHSV;},canCommit:()=>!this.disabled});if(outcome==='committed'||outcome==='unchanged'){this.hsv=hsv??toHSV(this.colorValue,this.hsv);this.invalid=false;}this.requestUpdate();return outcome;}
-  private channel(index:number,event:CustomEvent<{proposed:number}>){event.stopPropagation();this.cancelGesture();const next=[...this.hsv] as [number,number,number];if(index<3)next[index]=event.detail.proposed;const model=index===3 ? {...this.colorValue,alpha:event.detail.proposed/100} : fromHSV(this.colorValue,next);const outcome=this.propose(serializeColor(model),['hue','saturation','brightness','alpha'][index],next);if(outcome==='canceled'||outcome==='superseded'){event.preventDefault();(event.currentTarget as EnColorSlider).value=index===3 ? this.colorValue.alpha*100 : this.hsv[index];}}
+  private onChannelsChange=(event:CustomEvent<{proposed:number}>)=>{
+    const slider = event.target as EnColorSlider;
+    const raw = slider.dataset?.channel;
+    if (raw === undefined) return;
+    const index = Number(raw);
+    event.stopPropagation();
+    this.cancelGesture();
+    const next=[...this.hsv] as [number,number,number];
+    if(index<3)next[index]=event.detail.proposed;
+    const model=index===3 ? {...this.colorValue,alpha:event.detail.proposed/100} : fromHSV(this.colorValue,next);
+    const outcome=this.propose(serializeColor(model),['hue','saturation','brightness','alpha'][index],next);
+    if(outcome==='canceled'||outcome==='superseded'){event.preventDefault();slider.value=index===3 ? this.colorValue.alpha*100 : this.hsv[index];}
+  };
+  private onChannelsInput=(event:Event)=>event.stopPropagation();
   protected override render(){
     const model=this.displayed,hsv=this.hsv,supportsP3=this.paintReady&&typeof CSS!=='undefined'&&CSS.supports('color','color(display-p3 1 0 0)'),hue=fromHSV({...model,alpha:1},[hsv[0],100,100]),paint=colorPaint(hue,supportsP3),p3=model.space==='display-p3'&&supportsP3&&CSS.supports('background-image','linear-gradient(to right in display-p3, white, red)');
     const gradient=`linear-gradient(to right${p3 ? ' in display-p3' : ' in srgb'}, ${p3 ? 'color(display-p3 1 1 1)' : '#fff'}, ${p3 ? paint.value : paint.fallback})`;
     const labels=[this.hueLabel,this.saturationLabel,this.brightnessLabel],names=['hue','saturation','brightness'];if(this.alpha){labels.push(this.alphaLabel);names.push('alpha');}
+    const planeStyle=`--_en-plane-gradient:${gradient};--_en-plane-fallback:linear-gradient(to right,#fff,${paint.fallback});--_en-plane-hue:${paint.value};--_en-plane-x:${hsv[1]}%;--_en-plane-y:${100-hsv[2]}%`;
     return html`<div part="base" role="group" aria-label=${this.label}>
-      <div part="plane" aria-hidden="true" style=${styleMap({'--_en-plane-gradient':gradient,'--_en-plane-fallback':`linear-gradient(to right,#fff,${paint.fallback})`,'--_en-plane-hue':paint.value,'--_en-plane-x':`${hsv[1]}%`,'--_en-plane-y':`${100-hsv[2]}%`})} @pointerdown=${this.down} @pointermove=${this.point} @pointerup=${this.up} @pointercancel=${this.cancelPointer} @lostpointercapture=${this.cancelPointer}><span part="thumb"></span></div>
+      <div part="plane" aria-hidden="true" style=${planeStyle} @pointerdown=${this.down} @pointermove=${this.point} @pointerup=${this.up} @pointercancel=${this.cancelPointer} @lostpointercapture=${this.cancelPointer}><span part="thumb"></span></div>
       <p part="axes">${this.saturationLabel}: 0–100% · ${this.brightnessLabel}: 100–0%${model.space==='display-p3' ? ' · Display-P3' : ''}</p>
-      <div part="channels">${labels.map((label,index)=>{const value=index===3 ? model.alpha*100 : hsv[index],max=index===0 ? 360 : 100;const stops=Array.from({length:index===0 ? 7 : 2},(_,i)=>{if(index===3)return serializeColor({...model,alpha:i});const coordinate=(index===0 ? [hsv[0],100,100] : [...hsv]) as [number,number,number];coordinate[index]=index===0 ? i*60 : i*100;return serializeColor(fromHSV(model,coordinate));});return html`<en-color-slider part=${`channel ${names[index]}`} exportparts="control:slider,editor:channel-input,editor-field:channel-field,gradient:gradient,error:channel-error" size="inherit" .label=${label} .validationText=${this.effectiveMessages?.channels?.[names[index] as ColorChannel] ?? this.validationText} .editorLabel=${this.effectiveMessages?.exactValueLabel ?? 'Exact value'} .min=${0} .max=${max} .step=${.1} .value=${Math.round(value*10)/10} .stops=${stops} .valueText=${`${Math.round(value*10)/10}${index===0 ? '°' : '%'}`} editable show-value ?checkerboard=${model.alpha<1||index===3} ?disabled=${this.disabled} @en-change=${(event:CustomEvent<{proposed:number}>)=>this.channel(index,event)} @en-input=${(event:Event)=>event.stopPropagation()}></en-color-slider>`;})}</div>
+      <div part="channels" @en-change=${this.onChannelsChange} @en-input=${this.onChannelsInput}>${labels.map((label,index)=>{const value=index===3 ? model.alpha*100 : hsv[index],max=index===0 ? 360 : 100;const stops=Array.from({length:index===0 ? 7 : 2},(_,i)=>{if(index===3)return serializeColor({...model,alpha:i});const coordinate=(index===0 ? [hsv[0],100,100] : [...hsv]) as [number,number,number];coordinate[index]=index===0 ? i*60 : i*100;return serializeColor(fromHSV(model,coordinate));});return html`<en-color-slider data-channel=${index} part=${`channel ${names[index]}`} exportparts="control:slider,editor:channel-input,editor-field:channel-field,gradient:gradient,error:channel-error" size="inherit" .label=${label} .validationText=${this.effectiveMessages?.channels?.[names[index] as ColorChannel] ?? this.validationText} .editorLabel=${this.effectiveMessages?.exactValueLabel ?? 'Exact value'} .min=${0} .max=${max} .step=${.1} .value=${Math.round(value*10)/10} .stops=${stops} .valueText=${`${Math.round(value*10)/10}${index===0 ? '°' : '%'}`} editable show-value ?checkerboard=${model.alpha<1||index===3} ?disabled=${this.disabled}></en-color-slider>`;})}</div>
       ${this.invalid ? html`<p part="error" role="status">${this.effectiveMessages?.invalidColor ?? 'Unsupported color. The accepted color is unchanged.'}</p>` : ''}
     </div>`;
   }

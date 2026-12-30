@@ -161,10 +161,11 @@ export class EnColorPicker extends EnElement {
     fallbackRegistry: () => this.getRenderCreationRegistry(),
   });
   protected override firstUpdated(changed: PropertyValues): void {
-    super.firstUpdated(changed); this.paintReady=true;
+    super.firstUpdated(changed); if (!this.paintReady) this.paintReady=true;
   }
   protected override willUpdate(changed: PropertyValues): void {
     super.willUpdate(changed);
+    if (!this.hasUpdated && this.shadowRoot && !this.shadowRoot.firstChild) this.paintReady = true;
     if(changed.has('plane'))this.preview=undefined;
     if (changed.has('format') && !this.invalid) this.draft = this.color;
     if (changed.has('disabled') && this.disabled) { this.draft = this.color; this.invalid = false; this.authorError=false; }
@@ -203,7 +204,34 @@ export class EnColorPicker extends EnElement {
     const next = normalizeHexColor(this.draft);
     if (next) this.change(next, 'hex'); else this.invalid = true;
   }
-  private channel(index: number, event: CustomEvent<{proposed: number}>, hslMode: boolean): void {
+  private onHexInput = (event: CustomEvent<{value:string;isComposing:boolean}>): void => {
+    event.stopPropagation(); this.draft = event.detail.value; this.hexComposing = event.detail.isComposing; this.invalid = false;
+    if (!this.hexComposing && this.hexBlurPending) { this.hexBlurPending = false; queueMicrotask(() => this.acceptHex()); }
+  };
+  private stopEvent = (event: Event): void => event.stopPropagation();
+  private onHexFocusOut = (): void => { if (this.hexComposing) this.hexBlurPending = true; else this.acceptHex(); };
+  private onHexKeyDown = (event: KeyboardEvent): void => {
+    if (event.key === 'Enter' && !event.isComposing && !this.hexComposing) { event.preventDefault(); event.stopPropagation(); this.acceptHex(); }
+  };
+  private onConvertClick = (): void => { this.convertToSRGB(); };
+  private onFormatChange = (event: CustomEvent<{proposed: ColorFormat}>): void => { event.stopPropagation(); this.format = event.detail.proposed; };
+  private onAlphaChange = (event: Event): void => { event.stopPropagation(); this.alpha = (event.currentTarget as HTMLElement & {checked: boolean}).checked; };
+  private onPlaneInput = (event: CustomEvent<{value: string}>): void => { this.preview = event.detail.value; };
+  private onPlaneChange = (event: CustomEvent<{proposed: string; reason: string}>): void => {
+    event.stopPropagation(); this.preview = undefined;
+    const outcome = this.change(event.detail.proposed, event.detail.reason);
+    if (outcome === 'canceled' || outcome === 'superseded') { event.preventDefault(); (event.currentTarget as EnColorPlane).value = this.color; }
+  };
+  private onChannelsChange = (event: CustomEvent<{proposed: number}>): void => {
+    const slider = event.target as HTMLElement & { dataset: DOMStringMap; value: number };
+    const raw = slider.dataset?.channel;
+    if (raw === undefined) return;
+    this.channel(Number(raw), event, this.format === 'hsl', slider);
+  };
+  private onChannelsInput = (event: Event): void => {
+    if ((event.target as HTMLElement)?.dataset?.channel !== undefined) event.stopPropagation();
+  };
+  private channel(index: number, event: CustomEvent<{proposed: number}>, hslMode: boolean, slider: HTMLElement & { value: number }): void {
     event.stopPropagation();
     const model=this.colorValue, p3=model.space==='display-p3';
     const rgba = this.rgba, hsl: HSL = [...this.hsl];
@@ -225,7 +253,7 @@ export class EnColorPicker extends EnElement {
       // A canceled numeric proposal retains its editable draft in en-slider.
       // This compound control explicitly restores every channel to its accepted color.
       const accepted = this.rgba;
-      (event.currentTarget as HTMLElement & {value: number}).value = index === 3 ? Math.round(accepted[3] * 100) : hslMode ? Math.round(this.hsl[index] * 10) / 10 : this.colorValue.space==='display-p3' ? this.colorValue.channels[index] : accepted[index];
+      slider.value = index === 3 ? Math.round(accepted[3] * 100) : hslMode ? Math.round(this.hsl[index] * 10) / 10 : this.colorValue.space==='display-p3' ? this.colorValue.channels[index] : accepted[index];
     }
   }
   protected override render() {
@@ -243,29 +271,29 @@ export class EnColorPicker extends EnElement {
         ${hexMode || this.showHex ? html`<en-text-field id="hex" part="hex-field" exportparts="control:hex,description:hex-description,error:hex-error" size="small" spellcheck="false" autocapitalize="off" autocomplete="off"
           .label=${p3 ? `${this.hexLabel} (${messages?.approximationLabel ?? 'sRGB approximation'})` : this.hexLabel} .value=${p3 || this.draft===this.color ? approximation : this.draft} ?readonly=${p3} ?disabled=${this.disabled}
           .description=${this.invalid ? '' : p3 ? messages?.readOnlyApproximation ?? 'Read-only sRGB approximation. Convert explicitly to edit HEX or HSL.' : !this.color.startsWith('#') ? messages?.editableApproximation ?? 'HEX is an 8-bit approximation. Editing this field replaces the accepted color with that approximation.' : hexGuidance} .error=${this.invalid ? hexGuidance : ''}
-          @en-input=${(event: CustomEvent<{value:string;isComposing:boolean}>) => {event.stopPropagation();this.draft=event.detail.value;this.hexComposing=event.detail.isComposing;this.invalid=false;if(!this.hexComposing&&this.hexBlurPending){this.hexBlurPending=false;queueMicrotask(()=>this.acceptHex());}}}
-          @en-change=${(event:Event)=>event.stopPropagation()}
-          @focusout=${()=>{if(this.hexComposing)this.hexBlurPending=true;else this.acceptHex();}}
-          @keydown=${(event: KeyboardEvent) => {if (event.key === 'Enter' && !event.isComposing && !this.hexComposing) {event.preventDefault();event.stopPropagation();this.acceptHex();}}}></en-text-field>` : html`<code part="value">${this.color}</code>`}</div>
+          @en-input=${this.onHexInput}
+          @en-change=${this.stopEvent}
+          @focusout=${this.onHexFocusOut}
+          @keydown=${this.onHexKeyDown}></en-text-field>` : html`<code part="value">${this.color}</code>`}</div>
       ${this.authorError ? html`<p part="validation-message" role="status">${messages?.invalidColor ?? 'Unsupported color. Use a literal HEX, RGB, HSL, sRGB or Display-P3 color with channels and alpha in range. The accepted color is unchanged.'}</p>` : ''}
       ${p3 ? html`<p part="space">Display-P3 · <code>${this.color}</code></p><p part="gamut-message">${!inGamut(model,'srgb') ? (messages?.outOfGamut ?? 'Outside sRGB gamut. The sRGB approximation clips some channels.') : (messages?.inGamut ?? 'Fits within sRGB gamut.')} ${paint.value===paint.fallback ? (messages?.fallbackPaint ?? 'Showing an sRGB fallback; the Display-P3 value is preserved.') : (messages?.supportedPaint ?? 'Display-P3 paint is supported. Actual appearance depends on your display.')}</p>
-        ${locked ? html`<en-button part="conversion" ?disabled=${this.disabled} @click=${()=>this.convertToSRGB()}>${messages?.convertLabel ?? 'Convert to sRGB approximation'}</en-button>` : ''}` : ''}
+        ${locked ? html`<en-button part="conversion" ?disabled=${this.disabled} @click=${this.onConvertClick}>${messages?.convertLabel ?? 'Convert to sRGB approximation'}</en-button>` : ''}` : ''}
       <div part="formats"><en-select part="format" label=${this.formatLabel} .value=${hexMode ? 'hex' : this.format} .items=${[{value:'hex',label:'HEX'},{value:'rgb',label:p3 ? 'RGB (Display-P3)' : 'RGB'},{value:'hsl',label:'HSL'}]} ?disabled=${this.disabled}
-        @en-change=${(event: CustomEvent<{proposed: ColorFormat}>) => {event.stopPropagation(); this.format = event.detail.proposed;}}></en-select>
-        <en-switch part="alpha-toggle" .checked=${this.alpha} ?disabled=${this.disabled} @en-change=${(event: Event) => {event.stopPropagation(); this.alpha = (event.currentTarget as HTMLElement & {checked: boolean}).checked;}}>${this.alphaLabel}</en-switch></div>
-      <div part="channels">${this.plane ? html`<en-color-plane part="plane-control" exportparts="plane:plane,thumb:plane-thumb,axes:plane-axes,channel:channel,hue:hue,saturation:saturation,brightness:brightness,alpha:alpha,slider:slider,channel-field:channel-field,channel-input:channel-input,gradient:gradient,channel-error:channel-error" .messages=${messages} .validationText=${this.validationText} .value=${this.color} .label=${this.label} .hueLabel=${this.hueLabel} .saturationLabel=${this.saturationLabel} .brightnessLabel=${this.brightnessLabel} .alphaLabel=${this.alphaLabel} ?alpha=${this.alpha} ?disabled=${this.disabled}
-        @en-input=${(event:CustomEvent<{value:string}>)=>{this.preview=event.detail.value;}}
-        @en-change=${(event:CustomEvent<{proposed:string;reason:string}>)=>{event.stopPropagation();this.preview=undefined;const outcome=this.change(event.detail.proposed,event.detail.reason);if(outcome==='canceled'||outcome==='superseded'){event.preventDefault();(event.currentTarget as EnColorPlane).value=this.color;}}}></en-color-plane>` : labels.map((label,index) => {
+        @en-change=${this.onFormatChange}></en-select>
+        <en-switch part="alpha-toggle" .checked=${this.alpha} ?disabled=${this.disabled} @en-change=${this.onAlphaChange}>${this.alphaLabel}</en-switch></div>
+      <div part="channels" @en-change=${this.onChannelsChange} @en-input=${this.onChannelsInput}>${this.plane ? html`<en-color-plane part="plane-control" exportparts="plane:plane,thumb:plane-thumb,axes:plane-axes,channel:channel,hue:hue,saturation:saturation,brightness:brightness,alpha:alpha,slider:slider,channel-field:channel-field,channel-input:channel-input,gradient:gradient,channel-error:channel-error" .messages=${messages} .validationText=${this.validationText} .value=${this.color} .label=${this.label} .hueLabel=${this.hueLabel} .saturationLabel=${this.saturationLabel} .brightnessLabel=${this.brightnessLabel} .alphaLabel=${this.alphaLabel} ?alpha=${this.alpha} ?disabled=${this.disabled}
+        @en-input=${this.onPlaneInput}
+        @en-change=${this.onPlaneChange}></en-color-plane>` : labels.map((label,index) => {
         const max = index === 3 ? 100 : hslMode ? index === 0 ? 360 : 100 : p3RGB ? 1 : 255;
         const stops = p3 && (p3RGB || index===3) ? (index === 3 ? [serializeColor({...model,alpha:0}),serializeColor({...model,alpha:1})] : [0,1].map(n=>{const channels=[...model.channels] as [number,number,number];channels[index]=n;return serializeColor({...model,channels});})) : index === 3 ? [toHex([...rgba.slice(0,3),0] as typeof rgba),toHex([...rgba.slice(0,3),1] as typeof rgba)] :
           Array.from({length: hslMode && index === 0 ? 7 : hslMode && index === 2 ? 3 : 2}, (_,i) => {
             if (hslMode) { const channels: HSL = [...this.hsl]; channels[index] = index === 0 ? i * 60 : index === 2 ? i * 50 : i * 100; return toHex(fromHSL(channels, rgba[3])); }
             const channels: typeof rgba = [...rgba]; channels[index] = i * 255; return toHex(channels);
           });
-        return html`<en-color-slider part=${`channel ${names[index]}`} exportparts="control:slider,editor:channel-input,editor-field:channel-field,gradient:gradient,error:channel-error" size="inherit" label=${label} .validationText=${messages?.channels?.[names[index] as ColorChannel] ?? this.validationText} .editorLabel=${messages?.exactValueLabel ?? 'Exact value'}
+        return html`<en-color-slider data-channel=${index} part=${`channel ${names[index]}`} exportparts="control:slider,editor:channel-input,editor-field:channel-field,gradient:gradient,error:channel-error" size="inherit" label=${label} .validationText=${messages?.channels?.[names[index] as ColorChannel] ?? this.validationText} .editorLabel=${messages?.exactValueLabel ?? 'Exact value'}
           .min=${0} .max=${max} .step=${p3RGB && index!==3 ? .001 : hslMode && index !== 3 ? 0.1 : 1} .value=${values[index]} .stops=${stops} ?checkerboard=${index === 3 || rgba[3] < 1}
           ?editable=${this.editableChannels || !hexMode || index === 3} show-value .valueText=${index === 3 || (hslMode && index > 0) ? `${values[index]}%` : hslMode ? `${values[index]}°` : String(values[index])}
-          ?disabled=${this.disabled || (locked && index!==3)} @en-change=${(event: CustomEvent<{proposed: number}>) => this.channel(index,event,hslMode)} @en-input=${(event: Event) => event.stopPropagation()}></en-color-slider>`;
+          ?disabled=${this.disabled || (locked && index!==3)}></en-color-slider>`;
       })}</div>
       <slot name="palette"></slot><slot name="recent"></slot>
     </div>`;

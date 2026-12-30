@@ -3,7 +3,7 @@ import { css } from 'lit';
 import { sizedStyles } from './internal/sizing.js';
 import { token as t, override as o } from './internal/values.js';
 import { focusStylesFor, focusClearance } from './internal/focus-core.js';
-export const carouselStyles = sizedStyles(css `
+export const carouselStyles = /*#__PURE__*/ (() => sizedStyles(css `
  :host{display:block;min-inline-size:0}
  :host([hidden]),[hidden]{display:none!important}
  .base{display:grid;gap:${o('--en-carousel-gap', t('--en-space-3'))};min-inline-size:0}
@@ -30,7 +30,7 @@ export const carouselStyles = sizedStyles(css `
  .picker-number{font-variant-numeric:tabular-nums;line-height:1.4}
  .picker-button{flex:0 0 auto;min-inline-size:max(2.75rem,${controlTargetSize()});min-block-size:max(2.75rem,${controlTargetSize()});position:relative}
  .picker-button[aria-current=true]{background:${t('--en-color-selected')};color:${t('--en-color-text')};border-color:${t('--en-color-action')}}
- .picker-button[aria-current=true]::after{content:"";position:absolute;inset-inline:.4rem;inset-block-end:.15rem;block-size:3px;background:currentColor;border-radius:2px}
+ .picker-button[aria-current=true]::after{content: ""; box-sizing: border-box;position:absolute;inset-inline:.4rem;inset-block-end:.15rem;block-size:3px;background:currentColor;border-radius:2px}
  .picker-button:has(.thumbnail){padding:.3rem}
  .thumbnail{display:block;inline-size:5rem;block-size:2.75rem;object-fit:cover;border-radius:${t('--en-radius-control')};pointer-events:none}
  @media(any-pointer:coarse){.picker[data-bounded]{grid-template-columns:repeat(var(--_en-picker-count),minmax(max(2.75rem,${controlTargetSize(true)}),1fr))}.picker-button,.picker[data-bounded] .picker-button{min-inline-size:max(2.75rem,${controlTargetSize(true)});min-block-size:max(2.75rem,${controlTargetSize(true)})}}
@@ -38,10 +38,10 @@ export const carouselStyles = sizedStyles(css `
  .rotation{justify-self:start}
  :host(:dir(rtl)) .arrow{transform:scaleX(-1)}
  ${focusStylesFor(css `.viewport`)}
-`);
-export const carouselSlideStyles = sizedStyles(css `
+`))();
+export const carouselSlideStyles = /*#__PURE__*/ (() => sizedStyles(css `
  :host{display:block;min-inline-size:0}
  :host([hidden]){display:none!important}
  .slide{height:100%;box-sizing:border-box;border:${t('--en-border-width')} solid ${o('--en-carousel-border-color', t('--en-color-line'))};border-radius:${o('--en-carousel-radius', t('--en-radius-container'))};background:${o('--en-carousel-background', t('--en-color-surface'))};color:${t('--en-color-text')}}
  @media(forced-colors:active){.slide{background:Canvas;color:CanvasText;border-color:CanvasText}}
-`);
+`))();

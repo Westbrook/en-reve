@@ -212,7 +212,7 @@
     "./color-plane.css": "./dist/color-plane.css"
   },
   "scripts": {
-    "build": "node scripts/author-css.mjs && node ../../node_modules/typescript/bin/tsc -p tsconfig.json && node scripts/export-css.mjs",
+    "build": "node scripts/author-css.mjs && node ../../node_modules/typescript/bin/tsc -p tsconfig.json && node ../../tooling/minify/minify-dist.mjs dist --exclude dist/generated && node scripts/export-css.mjs",
     "check": "node scripts/author-css.mjs && node ../../node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
     "watch": "node scripts/watch-css.mjs",
     "test:authoring": "node ../../tooling/testing/invoke.mjs public --view='packages/styles#test:authoring' --"

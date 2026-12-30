@@ -6,28 +6,28 @@ import { token as t, override as o } from './internal/values.js';
 import { optionPaint } from './internal/option-paint.js';
 import { focusVisibleStylesFor, focusScrollStylesFor, focusExtent } from './internal/focus-core.js';
 
-export const treeStyles = sizedStyles(css`
+export const treeStyles = /*#__PURE__*/ (() => sizedStyles(css`
   .en-tree { display: flex; flex-direction: column; gap: ${o('--en-option-list-gap', t('--en-space-1'))}; min-inline-size: 0; isolation: isolate; }
   .en-tree > slot { display: contents; }
   .en-tree-error { color: ${t('--en-color-text')}; overflow-wrap: anywhere; }
   .en-tree-drag-preview { position: fixed; z-index: 1000; pointer-events: none; box-sizing: border-box; inline-size: 12rem; padding: ${t('--en-space-2')}; border: 1px solid ${t('--en-color-boundary')}; border-radius: ${t('--en-radius-control')}; background: ${t('--en-color-surface')}; color: ${t('--en-color-text')}; box-shadow: 0 4px 12px #0003; overflow-wrap: anywhere; }
   .en-tree-drop-indicator { position: fixed; z-index: 999; pointer-events: none; block-size: 2px; transform: translateY(-50%); background: ${t('--en-color-action')}; }
-  .en-tree-drop-indicator::before { content: ''; position: absolute; inset-inline-start: 0; inset-block-start: 50%; inline-size: 6px; block-size: 6px; border-radius: 50%; background: inherit; transform: translateY(-50%); }
+  .en-tree-drop-indicator::before { content: ''; box-sizing: border-box; position: absolute; inset-inline-start: 0; inset-block-start: 50%; inline-size: 6px; block-size: 6px; border-radius: 50%; background: inherit; transform: translateY(-50%); }
   @media (forced-colors: active) { .en-tree-drop-indicator { background: Highlight; } }
   .en-tree-drag-preview small { display: block; color: ${t('--en-color-text-muted')}; }
   .en-tree-move:has(fieldset), .en-tree-branch-controls { margin-block-start: ${t('--en-space-3')}; }
   .en-tree-move fieldset { display: flex; flex-wrap: wrap; align-items: end; gap: ${t('--en-space-3')}; margin-block-start: ${t('--en-space-3')}; min-inline-size: 0; border: 1px solid ${t('--en-color-boundary')}; border-radius: ${t('--en-radius-control')}; }
   .en-tree-move label { display: grid; gap: ${t('--en-space-1')}; flex: 1 1 10rem; min-inline-size: 0; }
   .en-tree-move select { appearance:none; grid-column:1; grid-row:2; min-inline-size: 0; max-inline-size: 100%; min-block-size: max(2.75rem, ${controlTargetSize()}); font: inherit; color: ${t('--en-color-text')}; background: ${t('--en-color-surface')}; border: 1px solid ${t('--en-color-boundary')}; border-radius: ${t('--en-radius-control')}; padding: ${t('--en-space-2')}; padding-inline-end:calc(${t('--en-space-2')} + ${t('--en-size-icon')} + ${t('--en-space-1')}); }
-  .en-tree-move label:has(> select)::after { content:''; grid-column:1; grid-row:2; align-self:center; justify-self:end; margin-inline-end:${t('--en-space-2')}; inline-size:${t('--en-size-icon')}; block-size:${t('--en-size-icon')}; background:currentColor; mask:${selectChevron} center / contain no-repeat; pointer-events:none; }
+  .en-tree-move label:has(> select)::after { content: ''; box-sizing: border-box; grid-column:1; grid-row:2; align-self:center; justify-self:end; margin-inline-end:${t('--en-space-2')}; inline-size:${t('--en-size-icon')}; block-size:${t('--en-size-icon')}; background:currentColor; mask:${selectChevron} center / contain no-repeat; pointer-events:none; }
   @media (any-pointer: coarse) { .en-tree-move select { min-block-size: max(2.75rem, ${controlTargetSize(true)}); } }
   .en-tree-move p:empty, .en-tree-branch-controls p:empty { margin: 0; }
   .en-tree-error[hidden] { display: none; }
   ${focusVisibleStylesFor(css`.en-tree:focus-visible`, { family: 'option', inset: true, restSelector: css`.en-tree` })}
-`);
+`))();
 
 /** Hierarchy is structural; only the row paints selection and the focus contour. */
-export const treeItemStyles = sizedStyles(css`
+export const treeItemStyles = /*#__PURE__*/ (() => sizedStyles(css`
   :host { min-inline-size: 0; }
   :host(:focus-within) { position: relative; z-index: 1; }
   :host([hidden]), :host([inert]), :host([aria-hidden='true' i]) { display: none; }
@@ -88,11 +88,11 @@ export const treeItemStyles = sizedStyles(css`
     :is(.en-tree-item[aria-disabled='true'], .en-tree-item[aria-disabled='true'] > .en-tree-row) > .en-tree-option { color: GrayText; }
     :is(.en-tree-item[aria-selected='true']:focus-visible, .en-tree-item[aria-selected='true']:focus-visible > .en-tree-row) > .en-tree-option { outline-color: HighlightText; }
   }
-`);
+`))();
 
 
 /** Data rows include their spacing in measured geometry; groups add no block extent. */
-export const treeDataStyles = css`
+export const treeDataStyles = /*#__PURE__*/ (() => css`
   :host([virtualize]) { display: flex; flex-direction: column; min-block-size: 0; }
   .en-tree-data-viewport { min-inline-size: 0; }
   /* A definite host allocation wins; the basis supplies the unsized fallback. */
@@ -114,4 +114,4 @@ export const treeDataStyles = css`
     .en-tree-loading { min-block-size: ${controlTargetSize(true)}; }
   }
   .en-tree-data [data-en-virtual-gap] { margin: 0; padding: 0; border: 0; pointer-events: none; }
-`;
+`)();

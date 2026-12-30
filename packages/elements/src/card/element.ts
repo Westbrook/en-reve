@@ -52,6 +52,28 @@ export class EnCard extends EnElement {
       this.hasHeader = presence.header;
       this.hasContent = presence.content;
       this.hasFooter = presence.footer;
+    } else if (this.shadowRoot && !this.shadowRoot.firstChild) {
+      let hasForwardedSlot = false;
+      let header = false;
+      let content = false;
+      let footer = false;
+      for (const node of this.childNodes) {
+        if (node.nodeType === 1) {
+          const el = node as Element;
+          if (el.localName === 'slot') { hasForwardedSlot = true; break; }
+          const slot = el.getAttribute('slot') ?? '';
+          if (slot === 'header') header = true;
+          else if (slot === 'footer') footer = true;
+          else if (slot === '') content = true;
+        } else if (node.nodeType === 3 && node.textContent?.trim()) {
+          content = true;
+        }
+      }
+      if (!hasForwardedSlot) {
+        this.hasHeader = header;
+        this.hasContent = content;
+        this.hasFooter = footer;
+      }
     }
   }
 

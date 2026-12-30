@@ -140,6 +140,14 @@ export class EnTabs extends EnElement {
     this.syncChildren();
   }
 
+  private syncAttribute(element: Element, name: string, value: string | null): void {
+    if (value === null) {
+      if (element.hasAttribute(name)) element.removeAttribute(name);
+    } else if (element.getAttribute(name) !== value) {
+      element.setAttribute(name, value);
+    }
+  }
+
   private syncChildren(): void {
     const enabled = this.tabs.filter((tab) => this.available(tab));
     const enabledSet = new Set(enabled);
@@ -147,18 +155,17 @@ export class EnTabs extends EnElement {
     if (!enabled.some((tab) => tab.value === this.focusKey)) this.focusKey = enabled.find((tab) => tab === selected)?.value ?? enabled[0]?.value ?? '';
     for (const tab of this.tabs) {
       const panel = this.panels.find((candidate) => candidate.value === tab.value);
-      tab.setAttribute('role', 'tab');
-      tab.setAttribute('aria-selected', String(tab === selected));
-      tab.setAttribute('aria-disabled', String(tab.disabled));
-      if (panel) tab.setAttribute('aria-controls', panel.id);
-      else tab.removeAttribute('aria-controls');
-      tab.tabIndex = enabledSet.has(tab) && tab.value === this.focusKey ? 0 : -1;
+      this.syncAttribute(tab, 'role', 'tab');
+      this.syncAttribute(tab, 'aria-selected', String(tab === selected));
+      this.syncAttribute(tab, 'aria-disabled', String(tab.disabled));
+      this.syncAttribute(tab, 'aria-controls', panel ? panel.id : null);
+      const nextTabIndex = enabledSet.has(tab) && tab.value === this.focusKey ? 0 : -1;
+      if (tab.tabIndex !== nextTabIndex) tab.tabIndex = nextTabIndex;
     }
     for (const panel of this.panels) {
       const tab = this.tabs.find((candidate) => candidate.value === panel.value);
-      panel.setAttribute('role', 'tabpanel');
-      if (tab) panel.setAttribute('aria-labelledby', tab.id);
-      else panel.removeAttribute('aria-labelledby');
+      this.syncAttribute(panel, 'role', 'tabpanel');
+      this.syncAttribute(panel, 'aria-labelledby', tab ? tab.id : null);
       const shouldHide = panel.value !== this.presentedValue;
       const focused = this.ownerDocument.activeElement;
       if (shouldHide && !panel.hidden && focused && (focused === panel || panel.contains(focused))) selected?.focus();
@@ -248,8 +255,10 @@ export class EnTabs extends EnElement {
     }
   }
 
+  private readonly onSlotChange = (): void => this.readChildren();
+
   protected override render() {
-    return tabsTemplate({ label: this.label, orientation: this.orientation }, () => this.readChildren());
+    return tabsTemplate({ label: this.label, orientation: this.orientation }, this.onSlotChange);
   }
 }
 

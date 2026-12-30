@@ -1,7 +1,6 @@
 import { html } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { styleMap } from 'lit/directives/style-map.js';
 import type { TableColumnDefinition, TableModel, TableSort } from '../state/table.js';
 import { virtualTableRows } from './virtual-collection.js';
 
@@ -31,7 +30,7 @@ export interface TableRowsOptions<T> {
 	headerRows?: number;
 }
 export function tableColgroup<T>(columns: readonly TableColumn<T>[]): unknown {
-	return html`<colgroup>${columns.map(column => html`<col class=${ifDefined(column.className)} style=${styleMap({ inlineSize: column.width })}>`)}</colgroup>`;
+	return html`<colgroup>${columns.map(column => html`<col class=${ifDefined(column.className)} style=${ifDefined(column.width ? `inline-size:${column.width}` : undefined)}>`)}</colgroup>`;
 }
 /** Native header markup remains framework-owned. No ancestor mutation or extra control event. */
 export function tableHeader<T>(columns: readonly TableColumn<T>[], options: TableHeaderOptions = {}): unknown {
@@ -40,7 +39,7 @@ export function tableHeader<T>(columns: readonly TableColumn<T>[], options: Tabl
 		const direction = options.sort?.column === column.key ? options.sort.direction : undefined;
 		const next = direction === 'ascending' ? 'descending' : 'ascending';
 		return html`<th scope="col" class=${ifDefined(column.className)} aria-sort=${ifDefined(direction)}>${sortable
-			? html`<en-button variant="ghost" @click=${(event: MouseEvent) => options.onSort?.({ column: column.key, direction: next }, event)}><span aria-hidden="true">${column.label}</span><span style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">${options.sortLabel?.(column.label, next) ?? `Sort ${column.label} ${next}`}</span><en-icon slot="suffix" name="chevron-down" style=${styleMap({ transform: direction === 'ascending' ? 'rotate(180deg)' : undefined })}></en-icon></en-button>`
+			? html`<en-button variant="ghost" @click=${(event: MouseEvent) => options.onSort?.({ column: column.key, direction: next }, event)}><span aria-hidden="true">${column.label}</span><span style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">${options.sortLabel?.(column.label, next) ?? `Sort ${column.label} ${next}`}</span><en-icon slot="suffix" name="chevron-down" style=${ifDefined(direction === 'ascending' ? 'transform:rotate(180deg)' : undefined)}></en-icon></en-button>`
 			: column.headerLabelHidden ? html`<span style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">${column.label}</span>` : column.label}</th>`;
 	})}</tr>`;
 }
@@ -56,6 +55,6 @@ export function tableRows<T>(model: TableModel<T>, columns: readonly TableColumn
 	if (model.mode === 'windowed' || model.mode === 'virtual') return virtualTableRows(model.collection, { ...options, columns: columns.length, renderCells });
 	return repeat(model.pageItems, model.getKey, (item, pageIndex) => {
 		const index = model.firstIndex + pageIndex;
-		return html`<tr data-record=${model.getKey(item)} aria-rowindex=${pageIndex + (options.headerRows ?? 1) + 1} class=${ifDefined(options.rowClass?.(item, index))} data-selected=${ifDefined(options.rowSelected?.(item, index) ? '' : undefined)}>${renderCells(item, index)}</tr>`;
+		return html`<tr data-record=${model.getKey(item)} aria-rowindex=${pageIndex + (options.headerRows ?? 1) + 1} class=${ifDefined(options.rowClass?.(item, index))} ?data-selected=${Boolean(options.rowSelected?.(item, index))}>${renderCells(item, index)}</tr>`;
 	});
 }

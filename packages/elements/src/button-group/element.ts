@@ -94,14 +94,15 @@ export class EnButtonGroup extends EnElement {
     }
   }
 
+  private readonly handleSlotChange = (): void => {
+    this.syncChildren();
+  };
+
   protected override render() {
     return buttonGroupTemplate({
       label: this.label,
-      orientation: this.orientation === 'vertical' ? 'vertical' : 'horizontal',
-      joined: this.joined,
-      justified: this.justified,
       nested: this.nested,
-    }, () => this.syncChildren());
+    }, this.handleSlotChange);
   }
 }
 

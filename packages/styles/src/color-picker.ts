@@ -2,7 +2,7 @@ import { controlTargetSize } from './internal/target-size.js';
 import { css } from 'lit';
 import { token as t, override as o } from './internal/values.js';
 import { sizedStyles } from './internal/sizing.js';
-export const colorPickerStyles = sizedStyles(css`
+export const colorPickerStyles = /*#__PURE__*/ (() => sizedStyles(css`
   :host { min-inline-size:0; }
   [part=base] { display:grid; gap:var(--en-color-picker-gap,var(--en-field-gap,.75rem)); inline-size:var(--en-color-picker-inline-size,20rem); max-inline-size:100%; color:var(--en-color-text); }
   [part=formats] { display:flex; align-items:end; flex-wrap:wrap; gap:var(--en-space-3,.75rem); }
@@ -25,9 +25,9 @@ export const colorPickerStyles = sizedStyles(css`
   [part=value] { min-inline-size:0; overflow-wrap:anywhere; }
   slot { display:contents; }
   [hidden] { display:none !important; }
-`);
+`))();
 
-export const colorPlaneStyles = sizedStyles(css`
+export const colorPlaneStyles = /*#__PURE__*/ (() => sizedStyles(css`
   :host { min-inline-size:0; container:color-plane / inline-size; }
   [part=base], [part=channels] { display:grid; gap:var(--en-color-picker-gap,var(--en-field-gap,.75rem)); min-inline-size:0; }
   [part=plane] { position:relative; block-size:var(--en-color-plane-block-size,12rem); min-block-size:max(6rem,${controlTargetSize()}); min-inline-size:${controlTargetSize()}; touch-action:none; user-select:none; border:1px solid var(--en-color-boundary,currentColor); border-radius:var(--en-color-plane-radius,${o('--en-control-radius',t('--en-radius-control'))}); background-image:linear-gradient(to top,#000,transparent),var(--_en-plane-fallback); background-image:linear-gradient(to top,#000,transparent),var(--_en-plane-gradient); forced-color-adjust:none; cursor:crosshair; }
@@ -50,4 +50,4 @@ export const colorPlaneStyles = sizedStyles(css`
   @media (prefers-reduced-motion: reduce) { [part=thumb] { scale: none !important; transition: none !important; } }
   :host([data-press=none]) [part=thumb] { scale: none !important; }
   @media (forced-colors:active) { [part=plane] { background:Canvas; border-color:CanvasText; forced-color-adjust:auto; } [part=thumb] { background:Highlight; border-color:HighlightText; box-shadow:0 0 0 1px CanvasText; } }
-`);
+`))();

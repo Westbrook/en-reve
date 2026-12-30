@@ -24,7 +24,7 @@ export class SignalController<T> implements ReactiveController {
     this.#stop = reaction(this.#read, () => {
       if (!this.#disposed && generation === this.#generation) this.#host.requestUpdate();
     });
-    this.#host.requestUpdate();
+    if ((this.#host as { hasUpdated?: boolean }).hasUpdated !== false) this.#host.requestUpdate();
   }
 
   hostDisconnected(): void {
