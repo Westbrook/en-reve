@@ -61,8 +61,8 @@ test('overlays and tooltips enforce button vs toggle-button capability contracts
     await Promise.all([...wrap.querySelectorAll('*')].map(el => (el as any).updateComplete));
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
-    const btn = wrap.querySelector('#btn')!;
-    const tgl = wrap.querySelector('#tgl')!;
+    const btn = wrap.querySelector<HTMLElement>('#btn')!;
+    const tgl = wrap.querySelector<HTMLElement>('#tgl')!;
     const tb = wrap.querySelector('#tb')!;
     const popBtn = wrap.querySelector('#pop-btn') as any;
     const popTgl = wrap.querySelector('#pop-tgl') as any;

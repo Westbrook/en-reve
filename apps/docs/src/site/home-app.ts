@@ -341,19 +341,19 @@ export class SiteHomeApp extends EnSitePage {
 
 				<div class="site-metrics-grid">
 					<div class="site-stat-card">
-						<span class="site-stat-value">404 ms</span>
+						<span class="site-stat-value">352 ms</span>
 						<span class="site-stat-label">Desktop Cold LCP</span>
-						<span class="site-stat-note">#2 of 9 systems · n=30 median</span>
+						<span class="site-stat-note">38 components · n=7 median</span>
 					</div>
 					<div class="site-stat-card">
-						<span class="site-stat-value">93.5 KiB</span>
+						<span class="site-stat-value">92.3 KiB</span>
 						<span class="site-stat-label">JS Transfer (Brotli)</span>
 						<span class="site-stat-note">+ 5.9 KiB CSS · zero framework tax</span>
 					</div>
 					<div class="site-stat-card">
-						<span class="site-stat-value">80 ms</span>
+						<span class="site-stat-value">56 ms</span>
 						<span class="site-stat-label">Desktop Scripted INP</span>
-						<span class="site-stat-note">-28.7% mobile INP after style opt</span>
+						<span class="site-stat-note">-30.0% desktop INP · 224 ms mobile</span>
 					</div>
 					<div class="site-stat-card">
 						<span class="site-stat-value">0.0000</span>
@@ -391,7 +391,7 @@ export class SiteHomeApp extends EnSitePage {
 								<div class="bench-row" role="listitem" data-highlight=${String(Boolean(row.highlight))}>
 									<div class="bench-sys">
 										<span class="bench-sys-name">${row.name}</span>
-										<span class="bench-sys-ver">${row.version}</span>
+										<span class="bench-sys-ver">${row.version} · ${row.componentCount} components</span>
 									</div>
 									<div class="bench-bar-track" aria-hidden="true">
 										<div class="bench-bar-fill" style=${`--bench-scale:${scale}`}></div>
@@ -648,8 +648,8 @@ import '@en-reve/elements/define/dialog.js';
 
 					<div class="site-hero-facts">
 						<div class="site-fact">
-							<strong>404 ms</strong>
-							<span>Cold LCP (#2 of 9 systems)</span>
+							<strong>352 ms</strong>
+							<span>Cold LCP (38 components)</span>
 						</div>
 						<div class="site-fact">
 							<strong>0.0000 CLS</strong>

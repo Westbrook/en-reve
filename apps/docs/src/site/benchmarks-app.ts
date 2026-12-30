@@ -86,7 +86,7 @@ export class SiteBenchmarksApp extends EnSitePage {
 								<div class="bench-row" role="listitem" data-highlight=${String(Boolean(row.highlight))}>
 									<div class="bench-sys">
 										<span class="bench-sys-name">${row.name}</span>
-										<span class="bench-sys-ver">${row.version}</span>
+										<span class="bench-sys-ver">${row.version} · ${row.componentCount} components</span>
 									</div>
 									<div class="bench-bar-track" aria-hidden="true">
 										<div class="bench-bar-fill" style=${`--bench-scale:${scale}`}></div>
@@ -119,6 +119,7 @@ export class SiteBenchmarksApp extends EnSitePage {
 							<tr>
 								<th scope="col">System</th>
 								<th scope="col">Version</th>
+								<th scope="col" class="num">Components</th>
 								<th scope="col" class="num">JS br KiB</th>
 								<th scope="col" class="num">CSS br KiB</th>
 								<th scope="col" class="num">Desk Cold LCP</th>
@@ -133,6 +134,7 @@ export class SiteBenchmarksApp extends EnSitePage {
 								<tr data-highlight=${String(Boolean(row.highlight))}>
 									<th scope="row">${row.name}</th>
 									<td>${row.version}</td>
+									<td class="num">${row.componentCount}</td>
 									<td class="num">${row.jsBrKiB.toFixed(1)}</td>
 									<td class="num">${row.cssBrKiB.toFixed(1)}</td>
 									<td class="num">${row.desktopColdLcpMs.toFixed(0)} ms</td>

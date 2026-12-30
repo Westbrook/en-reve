@@ -92,7 +92,7 @@ const segmentedRules = () => css`
   .en-segmented-label:not([data-rich]) { display: inline-grid; }
   .en-segmented-label:not([data-rich])::after {
     content: attr(data-text);
-    content: attr(data-text) / '';
+    content: attr(data-text) / ''; box-sizing: border-box;
     grid-area: 1 / 1;
     font-weight: ${t('--en-font-label-strong-weight')};
     block-size: 0;

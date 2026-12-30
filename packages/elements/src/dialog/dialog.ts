@@ -12,6 +12,7 @@ import { dialogTemplate, type DialogView } from './template.js';
 import { ModalTriggerController } from './trigger-controller.js';
 import { composedContains, focusedElement, restoreFocus } from './focus.js';
 import { releaseModalScrollLock, retainModalScrollLock } from './scroll-lock.js';
+import { warmFirstModal } from './modal-warmup.js';
 import { registerDefinitions } from '@en-reve/primitives/interactions/registration.js';
 import type { DialogClosedBy, OverlayReason } from './types.js';
 export type { DialogClosedBy, OverlayReason } from './types.js';
@@ -224,9 +225,11 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
     if (this.open || this.#nativeOpen) {
       this.updateComplete.then(() => { if (this.isConnected) this.syncDialog(); });
     }
+    this.updateComplete.then(() => { if (this.isConnected) this.#scheduleIdleMount(); });
   }
 
   override disconnectedCallback(): void {
+    this.#cancelIdleMount();
     this.#nativeOpen = false;
     if (this.dialog) {
       releaseModalScrollLock(this.dialog);
@@ -423,6 +426,29 @@ export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEve
   };
 
   #hasOpened = false;
+  #idleMount = 0;
+  /** Mount deferred modal chrome while the page is idle, keeping first open cheap. */
+  #scheduleIdleMount(): void {
+    const view = this.ownerDocument?.defaultView;
+    if (this.#hasOpened || this.#idleMount || !view?.requestIdleCallback) return;
+    this.#idleMount = view.requestIdleCallback(() => {
+      this.#idleMount = 0;
+      if (!this.isConnected || this.#hasOpened) return;
+      this.#hasOpened = true;
+      this.requestUpdate();
+      this.updateComplete.then(() => {
+        if (!this.isConnected || this.open) return;
+        this.#idleMount = view.requestIdleCallback(() => {
+          this.#idleMount = 0;
+          if (this.isConnected && !this.open) warmFirstModal(this.ownerDocument);
+        });
+      });
+    }, { timeout: 2000 });
+  }
+  #cancelIdleMount(): void {
+    if (this.#idleMount) this.ownerDocument?.defaultView?.cancelIdleCallback?.(this.#idleMount);
+    this.#idleMount = 0;
+  }
   #dismiss = (): void => { this.hide('close-button'); };
 
   /** Native lifecycle bindings for specialized modal content without a nested dialog. */

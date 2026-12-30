@@ -300,9 +300,10 @@
     "packages/elements/src/delivery-profiles.ts": "a065f3cd00022f4687cac91bce72fddc3eead67b2aa2d1da8cebe63af0cd5d9d",
     "packages/elements/src/delivery.ts": "2d26afcdb921dd6a8e541d2c9586f1e3329675b12b85a4cc4827d8c51d17791c",
     "packages/elements/src/dialog.ts": "4e1d8a28c98c2860a912a145002f8c82e9e34b11bb4c827ca7ec5a0ca497b0aa",
-    "packages/elements/src/dialog/dialog.ts": "9971790a3cff69f6736c3d8b108bf909285c84eac28591c4ed5b4ad95e190f7b",
+    "packages/elements/src/dialog/dialog.ts": "c81c6656c5bf3e5ad0b86e1d1d15d29f23680f67967cec0c0467f7049124c641",
     "packages/elements/src/dialog/focus.ts": "668a4f4a58a3c5bbceec968dd34bf3b9badfcc19224df4bda7ab59e0f86c9ed8",
     "packages/elements/src/dialog/index.ts": "54f575a6b04cdb73c9ff74b55f513dff7c2e0d20b62c60b6f6617a6d8c4257af",
+    "packages/elements/src/dialog/modal-warmup.ts": "6eb33626713282296ddeb88605b5f45bb406d0ad1a5040ba221fe83bdc4a365b",
     "packages/elements/src/dialog/scroll-lock.ts": "31d303eaa66829288a05a7a34e3570af8ba21b4088d57f2b4bec35c7c66e1096",
     "packages/elements/src/dialog/template.ts": "5278aea7be55af94b099947f80b66691080e1ff6878c641a0cc0ba0171fe7393",
     "packages/elements/src/dialog/trigger-controller.ts": "6b4d6f38cee5fab0a4831fcd90d7b0b24b0576d1354db6eedda3b42b709cea95",
@@ -561,7 +562,7 @@
     "packages/styles/src/button-group.ts": "69b0595388065448a92c4e9727d9dd3cc951aa3b805ae10c4e20ff20905e06f2",
     "packages/styles/src/buttons.ts": "634d456a8a05798def4efec7d984af7e213d8197a39d56324ba4dec1f3d7e3d1",
     "packages/styles/src/calendar.ts": "c9649b847ca5ebb85976a2693eb5043136c3385aaf898e29da132144da49b751",
-    "packages/styles/src/carousel.ts": "6b94e712e2e5c52d288a1d2c1c1798ce55e32caf16f195d6c3e46440eb75d98f",
+    "packages/styles/src/carousel.ts": "3fd9705e6fc505fe797e3a286d51291eea41ed1460fd1fb7e91a62039ee33e49",
     "packages/styles/src/chat.ts": "71985894a6e68a6ad1816786c7b8071c6ffb05695b589b985e4385eb776c0de5",
     "packages/styles/src/collaboration.ts": "f361f07368a733b277de9d12ed09a55071c619a8cad240e06adfd46c1d0f474b",
     "packages/styles/src/color-picker.ts": "abf44d2e360a1be55259ff181788cffbd44bd60f7db9567e60aa350862ded221",
@@ -570,14 +571,14 @@
     "packages/styles/src/combobox.ts": "e2fe2377d4defe0ae1914774ba76290ee159e9e32cd116f7782d1bd2f1b2272c",
     "packages/styles/src/commands.ts": "5d187e3a170227f67545f3fae114233be912aa41c0bb5baa99fa9d1645498a51",
     "packages/styles/src/content.ts": "0489f5963b5b336351c52f2aee6520fa93822f0c6a993fe9f5a61816b9c3121a",
-    "packages/styles/src/controls.ts": "94f7ebc0c82528beef5801e2383a32b132d8394d5d34b5141269891f5e3dbfab",
+    "packages/styles/src/controls.ts": "b150d032e9bfa7870056047c58d7a28fd9de9bf3ab24c349f53d45481d99a750",
     "packages/styles/src/css/recipes.css": "41f13688cd0fe227d7481ceae8a9f2a709f165f9d1205ad52b3fda8e4a72f462",
     "packages/styles/src/css/surface.css": "44883199ac873a240a8b8e581bb448ac2520e7045233450f8315574dc971e461",
     "packages/styles/src/css/typography.css": "981e698f5844bb3d7f871236a63dbc0e9c9368cf13f52da85d4071f0587e5a68",
     "packages/styles/src/feedback.ts": "17b534d5242cec7a75b8e6a027a67613151fdbfb3d97d8c9952702890dab73cf",
     "packages/styles/src/file-upload.ts": "bdaff96f531969e9893b3551ae0ca51f04a7d4651a0b7cda9ed4105c08e2953b",
     "packages/styles/src/form-navigation.ts": "a2f4c1b8829030dea0ba9c5263c70304becc345876073d10cbc892563e5fd5a5",
-    "packages/styles/src/foundations.ts": "5f7698975be380d44d286153f9af8b9ac5e9efab14fc0f37fc0b2f868ff8b8c3",
+    "packages/styles/src/foundations.ts": "a42c2bfa2b48a28ccce974881ea5c0cda54a0e7ddeb57160c579385d5d5ee326",
     "packages/styles/src/index.ts": "2afcb9051d1ecc8dfec6347685c5d63f2f8de0bcc446882ed0cd0c96d3bec840",
     "packages/styles/src/internal/breadcrumbs.ts": "00ce62ea0e2abfdfd452ab18ce341c7596a8b4aabc4f2c295a7c29039e1e73bc",
     "packages/styles/src/internal/button-rules.ts": "4fb477e3fd030851c41599c72bd71b76bc9571287b7e2eef4cde792d6eb3065f",
@@ -594,7 +595,7 @@
     "packages/styles/src/internal/option-paint.ts": "7cea57f0c68c5d4f9d7d0f33d121b6839f4a76c3691c105898db31b497b7506f",
     "packages/styles/src/internal/press-recipes.ts": "e8d2a100ebac9e5522dc7da2460e3c8361a499f1d337ffcba1047978ee9366e0",
     "packages/styles/src/internal/press.ts": "b718ce374be2feb438b46fdb291b9a87fd4bcc5d833c0d5e82506ee91e9c46ef",
-    "packages/styles/src/internal/radio-rules.ts": "7a1429ad10a9fb30ca5d9e87ccbe62b396e04426bf0cf012e1f58862b3f9bb63",
+    "packages/styles/src/internal/radio-rules.ts": "5b21e8bf92048ed0660d90c16c81b822780f999cb18f6124ed6bf269d21f64c2",
     "packages/styles/src/internal/range.ts": "f86a83921d6b90319e4a62279fa3098487e9d1dd2d7159a7b1f4554dfd243470",
     "packages/styles/src/internal/select-chevron.ts": "4f0cef26a4f3e631936e9a1d579b7c3e0beac78577628471cf6f0747ff58a4db",
     "packages/styles/src/internal/sizing.ts": "d8b88b9b5553ef77c087ca6e5fb2ef49da3a3879aa00c5c7ee90f7d6dca2b686",
@@ -612,12 +613,12 @@
     "packages/styles/src/recipes.ts": "012c4dc23dcdc8824b90648c68438d1173fa57511ccbb4a95fbcb7cbd3c51e84",
     "packages/styles/src/rich-text-editor.ts": "e5694bb11b7fa4392a71e7d9cf54ab2cc9a96730c64b7bc6d0638ecca07afd3c",
     "packages/styles/src/scroll-area.ts": "b4ccd4394cbf4af389f18a68f1102c2dcab445c02b9e03fe39e8c2bee48fa629",
-    "packages/styles/src/selection.ts": "81e5ebb8b8baa58976bc2687c8b6f866bcf85ec125352b0a57abd42cd8a3b1b3",
+    "packages/styles/src/selection.ts": "8a9fe3dc29b60c535f6f826cf951bccca00b107b6ed6a2ca955078593c549570",
     "packages/styles/src/surfaces.ts": "a2a2ae3d3ca28e13c10888323dd999aca9afb080532e0936f623d55cd774f0ef",
-    "packages/styles/src/table.ts": "670b5fd36f8e369f40eabfdc7c72ee9eac9569a9f7241971f1ab1d984654746c",
-    "packages/styles/src/toast.ts": "9563fd7410f02f452e8f40d368eb8a11f34ea829066dc02e5a9d6b7c86bb0598",
+    "packages/styles/src/table.ts": "ea31ea099c66abc6c1acb6e2eb0dca0b6e53224db2a6aaeafcf35b3905f39d7f",
+    "packages/styles/src/toast.ts": "5e8357f10bc2753320ef1e86a044925fa0b7ba0cca9b20c66c1eb163546bc1dc",
     "packages/styles/src/token-editor.ts": "8ee080fc7fb825f69aa1e9422a67470ecdc9093134dbdb81e98e9192f64d2775",
-    "packages/styles/src/tree.ts": "dc4514fbaa9a632dbfa7a1808a6865638d8a93f86075c20ba8b5a04662e043e6",
+    "packages/styles/src/tree.ts": "9379cc3bd3778bf536e8fb24b76d9b30c0423697fdd5674f86dbf49eb188fa19",
     "packages/styles/src/typography.ts": "53d787e41cb0e60502f05bd64f53c5aadfeb7010b7fedb0a51d083c24d1ce714"
   },
   "limits": [
@@ -627,7 +628,7 @@
     "Registry semantic tokens may be graph-only inputs with no direct CSS consumer. Unsupported names and unwired hooks remain visible as reviewed findings."
   ],
   "summary": {
-    "productionFiles": 616,
+    "productionFiles": 617,
     "registryContracts": 793,
     "discoveredNames": 722,
     "sourceReferences": 2811,
@@ -17061,7 +17062,7 @@
         {
           "cssName": "--en-color-focus",
           "file": "packages/styles/src/foundations.ts",
-          "line": 59,
+          "line": 58,
           "form": "token",
           "expression": "t('--en-color-focus')",
           "fallback": "defaultCSSValue(\"--en-color-focus\")"
@@ -25870,7 +25871,7 @@
         {
           "cssName": "--en-dialog-enter-duration",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 25,
+          "line": 26,
           "description": "Optional family presentation; see the customization registry."
         },
         {
@@ -26057,7 +26058,7 @@
         {
           "cssName": "--en-dialog-enter-ease",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 26,
+          "line": 27,
           "description": "Optional family presentation; see the customization registry."
         },
         {
@@ -26244,7 +26245,7 @@
         {
           "cssName": "--en-dialog-exit-duration",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 27,
+          "line": 28,
           "description": "Optional family presentation; see the customization registry."
         },
         {
@@ -26431,7 +26432,7 @@
         {
           "cssName": "--en-dialog-exit-ease",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 28,
+          "line": 29,
           "description": "Optional family presentation; see the customization registry."
         },
         {
@@ -26769,7 +26770,7 @@
         {
           "cssName": "--en-duration-enter",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 29,
+          "line": 30,
           "description": "Optional native surface entry paint duration (0–500ms)."
         },
         {
@@ -27107,7 +27108,7 @@
         {
           "cssName": "--en-duration-exit",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 30,
+          "line": 31,
           "description": "Optional native surface exit paint duration (0–500ms); never delays state or focus."
         },
         {
@@ -27662,7 +27663,7 @@
         {
           "cssName": "--en-duration-focus-enter",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 42,
+          "line": 43,
           "description": "Supplemental halo and field-accent entry duration."
         },
         {
@@ -28282,7 +28283,7 @@
         {
           "cssName": "--en-duration-focus-exit",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 43,
+          "line": 44,
           "description": "Supplemental halo and field-accent exit duration."
         },
         {
@@ -30144,7 +30145,7 @@
         {
           "cssName": "--en-ease-enter",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 31,
+          "line": 32,
           "description": "Native surface entry easing."
         },
         {
@@ -30481,7 +30482,7 @@
         {
           "cssName": "--en-ease-exit",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 32,
+          "line": 33,
           "description": "Native surface exit easing."
         },
         {
@@ -30842,7 +30843,7 @@
         {
           "cssName": "--en-ease-focus-enter",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 44,
+          "line": 45,
           "description": "Supplemental focus entry timing function."
         },
         {
@@ -31461,7 +31462,7 @@
         {
           "cssName": "--en-ease-focus-exit",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 45,
+          "line": 46,
           "description": "Supplemental focus exit timing function."
         },
         {
@@ -35511,7 +35512,7 @@
         {
           "cssName": "--en-focus-offset",
           "file": "packages/styles/src/foundations.ts",
-          "line": 60,
+          "line": 59,
           "form": "token",
           "expression": "t('--en-focus-offset')",
           "fallback": "defaultCSSValue(\"--en-focus-offset\")"
@@ -35805,7 +35806,7 @@
         {
           "cssName": "--en-focus-width",
           "file": "packages/styles/src/foundations.ts",
-          "line": 59,
+          "line": 58,
           "form": "token",
           "expression": "t('--en-focus-width')",
           "fallback": "defaultCSSValue(\"--en-focus-width\")"
@@ -51279,7 +51280,7 @@
         {
           "cssName": "--en-motion-surface-offset",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 33,
+          "line": 34,
           "description": "Optional modal travel, constrained to 0–8px."
         },
         {
@@ -51459,7 +51460,7 @@
         {
           "cssName": "--en-motion-surface-scale",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 34,
+          "line": 35,
           "description": "Optional modal scale, constrained to .95–1."
         }
       ],
@@ -62700,7 +62701,7 @@
         {
           "cssName": "--en-overlay-background",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 62,
+          "line": 63,
           "description": "Surface background."
         },
         {
@@ -63094,7 +63095,7 @@
         {
           "cssName": "--en-overlay-border-color",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 64,
+          "line": 65,
           "description": "Surface border."
         },
         {
@@ -63472,7 +63473,7 @@
         {
           "cssName": "--en-overlay-color",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 63,
+          "line": 64,
           "description": "Surface foreground."
         },
         {
@@ -63797,7 +63798,7 @@
         {
           "cssName": "--en-overlay-focus-color",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 38,
+          "line": 39,
           "description": "Immediate primary focus contour color."
         },
         {
@@ -64071,7 +64072,7 @@
         {
           "cssName": "--en-overlay-focus-halo-color",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 41,
+          "line": 42,
           "description": "Supplemental focus halo color; alpha is supported."
         },
         {
@@ -64345,7 +64346,7 @@
         {
           "cssName": "--en-overlay-focus-halo-width",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 40,
+          "line": 41,
           "description": "Supplemental outer focus halo width."
         },
         {
@@ -64619,7 +64620,7 @@
         {
           "cssName": "--en-overlay-focus-offset",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 39,
+          "line": 40,
           "description": "Signed primary focus contour offset."
         },
         {
@@ -64893,7 +64894,7 @@
         {
           "cssName": "--en-overlay-focus-width",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 37,
+          "line": 38,
           "description": "Immediate primary focus contour width."
         },
         {
@@ -65220,7 +65221,7 @@
         {
           "cssName": "--en-overlay-max-block-size",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 59,
+          "line": 60,
           "description": "Maximum surface block size."
         },
         {
@@ -65580,7 +65581,7 @@
         {
           "cssName": "--en-overlay-max-inline-size",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 58,
+          "line": 59,
           "description": "Maximum surface inline size."
         },
         {
@@ -65966,7 +65967,7 @@
         {
           "cssName": "--en-overlay-padding",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 60,
+          "line": 61,
           "description": "Surface content spacing."
         },
         {
@@ -66387,7 +66388,7 @@
         {
           "cssName": "--en-overlay-radius",
           "file": "packages/elements/src/dialog/dialog.ts",
-          "line": 61,
+          "line": 62,
           "description": "Surface corner radius."
         },
         {

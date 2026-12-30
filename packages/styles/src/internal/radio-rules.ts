@@ -23,7 +23,7 @@ export const radioRules = css`
     cursor: pointer;
   }
   .en-radio:checked { border-color: ${o('--en-radio-selected-color', t('--en-color-action'))}; }
-  .en-radio:checked::before { content: ''; inline-size: ${t('--en-size-choice-dot')}; block-size: ${t('--en-size-choice-dot')}; border-radius: ${t('--en-radius-pill')}; background: ${o('--en-radio-selected-color', t('--en-color-action'))}; }
+  .en-radio:checked::before { content: ''; box-sizing: border-box; inline-size: ${t('--en-size-choice-dot')}; block-size: ${t('--en-size-choice-dot')}; border-radius: ${t('--en-radius-pill')}; background: ${o('--en-radio-selected-color', t('--en-color-action'))}; }
   .en-radio:not(:disabled):active { border-color: ${t('--en-color-action-pressed')}; }
   .en-radio:disabled { cursor: default; background: ${t('--en-color-surface-subtle')}; border-color: ${t('--en-color-boundary')}; }
   .en-radio:disabled::before { background: ${t('--en-color-text-muted')}; }

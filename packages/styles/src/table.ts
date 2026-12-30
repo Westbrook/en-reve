@@ -71,7 +71,7 @@ export const tableStyles = /*#__PURE__*/ (() => sizedStyles(css`
 		background: ${o('--en-table-background', t('--en-color-surface'))};
 	}
 	:where(:is(en-table, .en-table-native)[data-en-sticky-selection] > table > :is(thead, tbody) > tr > .en-table-selection)::before {
-		content: '';
+		content: ''; box-sizing: border-box;
 		position: absolute;
 		inset-block: 0;
 		inset-inline-end: 0;
@@ -125,7 +125,7 @@ export const tableStyles = /*#__PURE__*/ (() => sizedStyles(css`
 	}
 	:where(:is(en-table, .en-table-native) > table > tbody > tr[data-selected] > :is(th, td):first-child:not(.en-table-selection)) { position: relative; }
 	:where(:is(en-table, .en-table-native) > table > tbody > tr[data-selected] > :is(th, td):first-child)::after {
-		content: '';
+		content: ''; box-sizing: border-box;
 		position: absolute;
 		inset-inline-start: 0;
 		inset-block: 0;

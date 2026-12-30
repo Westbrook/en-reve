@@ -325,6 +325,7 @@
     "@en-reve/elements/dialog/dialog.js": "src/dialog/dialog.ts",
     "@en-reve/elements/dialog/focus.js": "src/dialog/focus.ts",
     "@en-reve/elements/dialog/index.js": "src/dialog/index.ts",
+    "@en-reve/elements/dialog/modal-warmup.js": "src/dialog/modal-warmup.ts",
     "@en-reve/elements/dialog/scroll-lock.js": "src/dialog/scroll-lock.ts",
     "@en-reve/elements/dialog/template.js": "src/dialog/template.ts",
     "@en-reve/elements/dialog/trigger-controller.js": "src/dialog/trigger-controller.ts",
@@ -934,6 +935,7 @@
     "@en-reve/elements/dialog/index.js#DialogClosedBy": "src/dialog/types.ts#DialogClosedBy",
     "@en-reve/elements/dialog/index.js#EnDialog": "src/dialog/dialog.ts#EnDialog",
     "@en-reve/elements/dialog/index.js#OverlayReason": "src/dialog/types.ts#OverlayReason",
+    "@en-reve/elements/dialog/modal-warmup.js#warmFirstModal": "src/dialog/modal-warmup.ts#warmFirstModal",
     "@en-reve/elements/dialog/scroll-lock.js#releaseModalScrollLock": "src/dialog/scroll-lock.ts#releaseModalScrollLock",
     "@en-reve/elements/dialog/scroll-lock.js#retainModalScrollLock": "src/dialog/scroll-lock.ts#retainModalScrollLock",
     "@en-reve/elements/dialog/template.js#dialogTemplate": "src/dialog/template.ts#dialogTemplate",
@@ -2369,6 +2371,7 @@
     "@en-reve/elements/dialog/index.js#DialogClosedBy": "type",
     "@en-reve/elements/dialog/index.js#EnDialog": "value",
     "@en-reve/elements/dialog/index.js#OverlayReason": "type",
+    "@en-reve/elements/dialog/modal-warmup.js#warmFirstModal": "value",
     "@en-reve/elements/dialog/scroll-lock.js#releaseModalScrollLock": "value",
     "@en-reve/elements/dialog/scroll-lock.js#retainModalScrollLock": "value",
     "@en-reve/elements/dialog/template.js#dialogTemplate": "value",
@@ -6111,6 +6114,15 @@
       "declaration": "export declare function restoreFocus(element: HTMLElement | null): void;",
       "references": [
         "external:@typescript/old/lib/lib.dom.d.ts#HTMLElement"
+      ]
+    },
+    "src/dialog/modal-warmup.ts#warmFirstModal": {
+      "name": "warmFirstModal",
+      "source": "src/dialog/modal-warmup.ts",
+      "kind": "FunctionDeclaration",
+      "declaration": "export declare function warmFirstModal(doc: Document): void;",
+      "references": [
+        "external:@typescript/old/lib/lib.dom.d.ts#Document"
       ]
     },
     "src/dialog/scroll-lock.ts#releaseModalScrollLock": {

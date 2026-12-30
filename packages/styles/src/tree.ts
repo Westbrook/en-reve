@@ -12,14 +12,14 @@ export const treeStyles = /*#__PURE__*/ (() => sizedStyles(css`
   .en-tree-error { color: ${t('--en-color-text')}; overflow-wrap: anywhere; }
   .en-tree-drag-preview { position: fixed; z-index: 1000; pointer-events: none; box-sizing: border-box; inline-size: 12rem; padding: ${t('--en-space-2')}; border: 1px solid ${t('--en-color-boundary')}; border-radius: ${t('--en-radius-control')}; background: ${t('--en-color-surface')}; color: ${t('--en-color-text')}; box-shadow: 0 4px 12px #0003; overflow-wrap: anywhere; }
   .en-tree-drop-indicator { position: fixed; z-index: 999; pointer-events: none; block-size: 2px; transform: translateY(-50%); background: ${t('--en-color-action')}; }
-  .en-tree-drop-indicator::before { content: ''; position: absolute; inset-inline-start: 0; inset-block-start: 50%; inline-size: 6px; block-size: 6px; border-radius: 50%; background: inherit; transform: translateY(-50%); }
+  .en-tree-drop-indicator::before { content: ''; box-sizing: border-box; position: absolute; inset-inline-start: 0; inset-block-start: 50%; inline-size: 6px; block-size: 6px; border-radius: 50%; background: inherit; transform: translateY(-50%); }
   @media (forced-colors: active) { .en-tree-drop-indicator { background: Highlight; } }
   .en-tree-drag-preview small { display: block; color: ${t('--en-color-text-muted')}; }
   .en-tree-move:has(fieldset), .en-tree-branch-controls { margin-block-start: ${t('--en-space-3')}; }
   .en-tree-move fieldset { display: flex; flex-wrap: wrap; align-items: end; gap: ${t('--en-space-3')}; margin-block-start: ${t('--en-space-3')}; min-inline-size: 0; border: 1px solid ${t('--en-color-boundary')}; border-radius: ${t('--en-radius-control')}; }
   .en-tree-move label { display: grid; gap: ${t('--en-space-1')}; flex: 1 1 10rem; min-inline-size: 0; }
   .en-tree-move select { appearance:none; grid-column:1; grid-row:2; min-inline-size: 0; max-inline-size: 100%; min-block-size: max(2.75rem, ${controlTargetSize()}); font: inherit; color: ${t('--en-color-text')}; background: ${t('--en-color-surface')}; border: 1px solid ${t('--en-color-boundary')}; border-radius: ${t('--en-radius-control')}; padding: ${t('--en-space-2')}; padding-inline-end:calc(${t('--en-space-2')} + ${t('--en-size-icon')} + ${t('--en-space-1')}); }
-  .en-tree-move label:has(> select)::after { content:''; grid-column:1; grid-row:2; align-self:center; justify-self:end; margin-inline-end:${t('--en-space-2')}; inline-size:${t('--en-size-icon')}; block-size:${t('--en-size-icon')}; background:currentColor; mask:${selectChevron} center / contain no-repeat; pointer-events:none; }
+  .en-tree-move label:has(> select)::after { content: ''; box-sizing: border-box; grid-column:1; grid-row:2; align-self:center; justify-self:end; margin-inline-end:${t('--en-space-2')}; inline-size:${t('--en-size-icon')}; block-size:${t('--en-size-icon')}; background:currentColor; mask:${selectChevron} center / contain no-repeat; pointer-events:none; }
   @media (any-pointer: coarse) { .en-tree-move select { min-block-size: max(2.75rem, ${controlTargetSize(true)}); } }
   .en-tree-move p:empty, .en-tree-branch-controls p:empty { margin: 0; }
   .en-tree-error[hidden] { display: none; }

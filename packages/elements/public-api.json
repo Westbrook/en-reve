@@ -31,8 +31,8 @@
     "otherDeepImports": "Importable for staging compatibility; unsupported implementation details. No package export is removed by this policy."
   },
   "generatorDigest": "sha256:653b8ea8844aaf62e27fe630941e20e7ce70fa8c6d6ea8e783dacc04cb29dcaa:sha256:fb7c7a872e975328c4f45a302225cd8ecd5cc63e848347d1277ebbbe2807315f",
-  "manifestDigest": "sha256:3ed66ca50a1f3a519f78c6d9625999b1115a8e480630bc1b56a914468d24f9a5",
-  "typeDigest": "sha256:983cb80de50fc6b8fb0baa3c17fe5bd1a60b3927f42aad57f2315e3a52653bbf",
+  "manifestDigest": "sha256:c66aba18cd7a87b68d4501e45247a2cc356610fd095e7148403689fef6ebe109",
+  "typeDigest": "sha256:1a4167fcef4f89323ce7eddc293b712d47fda564c1648b273a698b8b8ad05f46",
   "entrypoints": {
     "@en-reve/elements": {
       "source": "src/index.ts",
@@ -1236,6 +1236,10 @@
     },
     "@en-reve/elements/dialog/index.js": {
       "source": "src/dialog/index.ts",
+      "supported": false
+    },
+    "@en-reve/elements/dialog/modal-warmup.js": {
+      "source": "src/dialog/modal-warmup.ts",
       "supported": false
     },
     "@en-reve/elements/dialog/scroll-lock.js": {
@@ -62960,6 +62964,7 @@
       "@en-reve/elements/dialog/dialog.js": "src/dialog/dialog.ts",
       "@en-reve/elements/dialog/focus.js": "src/dialog/focus.ts",
       "@en-reve/elements/dialog/index.js": "src/dialog/index.ts",
+      "@en-reve/elements/dialog/modal-warmup.js": "src/dialog/modal-warmup.ts",
       "@en-reve/elements/dialog/scroll-lock.js": "src/dialog/scroll-lock.ts",
       "@en-reve/elements/dialog/template.js": "src/dialog/template.ts",
       "@en-reve/elements/dialog/trigger-controller.js": "src/dialog/trigger-controller.ts",
@@ -63569,6 +63574,7 @@
       "@en-reve/elements/dialog/index.js#DialogClosedBy": "src/dialog/types.ts#DialogClosedBy",
       "@en-reve/elements/dialog/index.js#EnDialog": "src/dialog/dialog.ts#EnDialog",
       "@en-reve/elements/dialog/index.js#OverlayReason": "src/dialog/types.ts#OverlayReason",
+      "@en-reve/elements/dialog/modal-warmup.js#warmFirstModal": "src/dialog/modal-warmup.ts#warmFirstModal",
       "@en-reve/elements/dialog/scroll-lock.js#releaseModalScrollLock": "src/dialog/scroll-lock.ts#releaseModalScrollLock",
       "@en-reve/elements/dialog/scroll-lock.js#retainModalScrollLock": "src/dialog/scroll-lock.ts#retainModalScrollLock",
       "@en-reve/elements/dialog/template.js#dialogTemplate": "src/dialog/template.ts#dialogTemplate",
@@ -65004,6 +65010,7 @@
       "@en-reve/elements/dialog/index.js#DialogClosedBy": "type",
       "@en-reve/elements/dialog/index.js#EnDialog": "value",
       "@en-reve/elements/dialog/index.js#OverlayReason": "type",
+      "@en-reve/elements/dialog/modal-warmup.js#warmFirstModal": "value",
       "@en-reve/elements/dialog/scroll-lock.js#releaseModalScrollLock": "value",
       "@en-reve/elements/dialog/scroll-lock.js#retainModalScrollLock": "value",
       "@en-reve/elements/dialog/template.js#dialogTemplate": "value",
@@ -68746,6 +68753,15 @@
         "declaration": "export declare function restoreFocus(element: HTMLElement | null): void;",
         "references": [
           "external:@typescript/old/lib/lib.dom.d.ts#HTMLElement"
+        ]
+      },
+      "src/dialog/modal-warmup.ts#warmFirstModal": {
+        "name": "warmFirstModal",
+        "source": "src/dialog/modal-warmup.ts",
+        "kind": "FunctionDeclaration",
+        "declaration": "export declare function warmFirstModal(doc: Document): void;",
+        "references": [
+          "external:@typescript/old/lib/lib.dom.d.ts#Document"
         ]
       },
       "src/dialog/scroll-lock.ts#releaseModalScrollLock": {

@@ -37,7 +37,7 @@ export const toastStyles = /*#__PURE__*/ (() => sizedStyles(css`
  .en-toast-region__history li { overflow-wrap:anywhere;margin-block:${t('--en-space-2')}; }
  :host([data-en-toast-stack]) .en-toast { position:relative;isolation:isolate;margin-block-end:calc(2 * var(--en-toast-stack-offset,${t('--en-space-1')})); }
  :host([data-en-toast-stack]) .en-toast::before,:host([data-en-toast-stack='2']) .en-toast::after {
-  content:'';position:absolute;pointer-events:none;z-index:-1;inset:0;border:inherit;border-radius:inherit;background:inherit;
+  content: ''; box-sizing: border-box;position:absolute;pointer-events:none;z-index:-1;inset:0;border:inherit;border-radius:inherit;background:inherit;
   transform:translateY(var(--en-toast-stack-offset,${t('--en-space-1')})) scaleX(.96);
   clip-path:inset(calc(100% - var(--en-toast-stack-offset,${t('--en-space-1')})) -2px -100% -2px);
  }

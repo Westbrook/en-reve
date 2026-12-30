@@ -491,9 +491,10 @@
     "src/delivery-profiles.ts": "sha256:4974c64b36dbf27de64ba6d57a55d171b8d2df8a6ba74579e4044d0739991c89",
     "src/delivery.ts": "sha256:892b6b9f4e6020244f8541b5d64fdde4fce30c7b48037ca80fda0044b7b32e51",
     "src/dialog.ts": "sha256:39f7de10a521478824d102c6852957d625dcffa2e006231dcd68beaee0d10b63",
-    "src/dialog/dialog.ts": "sha256:c9a1ac93a9283cdd88ca3f5d55b54e2806a9e06b59d5559ea0524a67887acbe7",
+    "src/dialog/dialog.ts": "sha256:a1b183c3d02721a3a5cff0fa204a2be573a01ed6c597c1da38f6836defca6cdc",
     "src/dialog/focus.ts": "sha256:66a9b8e5e4535e41276728526d545cde22b1cdbdc7a8e9507755c51d2da61d17",
     "src/dialog/index.ts": "sha256:f90096d8bb6352c80ddcaab9160334f7a5294920168f461cb5968a74492f1bc6",
+    "src/dialog/modal-warmup.ts": "sha256:61973f4d8ceb65c3de470691657ed9ecdca6af7a582de2ff2c402c7e82bdb653",
     "src/dialog/scroll-lock.ts": "sha256:e8f864e0ef8ec02b8f9dc01f2e628b5af3b037e27a7f27141fefa0d915289adc",
     "src/dialog/template.ts": "sha256:aa8e18d132ec9038aa0b3ac6790c84325b9d80fcf8054803dc6adafe0e15dea4",
     "src/dialog/trigger-controller.ts": "sha256:fcc149a19397007dbcc6460c92a0e063f981e8b82f24c9528a8bae7c989e5a79",
@@ -749,7 +750,7 @@
     "src/validation-summary/element.ts": "sha256:8a2c7a304b26493382feefdb6040f20c5288bac5843b7e4d77572d83f5cdf6b1",
     "src/validation-summary/index.ts": "sha256:af7123f5972a6bdb21adf6684c4541dbb7569faad289316ab962ef111637523b"
   },
-  "manifestDigest": "sha256:3ed66ca50a1f3a519f78c6d9625999b1115a8e480630bc1b56a914468d24f9a5",
+  "manifestDigest": "sha256:c66aba18cd7a87b68d4501e45247a2cc356610fd095e7148403689fef6ebe109",
   "corrections": [
     {
       "module": "src/file-upload/element.ts",
@@ -1838,6 +1839,11 @@
       {
         "module": "src/dialog/focus.ts",
         "name": "composedContains",
+        "kind": "function"
+      },
+      {
+        "module": "src/dialog/modal-warmup.ts",
+        "name": "warmFirstModal",
         "kind": "function"
       },
       {
@@ -6181,9 +6187,9 @@
     "enrichment": {
       "version": 1,
       "policy": "authored-css-property-customization-only",
-      "inputManifestDigest": "sha256:2f6991e278f12654eb80824f8fff5f9de6ef49baceaa7697883b77e8c54bb35c",
+      "inputManifestDigest": "sha256:4461ae191c95528c9b3827bac0cad3f478229eae23c5d3b2e936e8489b746a85",
       "contractsDigest": "sha256:fd77b170f7b04890dc0ebaf2ad64d07a0055c3f514c0daa0c5d0827724adad65",
-      "manifestDigest": "sha256:3ed66ca50a1f3a519f78c6d9625999b1115a8e480630bc1b56a914468d24f9a5",
+      "manifestDigest": "sha256:c66aba18cd7a87b68d4501e45247a2cc356610fd095e7148403689fef6ebe109",
       "changes": [
         {
           "module": "src/accordion-item/accordion-item.ts",

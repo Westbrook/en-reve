@@ -45,8 +45,7 @@ export const foundationStyles = /*#__PURE__*/ (() => sizedStyles(css`
       }
     }
   }
-  :host *, :host *::before, :host *::after,
-  .en-foundation *, .en-foundation *::before, .en-foundation *::after { box-sizing: border-box; }
+  :host *, .en-foundation * { box-sizing: border-box; }
   :host([hidden]), :host [hidden], .en-foundation [hidden] { display: none !important; }
   :where(:host, .en-foundation) :where(button, input, textarea, select) {
     font: inherit;

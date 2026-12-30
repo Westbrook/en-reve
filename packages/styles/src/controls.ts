@@ -158,7 +158,7 @@ const choiceRules = () => css`
   .en-checkbox { border-radius: ${t('--en-radius-choice')}; }
   .en-checkbox:checked, .en-checkbox:indeterminate { background: ${t('--en-color-action')}; border-color: ${t('--en-color-action')}; }
   .en-checkbox:checked::before {
-    content: '';
+    content: ''; box-sizing: border-box;
     box-sizing: border-box;
     inline-size: ${t('--en-size-choice-mark-inline')};
     block-size: ${t('--en-size-choice-mark-block')};
@@ -167,7 +167,7 @@ const choiceRules = () => css`
     border-bottom: ${t('--en-size-choice-mark-stroke')} solid ${t('--en-color-on-action')};
     transform: rotate(45deg);
   }
-  .en-checkbox:indeterminate::before { content: ''; inline-size: ${t('--en-size-choice-mark-block')}; block-size: 0; border: 0; border-block-end: ${t('--en-size-choice-mark-stroke')} solid ${t('--en-color-on-action')}; transform: none; }
+  .en-checkbox:indeterminate::before { content: ''; box-sizing: border-box; inline-size: ${t('--en-size-choice-mark-block')}; block-size: 0; border: 0; border-block-end: ${t('--en-size-choice-mark-stroke')} solid ${t('--en-color-on-action')}; transform: none; }
   .en-checkbox:disabled { cursor: default; background: ${t('--en-color-surface-subtle')}; border-color: ${t('--en-color-boundary')}; }
   .en-checkbox:disabled::before { border-color: ${t('--en-color-text-muted')}; }
   .en-switch {
@@ -182,7 +182,7 @@ const choiceRules = () => css`
     cursor: pointer;
   }
   .en-switch::before {
-    content: '';
+    content: ''; box-sizing: border-box;
     pointer-events: none;
     position: absolute;
     inset-block-start: calc((100% - ${o('--en-switch-thumb-size', t('--en-size-switch-thumb'))}) / 2);
@@ -387,7 +387,7 @@ export const selectEnhancementStyles = /*#__PURE__*/ (() => sizedStyles(css`
         min-block-size: max(var(--_en-text-control-block-size), calc(${t('--en-size-icon')} + 2 * ${t('--en-space-control-block')} + 2 * ${t('--en-border-width')}));
       }
       .en-field-focus-frame:has(> .en-select)::before {
-        content: '';
+        content: ''; box-sizing: border-box;
         position: absolute;
         z-index: 1;
         inset-inline-end: calc(${inputInlinePadding} + ${t('--en-border-width')});
@@ -446,7 +446,7 @@ export const selectEnhancementStyles = /*#__PURE__*/ (() => sizedStyles(css`
     ${focusVisibleStylesFor(css`.en-select option:not(:disabled):focus-visible`,{family:'option',inset:true,restSelector:css`.en-select option`})}
     @media (hover: hover) { ${focusVisibleStylesFor(css`.en-select option:not(:disabled):hover`,{family:'option',inset:true,restSelector:css`.en-select option`})} }
     .en-select::picker-icon {
-      content: '';
+      content: ''; box-sizing: border-box;
       inline-size: ${t('--en-size-icon')};
       block-size: ${t('--en-size-icon')};
       flex: none;

@@ -28008,6 +28008,20 @@
               }
             },
             {
+              "kind": "method",
+              "name": "#cancelIdleMount",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "#changeDepth",
               "privacy": "private",
@@ -28144,6 +28158,19 @@
               },
               "type": {
                 "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#idleMount",
+              "privacy": "private",
+              "default": "0",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "number"
               }
             },
             {
@@ -28431,6 +28458,21 @@
               },
               "type": {
                 "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#scheduleIdleMount",
+              "description": "Mount deferred modal chrome while the page is idle, keeping first open cheap.",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
               }
             },
             {
@@ -43205,6 +43247,16 @@
               }
             },
             {
+              "kind": "method",
+              "name": "#cancelIdleMount",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
               "kind": "field",
               "name": "#changeDepth",
               "privacy": "private",
@@ -43317,6 +43369,15 @@
               "default": "false",
               "type": {
                 "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#idleMount",
+              "privacy": "private",
+              "default": "0",
+              "type": {
+                "text": "number"
               }
             },
             {
@@ -43491,6 +43552,17 @@
               "default": "0",
               "type": {
                 "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#scheduleIdleMount",
+              "description": "Mount deferred modal chrome while the page is idle, keeping first open cheap.",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
               }
             },
             {
@@ -44700,6 +44772,40 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/dialog/modal-warmup.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "warmFirstModal",
+          "parameters": [
+            {
+              "name": "doc",
+              "type": {
+                "text": "Document"
+              }
+            }
+          ],
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "warmFirstModal",
+          "declaration": {
+            "name": "warmFirstModal",
+            "module": "src/dialog/modal-warmup.ts"
+          }
+        }
+      ],
+      "source": "src/dialog/modal-warmup.ts"
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/dialog/scroll-lock.ts",
       "declarations": [
         {
@@ -45087,6 +45193,20 @@
               }
             },
             {
+              "kind": "method",
+              "name": "#cancelIdleMount",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "#changeDepth",
               "privacy": "private",
@@ -45223,6 +45343,19 @@
               },
               "type": {
                 "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#idleMount",
+              "privacy": "private",
+              "default": "0",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "number"
               }
             },
             {
@@ -45474,6 +45607,21 @@
               },
               "type": {
                 "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#scheduleIdleMount",
+              "description": "Mount deferred modal chrome while the page is idle, keeping first open cheap.",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
               }
             },
             {
@@ -61762,6 +61910,20 @@
               }
             },
             {
+              "kind": "method",
+              "name": "#cancelIdleMount",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "#changeDepth",
               "privacy": "private",
@@ -61898,6 +62060,19 @@
               },
               "type": {
                 "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#idleMount",
+              "privacy": "private",
+              "default": "0",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "number"
               }
             },
             {
@@ -62140,6 +62315,21 @@
               },
               "type": {
                 "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#scheduleIdleMount",
+              "description": "Mount deferred modal chrome while the page is idle, keeping first open cheap.",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
               }
             },
             {
@@ -97212,6 +97402,20 @@
               }
             },
             {
+              "kind": "method",
+              "name": "#cancelIdleMount",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "#changeDepth",
               "privacy": "private",
@@ -97348,6 +97552,19 @@
               },
               "type": {
                 "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#idleMount",
+              "privacy": "private",
+              "default": "0",
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
+              },
+              "type": {
+                "text": "number"
               }
             },
             {
@@ -97603,6 +97820,21 @@
               },
               "type": {
                 "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#scheduleIdleMount",
+              "description": "Mount deferred modal chrome while the page is idle, keeping first open cheap.",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EnDialog",
+                "module": "src/dialog/dialog.ts"
               }
             },
             {
