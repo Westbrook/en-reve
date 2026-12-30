@@ -4,6 +4,7 @@ import { token as t, override as o } from './internal/values.js';
 
 /** Leaf stylesheet for loading indicators; imports no alert/media/selection styles. */
 export const activityStyles = sizedStyles(css`
+  :host { contain: layout style; }
   .en-spinner {
     display: inline-block;
     flex: none;
