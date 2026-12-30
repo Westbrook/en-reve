@@ -337,17 +337,17 @@ export class SiteHomeApp extends EnSitePage {
 
 				<div class="site-metrics-grid">
 					<div class="site-stat-card">
-						<span class="site-stat-value">352 ms</span>
+						<span class="site-stat-value">356 ms</span>
 						<span class="site-stat-label">Desktop Cold LCP</span>
 						<span class="site-stat-note">38 components · n=7 median</span>
 					</div>
 					<div class="site-stat-card">
-						<span class="site-stat-value">92.3 KiB</span>
+						<span class="site-stat-value">92.4 KiB</span>
 						<span class="site-stat-label">JS Transfer (Brotli)</span>
 						<span class="site-stat-note">+ 5.9 KiB CSS · zero framework tax</span>
 					</div>
 					<div class="site-stat-card">
-						<span class="site-stat-value">56 ms</span>
+						<span class="site-stat-value">64 ms</span>
 						<span class="site-stat-label">Desktop Scripted INP</span>
 						<span class="site-stat-note">-30.0% desktop INP · 224 ms mobile</span>
 					</div>
@@ -646,7 +646,7 @@ import '@en-reve/elements/define/dialog.js';
 
 					<div class="site-hero-facts">
 						<div class="site-fact">
-							<strong>352 ms</strong>
+							<strong>356 ms</strong>
 							<span>Cold LCP (38 components)</span>
 						</div>
 						<div class="site-fact">
