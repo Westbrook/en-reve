@@ -18,9 +18,6 @@ const FAMILY_ITEMS = [
 ];
 
 type SortColumn =
-	| 'name'
-	| 'version'
-	| 'componentCount'
 	| 'jsBrKiB'
 	| 'cssBrKiB'
 	| 'desktopColdLcpMs'
@@ -30,15 +27,15 @@ type SortColumn =
 	| 'mobileInpMs';
 
 interface TableColumnSpec {
-	readonly key: SortColumn;
+	readonly key?: SortColumn;
 	readonly label: string;
 	readonly numeric?: boolean;
 }
 
 const TABLE_COLUMNS: readonly TableColumnSpec[] = [
-	{ key: 'name', label: 'System' },
-	{ key: 'version', label: 'Version' },
-	{ key: 'componentCount', label: 'Components', numeric: true },
+	{ label: 'System' },
+	{ label: 'Version' },
+	{ label: 'Components', numeric: true },
 	{ key: 'jsBrKiB', label: 'JS br KiB', numeric: true },
 	{ key: 'cssBrKiB', label: 'CSS br KiB', numeric: true },
 	{ key: 'desktopColdLcpMs', label: 'Desk Cold LCP', numeric: true },
@@ -165,7 +162,7 @@ export class SiteBenchmarksApp extends EnSitePage {
 				<div class="site-section-head">
 					<div>
 						<h2 id="matrix-heading" class="site-h2">Transfer weight, paint latency, and interaction responsiveness</h2>
-						<p>Click any column header to sort. Exact values from the ${BENCHMARK_PROVENANCE.date} Linux x86_64 cohort.</p>
+						<p>Click any metric column header to sort. Exact values from the ${BENCHMARK_PROVENANCE.date} Linux x86_64 cohort.</p>
 					</div>
 				</div>
 
@@ -175,12 +172,16 @@ export class SiteBenchmarksApp extends EnSitePage {
 						<thead>
 							<tr>
 								${TABLE_COLUMNS.map(col => {
-									const isSorted = this.sortKey === col.key;
+									const key = col.key;
+									if (!key) {
+										return html`<th scope="col" class=${col.numeric ? 'num' : ''}>${col.label}</th>`;
+									}
+									const isSorted = this.sortKey === key;
 									const ariaSort = isSorted ? (this.sortDir === 'asc' ? 'ascending' : 'descending') : 'none';
 									const ind = isSorted ? (this.sortDir === 'asc' ? '▲' : '▼') : '↕';
 									return html`
 										<th scope="col" class=${col.numeric ? 'num' : ''} aria-sort=${ariaSort}>
-											<button type="button" class="sort-btn" @click=${() => this.toggleSort(col.key)}>
+											<button type="button" class="sort-btn" @click=${() => this.toggleSort(key)}>
 												<span>${col.label}</span>
 												<span class="sort-ind" aria-hidden="true">${ind}</span>
 											</button>
