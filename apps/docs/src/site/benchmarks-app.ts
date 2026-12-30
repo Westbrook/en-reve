@@ -8,6 +8,7 @@ import {
 	type BenchmarkMetricKey,
 	type SystemBenchmarkRow,
 } from './benchmark-data.js';
+import { renderComponentPopover } from './bench-components.js';
 import { EnSitePage, type SiteNavSection } from './shell.js';
 
 const FAMILY_ITEMS = [
@@ -46,20 +47,6 @@ const TABLE_COLUMNS: readonly TableColumnSpec[] = [
 	{ key: 'desktopInpMs', label: 'Desk INP', numeric: true },
 	{ key: 'mobileInpMs', label: 'Mob INP', numeric: true },
 ];
-
-function renderComponentDisclosure(row: SystemBenchmarkRow, label: string) {
-	return html`
-		<details class="bench-comp-details">
-			<summary class="bench-comp-trigger">${label}</summary>
-			<div class="bench-comp-panel" role="region" aria-label=${`${row.name} components`}>
-				<span class="bench-comp-title">${row.name} (${row.componentCount})</span>
-				<ul class="bench-comp-list">
-					${row.components.map(name => html`<li>${name}</li>`)}
-				</ul>
-			</div>
-		</details>
-	`;
-}
 
 export class SiteBenchmarksApp extends EnSitePage {
 	protected readonly activeSection: SiteNavSection = 'benchmarks';
@@ -157,7 +144,7 @@ export class SiteBenchmarksApp extends EnSitePage {
 									<span class="bench-sys-ver">
 										<span>${row.version}</span>
 										<span aria-hidden="true">·</span>
-										${renderComponentDisclosure(row, `${row.componentCount} components`)}
+										${renderComponentPopover(row, `bench-chart-comp-${row.id}`, `${row.componentCount} components`)}
 									</span>
 									<div class="bench-bar-track" aria-hidden="true">
 										<div class="bench-bar-fill" style=${`--bench-scale:${scale}`}></div>
@@ -207,7 +194,7 @@ export class SiteBenchmarksApp extends EnSitePage {
 								<tr data-highlight=${String(Boolean(row.highlight))}>
 									<th scope="row">${row.name}</th>
 									<td>${row.version}</td>
-									<td class="num">${renderComponentDisclosure(row, String(row.componentCount))}</td>
+									<td class="num">${renderComponentPopover(row, `bench-table-comp-${row.id}`, String(row.componentCount))}</td>
 									<td class="num">${row.jsBrKiB.toFixed(1)}</td>
 									<td class="num">${row.cssBrKiB.toFixed(1)}</td>
 									<td class="num">${row.desktopColdLcpMs.toFixed(0)} ms</td>

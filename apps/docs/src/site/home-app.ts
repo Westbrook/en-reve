@@ -1,11 +1,7 @@
 import { html, nothing } from 'lit';
 import { acceptPropertyChange, acceptValueChange } from '../change-consumption.js';
-import {
-	BENCHMARK_METRICS,
-	BENCHMARK_PROVENANCE,
-	SYSTEM_BENCHMARKS,
-	type BenchmarkMetricKey,
-} from './benchmark-data.js';
+import { BENCHMARK_METRICS, BENCHMARK_PROVENANCE, SYSTEM_BENCHMARKS, type BenchmarkMetricKey } from './benchmark-data.js';
+import { renderComponentPopover } from './bench-components.js';
 import {
 	COMPONENT_CATEGORIES,
 	COMPONENT_COUNT,
@@ -394,15 +390,7 @@ export class SiteHomeApp extends EnSitePage {
 									<span class="bench-sys-ver">
 										<span>${row.version}</span>
 										<span aria-hidden="true">·</span>
-										<details class="bench-comp-details">
-											<summary class="bench-comp-trigger">${row.componentCount} components</summary>
-											<div class="bench-comp-panel" role="region" aria-label=${`${row.name} components`}>
-												<span class="bench-comp-title">${row.name} (${row.componentCount})</span>
-												<ul class="bench-comp-list">
-													${row.components.map(name => html`<li>${name}</li>`)}
-												</ul>
-											</div>
-										</details>
+										${renderComponentPopover(row, `home-bench-comp-${row.id}`, `${row.componentCount} components`)}
 									</span>
 									<div class="bench-bar-track" aria-hidden="true">
 										<div class="bench-bar-fill" style=${`--bench-scale:${scale}`}></div>

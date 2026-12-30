@@ -875,22 +875,17 @@ en-button.home-stamp-demo::part(control) {
 	}
 }
 
-.bench-comp-details {
-	position: relative;
+.bench-comp-wrap {
 	display: inline-block;
 }
 
 .bench-comp-trigger {
-	list-style: none;
+	all: unset;
 	cursor: pointer;
 	text-decoration: underline dotted;
 	text-underline-offset: 2px;
 	color: inherit;
 	font: inherit;
-}
-
-.bench-comp-trigger::-webkit-details-marker {
-	display: none;
 }
 
 .bench-comp-trigger:hover,
@@ -899,15 +894,11 @@ en-button.home-stamp-demo::part(control) {
 }
 
 .bench-comp-panel {
-	display: none;
-	position: absolute;
-	inset-block-start: calc(100% + 0.35rem);
-	inset-inline-start: 0;
-	z-index: 20;
-	inline-size: min(22rem, 80vw);
+	inline-size: min(22rem, 86vw);
 	max-block-size: 16rem;
 	overflow: auto;
 	padding: 0.65rem 0.75rem;
+	margin: auto;
 	border-radius: var(--en-radius-control, 8px);
 	border: 1px solid var(--en-color-line, light-dark(#d8dde6, #2c3444));
 	background: var(--en-color-surface, light-dark(#fff, #141821));
@@ -918,10 +909,16 @@ en-button.home-stamp-demo::part(control) {
 	white-space: normal;
 }
 
-.bench-comp-details[open] .bench-comp-panel,
-.bench-comp-details:hover .bench-comp-panel,
-.bench-comp-details:focus-within .bench-comp-panel {
-	display: block;
+.bench-comp-panel::backdrop {
+	background: transparent;
+}
+
+@supports (position-area: block-end span-inline-end) {
+	.bench-comp-panel {
+		position-area: block-end span-inline-end;
+		position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+		margin: 0.35rem 0 0;
+	}
 }
 
 .bench-comp-title {
