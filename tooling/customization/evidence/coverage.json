@@ -558,7 +558,7 @@
     "packages/elements/src/validation-summary.ts": "dbc46f599dfaa4be03a34bd2fbb7f84265444af9a65b29d9596a0ddc3e7455cd",
     "packages/elements/src/validation-summary/element.ts": "fa5f86a3417668970a033f8d3c4f377b5495cb7b6461e05d5a0724ffd8b64489",
     "packages/elements/src/validation-summary/index.ts": "879a41952c89b9b261d9418019594149696ecd56eaa62d9a8548f5879647f103",
-    "packages/styles/src/activity.ts": "450fcfbddd015dd2ce97dffabbb85b61794d010c1cb645497a28f4aa978b1d9f",
+    "packages/styles/src/activity.ts": "993fec2ce773b4c7e83512bd35deec7ba69d65643a2cab4308b0decfc6248643",
     "packages/styles/src/button-group.ts": "69b0595388065448a92c4e9727d9dd3cc951aa3b805ae10c4e20ff20905e06f2",
     "packages/styles/src/buttons.ts": "634d456a8a05798def4efec7d984af7e213d8197a39d56324ba4dec1f3d7e3d1",
     "packages/styles/src/calendar.ts": "c9649b847ca5ebb85976a2693eb5043136c3385aaf898e29da132144da49b751",
@@ -573,12 +573,12 @@
     "packages/styles/src/content.ts": "0489f5963b5b336351c52f2aee6520fa93822f0c6a993fe9f5a61816b9c3121a",
     "packages/styles/src/controls.ts": "b150d032e9bfa7870056047c58d7a28fd9de9bf3ab24c349f53d45481d99a750",
     "packages/styles/src/css/recipes.css": "41f13688cd0fe227d7481ceae8a9f2a709f165f9d1205ad52b3fda8e4a72f462",
-    "packages/styles/src/css/surface.css": "44883199ac873a240a8b8e581bb448ac2520e7045233450f8315574dc971e461",
+    "packages/styles/src/css/surface.css": "824d873bfe6305377989d5e35b4de5969d31d58f7fc919057fa1e0bef583344f",
     "packages/styles/src/css/typography.css": "981e698f5844bb3d7f871236a63dbc0e9c9368cf13f52da85d4071f0587e5a68",
-    "packages/styles/src/feedback.ts": "17b534d5242cec7a75b8e6a027a67613151fdbfb3d97d8c9952702890dab73cf",
+    "packages/styles/src/feedback.ts": "4d355ac50125406c825e35e242c0d35003d8724f475b5136c70622476b6585d9",
     "packages/styles/src/file-upload.ts": "bdaff96f531969e9893b3551ae0ca51f04a7d4651a0b7cda9ed4105c08e2953b",
     "packages/styles/src/form-navigation.ts": "a2f4c1b8829030dea0ba9c5263c70304becc345876073d10cbc892563e5fd5a5",
-    "packages/styles/src/foundations.ts": "a42c2bfa2b48a28ccce974881ea5c0cda54a0e7ddeb57160c579385d5d5ee326",
+    "packages/styles/src/foundations.ts": "443eaaff246aefeea1ec8ab2bcde926c33b0074399041559768f3d405c1c96e3",
     "packages/styles/src/index.ts": "2afcb9051d1ecc8dfec6347685c5d63f2f8de0bcc446882ed0cd0c96d3bec840",
     "packages/styles/src/internal/breadcrumbs.ts": "00ce62ea0e2abfdfd452ab18ce341c7596a8b4aabc4f2c295a7c29039e1e73bc",
     "packages/styles/src/internal/button-rules.ts": "4fb477e3fd030851c41599c72bd71b76bc9571287b7e2eef4cde792d6eb3065f",
@@ -630,8 +630,8 @@
   "summary": {
     "productionFiles": 617,
     "registryContracts": 793,
-    "discoveredNames": 722,
-    "sourceReferences": 2811,
+    "discoveredNames": 721,
+    "sourceReferences": 2807,
     "authoredAnnotations": 1015,
     "cemAssociations": 1257,
     "reviewedFindings": 16,
@@ -5000,7 +5000,7 @@
         {
           "cssName": "--en-alert-background",
           "file": "packages/styles/src/feedback.ts",
-          "line": 44,
+          "line": 46,
           "form": "override",
           "expression": "o('--en-alert-background', t('--en-color-surface'))",
           "fallback": "t('--en-color-surface')"
@@ -5087,7 +5087,7 @@
         {
           "cssName": "--en-alert-border-color",
           "file": "packages/styles/src/feedback.ts",
-          "line": 44,
+          "line": 46,
           "form": "override",
           "expression": "o('--en-alert-border-color', t('--en-color-accent-border'))",
           "fallback": "t('--en-color-accent-border')"
@@ -5095,7 +5095,7 @@
         {
           "cssName": "--en-alert-border-color",
           "file": "packages/styles/src/feedback.ts",
-          "line": 48,
+          "line": 50,
           "form": "override",
           "expression": "o('--en-alert-border-color', t('--en-color-success-text'))",
           "fallback": "t('--en-color-success-text')"
@@ -5103,7 +5103,7 @@
         {
           "cssName": "--en-alert-border-color",
           "file": "packages/styles/src/feedback.ts",
-          "line": 49,
+          "line": 51,
           "form": "override",
           "expression": "o('--en-alert-border-color', t('--en-color-warning-text'))",
           "fallback": "t('--en-color-warning-text')"
@@ -5111,7 +5111,7 @@
         {
           "cssName": "--en-alert-border-color",
           "file": "packages/styles/src/feedback.ts",
-          "line": 50,
+          "line": 52,
           "form": "override",
           "expression": "o('--en-alert-border-color', t('--en-color-danger-text'))",
           "fallback": "t('--en-color-danger-text')"
@@ -5193,7 +5193,7 @@
         {
           "cssName": "--en-alert-color",
           "file": "packages/styles/src/feedback.ts",
-          "line": 44,
+          "line": 46,
           "form": "override",
           "expression": "o('--en-alert-color', t('--en-color-text'))",
           "fallback": "t('--en-color-text')"
@@ -5276,7 +5276,7 @@
         {
           "cssName": "--en-avatar-radius",
           "file": "packages/styles/src/feedback.ts",
-          "line": 79,
+          "line": 82,
           "form": "override",
           "expression": "o('--en-avatar-radius', t('--en-radius-pill'))",
           "fallback": "t('--en-radius-pill')"
@@ -5358,7 +5358,7 @@
         {
           "cssName": "--en-avatar-size",
           "file": "packages/styles/src/feedback.ts",
-          "line": 79,
+          "line": 82,
           "form": "override",
           "expression": "o('--en-avatar-size', t('--en-size-avatar'))",
           "fallback": "t('--en-size-avatar')"
@@ -5441,7 +5441,7 @@
         {
           "cssName": "--en-badge-background",
           "file": "packages/styles/src/feedback.ts",
-          "line": 10,
+          "line": 11,
           "form": "override",
           "expression": "o('--en-badge-background', t('--en-color-surface-subtle'))",
           "fallback": "t('--en-color-surface-subtle')"
@@ -5449,7 +5449,7 @@
         {
           "cssName": "--en-badge-background",
           "file": "packages/styles/src/feedback.ts",
-          "line": 13,
+          "line": 14,
           "form": "override",
           "expression": "o('--en-badge-background', t('--en-color-accent-subtle'))",
           "fallback": "t('--en-color-accent-subtle')"
@@ -5457,7 +5457,7 @@
         {
           "cssName": "--en-badge-background",
           "file": "packages/styles/src/feedback.ts",
-          "line": 14,
+          "line": 15,
           "form": "override",
           "expression": "o('--en-badge-background', t('--en-color-surface'))",
           "fallback": "t('--en-color-surface')"
@@ -5543,7 +5543,7 @@
         {
           "cssName": "--en-badge-color",
           "file": "packages/styles/src/feedback.ts",
-          "line": 10,
+          "line": 11,
           "form": "override",
           "expression": "o('--en-badge-color', t('--en-color-text'))",
           "fallback": "t('--en-color-text')"
@@ -5551,7 +5551,7 @@
         {
           "cssName": "--en-badge-color",
           "file": "packages/styles/src/feedback.ts",
-          "line": 13,
+          "line": 14,
           "form": "override",
           "expression": "o('--en-badge-color', t('--en-color-action-text'))",
           "fallback": "t('--en-color-action-text')"
@@ -5559,7 +5559,7 @@
         {
           "cssName": "--en-badge-color",
           "file": "packages/styles/src/feedback.ts",
-          "line": 15,
+          "line": 16,
           "form": "override",
           "expression": "o('--en-badge-color', t('--en-color-success-text'))",
           "fallback": "t('--en-color-success-text')"
@@ -5567,7 +5567,7 @@
         {
           "cssName": "--en-badge-color",
           "file": "packages/styles/src/feedback.ts",
-          "line": 16,
+          "line": 17,
           "form": "override",
           "expression": "o('--en-badge-color', t('--en-color-warning-text'))",
           "fallback": "t('--en-color-warning-text')"
@@ -5575,7 +5575,7 @@
         {
           "cssName": "--en-badge-color",
           "file": "packages/styles/src/feedback.ts",
-          "line": 17,
+          "line": 18,
           "form": "override",
           "expression": "o('--en-badge-color', t('--en-color-danger-text'))",
           "fallback": "t('--en-color-danger-text')"
@@ -5658,7 +5658,7 @@
         {
           "cssName": "--en-badge-radius",
           "file": "packages/styles/src/feedback.ts",
-          "line": 10,
+          "line": 11,
           "form": "override",
           "expression": "o('--en-badge-radius', t('--en-radius-control'))",
           "fallback": "t('--en-radius-control')"
@@ -5934,7 +5934,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/activity.ts",
-          "line": 35,
+          "line": 37,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -5942,7 +5942,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/activity.ts",
-          "line": 42,
+          "line": 44,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6214,14 +6214,6 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/css/surface.css",
-          "line": 28,
-          "form": "token",
-          "expression": "--token(--en-border-width)",
-          "fallback": "defaultCSSValue(\"--en-border-width\")"
-        },
-        {
-          "cssName": "--en-border-width",
-          "file": "packages/styles/src/css/surface.css",
           "line": 29,
           "form": "token",
           "expression": "--token(--en-border-width)",
@@ -6229,8 +6221,16 @@
         },
         {
           "cssName": "--en-border-width",
+          "file": "packages/styles/src/css/surface.css",
+          "line": 30,
+          "form": "token",
+          "expression": "--token(--en-border-width)",
+          "fallback": "defaultCSSValue(\"--en-border-width\")"
+        },
+        {
+          "cssName": "--en-border-width",
           "file": "packages/styles/src/feedback.ts",
-          "line": 10,
+          "line": 11,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6238,7 +6238,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/feedback.ts",
-          "line": 35,
+          "line": 37,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6246,7 +6246,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/feedback.ts",
-          "line": 44,
+          "line": 46,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6254,7 +6254,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/feedback.ts",
-          "line": 82,
+          "line": 85,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6262,7 +6262,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/feedback.ts",
-          "line": 98,
+          "line": 101,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -6270,7 +6270,7 @@
         {
           "cssName": "--en-border-width",
           "file": "packages/styles/src/feedback.ts",
-          "line": 104,
+          "line": 107,
           "form": "token",
           "expression": "t('--en-border-width')",
           "fallback": "defaultCSSValue(\"--en-border-width\")"
@@ -11675,7 +11675,7 @@
         {
           "cssName": "--en-card-background",
           "file": "packages/styles/src/css/surface.css",
-          "line": 19,
+          "line": 20,
           "form": "var",
           "expression": "var(--en-card-background, var(--en-surface-background, --token(--en-color-surface)))",
           "fallback": "var(--en-surface-background, --token(--en-color-surface))"
@@ -11768,7 +11768,7 @@
         {
           "cssName": "--en-card-shadow",
           "file": "packages/styles/src/css/surface.css",
-          "line": 15,
+          "line": 16,
           "form": "var",
           "expression": "var(--en-card-shadow, var(--en-surface-shadow, none))",
           "fallback": "var(--en-surface-shadow, none)"
@@ -14597,7 +14597,7 @@
         {
           "cssName": "--en-color-accent-border",
           "file": "packages/styles/src/feedback.ts",
-          "line": 44,
+          "line": 46,
           "form": "token",
           "expression": "t('--en-color-accent-border')",
           "fallback": "defaultCSSValue(\"--en-color-accent-border\")"
@@ -14700,7 +14700,7 @@
         {
           "cssName": "--en-color-accent-subtle",
           "file": "packages/styles/src/feedback.ts",
-          "line": 13,
+          "line": 14,
           "form": "token",
           "expression": "t('--en-color-accent-subtle')",
           "fallback": "defaultCSSValue(\"--en-color-accent-subtle\")"
@@ -15065,15 +15065,7 @@
         {
           "cssName": "--en-color-action",
           "file": "packages/styles/src/feedback.ts",
-          "line": 29,
-          "form": "token",
-          "expression": "t('--en-color-action')",
-          "fallback": "defaultCSSValue(\"--en-color-action\")"
-        },
-        {
-          "cssName": "--en-color-action",
-          "file": "packages/styles/src/feedback.ts",
-          "line": 30,
+          "line": 31,
           "form": "token",
           "expression": "t('--en-color-action')",
           "fallback": "defaultCSSValue(\"--en-color-action\")"
@@ -15089,7 +15081,7 @@
         {
           "cssName": "--en-color-action",
           "file": "packages/styles/src/feedback.ts",
-          "line": 33,
+          "line": 34,
           "form": "token",
           "expression": "t('--en-color-action')",
           "fallback": "defaultCSSValue(\"--en-color-action\")"
@@ -15097,7 +15089,7 @@
         {
           "cssName": "--en-color-action",
           "file": "packages/styles/src/feedback.ts",
-          "line": 45,
+          "line": 35,
           "form": "token",
           "expression": "t('--en-color-action')",
           "fallback": "defaultCSSValue(\"--en-color-action\")"
@@ -15105,7 +15097,15 @@
         {
           "cssName": "--en-color-action",
           "file": "packages/styles/src/feedback.ts",
-          "line": 103,
+          "line": 47,
+          "form": "token",
+          "expression": "t('--en-color-action')",
+          "fallback": "defaultCSSValue(\"--en-color-action\")"
+        },
+        {
+          "cssName": "--en-color-action",
+          "file": "packages/styles/src/feedback.ts",
+          "line": 106,
           "form": "token",
           "expression": "t('--en-color-action')",
           "fallback": "defaultCSSValue(\"--en-color-action\")"
@@ -15801,7 +15801,7 @@
         {
           "cssName": "--en-color-action-text",
           "file": "packages/styles/src/feedback.ts",
-          "line": 13,
+          "line": 14,
           "form": "token",
           "expression": "t('--en-color-action-text')",
           "fallback": "defaultCSSValue(\"--en-color-action-text\")"
@@ -16210,7 +16210,7 @@
         {
           "cssName": "--en-color-boundary",
           "file": "packages/styles/src/feedback.ts",
-          "line": 98,
+          "line": 101,
           "form": "token",
           "expression": "t('--en-color-boundary')",
           "fallback": "defaultCSSValue(\"--en-color-boundary\")"
@@ -16731,7 +16731,7 @@
         {
           "cssName": "--en-color-caret",
           "file": "packages/styles/src/foundations.ts",
-          "line": 25,
+          "line": 23,
           "form": "token",
           "expression": "t('--en-color-caret')",
           "fallback": "defaultCSSValue(\"--en-color-caret\")"
@@ -16888,7 +16888,7 @@
         {
           "cssName": "--en-color-danger-text",
           "file": "packages/styles/src/feedback.ts",
-          "line": 17,
+          "line": 18,
           "form": "token",
           "expression": "t('--en-color-danger-text')",
           "fallback": "defaultCSSValue(\"--en-color-danger-text\")"
@@ -16896,7 +16896,7 @@
         {
           "cssName": "--en-color-danger-text",
           "file": "packages/styles/src/feedback.ts",
-          "line": 50,
+          "line": 52,
           "form": "token",
           "expression": "t('--en-color-danger-text')",
           "fallback": "defaultCSSValue(\"--en-color-danger-text\")"
@@ -16904,7 +16904,7 @@
         {
           "cssName": "--en-color-danger-text",
           "file": "packages/styles/src/feedback.ts",
-          "line": 53,
+          "line": 55,
           "form": "token",
           "expression": "t('--en-color-danger-text')",
           "fallback": "defaultCSSValue(\"--en-color-danger-text\")"
@@ -17062,7 +17062,7 @@
         {
           "cssName": "--en-color-focus",
           "file": "packages/styles/src/foundations.ts",
-          "line": 58,
+          "line": 43,
           "form": "token",
           "expression": "t('--en-color-focus')",
           "fallback": "defaultCSSValue(\"--en-color-focus\")"
@@ -17341,7 +17341,7 @@
         {
           "cssName": "--en-color-line",
           "file": "packages/styles/src/activity.ts",
-          "line": 12,
+          "line": 13,
           "form": "token",
           "expression": "t('--en-color-line')",
           "fallback": "defaultCSSValue(\"--en-color-line\")"
@@ -17437,14 +17437,6 @@
         {
           "cssName": "--en-color-line",
           "file": "packages/styles/src/css/surface.css",
-          "line": 28,
-          "form": "token",
-          "expression": "--token(--en-color-line)",
-          "fallback": "defaultCSSValue(\"--en-color-line\")"
-        },
-        {
-          "cssName": "--en-color-line",
-          "file": "packages/styles/src/css/surface.css",
           "line": 29,
           "form": "token",
           "expression": "--token(--en-color-line)",
@@ -17452,8 +17444,16 @@
         },
         {
           "cssName": "--en-color-line",
+          "file": "packages/styles/src/css/surface.css",
+          "line": 30,
+          "form": "token",
+          "expression": "--token(--en-color-line)",
+          "fallback": "defaultCSSValue(\"--en-color-line\")"
+        },
+        {
+          "cssName": "--en-color-line",
           "file": "packages/styles/src/feedback.ts",
-          "line": 10,
+          "line": 11,
           "form": "token",
           "expression": "t('--en-color-line')",
           "fallback": "defaultCSSValue(\"--en-color-line\")"
@@ -17461,7 +17461,7 @@
         {
           "cssName": "--en-color-line",
           "file": "packages/styles/src/feedback.ts",
-          "line": 28,
+          "line": 30,
           "form": "token",
           "expression": "t('--en-color-line')",
           "fallback": "defaultCSSValue(\"--en-color-line\")"
@@ -17469,7 +17469,7 @@
         {
           "cssName": "--en-color-line",
           "file": "packages/styles/src/feedback.ts",
-          "line": 31,
+          "line": 33,
           "form": "token",
           "expression": "t('--en-color-line')",
           "fallback": "defaultCSSValue(\"--en-color-line\")"
@@ -19248,24 +19248,7 @@
           "fullThemeValue": "expression"
         }
       },
-      "references": [
-        {
-          "cssName": "--en-color-selection-background",
-          "file": "packages/styles/src/foundations.ts",
-          "line": 38,
-          "form": "token",
-          "expression": "t('--en-color-selection-background')",
-          "fallback": "defaultCSSValue(\"--en-color-selection-background\")"
-        },
-        {
-          "cssName": "--en-color-selection-background",
-          "file": "packages/styles/src/foundations.ts",
-          "line": 43,
-          "form": "token",
-          "expression": "t('--en-color-selection-background')",
-          "fallback": "defaultCSSValue(\"--en-color-selection-background\")"
-        }
-      ],
+      "references": [],
       "declarations": [],
       "annotations": [],
       "components": [],
@@ -19926,7 +19909,7 @@
         {
           "cssName": "--en-color-success-text",
           "file": "packages/styles/src/feedback.ts",
-          "line": 15,
+          "line": 16,
           "form": "token",
           "expression": "t('--en-color-success-text')",
           "fallback": "defaultCSSValue(\"--en-color-success-text\")"
@@ -19934,7 +19917,7 @@
         {
           "cssName": "--en-color-success-text",
           "file": "packages/styles/src/feedback.ts",
-          "line": 48,
+          "line": 50,
           "form": "token",
           "expression": "t('--en-color-success-text')",
           "fallback": "defaultCSSValue(\"--en-color-success-text\")"
@@ -19942,7 +19925,7 @@
         {
           "cssName": "--en-color-success-text",
           "file": "packages/styles/src/feedback.ts",
-          "line": 51,
+          "line": 53,
           "form": "token",
           "expression": "t('--en-color-success-text')",
           "fallback": "defaultCSSValue(\"--en-color-success-text\")"
@@ -20131,7 +20114,7 @@
         {
           "cssName": "--en-color-surface",
           "file": "packages/styles/src/css/surface.css",
-          "line": 19,
+          "line": 20,
           "form": "token",
           "expression": "--token(--en-color-surface)",
           "fallback": "defaultCSSValue(\"--en-color-surface\")"
@@ -20139,7 +20122,7 @@
         {
           "cssName": "--en-color-surface",
           "file": "packages/styles/src/feedback.ts",
-          "line": 14,
+          "line": 15,
           "form": "token",
           "expression": "t('--en-color-surface')",
           "fallback": "defaultCSSValue(\"--en-color-surface\")"
@@ -20147,7 +20130,7 @@
         {
           "cssName": "--en-color-surface",
           "file": "packages/styles/src/feedback.ts",
-          "line": 44,
+          "line": 46,
           "form": "token",
           "expression": "t('--en-color-surface')",
           "fallback": "defaultCSSValue(\"--en-color-surface\")"
@@ -20608,7 +20591,7 @@
         {
           "cssName": "--en-color-surface-subtle",
           "file": "packages/styles/src/activity.ts",
-          "line": 21,
+          "line": 23,
           "form": "token",
           "expression": "t('--en-color-surface-subtle')",
           "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
@@ -20688,7 +20671,7 @@
         {
           "cssName": "--en-color-surface-subtle",
           "file": "packages/styles/src/feedback.ts",
-          "line": 10,
+          "line": 11,
           "form": "token",
           "expression": "t('--en-color-surface-subtle')",
           "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
@@ -20696,7 +20679,7 @@
         {
           "cssName": "--en-color-surface-subtle",
           "file": "packages/styles/src/feedback.ts",
-          "line": 79,
+          "line": 82,
           "form": "token",
           "expression": "t('--en-color-surface-subtle')",
           "fallback": "defaultCSSValue(\"--en-color-surface-subtle\")"
@@ -21205,7 +21188,7 @@
         {
           "cssName": "--en-color-text",
           "file": "packages/styles/src/feedback.ts",
-          "line": 10,
+          "line": 11,
           "form": "token",
           "expression": "t('--en-color-text')",
           "fallback": "defaultCSSValue(\"--en-color-text\")"
@@ -21213,7 +21196,7 @@
         {
           "cssName": "--en-color-text",
           "file": "packages/styles/src/feedback.ts",
-          "line": 26,
+          "line": 28,
           "form": "token",
           "expression": "t('--en-color-text')",
           "fallback": "defaultCSSValue(\"--en-color-text\")"
@@ -21221,7 +21204,7 @@
         {
           "cssName": "--en-color-text",
           "file": "packages/styles/src/feedback.ts",
-          "line": 44,
+          "line": 46,
           "form": "token",
           "expression": "t('--en-color-text')",
           "fallback": "defaultCSSValue(\"--en-color-text\")"
@@ -21229,7 +21212,7 @@
         {
           "cssName": "--en-color-text",
           "file": "packages/styles/src/feedback.ts",
-          "line": 79,
+          "line": 82,
           "form": "token",
           "expression": "t('--en-color-text')",
           "fallback": "defaultCSSValue(\"--en-color-text\")"
@@ -21253,23 +21236,7 @@
         {
           "cssName": "--en-color-text",
           "file": "packages/styles/src/foundations.ts",
-          "line": 24,
-          "form": "token",
-          "expression": "t('--en-color-text')",
-          "fallback": "defaultCSSValue(\"--en-color-text\")"
-        },
-        {
-          "cssName": "--en-color-text",
-          "file": "packages/styles/src/foundations.ts",
-          "line": 39,
-          "form": "token",
-          "expression": "t('--en-color-text')",
-          "fallback": "defaultCSSValue(\"--en-color-text\")"
-        },
-        {
-          "cssName": "--en-color-text",
-          "file": "packages/styles/src/foundations.ts",
-          "line": 44,
+          "line": 22,
           "form": "token",
           "expression": "t('--en-color-text')",
           "fallback": "defaultCSSValue(\"--en-color-text\")"
@@ -22016,7 +21983,7 @@
         {
           "cssName": "--en-color-text-muted",
           "file": "packages/styles/src/feedback.ts",
-          "line": 27,
+          "line": 29,
           "form": "token",
           "expression": "t('--en-color-text-muted')",
           "fallback": "defaultCSSValue(\"--en-color-text-muted\")"
@@ -22685,7 +22652,7 @@
         {
           "cssName": "--en-color-warning-text",
           "file": "packages/styles/src/feedback.ts",
-          "line": 16,
+          "line": 17,
           "form": "token",
           "expression": "t('--en-color-warning-text')",
           "fallback": "defaultCSSValue(\"--en-color-warning-text\")"
@@ -22693,7 +22660,7 @@
         {
           "cssName": "--en-color-warning-text",
           "file": "packages/styles/src/feedback.ts",
-          "line": 49,
+          "line": 51,
           "form": "token",
           "expression": "t('--en-color-warning-text')",
           "fallback": "defaultCSSValue(\"--en-color-warning-text\")"
@@ -22701,7 +22668,7 @@
         {
           "cssName": "--en-color-warning-text",
           "file": "packages/styles/src/feedback.ts",
-          "line": 52,
+          "line": 54,
           "form": "token",
           "expression": "t('--en-color-warning-text')",
           "fallback": "defaultCSSValue(\"--en-color-warning-text\")"
@@ -26586,7 +26553,7 @@
         {
           "cssName": "--en-divider-color",
           "file": "packages/styles/src/css/surface.css",
-          "line": 28,
+          "line": 29,
           "form": "var",
           "expression": "var(--en-divider-color, --token(--en-color-line))",
           "fallback": "--token(--en-color-line)"
@@ -26594,7 +26561,7 @@
         {
           "cssName": "--en-divider-color",
           "file": "packages/styles/src/css/surface.css",
-          "line": 29,
+          "line": 30,
           "form": "var",
           "expression": "var(--en-divider-color, --token(--en-color-line))",
           "fallback": "--token(--en-color-line)"
@@ -29759,7 +29726,7 @@
         {
           "cssName": "--en-duration-spin",
           "file": "packages/styles/src/activity.ts",
-          "line": 14,
+          "line": 15,
           "form": "token",
           "expression": "t('--en-duration-spin')",
           "fallback": "defaultCSSValue(\"--en-duration-spin\")"
@@ -35512,7 +35479,7 @@
         {
           "cssName": "--en-focus-offset",
           "file": "packages/styles/src/foundations.ts",
-          "line": 59,
+          "line": 44,
           "form": "token",
           "expression": "t('--en-focus-offset')",
           "fallback": "defaultCSSValue(\"--en-focus-offset\")"
@@ -35806,7 +35773,7 @@
         {
           "cssName": "--en-focus-width",
           "file": "packages/styles/src/foundations.ts",
-          "line": 58,
+          "line": 43,
           "form": "token",
           "expression": "t('--en-focus-width')",
           "fallback": "defaultCSSValue(\"--en-focus-width\")"
@@ -40675,7 +40642,7 @@
         {
           "cssName": "--en-font-label-strong-weight",
           "file": "packages/styles/src/css/surface.css",
-          "line": 22,
+          "line": 23,
           "form": "token",
           "expression": "--token(--en-font-label-strong-weight)",
           "fallback": "defaultCSSValue(\"--en-font-label-strong-weight\")"
@@ -40683,7 +40650,7 @@
         {
           "cssName": "--en-font-label-strong-weight",
           "file": "packages/styles/src/feedback.ts",
-          "line": 26,
+          "line": 28,
           "form": "token",
           "expression": "t('--en-font-label-strong-weight')",
           "fallback": "defaultCSSValue(\"--en-font-label-strong-weight\")"
@@ -40691,7 +40658,7 @@
         {
           "cssName": "--en-font-label-strong-weight",
           "file": "packages/styles/src/feedback.ts",
-          "line": 81,
+          "line": 84,
           "form": "token",
           "expression": "t('--en-font-label-strong-weight')",
           "fallback": "defaultCSSValue(\"--en-font-label-strong-weight\")"
@@ -41039,7 +41006,7 @@
         {
           "cssName": "--en-font-metadata-line-height",
           "file": "packages/styles/src/feedback.ts",
-          "line": 10,
+          "line": 11,
           "form": "token",
           "expression": "t('--en-font-metadata-line-height')",
           "fallback": "defaultCSSValue(\"--en-font-metadata-line-height\")"
@@ -41128,7 +41095,7 @@
         {
           "cssName": "--en-font-metadata-size",
           "file": "packages/styles/src/feedback.ts",
-          "line": 10,
+          "line": 11,
           "form": "token",
           "expression": "t('--en-font-metadata-size')",
           "fallback": "defaultCSSValue(\"--en-font-metadata-size\")"
@@ -41647,7 +41614,7 @@
         {
           "cssName": "--en-font-ui-family",
           "file": "packages/styles/src/foundations.ts",
-          "line": 26,
+          "line": 24,
           "form": "token",
           "expression": "t('--en-font-ui-family')",
           "fallback": "defaultCSSValue(\"--en-font-ui-family\")"
@@ -41736,7 +41703,7 @@
         {
           "cssName": "--en-font-ui-line-height",
           "file": "packages/styles/src/feedback.ts",
-          "line": 25,
+          "line": 27,
           "form": "token",
           "expression": "t('--en-font-ui-line-height')",
           "fallback": "defaultCSSValue(\"--en-font-ui-line-height\")"
@@ -41744,7 +41711,7 @@
         {
           "cssName": "--en-font-ui-line-height",
           "file": "packages/styles/src/foundations.ts",
-          "line": 31,
+          "line": 29,
           "form": "token",
           "expression": "t('--en-font-ui-line-height')",
           "fallback": "defaultCSSValue(\"--en-font-ui-line-height\")"
@@ -41857,7 +41824,7 @@
         {
           "cssName": "--en-font-ui-size",
           "file": "packages/styles/src/feedback.ts",
-          "line": 25,
+          "line": 27,
           "form": "token",
           "expression": "t('--en-font-ui-size')",
           "fallback": "defaultCSSValue(\"--en-font-ui-size\")"
@@ -41873,7 +41840,7 @@
         {
           "cssName": "--en-font-ui-size",
           "file": "packages/styles/src/foundations.ts",
-          "line": 29,
+          "line": 27,
           "form": "token",
           "expression": "t('--en-font-ui-size')",
           "fallback": "defaultCSSValue(\"--en-font-ui-size\")"
@@ -42222,7 +42189,7 @@
         {
           "cssName": "--en-font-ui-style",
           "file": "packages/styles/src/foundations.ts",
-          "line": 27,
+          "line": 25,
           "form": "token",
           "expression": "t('--en-font-ui-style')",
           "fallback": "defaultCSSValue(\"--en-font-ui-style\")"
@@ -42311,7 +42278,7 @@
         {
           "cssName": "--en-font-ui-tracking",
           "file": "packages/styles/src/foundations.ts",
-          "line": 28,
+          "line": 26,
           "form": "token",
           "expression": "t('--en-font-ui-tracking')",
           "fallback": "defaultCSSValue(\"--en-font-ui-tracking\")"
@@ -42416,7 +42383,7 @@
         {
           "cssName": "--en-font-ui-weight",
           "file": "packages/styles/src/foundations.ts",
-          "line": 30,
+          "line": 28,
           "form": "token",
           "expression": "t('--en-font-ui-weight')",
           "fallback": "defaultCSSValue(\"--en-font-ui-weight\")"
@@ -42663,7 +42630,7 @@
         {
           "cssName": "--en-icon-size",
           "file": "packages/styles/src/feedback.ts",
-          "line": 72,
+          "line": 74,
           "form": "override",
           "expression": "o('--en-icon-size', t('--en-size-icon'))",
           "fallback": "t('--en-size-icon')"
@@ -49296,7 +49263,7 @@
         {
           "cssName": "--en-inset-child-radius",
           "file": "packages/styles/src/css/surface.css",
-          "line": 26,
+          "line": 27,
           "form": "var",
           "expression": "var(--en-inset-child-radius, --en-inset-radius(var(--en-inset-outer-radius, --token(--en-radius-container)), var(--en-inset-distance, --token(--en-space-2))))",
           "fallback": "--en-inset-radius(var(--en-inset-outer-radius, --token(--en-radius-container)), var(--en-inset-distance, --token(--en-space-2)))"
@@ -49364,7 +49331,7 @@
         {
           "cssName": "--en-inset-distance",
           "file": "packages/styles/src/css/surface.css",
-          "line": 26,
+          "line": 27,
           "form": "var",
           "expression": "var(--en-inset-distance, --token(--en-space-2))",
           "fallback": "--token(--en-space-2)"
@@ -49432,7 +49399,7 @@
         {
           "cssName": "--en-inset-outer-radius",
           "file": "packages/styles/src/css/surface.css",
-          "line": 26,
+          "line": 27,
           "form": "var",
           "expression": "var(--en-inset-outer-radius, --token(--en-radius-container))",
           "fallback": "--token(--en-radius-container)"
@@ -50391,7 +50358,7 @@
         {
           "cssName": "--en-media-aspect-ratio",
           "file": "packages/styles/src/feedback.ts",
-          "line": 91,
+          "line": 94,
           "form": "override",
           "expression": "o('--en-media-aspect-ratio', css`auto`)",
           "fallback": "css`auto`"
@@ -50481,7 +50448,7 @@
         {
           "cssName": "--en-media-radius",
           "file": "packages/styles/src/feedback.ts",
-          "line": 91,
+          "line": 94,
           "form": "override",
           "expression": "o('--en-media-radius', t('--en-radius-container'))",
           "fallback": "t('--en-radius-container')"
@@ -69843,15 +69810,7 @@
         {
           "cssName": "--en-progress-color",
           "file": "packages/styles/src/feedback.ts",
-          "line": 29,
-          "form": "override",
-          "expression": "o('--en-progress-color', t('--en-color-action'))",
-          "fallback": "t('--en-color-action')"
-        },
-        {
-          "cssName": "--en-progress-color",
-          "file": "packages/styles/src/feedback.ts",
-          "line": 30,
+          "line": 31,
           "form": "override",
           "expression": "o('--en-progress-color', t('--en-color-action'))",
           "fallback": "t('--en-color-action')"
@@ -69867,7 +69826,15 @@
         {
           "cssName": "--en-progress-color",
           "file": "packages/styles/src/feedback.ts",
-          "line": 33,
+          "line": 34,
+          "form": "override",
+          "expression": "o('--en-progress-color', t('--en-color-action'))",
+          "fallback": "t('--en-color-action')"
+        },
+        {
+          "cssName": "--en-progress-color",
+          "file": "packages/styles/src/feedback.ts",
+          "line": 35,
           "form": "override",
           "expression": "o('--en-progress-color', t('--en-color-action'))",
           "fallback": "t('--en-color-action')"
@@ -69949,7 +69916,7 @@
         {
           "cssName": "--en-progress-size",
           "file": "packages/styles/src/feedback.ts",
-          "line": 28,
+          "line": 30,
           "form": "override",
           "expression": "o('--en-progress-size', t('--en-size-progress'))",
           "fallback": "t('--en-size-progress')"
@@ -70129,7 +70096,7 @@
         {
           "cssName": "--en-progress-track-color",
           "file": "packages/styles/src/feedback.ts",
-          "line": 28,
+          "line": 30,
           "form": "override",
           "expression": "o('--en-progress-track-color', css`var(--_en-source-progress-track-color, ${t('--en-color-line')})`)",
           "fallback": "css`var(--_en-source-progress-track-color, ${t('--en-color-line')})`"
@@ -70137,7 +70104,7 @@
         {
           "cssName": "--en-progress-track-color",
           "file": "packages/styles/src/feedback.ts",
-          "line": 31,
+          "line": 33,
           "form": "override",
           "expression": "o('--en-progress-track-color', css`var(--_en-source-progress-track-color, ${t('--en-color-line')})`)",
           "fallback": "css`var(--_en-source-progress-track-color, ${t('--en-color-line')})`"
@@ -70217,7 +70184,7 @@
         {
           "cssName": "--en-progress-value",
           "file": "packages/styles/src/feedback.ts",
-          "line": 30,
+          "line": 32,
           "form": "var",
           "expression": "var(--en-progress-value, 0%)",
           "fallback": "0%"
@@ -71420,7 +71387,7 @@
         {
           "cssName": "--en-radius-container",
           "file": "packages/styles/src/css/surface.css",
-          "line": 26,
+          "line": 27,
           "form": "token",
           "expression": "--token(--en-radius-container)",
           "fallback": "defaultCSSValue(\"--en-radius-container\")"
@@ -71428,7 +71395,7 @@
         {
           "cssName": "--en-radius-container",
           "file": "packages/styles/src/feedback.ts",
-          "line": 44,
+          "line": 46,
           "form": "token",
           "expression": "t('--en-radius-container')",
           "fallback": "defaultCSSValue(\"--en-radius-container\")"
@@ -71436,7 +71403,7 @@
         {
           "cssName": "--en-radius-container",
           "file": "packages/styles/src/feedback.ts",
-          "line": 91,
+          "line": 94,
           "form": "token",
           "expression": "t('--en-radius-container')",
           "fallback": "defaultCSSValue(\"--en-radius-container\")"
@@ -71846,7 +71813,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/activity.ts",
-          "line": 21,
+          "line": 23,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -71950,7 +71917,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/feedback.ts",
-          "line": 10,
+          "line": 11,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -71958,7 +71925,7 @@
         {
           "cssName": "--en-radius-control",
           "file": "packages/styles/src/feedback.ts",
-          "line": 98,
+          "line": 101,
           "form": "token",
           "expression": "t('--en-radius-control')",
           "fallback": "defaultCSSValue(\"--en-radius-control\")"
@@ -72858,7 +72825,7 @@
         {
           "cssName": "--en-radius-pill",
           "file": "packages/styles/src/activity.ts",
-          "line": 13,
+          "line": 14,
           "form": "token",
           "expression": "t('--en-radius-pill')",
           "fallback": "defaultCSSValue(\"--en-radius-pill\")"
@@ -72866,7 +72833,7 @@
         {
           "cssName": "--en-radius-pill",
           "file": "packages/styles/src/activity.ts",
-          "line": 22,
+          "line": 24,
           "form": "token",
           "expression": "t('--en-radius-pill')",
           "fallback": "defaultCSSValue(\"--en-radius-pill\")"
@@ -72890,7 +72857,7 @@
         {
           "cssName": "--en-radius-pill",
           "file": "packages/styles/src/feedback.ts",
-          "line": 28,
+          "line": 30,
           "form": "token",
           "expression": "t('--en-radius-pill')",
           "fallback": "defaultCSSValue(\"--en-radius-pill\")"
@@ -72898,7 +72865,7 @@
         {
           "cssName": "--en-radius-pill",
           "file": "packages/styles/src/feedback.ts",
-          "line": 79,
+          "line": 82,
           "form": "token",
           "expression": "t('--en-radius-pill')",
           "fallback": "defaultCSSValue(\"--en-radius-pill\")"
@@ -75749,7 +75716,7 @@
         {
           "cssName": "--en-size-avatar",
           "file": "packages/styles/src/activity.ts",
-          "line": 22,
+          "line": 24,
           "form": "token",
           "expression": "t('--en-size-avatar')",
           "fallback": "defaultCSSValue(\"--en-size-avatar\")"
@@ -75757,7 +75724,7 @@
         {
           "cssName": "--en-size-avatar",
           "file": "packages/styles/src/feedback.ts",
-          "line": 79,
+          "line": 82,
           "form": "token",
           "expression": "t('--en-size-avatar')",
           "fallback": "defaultCSSValue(\"--en-size-avatar\")"
@@ -77537,7 +77504,7 @@
         {
           "cssName": "--en-size-icon",
           "file": "packages/styles/src/feedback.ts",
-          "line": 72,
+          "line": 74,
           "form": "token",
           "expression": "t('--en-size-icon')",
           "fallback": "defaultCSSValue(\"--en-size-icon\")"
@@ -77915,7 +77882,7 @@
         {
           "cssName": "--en-size-icon-stroke",
           "file": "packages/styles/src/feedback.ts",
-          "line": 75,
+          "line": 77,
           "form": "token",
           "expression": "t('--en-size-icon-stroke')",
           "fallback": "defaultCSSValue(\"--en-size-icon-stroke\")"
@@ -78130,7 +78097,7 @@
         {
           "cssName": "--en-size-progress",
           "file": "packages/styles/src/feedback.ts",
-          "line": 28,
+          "line": 30,
           "form": "token",
           "expression": "t('--en-size-progress')",
           "fallback": "defaultCSSValue(\"--en-size-progress\")"
@@ -79091,7 +79058,7 @@
         {
           "cssName": "--en-size-skeleton-line",
           "file": "packages/styles/src/activity.ts",
-          "line": 21,
+          "line": 23,
           "form": "token",
           "expression": "t('--en-size-skeleton-line')",
           "fallback": "defaultCSSValue(\"--en-size-skeleton-line\")"
@@ -79389,7 +79356,7 @@
         {
           "cssName": "--en-size-spinner",
           "file": "packages/styles/src/activity.ts",
-          "line": 9,
+          "line": 10,
           "form": "token",
           "expression": "t('--en-size-spinner')",
           "fallback": "defaultCSSValue(\"--en-size-spinner\")"
@@ -79397,7 +79364,7 @@
         {
           "cssName": "--en-size-spinner",
           "file": "packages/styles/src/activity.ts",
-          "line": 10,
+          "line": 11,
           "form": "token",
           "expression": "t('--en-size-spinner')",
           "fallback": "defaultCSSValue(\"--en-size-spinner\")"
@@ -79703,7 +79670,7 @@
         {
           "cssName": "--en-size-spinner-stroke",
           "file": "packages/styles/src/activity.ts",
-          "line": 11,
+          "line": 12,
           "form": "token",
           "expression": "t('--en-size-spinner-stroke')",
           "fallback": "defaultCSSValue(\"--en-size-spinner-stroke\")"
@@ -80095,22 +80062,6 @@
         {
           "cssName": "--en-size-swatch",
           "file": "packages/styles/src/feedback.ts",
-          "line": 97,
-          "form": "token",
-          "expression": "t('--en-size-swatch')",
-          "fallback": "defaultCSSValue(\"--en-size-swatch\")"
-        },
-        {
-          "cssName": "--en-size-swatch",
-          "file": "packages/styles/src/feedback.ts",
-          "line": 98,
-          "form": "token",
-          "expression": "t('--en-size-swatch')",
-          "fallback": "defaultCSSValue(\"--en-size-swatch\")"
-        },
-        {
-          "cssName": "--en-size-swatch",
-          "file": "packages/styles/src/feedback.ts",
           "line": 100,
           "form": "token",
           "expression": "t('--en-size-swatch')",
@@ -80119,7 +80070,7 @@
         {
           "cssName": "--en-size-swatch",
           "file": "packages/styles/src/feedback.ts",
-          "line": 119,
+          "line": 101,
           "form": "token",
           "expression": "t('--en-size-swatch')",
           "fallback": "defaultCSSValue(\"--en-size-swatch\")"
@@ -80127,7 +80078,23 @@
         {
           "cssName": "--en-size-swatch",
           "file": "packages/styles/src/feedback.ts",
-          "line": 121,
+          "line": 103,
+          "form": "token",
+          "expression": "t('--en-size-swatch')",
+          "fallback": "defaultCSSValue(\"--en-size-swatch\")"
+        },
+        {
+          "cssName": "--en-size-swatch",
+          "file": "packages/styles/src/feedback.ts",
+          "line": 122,
+          "form": "token",
+          "expression": "t('--en-size-swatch')",
+          "fallback": "defaultCSSValue(\"--en-size-swatch\")"
+        },
+        {
+          "cssName": "--en-size-swatch",
+          "file": "packages/styles/src/feedback.ts",
+          "line": 124,
           "form": "token",
           "expression": "t('--en-size-swatch')",
           "fallback": "defaultCSSValue(\"--en-size-swatch\")"
@@ -81521,22 +81488,6 @@
         {
           "cssName": "--en-size-target-min",
           "file": "packages/styles/src/feedback.ts",
-          "line": 97,
-          "form": "token",
-          "expression": "t('--en-size-target-min')",
-          "fallback": "defaultCSSValue(\"--en-size-target-min\")"
-        },
-        {
-          "cssName": "--en-size-target-min",
-          "file": "packages/styles/src/feedback.ts",
-          "line": 98,
-          "form": "token",
-          "expression": "t('--en-size-target-min')",
-          "fallback": "defaultCSSValue(\"--en-size-target-min\")"
-        },
-        {
-          "cssName": "--en-size-target-min",
-          "file": "packages/styles/src/feedback.ts",
           "line": 100,
           "form": "token",
           "expression": "t('--en-size-target-min')",
@@ -81553,7 +81504,7 @@
         {
           "cssName": "--en-size-target-min",
           "file": "packages/styles/src/feedback.ts",
-          "line": 119,
+          "line": 103,
           "form": "token",
           "expression": "t('--en-size-target-min')",
           "fallback": "defaultCSSValue(\"--en-size-target-min\")"
@@ -81561,7 +81512,23 @@
         {
           "cssName": "--en-size-target-min",
           "file": "packages/styles/src/feedback.ts",
-          "line": 121,
+          "line": 104,
+          "form": "token",
+          "expression": "t('--en-size-target-min')",
+          "fallback": "defaultCSSValue(\"--en-size-target-min\")"
+        },
+        {
+          "cssName": "--en-size-target-min",
+          "file": "packages/styles/src/feedback.ts",
+          "line": 122,
+          "form": "token",
+          "expression": "t('--en-size-target-min')",
+          "fallback": "defaultCSSValue(\"--en-size-target-min\")"
+        },
+        {
+          "cssName": "--en-size-target-min",
+          "file": "packages/styles/src/feedback.ts",
+          "line": 124,
           "form": "token",
           "expression": "t('--en-size-target-min')",
           "fallback": "defaultCSSValue(\"--en-size-target-min\")"
@@ -82186,7 +82153,7 @@
         {
           "cssName": "--en-skeleton-color",
           "file": "packages/styles/src/activity.ts",
-          "line": 21,
+          "line": 23,
           "form": "override",
           "expression": "o('--en-skeleton-color', t('--en-color-surface-subtle'))",
           "fallback": "t('--en-color-surface-subtle')"
@@ -82270,7 +82237,7 @@
         {
           "cssName": "--en-skeleton-size",
           "file": "packages/styles/src/activity.ts",
-          "line": 21,
+          "line": 23,
           "form": "override",
           "expression": "o('--en-skeleton-size', t('--en-size-skeleton-line'))",
           "fallback": "t('--en-size-skeleton-line')"
@@ -82278,7 +82245,7 @@
         {
           "cssName": "--en-skeleton-size",
           "file": "packages/styles/src/activity.ts",
-          "line": 22,
+          "line": 24,
           "form": "override",
           "expression": "o('--en-skeleton-size', t('--en-size-avatar'))",
           "fallback": "t('--en-size-avatar')"
@@ -82286,7 +82253,7 @@
         {
           "cssName": "--en-skeleton-size",
           "file": "packages/styles/src/activity.ts",
-          "line": 23,
+          "line": 25,
           "form": "override",
           "expression": "o('--en-skeleton-size', t('--en-space-16'))",
           "fallback": "t('--en-space-16')"
@@ -88578,7 +88545,7 @@
         {
           "cssName": "--en-space-16",
           "file": "packages/styles/src/activity.ts",
-          "line": 23,
+          "line": 25,
           "form": "token",
           "expression": "t('--en-space-16')",
           "fallback": "defaultCSSValue(\"--en-space-16\")"
@@ -88912,7 +88879,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/css/surface.css",
-          "line": 26,
+          "line": 27,
           "form": "token",
           "expression": "--token(--en-space-2)",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -88920,7 +88887,7 @@
         {
           "cssName": "--en-space-2",
           "file": "packages/styles/src/feedback.ts",
-          "line": 25,
+          "line": 27,
           "form": "token",
           "expression": "t('--en-space-2')",
           "fallback": "defaultCSSValue(\"--en-space-2\")"
@@ -89723,7 +89690,7 @@
         {
           "cssName": "--en-space-3",
           "file": "packages/styles/src/feedback.ts",
-          "line": 44,
+          "line": 46,
           "form": "token",
           "expression": "t('--en-space-3')",
           "fallback": "defaultCSSValue(\"--en-space-3\")"
@@ -90081,7 +90048,7 @@
         {
           "cssName": "--en-space-4",
           "file": "packages/styles/src/css/surface.css",
-          "line": 18,
+          "line": 19,
           "form": "token",
           "expression": "--token(--en-space-4)",
           "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -90097,7 +90064,7 @@
         {
           "cssName": "--en-space-4",
           "file": "packages/styles/src/feedback.ts",
-          "line": 44,
+          "line": 46,
           "form": "token",
           "expression": "t('--en-space-4')",
           "fallback": "defaultCSSValue(\"--en-space-4\")"
@@ -90812,7 +90779,7 @@
         {
           "cssName": "--en-space-actions",
           "file": "packages/styles/src/css/surface.css",
-          "line": 23,
+          "line": 24,
           "form": "token",
           "expression": "--token(--en-space-actions)",
           "fallback": "defaultCSSValue(\"--en-space-actions\")"
@@ -91294,7 +91261,7 @@
         {
           "cssName": "--en-space-badge-block",
           "file": "packages/styles/src/feedback.ts",
-          "line": 10,
+          "line": 11,
           "form": "token",
           "expression": "t('--en-space-badge-block')",
           "fallback": "defaultCSSValue(\"--en-space-badge-block\")"
@@ -91596,7 +91563,7 @@
         {
           "cssName": "--en-space-badge-inline",
           "file": "packages/styles/src/feedback.ts",
-          "line": 10,
+          "line": 11,
           "form": "token",
           "expression": "t('--en-space-badge-inline')",
           "fallback": "defaultCSSValue(\"--en-space-badge-inline\")"
@@ -93546,7 +93513,7 @@
         {
           "cssName": "--en-space-icon-label",
           "file": "packages/styles/src/feedback.ts",
-          "line": 10,
+          "line": 11,
           "form": "token",
           "expression": "t('--en-space-icon-label')",
           "fallback": "defaultCSSValue(\"--en-space-icon-label\")"
@@ -93944,7 +93911,7 @@
         {
           "cssName": "--en-space-label-control",
           "file": "packages/styles/src/feedback.ts",
-          "line": 24,
+          "line": 26,
           "form": "token",
           "expression": "t('--en-space-label-control')",
           "fallback": "defaultCSSValue(\"--en-space-label-control\")"
@@ -95861,7 +95828,7 @@
         {
           "cssName": "--en-surface-background",
           "file": "packages/styles/src/css/surface.css",
-          "line": 19,
+          "line": 20,
           "form": "var",
           "expression": "var(--en-surface-background, --token(--en-color-surface))",
           "fallback": "--token(--en-color-surface)"
@@ -96377,7 +96344,7 @@
         {
           "cssName": "--en-surface-shadow",
           "file": "packages/styles/src/css/surface.css",
-          "line": 15,
+          "line": 16,
           "form": "var",
           "expression": "var(--en-surface-shadow, none)",
           "fallback": "none"
@@ -96460,23 +96427,23 @@
         {
           "cssName": "--en-swatch-size",
           "file": "packages/styles/src/feedback.ts",
-          "line": 97,
-          "form": "override",
-          "expression": "o('--en-swatch-size', t('--en-size-swatch'))",
-          "fallback": "t('--en-size-swatch')"
-        },
-        {
-          "cssName": "--en-swatch-size",
-          "file": "packages/styles/src/feedback.ts",
-          "line": 98,
-          "form": "override",
-          "expression": "o('--en-swatch-size', t('--en-size-swatch'))",
-          "fallback": "t('--en-size-swatch')"
-        },
-        {
-          "cssName": "--en-swatch-size",
-          "file": "packages/styles/src/feedback.ts",
           "line": 100,
+          "form": "override",
+          "expression": "o('--en-swatch-size', t('--en-size-swatch'))",
+          "fallback": "t('--en-size-swatch')"
+        },
+        {
+          "cssName": "--en-swatch-size",
+          "file": "packages/styles/src/feedback.ts",
+          "line": 101,
+          "form": "override",
+          "expression": "o('--en-swatch-size', t('--en-size-swatch'))",
+          "fallback": "t('--en-size-swatch')"
+        },
+        {
+          "cssName": "--en-swatch-size",
+          "file": "packages/styles/src/feedback.ts",
+          "line": 103,
           "form": "override",
           "expression": "o('--en-swatch-size',t('--en-size-swatch'))",
           "fallback": "t('--en-size-swatch')"
@@ -96484,7 +96451,7 @@
         {
           "cssName": "--en-swatch-size",
           "file": "packages/styles/src/feedback.ts",
-          "line": 119,
+          "line": 122,
           "form": "override",
           "expression": "o('--en-swatch-size', t('--en-size-swatch'))",
           "fallback": "t('--en-size-swatch')"
@@ -96492,7 +96459,7 @@
         {
           "cssName": "--en-swatch-size",
           "file": "packages/styles/src/feedback.ts",
-          "line": 121,
+          "line": 124,
           "form": "override",
           "expression": "o('--en-swatch-size', t('--en-size-swatch'))",
           "fallback": "t('--en-size-swatch')"
