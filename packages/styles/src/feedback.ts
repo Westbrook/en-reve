@@ -7,6 +7,7 @@ import { focusStylesFor } from './internal/focus-core.js';
 export { activityStyles, spinnerStyles, skeletonStyles } from './activity.js';
 
 const badgeRules = () => css`
+  :host { contain: layout style; }
   .en-badge { display: inline-flex; align-items: center; gap: ${t('--en-space-icon-label')}; max-inline-size: 100%; padding-block: ${t('--en-space-badge-block')}; padding-inline: ${t('--en-space-badge-inline')}; border: ${t('--en-border-width')} solid ${t('--en-color-line')}; border-radius: ${o('--en-badge-radius', t('--en-radius-control'))}; background: ${o('--en-badge-background', t('--en-color-surface-subtle'))}; color: ${o('--en-badge-color', t('--en-color-text'))}; font-size: ${t('--en-font-metadata-size')}; line-height: ${t('--en-font-metadata-line-height')}; overflow-wrap: break-word; }
   .en-badge__prefix { display: contents; }
   .en-badge__label { min-inline-size: 0; }
@@ -21,6 +22,7 @@ const badgeRules = () => css`
 `;
 
 const progressRules = () => css`
+  :host { contain: layout style; }
   .en-progress-field { display: grid; gap: ${t('--en-space-label-control')}; min-inline-size: 0; }
   .en-progress-meta { display: flex; align-items: baseline; justify-content: space-between; gap: ${t('--en-space-2')}; min-inline-size: 0; font-size: ${t('--en-font-ui-size')}; line-height: ${t('--en-font-ui-line-height')}; }
   .en-progress-label { color: ${t('--en-color-text')}; font-weight: ${t('--en-font-label-strong-weight')}; min-inline-size: 0; overflow-wrap: break-word; }
@@ -76,6 +78,7 @@ const iconRules = () => css`
 `;
 
 const avatarRules = () => css`
+  :host { contain: layout style; }
   .en-avatar { display: inline-grid; place-items: center; vertical-align: middle; flex: none; inline-size: ${o('--en-avatar-size', t('--en-size-avatar'))}; block-size: ${o('--en-avatar-size', t('--en-size-avatar'))}; overflow: hidden; border-radius: ${o('--en-avatar-radius', t('--en-radius-pill'))}; background: ${t('--en-color-surface-subtle')}; color: ${t('--en-color-text')}; }
   .en-avatar__image { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
   .en-avatar__fallback { font-weight: ${t('--en-font-label-strong-weight')}; }
