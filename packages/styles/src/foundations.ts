@@ -6,7 +6,7 @@ import { sizedStyles } from './internal/sizing.js';
 export const blockHostStyles = css`:host { display: block; min-inline-size: 0; }`;
 export const inlineHostStyles = css`:host { display: inline-block; vertical-align: middle; max-inline-size: 100%; }`;
 /** Icons inherit contextual action/status color and do not introduce a text baseline box. */
-export const iconHostStyles = css`:host { display: inline-flex; align-items: center; justify-content: center; color: inherit; line-height: 0; vertical-align: middle; }`;
+export const iconHostStyles = css`:host { display: inline-flex; align-items: center; justify-content: center; color: inherit; line-height: 0; vertical-align: middle; contain: layout style; }`;
 
 export const sizeStyles = css`
   :host, .en-foundation { --_en-size-small: 0; --_en-size-medium: 1; --_en-size-large: 0; }

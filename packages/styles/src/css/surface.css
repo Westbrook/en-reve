@@ -12,6 +12,7 @@
   box-shadow: var(--en-surface-shadow, none);
 }
 .en-card {
+  contain: layout style;
   box-shadow: var(--en-card-shadow, var(--en-surface-shadow, none));
   display: flex;
   flex-direction: column;
