@@ -57,12 +57,12 @@ nonmodal dialog. Essential information must remain available outside the preview
 | --- | --- | --- | --- | --- |
 | `arrow` | `boolean` | `false` | Property: arrow | Show a decorative, collision-aware pointer to the trigger. |
 | `arrow-path` | `string` | `'M0 0 L8 8 L16 0'` | Property: arrowPath | SVG pointer path in a 16 by 8 viewBox; keep its base at y=0. |
-| `close-delay` | `number` | `200` | Property: closeDelay | — |
 | `close-label` | `string` | `'Close'` | Property: closeLabel | Localized name of the visible dismiss action. |
 | `for` | `string` | `""` | Property: for | Literal ID of an external native button or en-button in this element's Document or ShadowRoot. No matching trigger defers initial display; an already visible surface retains its last position. |
+| `hide-delay` | `number` | `200` | Property: hideDelay | Milliseconds after pointer exit before proposing to close the preview. |
 | `label` | `string` | `''` | Property: label | Accessible name of the nonmodal dialog surface. |
 | `open` | `boolean` | — | Property: open | Open state, including a tentative value during en-change. Author writes are silent. |
-| `open-delay` | `number` | `300` | Property: openDelay | — |
+| `show-delay` | `number` | `300` | Property: showDelay | Milliseconds of pointer hover before proposing to open the preview. |
 | `size` | `ElementSize` | `"medium"` | Property: size | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |
 
 ## Properties
@@ -71,12 +71,12 @@ nonmodal dialog. Essential information must remain available outside the preview
 | --- | --- | --- | --- | --- |
 | `arrow` | `boolean` | `false` | Attribute: arrow; Reflects to attribute | Show a decorative, collision-aware pointer to the trigger. |
 | `arrowPath` | `string` | `'M0 0 L8 8 L16 0'` | Attribute: arrow-path | SVG pointer path in a 16 by 8 viewBox; keep its base at y=0. |
-| `closeDelay` | `number` | `200` | Attribute: close-delay | — |
 | `closeLabel` | `string` | `'Close'` | Attribute: close-label | Localized name of the visible dismiss action. |
 | `for` | `string` | `""` | Attribute: for; Reflects to attribute | Literal ID of an external native button or en-button in this element's Document or ShadowRoot. No matching trigger defers initial display; an already visible surface retains its last position. |
+| `hideDelay` | `number` | `200` | Attribute: hide-delay | Milliseconds after pointer exit before proposing to close the preview. |
 | `label` | `string` | `''` | Attribute: label | Accessible name of the nonmodal dialog surface. |
 | `open` | `boolean` | — | Attribute: open; Reflects to attribute | Open state, including a tentative value during en-change. Author writes are silent. |
-| `openDelay` | `number` | `300` | Attribute: open-delay | — |
+| `showDelay` | `number` | `300` | Attribute: show-delay | Milliseconds of pointer hover before proposing to open the preview. |
 | `size` | `ElementSize` | `"medium"` | Attribute: size; Reflects to attribute | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |
 
 ## Events

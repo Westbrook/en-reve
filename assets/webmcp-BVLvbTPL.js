@@ -1,1 +1,0 @@
-import{i as e,r as t}from"./webmcp-pFKhVWzA.js";t();export{e as registerSiteWebMCP};

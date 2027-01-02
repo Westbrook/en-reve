@@ -16,7 +16,7 @@ import '@en-reve/elements/define/rating.js';
 ```
 
 ```html
-<en-rating id="demo-target" label="Review clarity" value="4" max="5"></en-rating>
+<en-rating id="demo-target" label="Rating" value="rating">Rating</en-rating>
 ```
 
 ## When to Use

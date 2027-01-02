@@ -63,7 +63,7 @@ The label slot falls back to label. External labels are not forwarded into shado
 | `readonly` | `boolean` | `false` | Property: readOnly | Preserve focus and text selection while preventing edits. |
 | `required` | `boolean` | `false` | Property: required | — |
 | `size` | `ElementSize` | `"medium"` | Property: size | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |
-| `type` | `'text' \| 'email' \| 'password' \| 'url' \| 'tel'` | `'text'` | Property: type | — |
+| `type` | `'text' \| 'email' \| 'password' \| 'url' \| 'tel' \| 'search'` | `'text'` | Property: type | — |
 | `validation-text` | `string` | `''` | Property: validationText | Localized constraint-message override; text alone never invalidates a control. |
 | `value` | `string` | — | Property: defaultValue | Reset default, reflected synchronously to the value attribute. Pristine controls follow default changes. |
 
@@ -89,7 +89,7 @@ The label slot falls back to label. External labels are not forwarded into shado
 | `readOnly` | `boolean` | `false` | Attribute: readonly; Reflects to attribute | Preserve focus and text selection while preventing edits. |
 | `required` | `boolean` | `false` | Attribute: required; Reflects to attribute | — |
 | `size` | `ElementSize` | `"medium"` | Attribute: size; Reflects to attribute | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |
-| `type` | `'text' \| 'email' \| 'password' \| 'url' \| 'tel'` | `'text'` | Attribute: type | — |
+| `type` | `'text' \| 'email' \| 'password' \| 'url' \| 'tel' \| 'search'` | `'text'` | Attribute: type; Reflects to attribute | — |
 | `validationMessage` | `string` | — | JavaScript property; Read only | — |
 | `validationText` | `string` | `''` | Attribute: validation-text | Localized constraint-message override; text alone never invalidates a control. |
 | `validity` | `ValidityState \| undefined` | — | JavaScript property; Read only | — |

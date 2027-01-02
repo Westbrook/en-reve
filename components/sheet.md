@@ -63,10 +63,7 @@ import '@en-reve/elements/define/checkbox.js';
 | `kind` | `'dialog' \| 'alertdialog'` | `'dialog'` | Property: kind | Semantic role of the actual native surface. |
 | `label` | `string` | `''` | Property: label | Required, visible dialog title and accessible name. |
 | `open` | `boolean` | — | Property: open | Open state, including a tentative value during en-change. Author writes are silent. |
-| `placement` | `'start' \| 'end' \| 'left' \| 'right' \| 'top' \| 'bottom'` | `'bottom'` | Property: placement | Viewport edge. Start/end follow direction; left/right do not swap in RTL. With presentation="responsive", the compact view uses bottom without changing this value. |
-| `presentation` | `'dialog' \| 'responsive'` | `'dialog'` | Property: presentation | Opt in to a bottom drawer at the responsive query; the same modal instance remains open. |
 | `resize-label` | `string` | `'Sheet height'` | Property: resizeLabel | — |
-| `responsive-query` | `string` | `overlayResponsiveQuery` | Property: responsiveQuery | CSS media query for responsive presentation. Default derives from the layout dialog-collapse token. |
 | `size` | `ElementSize` | `"medium"` | Property: size | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |
 | `snap` | `number` | — | Property: snap | — |
 
@@ -84,10 +81,7 @@ import '@en-reve/elements/define/checkbox.js';
 | `kind` | `'dialog' \| 'alertdialog'` | `'dialog'` | Attribute: kind; Reflects to attribute | Semantic role of the actual native surface. |
 | `label` | `string` | `''` | Attribute: label | Required, visible dialog title and accessible name. |
 | `open` | `boolean` | — | Attribute: open; Reflects to attribute | Open state, including a tentative value during en-change. Author writes are silent. |
-| `placement` | `'start' \| 'end' \| 'left' \| 'right' \| 'top' \| 'bottom'` | `'bottom'` | Attribute: placement; Reflects to attribute | Viewport edge. Start/end follow direction; left/right do not swap in RTL. With presentation="responsive", the compact view uses bottom without changing this value. |
-| `presentation` | `'dialog' \| 'responsive'` | `'dialog'` | Attribute: presentation; Reflects to attribute | Opt in to a bottom drawer at the responsive query; the same modal instance remains open. |
 | `resizeLabel` | `string` | `'Sheet height'` | Attribute: resize-label | — |
-| `responsiveQuery` | `string` | `overlayResponsiveQuery` | Attribute: responsive-query | CSS media query for responsive presentation. Default derives from the layout dialog-collapse token. |
 | `size` | `ElementSize` | `"medium"` | Attribute: size; Reflects to attribute | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |
 | `snap` | `number` | — | Attribute: snap | — |
 | `snapPoints` | `readonly number[]` | `[.35, .65, .9]` | JavaScript property | — |
@@ -96,15 +90,16 @@ import '@en-reve/elements/define/checkbox.js';
 
 | Event | Type | Description |
 | --- | --- | --- |
-| `en-change` | `import('@en-reve/primitives/interactions/events.js').ChangeEvent<boolean \| number>` | Boolean open change or numeric snap proposal (reason snap). |
+| `en-change` | `import('./dialog/types.js').OverlayChangeEvent` | Cancelable tentative open state: {previous, proposed, reason}. |
+| `en-snap-change` | `import('@en-reve/primitives/interactions/events.js').ChangeEvent<number, 'snap'>` | Cancelable tentative viewport-fraction snap proposal. |
 
 ## Slots
 
 | Slot | Description |
 | --- | --- |
-| (default) | Drawer body; flow content and controls. |
+| (default) | Dialog body. Flow content and controls are supported. |
 | `description` | Short supporting summary; replaces the description attribute/property fallback. |
-| `footer` | Optional actions after the body. |
+| `footer` | Optional actions, in reading order after the body. |
 | `label` | Noninteractive title phrasing; falls back to the label attribute. |
 
 ## CSS Parts
@@ -116,9 +111,9 @@ import '@en-reve/elements/define/checkbox.js';
 | `::part(description)` | Supporting summary; inherits text styles without adding an empty layout box. |
 | `::part(footer)` | Footer container. |
 | `::part(handle)` | Keyboard and pointer resize control. |
-| `::part(header)` | Heading and dismiss action. |
-| `::part(heading)` | Visible drawer heading. |
-| `::part(surface)` | Native modal drawer surface. |
+| `::part(header)` | Visible heading and dismiss action. |
+| `::part(heading)` | Visible dialog heading. |
+| `::part(surface)` | The native dialog surface. |
 
 ## CSS Custom Properties
 
@@ -136,7 +131,7 @@ import '@en-reve/elements/define/checkbox.js';
 | `--en-ease-exit` | — | Native surface exit easing. |
 | `--en-ease-focus-enter` | — | Supplemental focus entry timing function. |
 | `--en-ease-focus-exit` | — | Supplemental focus exit timing function. |
-| `--en-motion-surface-offset` | — | Shared dialog/drawer travel (0–8px); attachment sets direction, and zero disables translation. |
+| `--en-motion-surface-offset` | — | Optional modal travel, constrained to 0–8px. |
 | `--en-motion-surface-scale` | — | Optional modal scale, constrained to .95–1. |
 | `--en-overlay-background` | — | Surface background. |
 | `--en-overlay-border-color` | — | Surface border. |

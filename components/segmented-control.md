@@ -5,7 +5,7 @@ Arrow/Home/End navigation proposes selection; entering focus alone never changes
 
 - **Package**: `@en-reve/elements@0.1.0`
 - **HTML docs & live playground**: [/en-reve/components/segmented-control/](/en-reve/components/segmented-control/)
-- **Explicit registration**: `import '@en-reve/elements/define/segmented-control.js';`, `import '@en-reve/elements/define/segmented-item.js';`
+- **Explicit registration**: `import '@en-reve/elements/define/segmented-control.js';`
 - **Class import (pure, registers nothing)**: `import { EnSegmentedControl } from '@en-reve/elements/segmented-control.js';`
 
 ## Quick Start
@@ -13,15 +13,10 @@ Arrow/Home/End navigation proposes selection; entering focus alone never changes
 ```js
 import '@en-reve/tokens/default.css';
 import '@en-reve/elements/define/segmented-control.js';
-import '@en-reve/elements/define/segmented-item.js';
 ```
 
 ```html
-<en-segmented-control id="demo-target" label="Canvas view" value="design">
-  <en-segmented-item value="design">Design</en-segmented-item>
-  <en-segmented-item value="prototype">Prototype</en-segmented-item>
-  <en-segmented-item value="inspect">Inspect</en-segmented-item>
-</en-segmented-control>
+<en-segmented-control id="demo-target" label="Segmented Control" value="segmented-control">Segmented Control</en-segmented-control>
 ```
 
 ## When to Use
@@ -35,8 +30,8 @@ import '@en-reve/elements/define/segmented-item.js';
 ## Anatomy & Child Registration
 
 - **Semantic owner**: Form-Associated Custom Element (ElementInternals) with synchronous cancelable en-change staging/rollback and cross-shadow ARIA label forwarding.
-- **Child registration**: Requires explicit registration of authored child descriptors (@en-reve/elements/define/segmented-item.js). Internal generated sub-elements register automatically.
-- **Required authored child definitions**: `@en-reve/elements/define/segmented-item.js`
+- **Child registration**: Requires explicit registration of authored child descriptors (@en-reve/elements/define/choice-option.js). Internal generated sub-elements register automatically.
+- **Required authored child definitions**: `@en-reve/elements/define/choice-option.js`
 
 ## Keyboard Interactions
 
@@ -92,7 +87,7 @@ import '@en-reve/elements/define/segmented-item.js';
 
 | Slot | Description |
 | --- | --- |
-| (default) | Direct en-segmented-item children; their noninteractive labels retain authored nodes. |
+| (default) | Direct en-choice-option children; their noninteractive labels retain authored nodes. |
 | `description` | Supporting text; falls back to the description attribute/property. |
 | `label` | The visible group label, falling back to the label attribute. |
 

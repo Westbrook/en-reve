@@ -57,14 +57,11 @@ if (el && 'items' in el) {
 | Attribute | Type | Default | Notes | Description |
 | --- | --- | --- | --- | --- |
 | `allow-empty` | `boolean` | `true` | Property: allowEmpty | — |
-| `cards` | `boolean` | `false` | Property: cards | — |
 | `description` | `string` | `''` | Property: description | — |
 | `disabled` | `boolean` | `false` | Property: disabled | — |
 | `error` | `string` | `''` | Property: error | — |
 | `label` | `string` | `''` | Property: label | — |
-| `multiple` | `boolean` | `true` | Property: multiple | — |
 | `name` | `string` | `''` | Property: name | — |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Property: orientation | — |
 | `readonly` | `boolean` | `false` | Property: readOnly | — |
 | `required` | `boolean` | `false` | Property: required | — |
 | `size` | `ElementSize` | `"medium"` | Property: size | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |
@@ -76,7 +73,6 @@ if (el && 'items' in el) {
 | Property | Type | Default | Notes | Description |
 | --- | --- | --- | --- | --- |
 | `allowEmpty` | `boolean` | `true` | Attribute: allow-empty | — |
-| `cards` | `boolean` | `false` | Attribute: cards; Reflects to attribute | — |
 | `defaultValue` | `readonly string[]` | — | Attribute: value | JSON value attribute supplies the reset default; live values never reflect. |
 | `description` | `string` | `''` | Attribute: description | — |
 | `disabled` | `boolean` | `false` | Attribute: disabled; Reflects to attribute | — |
@@ -84,9 +80,7 @@ if (el && 'items' in el) {
 | `form` | `HTMLFormElement \| null` | — | JavaScript property; Read only | — |
 | `items` | `readonly ChoiceItem[]` | `[]` | JavaScript property | — |
 | `label` | `string` | `''` | Attribute: label | — |
-| `multiple` | `boolean` | `true` | Attribute: multiple | — |
 | `name` | `string` | `''` | Attribute: name | — |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Attribute: orientation; Reflects to attribute | — |
 | `readOnly` | `boolean` | `false` | Attribute: readonly; Reflects to attribute | — |
 | `required` | `boolean` | `false` | Attribute: required | — |
 | `size` | `ElementSize` | `"medium"` | Attribute: size; Reflects to attribute | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |

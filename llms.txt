@@ -1,11 +1,11 @@
 # En Reve
 
-> En Reve (0.1.0) is a standards-native Lit + Signals design system of 98 custom elements with explicit registration, zero-CLS SSR/Declarative Shadow DOM, transactional cancelable `en-change` events, 18 compiled light/dark themes, and live WebMCP (`document.modelContext`) tooling. Note: `@en-reve/*` packages are consumed from a local checkout or workspace tarballs and are not yet published to the public npm registry.
+> En Reve (0.1.0) is a standards-native Lit + Signals design system of 95 custom elements with explicit registration, zero-CLS SSR/Declarative Shadow DOM, transactional cancelable `en-change` events, 18 compiled light/dark themes, and live WebMCP (`document.modelContext`) tooling. Note: `@en-reve/*` packages are consumed from a local checkout or workspace tarballs and are not yet published to the public npm registry.
 
 ## Start Here
 
 - [Home](/en-reve/): Interactive multi-theme hero, benchmark summary, and three-tier theming overview.
-- [Components Directory](/en-reve/components/): Searchable catalog of all 98 custom elements with live playgrounds, behavioral guides, and framework snippets.
+- [Components Directory](/en-reve/components/): Searchable catalog of all 95 custom elements with live playgrounds, behavioral guides, and framework snippets.
 - [Pattern Blocks](/en-reve/blocks/): 6 realistic, copy-pasteable workflow compositions.
 - [Themes Gallery](/en-reve/themes/): All 18 compiled themes (Default + 8 Originals + 9 Inspired) and the interactive 3-tier theming guide.
 - [Theme Studio](/en-reve/themes/studio/): Live token editor with CSS/JSON export and File System Access API.
@@ -34,7 +34,7 @@
 - [en-reve-component](/en-reve/guides/skills/en-reve-component/SKILL.md): Author or extend En Reve library components, primitives, styles, and CEM metadata.
 - [en-reve-document](/en-reve/guides/skills/en-reve-document/SKILL.md): Maintain source-bound docs, examples, CEM manifests, and machine-readable contracts.
 
-## Components (98)
+## Components (95)
 
 - [Accordion (`en-accordion`)](/en-reve/components/accordion.md): Groups disclosure sections with a shared value and cancelable tentative changes. Items must have unique nonempty value keys. Unrecognized keys remain available for later items.
 - [Accordion Item (`en-accordion-item`)](/en-reve/components/accordion-item.md): A disclosure section. Supply a concise label; the label slot accepts text and phrasing content. Within en-accordion, the group's value controls open state.
@@ -56,7 +56,7 @@
 - [Chat Message (`en-chat-message`)](/en-reve/components/chat-message.md): Slotted message presentation; the application owns transcript order and announcements.
 - [Checkbox (`en-checkbox`)](/en-reve/components/checkbox.md): A form-associated checkbox. Application writes are silent; canceling en-change restores the native control without moving focus.
 - [Checkbox Group (`en-checkbox-group`)](/en-reve/components/checkbox-group.md): Aggregate native checkbox choices, repeated form entries and reset defaults.
-- [Choice Option (`en-choice-option`)](/en-reve/components/choice-option.md): Parent-owned choice metadata for toggle groups, checkbox groups and multiselect.
+- [Choice Option (`en-choice-option`)](/en-reve/components/choice-option.md): Parent-owned choice metadata for select, segmented controls, checkbox groups, toggle groups and multiselect.
 - [Color Field (`en-color-field`)](/en-reve/components/color-field.md): A labeled native color picker for six-digit sRGB hexadecimal colors. The browser owns the picker UI. Required/placeholder have no native color meaning; readonly is not exposed. `for` adds an external button or swatch trigger in the same tree; the named native field remains available. Native picker support varies, including iOS. No open state or successful picker display is inferred.
 - [Color Picker (`en-color-picker`)](/en-reve/components/color-picker.md): Inline sRGB and Display-P3 color controls with HEX, RGB, HSL and optional alpha editing. The containing application owns popup lifetime, form submission, optional palette/recent colors and any Apply/Cancel transaction.
 - [Color Plane (`en-color-plane`)](/en-reve/components/color-plane.md): Saturation/value pointer plane with equivalent native Hue, Saturation and Value sliders and small exact-value fields. HSV coordinates belong to the accepted encoded RGB space, so Display-P3 editing never silently converts to sRGB.
@@ -100,11 +100,8 @@
 - [Range Slider (`en-range-slider`)](/en-reve/components/range-slider.md): One ordered interval with two stable, independently named slider thumbs. Description and application error describe both thumbs and both exact-value inputs.
 - [Rating (`en-rating`)](/en-reve/components/rating.md): A discrete score with native radio keyboard behavior. Zero represents an explicitly cleared rating. The clear choice shares a row with the stars when space permits. Stars keep their target sizes and reflow when available width is insufficient.
 - [Rich Text Editor (`en-rich-text-editor`)](/en-reve/components/rich-text-editor.md): Optional block editor with application-owned reference/tool/picker extensions.
-- [Search Input (`en-search-input`)](/en-reve/components/search-input.md): Labeled native search editing. Applications own query execution, results and network state. The label slot falls back to label; internal input markup is private.
 - [Segmented Control (`en-segmented-control`)](/en-reve/components/segmented-control.md): A compact selection among two or more named alternatives. One native radio group provides a single Tab entry. Arrow/Home/End navigation proposes selection; entering focus alone never changes the value.
-- [Segmented Item (`en-segmented-item`)](/en-reve/components/segmented-item.md): A noninteractive rich label and metadata for a parent-owned segmented choice. The parent renders its native radio. Do not put links, controls or tab stops in the label.
-- [Select (`en-select`)](/en-reve/components/select.md): A labeled native single select. Direct en-select-option descriptors take precedence over items. The parent renders private native options; descriptor nodes are metadata, not native options. Cancel en-change to reject a provisional selection; author value writes remain authoritative.
-- [Select Option (`en-select-option`)](/en-reve/components/select-option.md): Declarative metadata for one en-select option. The parent renders the native option. This descriptor is not an interactive option and owns no selection or form entry.
+- [Select (`en-select`)](/en-reve/components/select.md): A labeled native single select. Direct en-choice-option descriptors take precedence over items. The parent renders private native options; descriptor nodes are metadata, not native options. Cancel en-change to reject a provisional selection; author value writes remain authoritative.
 - [Selection Collection (`en-selection-collection`)](/en-reve/components/selection-collection.md): Finite keyed selection with independently focusable item and bulk actions.
 - [Sheet (`en-sheet`)](/en-reve/components/sheet.md): Bottom modal sheet with discrete viewport-fraction snap points. Only the handle captures dragging, so scrolling and selection in content retain native behavior.
 - [Skeleton (`en-skeleton`)](/en-reve/components/skeleton.md): A decorative loading placeholder. The surrounding region owns loading status.

@@ -56,15 +56,14 @@ if (el && 'items' in el) {
 | Attribute | Type | Default | Notes | Description |
 | --- | --- | --- | --- | --- |
 | `allow-empty` | `boolean` | `true` | Property: allowEmpty | — |
-| `cards` | `boolean` | `false` | Property: cards | — |
 | `description` | `string` | `''` | Property: description | — |
 | `disabled` | `boolean` | `false` | Property: disabled | — |
 | `error` | `string` | `''` | Property: error | — |
 | `joined` | `boolean` | `false` | Property: joined | Join adjacent surfaces with shared separators and only outer corners. |
 | `label` | `string` | `''` | Property: label | — |
-| `multiple` | `boolean` | `false` | Property: multiple | — |
+| `multiple` | `boolean` | `false` | Property: multiple | Allow selecting more than one toggle option at once. |
 | `name` | `string` | `''` | Property: name | — |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Property: orientation | — |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Property: orientation | Axis for layout and arrow-key navigation. |
 | `readonly` | `boolean` | `false` | Property: readOnly | — |
 | `required` | `boolean` | `false` | Property: required | — |
 | `size` | `ElementSize` | `"medium"` | Property: size | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |
@@ -76,7 +75,6 @@ if (el && 'items' in el) {
 | Property | Type | Default | Notes | Description |
 | --- | --- | --- | --- | --- |
 | `allowEmpty` | `boolean` | `true` | Attribute: allow-empty | — |
-| `cards` | `boolean` | `false` | Attribute: cards; Reflects to attribute | — |
 | `defaultValue` | `readonly string[]` | — | Attribute: value | JSON value attribute supplies the reset default; live values never reflect. |
 | `description` | `string` | `''` | Attribute: description | — |
 | `disabled` | `boolean` | `false` | Attribute: disabled; Reflects to attribute | — |
@@ -85,9 +83,9 @@ if (el && 'items' in el) {
 | `items` | `readonly ToggleItem[]` | `[]` | JavaScript property | Toggle options; icon adds a decorative glyph without changing the label. |
 | `joined` | `boolean` | `false` | Attribute: joined; Reflects to attribute | Join adjacent surfaces with shared separators and only outer corners. |
 | `label` | `string` | `''` | Attribute: label | — |
-| `multiple` | `boolean` | `false` | Attribute: multiple | — |
+| `multiple` | `boolean` | `false` | Attribute: multiple | Allow selecting more than one toggle option at once. |
 | `name` | `string` | `''` | Attribute: name | — |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Attribute: orientation; Reflects to attribute | — |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Attribute: orientation; Reflects to attribute | Axis for layout and arrow-key navigation. |
 | `readOnly` | `boolean` | `false` | Attribute: readonly; Reflects to attribute | — |
 | `required` | `boolean` | `false` | Attribute: required | — |
 | `size` | `ElementSize` | `"medium"` | Attribute: size; Reflects to attribute | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |
@@ -107,6 +105,7 @@ if (el && 'items' in el) {
 
 | Slot | Description |
 | --- | --- |
+| (default) | Direct en-choice-option children for plain-text toggle options. |
 | `description` | Supporting content; replaces the description attribute/property fallback. |
 
 ## CSS Parts

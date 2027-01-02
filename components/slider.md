@@ -16,7 +16,7 @@ import '@en-reve/elements/define/slider.js';
 ```
 
 ```html
-<en-slider id="demo-target" label="Layer opacity" min="0" max="100" value="78" show-value style="inline-size:min(100%,22rem)"></en-slider>
+<en-slider id="demo-target" label="Slider" value="slider">Slider</en-slider>
 ```
 
 ## When to Use

@@ -51,14 +51,13 @@ import '@en-reve/elements/define/choice-option.js';
 | Attribute | Type | Default | Notes | Description |
 | --- | --- | --- | --- | --- |
 | `allow-empty` | `boolean` | `true` | Property: allowEmpty | — |
-| `cards` | `boolean` | `false` | Property: cards | — |
+| `cards` | `boolean` | `false` | Property: cards | Render each checkbox choice as a whole-card surface. |
 | `description` | `string` | `''` | Property: description | — |
 | `disabled` | `boolean` | `false` | Property: disabled | — |
 | `error` | `string` | `''` | Property: error | — |
 | `label` | `string` | `''` | Property: label | — |
-| `multiple` | `boolean` | `true` | Property: multiple | — |
 | `name` | `string` | `''` | Property: name | — |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Property: orientation | — |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Property: orientation | Axis along which checkbox options are arranged. |
 | `readonly` | `boolean` | `false` | Property: readOnly | — |
 | `required` | `boolean` | `false` | Property: required | — |
 | `size` | `ElementSize` | `"medium"` | Property: size | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |
@@ -70,7 +69,7 @@ import '@en-reve/elements/define/choice-option.js';
 | Property | Type | Default | Notes | Description |
 | --- | --- | --- | --- | --- |
 | `allowEmpty` | `boolean` | `true` | Attribute: allow-empty | — |
-| `cards` | `boolean` | `false` | Attribute: cards; Reflects to attribute | — |
+| `cards` | `boolean` | `false` | Attribute: cards; Reflects to attribute | Render each checkbox choice as a whole-card surface. |
 | `defaultValue` | `readonly string[]` | — | Attribute: value | JSON value attribute supplies the reset default; live values never reflect. |
 | `description` | `string` | `''` | Attribute: description | — |
 | `disabled` | `boolean` | `false` | Attribute: disabled; Reflects to attribute | — |
@@ -78,9 +77,8 @@ import '@en-reve/elements/define/choice-option.js';
 | `form` | `HTMLFormElement \| null` | — | JavaScript property; Read only | — |
 | `items` | `readonly ChoiceItem[]` | `[]` | JavaScript property | — |
 | `label` | `string` | `''` | Attribute: label | — |
-| `multiple` | `boolean` | `true` | Attribute: multiple | — |
 | `name` | `string` | `''` | Attribute: name | — |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Attribute: orientation; Reflects to attribute | — |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Attribute: orientation; Reflects to attribute | Axis along which checkbox options are arranged. |
 | `readOnly` | `boolean` | `false` | Attribute: readonly; Reflects to attribute | — |
 | `required` | `boolean` | `false` | Attribute: required | — |
 | `size` | `ElementSize` | `"medium"` | Attribute: size; Reflects to attribute | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |

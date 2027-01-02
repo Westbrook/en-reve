@@ -44,7 +44,6 @@ import '@en-reve/elements/define/otp-field.js';
 
 | Attribute | Type | Default | Notes | Description |
 | --- | --- | --- | --- | --- |
-| `adorned` | `boolean` | `false` | Property: adorned | Opt into prefix/suffix/help-action composition with one field boundary. |
 | `autocomplete` | `string` | `'one-time-code'` | Property: autocomplete | Native autocomplete purpose, such as email or current-password. |
 | `description` | `string` | `''` | Property: description | Supporting text read with the control. |
 | `disabled` | `boolean` | `false` | Property: disabled | — |
@@ -52,15 +51,11 @@ import '@en-reve/elements/define/otp-field.js';
 | `inputmode` | `string` | `'numeric'` | Property: inputMode | — |
 | `label` | `string` | `''` | Property: label | Fallback visible label when no content is assigned to the label slot. |
 | `length` | `number` | `6` | Property: length | Expected digit count, bounded to 1–12. |
-| `maxlength` | `number \| undefined` | `undefined` | Property: maxLength | — |
-| `minlength` | `number \| undefined` | `undefined` | Property: minLength | — |
 | `name` | `string` | `''` | Property: name | Successful form control name. |
-| `pattern` | `string` | `''` | Property: pattern | — |
 | `placeholder` | `string` | `''` | Property: placeholder | — |
 | `readonly` | `boolean` | `false` | Property: readOnly | Preserve focus and text selection while preventing edits. |
 | `required` | `boolean` | `false` | Property: required | — |
 | `size` | `ElementSize` | `"medium"` | Property: size | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |
-| `type` | `'text' \| 'email' \| 'password' \| 'url' \| 'tel'` | `'text'` | Property: type | — |
 | `validation-text` | `string` | `''` | Property: validationText | Localized constraint-message override; text alone never invalidates a control. |
 | `value` | `string` | — | Property: defaultValue | Reset default, reflected synchronously to the value attribute. Pristine controls follow default changes. |
 
@@ -68,7 +63,6 @@ import '@en-reve/elements/define/otp-field.js';
 
 | Property | Type | Default | Notes | Description |
 | --- | --- | --- | --- | --- |
-| `adorned` | `boolean` | `false` | Attribute: adorned; Reflects to attribute | Opt into prefix/suffix/help-action composition with one field boundary. |
 | `autocomplete` | `string` | `'one-time-code'` | Attribute: autocomplete | Native autocomplete purpose, such as email or current-password. |
 | `defaultValue` | `string` | — | Attribute: value | Reset default, reflected synchronously to the value attribute. Pristine controls follow default changes. |
 | `description` | `string` | `''` | Attribute: description | Supporting text read with the control. |
@@ -79,15 +73,11 @@ import '@en-reve/elements/define/otp-field.js';
 | `label` | `string` | `''` | Attribute: label | Fallback visible label when no content is assigned to the label slot. |
 | `labels` | `NodeList \| undefined` | — | JavaScript property; Read only | — |
 | `length` | `number` | `6` | Attribute: length | Expected digit count, bounded to 1–12. |
-| `maxLength` | `number \| undefined` | `undefined` | Attribute: maxlength | — |
-| `minLength` | `number \| undefined` | `undefined` | Attribute: minlength | — |
 | `name` | `string` | `''` | Attribute: name; Reflects to attribute | Successful form control name. |
-| `pattern` | `string` | `''` | Attribute: pattern | — |
 | `placeholder` | `string` | `''` | Attribute: placeholder | — |
 | `readOnly` | `boolean` | `false` | Attribute: readonly; Reflects to attribute | Preserve focus and text selection while preventing edits. |
 | `required` | `boolean` | `false` | Attribute: required; Reflects to attribute | — |
 | `size` | `ElementSize` | `"medium"` | Attribute: size; Reflects to attribute | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |
-| `type` | `'text' \| 'email' \| 'password' \| 'url' \| 'tel'` | `'text'` | Attribute: type | — |
 | `validationMessage` | `string` | — | JavaScript property; Read only | — |
 | `validationText` | `string` | `''` | Attribute: validation-text | Localized constraint-message override; text alone never invalidates a control. |
 | `validity` | `ValidityState \| undefined` | — | JavaScript property; Read only | — |
@@ -98,66 +88,27 @@ import '@en-reve/elements/define/otp-field.js';
 
 | Event | Type | Description |
 | --- | --- | --- |
-| `en-change` | `import('../events.js').FieldChangeEvent` | Cancelable accepted-value change; provisional value and form data are available during dispatch. |
-| `en-input` | `import('../events.js').DraftInputEvent` | Current native editing draft and composition state. |
+| `en-change` | `import('../events.js').FieldChangeEvent` | Cancelable tentative string value. |
 
 ## Slots
 
 | Slot | Description |
 | --- | --- |
 | `description` | Supporting text; falls back to the description attribute/property. |
-| `help-action` | Adjacent independently named help button. |
 | `label` | Visible field label; falls back to label. |
-| `prefix` | Leading decoration or independently named action; never part of the input label. |
-| `suffix` | Trailing units or independently named action. |
 
 ## CSS Parts
 
 | Part | Description |
 | --- | --- |
 | `::part(control)` | Native single-value OTP input; visual cells are CSS decoration. |
-| `::part(control-invalid)` | Native control while associated application or reported constraint feedback is visible. |
-| `::part(description)` | Supporting text. |
-| `::part(error)` | Validation feedback. |
-| `::part(field)` | Field layout. |
-| `::part(focus-frame)` | Noninteractive field frame supporting the supplemental focus accent. |
-| `::part(focus-frame-invalid)` | Adorned field perimeter while associated feedback is visible. |
-| `::part(label)` | Visible label. |
+| `::part(field)` | — |
+| `::part(focus-frame)` | — |
+| `::part(label)` | — |
 
 ## CSS Custom Properties
 
-| Property | Default | Description |
-| --- | --- | --- |
-| `--en-border-invalid-width` | — | Invalid border width; defaults to 2px and consumes existing padding. |
-| `--en-border-width` | — | Base border width used by padding compensation. |
-| `--en-color-text` | — | Foreground color. |
-| `--en-control-background` | — | Control background. |
-| `--en-control-inline-padding` | — | Inline padding before invalid-border compensation. |
-| `--en-control-min-size` | — | Minimum control block size. |
-| `--en-control-radius` | — | Control corner radius. |
-| `--en-duration-focus-enter` | — | Entry duration for supplemental focus decoration; the focus contour appears immediately. |
-| `--en-duration-focus-exit` | — | Exit duration for supplemental focus decoration. |
-| `--en-ease-focus-enter` | — | Entry easing for supplemental focus decoration. |
-| `--en-ease-focus-exit` | — | Exit easing for supplemental focus decoration. |
-| `--en-field-gap` | — | Gap between label, control and supporting text. |
-| `--en-input-background` | — | Field fill falling back to the shared control background. |
-| `--en-input-border-color` | — | Optional theme presentation; see the customization registry for state, fallback and reachability. |
-| `--en-input-border-width` | — | Optional theme presentation; see the customization registry for state, fallback and reachability. |
-| `--en-input-bottom-border-color` | — | Optional resting bottom-border color for the text-field frame; invalid, disabled and forced colors take precedence. |
-| `--en-input-color` | — | Field text falling back to the shared control color. |
-| `--en-input-focus-accent-color` | — | Color of the optional bottom focus accent on the field frame. |
-| `--en-input-focus-accent-width` | — | Thickness of the optional bottom focus accent on the field frame. |
-| `--en-input-focus-color` | — | Color of the immediate input-family focus contour. |
-| `--en-input-focus-halo-color` | — | Color of the supplemental input-family focus halo. |
-| `--en-input-focus-halo-width` | — | Width of the supplemental input-family focus halo. |
-| `--en-input-focus-offset` | — | Offset of the immediate input-family focus contour. |
-| `--en-input-focus-width` | — | Width of the immediate input-family focus contour. |
-| `--en-input-hover-border-color` | — | Optional theme presentation; see the customization registry for state, fallback and reachability. |
-| `--en-input-hover-bottom-border-color` | — | Optional hover bottom-border color for the text-field frame on hover-capable devices. |
-| `--en-input-inline-padding` | — | Text-editor inline padding; takes precedence over shared control-inline-padding. |
-| `--en-input-invalid-border-color` | — | Optional theme presentation; see the customization registry for state, fallback and reachability. |
-| `--en-input-invalid-border-width` | — | Optional theme presentation; see the customization registry for state, fallback and reachability. |
-| `--en-input-radius` | — | Optional theme presentation; see the customization registry for state, fallback and reachability. |
+_None._
 
 ## Methods
 

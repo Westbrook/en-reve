@@ -13,20 +13,10 @@ native text is a temporary filter and never implicitly accepts an option.
 ```js
 import '@en-reve/tokens/default.css';
 import '@en-reve/elements/define/combobox.js';
-
-const el = document.querySelector('#demo-target');
-if (el && 'items' in el) {
-  el.items = [
-    { value: 'ada', label: 'Ada Lovelace' },
-    { value: 'grace', label: 'Grace Hopper' },
-    { value: 'alan', label: 'Alan Turing' },
-    { value: 'margaret', label: 'Margaret Hamilton' },
-  ];
-}
 ```
 
 ```html
-<en-combobox id="demo-target" label="Assign reviewer" placeholder="Type a name…" style="inline-size:min(100%,20rem)"></en-combobox>
+<en-combobox id="demo-target" label="Combobox" value="combobox"></en-combobox>
 ```
 
 ## When to Use

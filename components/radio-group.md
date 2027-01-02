@@ -5,7 +5,7 @@ The group's value owns the children's checked state; the group is the form entry
 
 - **Package**: `@en-reve/elements@0.1.0`
 - **HTML docs & live playground**: [/en-reve/components/radio-group/](/en-reve/components/radio-group/)
-- **Explicit registration**: `import '@en-reve/elements/define/radio-group.js';`, `import '@en-reve/elements/define/radio.js';`
+- **Explicit registration**: `import '@en-reve/elements/define/radio-group.js';`
 - **Class import (pure, registers nothing)**: `import { EnRadioGroup } from '@en-reve/elements/radio-group.js';`
 
 ## Quick Start
@@ -13,15 +13,10 @@ The group's value owns the children's checked state; the group is the form entry
 ```js
 import '@en-reve/tokens/default.css';
 import '@en-reve/elements/define/radio-group.js';
-import '@en-reve/elements/define/radio.js';
 ```
 
 ```html
-<en-radio-group id="demo-target" label="Color profile" value="p3">
-  <en-radio value="srgb" label="sRGB (Standard web)"></en-radio>
-  <en-radio value="p3" label="Display P3 (Wide gamut)"></en-radio>
-  <en-radio value="cmyk" label="CMYK Proof"></en-radio>
-</en-radio-group>
+<en-radio-group id="demo-target" label="Radio Group" value="radio-group">Radio Group</en-radio-group>
 ```
 
 ## When to Use

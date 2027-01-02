@@ -1,2 +1,0 @@
-import{t as e}from"./rolldown-runtime-B0lUwjiP.js";import{n as t,t as n}from"./multiple-choice-C2gh7rak.js";var r;function i(){return(i=e((()=>{t(),r=class extends n{choiceKind=`picker`}})))()}var a;function o(){return(o=e((()=>{i(),a={tagName:`en-multiselect`,elementClass:r}})))()}export{a as n,o as t};
-//# sourceMappingURL=multiselect-Hx5pEcZY.js.map

@@ -1,10 +1,10 @@
 # Choice Option (`en-choice-option`)
 
-> Parent-owned choice metadata for toggle groups, checkbox groups and multiselect.
+> Parent-owned choice metadata for select, segmented controls, checkbox groups, toggle groups and multiselect.
 
 - **Package**: `@en-reve/elements@0.1.0`
 - **HTML docs & live playground**: [/en-reve/components/choice-option/](/en-reve/components/choice-option/)
-- **Explicit registration**: `import '@en-reve/elements/define/choice-option.js';`, `import '@en-reve/elements/define/checkbox-group.js';`
+- **Explicit registration**: `import '@en-reve/elements/define/choice-option.js';`, `import '@en-reve/elements/define/segmented-control.js';`
 - **Class import (pure, registers nothing)**: `import { EnChoiceOption } from '@en-reve/elements/choice-option.js';`
 
 ## Quick Start
@@ -12,19 +12,20 @@
 ```js
 import '@en-reve/tokens/default.css';
 import '@en-reve/elements/define/choice-option.js';
-import '@en-reve/elements/define/checkbox-group.js';
+import '@en-reve/elements/define/segmented-control.js';
 ```
 
 ```html
-<en-checkbox-group label="Review disciplines" cards value='["a11y"]' style="inline-size:min(100%,24rem)">
-  <en-choice-option id="demo-target" value="a11y" description="Verify keyboard focus, labels, and contrast.">Accessibility review</en-choice-option>
-  <en-choice-option value="perf" description="Check cold LCP, INP, and zero-CLS hydration.">Performance gate</en-choice-option>
-</en-checkbox-group>
+<en-segmented-control label="Alignment" value="start">
+  <en-choice-option id="demo-target" value="start">Start</en-choice-option>
+  <en-choice-option value="center">Center</en-choice-option>
+  <en-choice-option value="end">End</en-choice-option>
+</en-segmented-control>
 ```
 
 ## When to Use
 
-- Delivering parent-owned choice metadata for toggle groups, checkbox groups and multiselect. with built-in theme token inheritance and SSR/DSD hydration parity.
+- Delivering parent-owned choice metadata for select, segmented controls, checkbox groups, toggle groups and multiselect. with built-in theme token inheritance and SSR/DSD hydration parity.
 - Composing accessible creative and collaborative interfaces without coupling to internal shadow markup.
 
 ## When Not to Use
@@ -70,7 +71,7 @@ _None._
 
 | Slot | Description |
 | --- | --- |
-| (default) | Noninteractive rich label in checkbox groups; plain text metadata in other choice owners. Falls back to label. |
+| (default) | Noninteractive rich label in projected owners (segmented controls, checkbox groups); plain text metadata in select, toggle groups and multiselect. Falls back to label. |
 | `description` | Noninteractive supporting content for checkbox groups; falls back to description. |
 
 ## CSS Parts

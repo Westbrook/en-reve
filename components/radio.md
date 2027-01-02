@@ -4,7 +4,7 @@
 
 - **Package**: `@en-reve/elements@0.1.0`
 - **HTML docs & live playground**: [/en-reve/components/radio/](/en-reve/components/radio/)
-- **Explicit registration**: `import '@en-reve/elements/define/radio.js';`, `import '@en-reve/elements/define/radio-group.js';`
+- **Explicit registration**: `import '@en-reve/elements/define/radio.js';`
 - **Class import (pure, registers nothing)**: `import { EnRadio } from '@en-reve/elements/radio.js';`
 
 ## Quick Start
@@ -12,14 +12,10 @@
 ```js
 import '@en-reve/tokens/default.css';
 import '@en-reve/elements/define/radio.js';
-import '@en-reve/elements/define/radio-group.js';
 ```
 
 ```html
-<en-radio-group label="Publish cadence" value="weekly">
-  <en-radio id="demo-target" value="weekly" label="Weekly release"></en-radio>
-  <en-radio value="manual" label="Manual approval"></en-radio>
-</en-radio-group>
+<en-radio id="demo-target" label="Radio" value="radio">Radio</en-radio>
 ```
 
 ## When to Use

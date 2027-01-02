@@ -15,7 +15,7 @@ import '@en-reve/elements/define/switch.js';
 ```
 
 ```html
-<en-switch id="demo-target" label="Sync design tokens automatically" checked></en-switch>
+<en-switch id="demo-target" label="Switch" value="switch">Switch</en-switch>
 ```
 
 ## When to Use

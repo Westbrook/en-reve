@@ -16,7 +16,7 @@ import '@en-reve/elements/define/range-slider.js';
 ```
 
 ```html
-<en-range-slider id="demo-target" label="Frame range" min="0" max="120" start="24" end="96" style="inline-size:min(100%,22rem)"></en-range-slider>
+<en-range-slider id="demo-target" label="Range Slider" value="range-slider"></en-range-slider>
 ```
 
 ## When to Use
@@ -50,6 +50,7 @@ Description and application error describe both thumbs and both exact-value inpu
 | --- | --- | --- | --- | --- |
 | `description` | `string` | `''` | Property: description | Plain supporting text; slot=description takes precedence. |
 | `disabled` | `boolean` | `false` | Property: disabled | — |
+| `editable` | `boolean` | `true` | Property: editable | Show native exact-value endpoint editors alongside the interval track. |
 | `error` | `string` | `''` | Property: error | — |
 | `label` | `string` | `'Range'` | Property: label | — |
 | `lower-label` | `string` | `'Minimum'` | Property: lowerLabel | — |
@@ -70,6 +71,7 @@ Description and application error describe both thumbs and both exact-value inpu
 | `defaultValue` | `Interval` | — | Attribute: value | — |
 | `description` | `string` | `''` | Attribute: description | Plain supporting text; slot=description takes precedence. |
 | `disabled` | `boolean` | `false` | Attribute: disabled; Reflects to attribute | — |
+| `editable` | `boolean` | `true` | Attribute: editable; Reflects to attribute | Show native exact-value endpoint editors alongside the interval track. |
 | `error` | `string` | `''` | Attribute: error | — |
 | `form` | `HTMLFormElement \| null` | — | JavaScript property; Read only | — |
 | `label` | `string` | `'Range'` | Attribute: label | — |
@@ -91,12 +93,14 @@ Description and application error describe both thumbs and both exact-value inpu
 | Event | Type | Description |
 | --- | --- | --- |
 | `en-change` | `import('@en-reve/primitives/interactions/events.js').ChangeEvent<readonly [number, number]>` | Tentative interval change; cancelable. |
+| `en-input` | `import('./events.js').DraftInputEvent` | Draft interval or endpoint input notification. |
 
 ## Slots
 
 | Slot | Description |
 | --- | --- |
 | `description` | Supporting content; replaces the description attribute/property fallback. |
+| `label` | Visible group label; falls back to the label attribute/property. |
 
 ## CSS Parts
 
@@ -104,6 +108,7 @@ Description and application error describe both thumbs and both exact-value inpu
 | --- | --- |
 | `::part(description)` | Supporting content for both endpoints. |
 | `::part(editors)` | Native exact-value alternatives. |
+| `::part(label)` | Shared visible range label. |
 | `::part(lower-thumb)` | Lower endpoint, always first in Tab order. |
 | `::part(range)` | Decorative selected interval; never an interaction owner. |
 | `::part(track)` | Stationary coordinate track. |

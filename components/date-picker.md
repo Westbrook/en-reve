@@ -114,6 +114,7 @@ import '@en-reve/elements/define/date-picker.js';
 | `loadRetryErrorLabel` | `string` | `'Calendar retry {attempt} failed. Reload the page or enter a date directly.'` | Attribute: load-retry-error-label | Localized repeated-failure message. Keep {attempt} so successive retries differ. |
 | `locale` | `string` | `'en'` | Attribute: locale | BCP47 locale for calendar labels; native editing uses browser preferences. |
 | `max` | `string` | `''` | Attribute: max | — |
+| `messages` | `DatePickerMessages \| undefined` | — | JavaScript property | Scoped label overrides; missing fields inherit from datePickerMessagesContext, then individual label attributes. |
 | `min` | `string` | `''` | Attribute: min | — |
 | `name` | `string` | `''` | Attribute: name; Reflects to attribute | Successful form control name. |
 | `nextLabel` | `string` | `'Next month'` | Attribute: next-label | — |

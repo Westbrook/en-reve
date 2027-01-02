@@ -79,6 +79,7 @@ import '@en-reve/styles/scroll-area.css';
 | `label` | `string` | `'Conversation'` | Attribute: label | — |
 | `latestLabel` | `string` | `'Latest messages'` | Attribute: latest-label | — |
 | `messages` | `readonly TranscriptMessage[]` | `[]` | JavaScript property | — |
+| `renderMessage` | `((message: TranscriptMessage, index: number) => unknown) \| undefined` | `undefined` | JavaScript property | Optional renderer for rich message body/slots inside the managed en-chat-message wrapper; do not return another en-chat-message. |
 | `size` | `ElementSize` | `"medium"` | Attribute: size; Reflects to attribute | Requested size scope: inherit, small, medium, or large. Defaults to medium without adding an attribute. Explicit property writes reflect; removing the attribute or supplying an invalid value restores medium. Inheritance is an explicit opt-in. Its effective size is resolved by CSS and is deliberately not returned by this property. |
 
 ## Events

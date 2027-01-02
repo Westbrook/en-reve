@@ -1,12 +1,12 @@
 # Select (`en-select`)
 
-> A labeled native single select. Direct en-select-option descriptors take precedence over items.
+> A labeled native single select. Direct en-choice-option descriptors take precedence over items.
 The parent renders private native options; descriptor nodes are metadata, not native options.
 Cancel en-change to reject a provisional selection; author value writes remain authoritative.
 
 - **Package**: `@en-reve/elements@0.1.0`
 - **HTML docs & live playground**: [/en-reve/components/select/](/en-reve/components/select/)
-- **Explicit registration**: `import '@en-reve/elements/define/select.js';`, `import '@en-reve/elements/define/select-option.js';`
+- **Explicit registration**: `import '@en-reve/elements/define/select.js';`
 - **Class import (pure, registers nothing)**: `import { EnSelect } from '@en-reve/elements/select.js';`
 
 ## Quick Start
@@ -14,15 +14,10 @@ Cancel en-change to reject a provisional selection; author value writes remain a
 ```js
 import '@en-reve/tokens/default.css';
 import '@en-reve/elements/define/select.js';
-import '@en-reve/elements/define/select-option.js';
 ```
 
 ```html
-<en-select id="demo-target" label="Density preset" value="comfortable" style="inline-size:min(100%,18rem)">
-  <en-select-option value="compact">Compact</en-select-option>
-  <en-select-option value="comfortable">Comfortable</en-select-option>
-  <en-select-option value="spacious">Spacious</en-select-option>
-</en-select>
+<en-select id="demo-target" label="Select" value="select">Select</en-select>
 ```
 
 ## When to Use
@@ -38,8 +33,8 @@ import '@en-reve/elements/define/select-option.js';
 ## Anatomy & Child Registration
 
 - **Semantic owner**: Form-Associated Custom Element (ElementInternals) with synchronous cancelable en-change staging/rollback and cross-shadow ARIA label forwarding.
-- **Child registration**: Requires explicit registration of authored child descriptors (@en-reve/elements/define/select-option.js). Internal generated sub-elements register automatically.
-- **Required authored child definitions**: `@en-reve/elements/define/select-option.js`
+- **Child registration**: Requires explicit registration of authored child descriptors (@en-reve/elements/define/choice-option.js). Internal generated sub-elements register automatically.
+- **Required authored child definitions**: `@en-reve/elements/define/choice-option.js`
 
 ## Keyboard Interactions
 
@@ -98,7 +93,7 @@ import '@en-reve/elements/define/select-option.js';
 
 | Slot | Description |
 | --- | --- |
-| (default) | Direct en-select-option descriptors; their content supplies plain option labels. |
+| (default) | Direct en-choice-option descriptors; their content supplies plain option labels. |
 | `description` | Supporting text; falls back to the description attribute/property. |
 | `label` | Visible field label; falls back to label. |
 
