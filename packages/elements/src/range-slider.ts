@@ -1,11 +1,12 @@
 import { css, html, nothing, type PropertyValues } from 'lit';
 import { descriptionTemplate } from '@en-reve/primitives/templates/description.js';
-import { guard } from 'lit/directives/guard.js';
-import { live } from 'lit/directives/live.js';
+import { createDraftModel } from '@en-reve/primitives/state/draft.js';
+import { EditingController } from '@en-reve/primitives/interactions/editing-controller.js';
 import { EnElement } from './internal/en-element.js';
 import { DefaultState } from './forms-private/default-state.js';
 import { FormController } from '@en-reve/primitives/interactions/form-controller.js';
-import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
+import { dispatchChange, dispatchDraftInput } from '@en-reve/primitives/interactions/events.js';
+import type { DraftInputEvent } from './events.js';
 import { intervalLimits, normalizeInterval, moveInterval, type Interval } from '@en-reve/primitives/state/interval.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
 import { textInputControlStyles, rangeControlStyles, fieldFormStyles } from '@en-reve/styles/controls.js';
@@ -52,18 +53,21 @@ catch {
  * @tagname en-range-slider
  * @cssprop --en-input-bottom-border-color - Optional resting bottom-border color for the exact-value endpoint editor frames; invalid, disabled and forced colors take precedence.
  * @cssprop --en-input-hover-bottom-border-color - Optional hover bottom-border color for the exact-value endpoint editor frames on hover-capable devices.
+ * @slot label - Visible group label; falls back to the label attribute/property.
  * @slot description - Supporting content; replaces the description attribute/property fallback.
+ * @csspart label - Shared visible range label.
  * @csspart description - Supporting content for both endpoints.
  * @csspart track - Stationary coordinate track.
  * @csspart range - Decorative selected interval; never an interaction owner.
  * @csspart lower-thumb - Lower endpoint, always first in Tab order.
  * @csspart upper-thumb - Upper endpoint, always second in Tab order.
  * @csspart editors - Native exact-value alternatives.
+ * @fires {import('./events.js').DraftInputEvent} en-input - Draft interval or endpoint input notification.
  * @fires {import('@en-reve/primitives/interactions/events.js').ChangeEvent<readonly [number, number]>} en-change - Tentative interval change; cancelable.
  */
-export class EnRangeSlider extends EnElement<{'en-change': import('@en-reve/primitives/interactions/events.js').ChangeEvent<Interval>}> {
+export class EnRangeSlider extends EnElement<{'en-change': import('@en-reve/primitives/interactions/events.js').ChangeEvent<Interval>; 'en-input': DraftInputEvent}> {
     static formAssociated = true;
-    static override properties = { value: { attribute: false, noAccessor: true }, defaultValue: { attribute: 'value', noAccessor: true, converter: { fromAttribute: parse } }, min: { type: Number }, max: { type: Number }, step: { type: Number }, minGap: { type: Number, attribute: 'min-gap' }, name: {}, label: {}, description: {}, lowerLabel: { attribute: 'lower-label' }, upperLabel: { attribute: 'upper-label' }, disabled: { type: Boolean, reflect: true }, readOnly: { type: Boolean, attribute: 'readonly' }, error: {} };
+    static override properties = { value: { attribute: false, noAccessor: true }, defaultValue: { attribute: 'value', noAccessor: true, converter: { fromAttribute: parse } }, min: { type: Number }, max: { type: Number }, step: { type: Number }, minGap: { type: Number, attribute: 'min-gap' }, name: {}, label: {}, description: {}, lowerLabel: { attribute: 'lower-label' }, upperLabel: { attribute: 'upper-label' }, editable: { type: Boolean, reflect: true }, disabled: { type: Boolean, reflect: true }, readOnly: { type: Boolean, attribute: 'readonly' }, error: {} };
     static override styles = [foundationStyles, blockHostStyles, textInputControlStyles, rangeControlStyles, fieldFormStyles, css `
     .track { position:relative; isolation:isolate; margin-inline:1rem; block-size:2.75rem; touch-action:none; }
     /* rangeControlStyles recomputes the selected native-range role at this host. */
@@ -115,6 +119,8 @@ export class EnRangeSlider extends EnElement<{'en-change': import('@en-reve/prim
     declare description: string;
     declare lowerLabel: string;
     declare upperLabel: string;
+    /** Show native exact-value endpoint editors alongside the interval track. @default true */
+    declare editable: boolean;
     declare disabled: boolean;
     declare readOnly: boolean;
     declare error: string;
@@ -127,17 +133,41 @@ export class EnRangeSlider extends EnElement<{'en-change': import('@en-reve/prim
         original: Interval;
         revision: number;
     };
+    private readonly lowerModel = createDraftModel('0');
+    private readonly upperModel = createDraftModel('100');
+    private readonly lowerEditing = new EditingController(this, {
+        model: this.lowerModel,
+        control: () => this.renderRoot?.querySelector<HTMLInputElement>('input[type="number"][data-thumb="0"]') ?? null,
+        onCommit: (value, reason) => this.commitEndpoint(0, value, reason),
+    });
+    private readonly upperEditing = new EditingController(this, {
+        model: this.upperModel,
+        control: () => this.renderRoot?.querySelector<HTMLInputElement>('input[type="number"][data-thumb="1"]') ?? null,
+        onCommit: (value, reason) => this.commitEndpoint(1, value, reason),
+    });
     private readonly defaults = new DefaultState<Interval>(this, 'value', parse, JSON.stringify, value => { this.value = value; });
     private readonly internals = typeof this.attachInternals === 'function' ? this.attachInternals() : undefined;
     private readonly adapter = this.internals ? new FormController(this, { internals: this.internals, value: () => { if (!this.name)
             return null; const data = new FormData(); for (const n of this.value)
             data.append(this.name, String(n)); return data; }, state: () => JSON.stringify(this.value), disabled: () => this.effectiveDisabled, onReset: () => this.defaults.reset(), onRestore: state => { if (typeof state === 'string')
             this.value = parse(state); }, validate: () => ({ flags: this.error ? { customError: true } : {}, message: this.error, anchor: this.renderRoot?.querySelector<HTMLElement>('.thumb') ?? undefined }) }) : undefined;
-    constructor() { super(); this.min = 0; this.max = 100; this.step = 1; this.minGap = 0; this.name = ''; this.label = 'Range'; this.description = ''; this.lowerLabel = 'Minimum'; this.upperLabel = 'Maximum'; this.disabled = false; this.readOnly = false; this.error = ''; }
+    constructor() { super(); this.min = 0; this.max = 100; this.step = 1; this.minGap = 0; this.name = ''; this.label = 'Range'; this.description = ''; this.lowerLabel = 'Minimum'; this.upperLabel = 'Maximum'; this.editable = true; this.disabled = false; this.readOnly = false; this.error = ''; }
     private get limits() { return intervalLimits(this); }
     private get effectiveDisabled() { return this.disabled || this.fieldsetDisabled; }
+    private syncEndpointModels(): void {
+        this.lowerModel.setValue(String(this.interval[0]));
+        this.upperModel.setValue(String(this.interval[1]));
+        this.lowerEditing.sync();
+        this.upperEditing.sync();
+    }
+    private commitEndpoint(thumb: 0 | 1, raw: string, reason: string): void {
+        if (reason !== 'change' && reason !== 'hydrate') return;
+        const parsed = Number(raw);
+        if (Number.isFinite(parsed)) this.move(thumb, parsed, 'editor');
+        this.syncEndpointModels();
+    }
     get value(): Interval { return [...this.interval]; }
-    set value(value: Interval) { const previous = this.interval; this.interval = normalizeInterval(value, this.limits); this.revision++; this.defaults.markDirty(); this.adapter?.sync(); this.requestUpdate('value', previous); }
+    set value(value: Interval) { const previous = this.interval; this.interval = normalizeInterval(value, this.limits); this.revision++; this.defaults.markDirty(); this.syncEndpointModels(); this.adapter?.sync(); this.requestUpdate('value', previous); }
     get defaultValue(): Interval { return this.defaults.value; }
     set defaultValue(value: Interval) { this.defaults.value = value; }
     override attributeChangedCallback(name: string, old: string | null, value: string | null) { if (name === 'value') {
@@ -154,7 +184,7 @@ export class EnRangeSlider extends EnElement<{'en-change': import('@en-reve/prim
     reportValidity() { this.adapter?.sync(); return this.internals?.reportValidity?.() ?? !this.error; }
     override focus(options?: FocusOptions) { this.renderRoot.querySelector<HTMLElement>('.thumb')?.focus(options); }
     private propose(value: Interval, reason: string) { if (this.effectiveDisabled || this.readOnly || value.every((v, i) => v === this.interval[i]))
-        return; const previous = this.value; this.defaults.markDirty(); const stage = (v: Interval) => { this.interval = [...v]; this.adapter?.sync(); this.requestUpdate(); }; dispatchChange(this, { previous, proposed: value, reason, getRevision: () => this.revision, stage, rollback: stage, canCommit: () => this.isConnected && !this.effectiveDisabled && !this.readOnly && normalizeInterval(value, this.limits).every((v, i) => v === value[i]) }); }
+        return; const previous = this.value; this.defaults.markDirty(); if (reason === 'pointer' || reason === 'keyboard') dispatchDraftInput(this, { value: JSON.stringify(value), isComposing: false, inputType: reason }); const stage = (v: Interval) => { this.interval = [...v]; this.syncEndpointModels(); this.adapter?.sync(); this.requestUpdate(); }; dispatchChange(this, { previous, proposed: value, reason, getRevision: () => this.revision, stage, rollback: stage, canCommit: () => this.isConnected && !this.effectiveDisabled && !this.readOnly && normalizeInterval(value, this.limits).every((v, i) => v === value[i]) }); }
     private move(thumb: 0 | 1, value: number, reason: string) { this.propose(moveInterval(this.value, thumb, value, this.limits), reason); }
     private key(event: KeyboardEvent, thumb: 0 | 1) { if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey)
         return; const { min, max, step, minGap } = this.limits; const rtl = this.ownerDocument.defaultView?.getComputedStyle(this).direction === 'rtl'; const delta = event.key === 'ArrowUp' || event.key === (rtl ? 'ArrowLeft' : 'ArrowRight') ? step : event.key === 'ArrowDown' || event.key === (rtl ? 'ArrowRight' : 'ArrowLeft') ? -step : event.key === 'PageUp' ? step * 10 : event.key === 'PageDown' ? -step * 10 : 0; const proposed = event.key === 'Home' ? (thumb === 0 ? min : this.value[0] + minGap) : event.key === 'End' ? (thumb === 0 ? this.value[1] - minGap : max) : delta ? this.value[thumb] + delta : undefined; if (proposed !== undefined) {
@@ -170,19 +200,14 @@ export class EnRangeSlider extends EnElement<{'en-change': import('@en-reve/prim
         return; const previous = this.gesture.original, revision = this.gesture.revision; this.gesture = undefined; if (event.type === 'pointercancel' && revision === this.revision)
         this.propose(previous, 'cancel'); };
     override disconnectedCallback() { this.gesture = undefined; super.disconnectedCallback(); }
-    protected override willUpdate(_changes: PropertyValues) { if (!this.hasUpdated && !this.defaults.isDirty && this.shadowRoot) {
-        const inputs = [...this.shadowRoot.querySelectorAll<HTMLInputElement>('input[type="number"]')];
-        if (inputs.length === 2 && inputs.some(input => input.value !== input.defaultValue)) {
-            this.interval = [inputs[0].valueAsNumber, inputs[1].valueAsNumber];
-            this.defaults.markDirty();
-        }
-    } this.interval = normalizeInterval(this.interval, this.limits); }
+    protected override willUpdate(_changes: PropertyValues) {
+        this.interval = normalizeInterval(this.interval, this.limits);
+        if (!this.lowerModel.isComposing.get()) this.lowerModel.setValue(String(this.interval[0]));
+        if (!this.upperModel.isComposing.get()) this.upperModel.setValue(String(this.interval[1]));
+    }
     private thumbKey = (event: KeyboardEvent) => { const target = event.target as HTMLElement; const thumb = target.dataset.thumb === '1' ? 1 : target.dataset.thumb === '0' ? 0 : undefined; if (thumb !== undefined)
         this.key(event, thumb); };
-    private editorChange = (event: Event) => { const input = event.target as HTMLInputElement; const thumb: 0 | 1 = input.dataset.thumb === '1' ? 1 : 0; this.move(thumb, input.valueAsNumber, 'editor'); input.value = String(this.value[thumb]); };
-    // Help/error-only renders must not overwrite an uncommitted native draft.
-    // Values, authoritative writes and interaction constraints still reconcile it.
-    protected override render() { const { min, max, minGap, step } = this.limits; return html `<div class="en-field" role="group" aria-label=${this.label}><span class="en-label">${this.label}</span><div class="track" part="track" @pointerdown=${this.down} @pointermove=${this.drag} @pointerup=${this.end} @pointercancel=${this.end} @keydown=${this.thumbKey}><span class="fill" part="range" aria-hidden="true" style=${`inset-inline-start:${max===min?0:(this.value[0]-min)/(max-min)*100}%;inline-size:${max===min?0:(this.value[1]-this.value[0])/(max-min)*100}%;`}></span>${([0, 1] as const).map(thumb => { const ratio = max === min ? 0 : (this.value[thumb] - min) / (max - min); return html `<button class="thumb" type="button" role="slider" part=${thumb ? 'upper-thumb' : 'lower-thumb'} data-thumb=${thumb} style=${`inset-inline-start:${ratio * 100}%;`} aria-label=${thumb ? this.upperLabel : this.lowerLabel} aria-valuemin=${thumb ? this.value[0] + minGap : min} aria-valuemax=${thumb ? max : this.value[1] - minGap} aria-describedby=${this.error ? 'description error' : 'description'} aria-invalid=${this.error ? 'true' : nothing} aria-valuenow=${this.value[thumb]} aria-readonly=${String(this.readOnly)} ?disabled=${this.effectiveDisabled}></button>`; })}</div><div class="editors" part="editors" @change=${this.editorChange}>${([0, 1] as const).map(thumb => html `<label>${thumb ? this.upperLabel : this.lowerLabel}<input class="en-input" type="number" data-thumb=${thumb} aria-describedby=${this.error ? 'description error' : 'description'} aria-invalid=${this.error ? 'true' : nothing} min=${thumb ? this.value[0] + minGap : min} max=${thumb ? max : this.value[1] - minGap} step=${step} .value=${guard([this.value[thumb], this.revision, min, max, minGap, step, this.readOnly, this.effectiveDisabled], () => live(String(this.value[thumb])))} ?disabled=${this.effectiveDisabled} ?readonly=${this.readOnly}></label>`)}</div>${descriptionTemplate(this.description)}${this.error ? html `<div class="en-error" id="error">${this.error}</div>` : null}</div>`; }
+    protected override render() { const { min, max, minGap, step } = this.limits; return html `<div class="en-field" role="group" aria-label=${this.label}><span class="en-label" part="label"><slot name="label">${this.label}</slot></span><div class="track" part="track" @pointerdown=${this.down} @pointermove=${this.drag} @pointerup=${this.end} @pointercancel=${this.end} @keydown=${this.thumbKey}><span class="fill" part="range" aria-hidden="true" style=${`inset-inline-start:${max===min?0:(this.value[0]-min)/(max-min)*100}%;inline-size:${max===min?0:(this.value[1]-this.value[0])/(max-min)*100}%;`}></span>${([0, 1] as const).map(thumb => { const ratio = max === min ? 0 : (this.value[thumb] - min) / (max - min); return html `<button class="thumb" type="button" role="slider" part=${thumb ? 'upper-thumb' : 'lower-thumb'} data-thumb=${thumb} style=${`inset-inline-start:${ratio * 100}%;`} aria-label=${thumb ? this.upperLabel : this.lowerLabel} aria-valuemin=${thumb ? this.value[0] + minGap : min} aria-valuemax=${thumb ? max : this.value[1] - minGap} aria-describedby=${this.error ? 'description error' : 'description'} aria-invalid=${this.error ? 'true' : nothing} aria-valuenow=${this.value[thumb]} aria-readonly=${String(this.readOnly)} ?disabled=${this.effectiveDisabled}></button>`; })}</div>${this.editable ? html `<div class="editors" part="editors">${([0, 1] as const).map(thumb => html `<label>${thumb ? this.upperLabel : this.lowerLabel}<input class="en-input" type="number" data-thumb=${thumb} aria-describedby=${this.error ? 'description error' : 'description'} aria-invalid=${this.error ? 'true' : nothing} min=${thumb ? this.value[0] + minGap : min} max=${thumb ? max : this.value[1] - minGap} step=${step} value=${String(this.value[thumb])} ?disabled=${this.effectiveDisabled} ?readonly=${this.readOnly}></label>`)}</div>` : nothing}${descriptionTemplate(this.description)}${this.error ? html `<div class="en-error" id="error">${this.error}</div>` : null}</div>`; }
 }
 export type { Interval } from '@en-reve/primitives/state/interval.js';
 declare global {

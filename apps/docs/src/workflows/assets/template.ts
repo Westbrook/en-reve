@@ -67,8 +67,8 @@ export function assetsTemplate(state: AssetsState, refs: AssetsRefs, actions: As
 				</div>
 			</details>
 			<div class="assets-filters">
-				<en-search-input ${ref(refs.search)} label="Find assets" .value=${state.query}
-					description="Search names and descriptions." @en-change=${actions.query}></en-search-input>
+				<en-text-field type="search" ${ref(refs.search)} label="Find assets" .value=${state.query}
+					description="Search names and descriptions." @en-change=${actions.query}></en-text-field>
 				<en-select label="Asset type" .value=${state.filter}
 					.items=${[{ value: 'all', label: 'All assets' }, { value: 'icon', label: 'Icons' }, { value: 'document', label: 'Documents' }]}
 					@en-change=${actions.filter}></en-select>

@@ -60,7 +60,7 @@ import { declareElementKind } from '../internal/element-kind.js';
  */
 export class EnButton<Events extends { [K in keyof Events]: Event } = {}> extends EnElement<Events> {
   static override shadowRootOptions = { ...EnElement.shadowRootOptions, referenceTarget: 'control' };
-  static override properties = {
+  static override properties: import('lit').PropertyDeclarations = {
     variant: { reflect: true },
     disabled: { type: Boolean, reflect: true },
     loading: { type: Boolean, reflect: true },

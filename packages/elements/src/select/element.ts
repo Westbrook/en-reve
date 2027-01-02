@@ -14,7 +14,7 @@ export interface SelectItem {
 }
 
 /**
- * A labeled native single select. Direct en-select-option descriptors take precedence over items.
+ * A labeled native single select. Direct en-choice-option descriptors take precedence over items.
  * The parent renders private native options; descriptor nodes are metadata, not native options.
  * Cancel en-change to reject a provisional selection; author value writes remain authoritative.
  * @cssprop --en-select-pressed-scale - select held-state refinement; geometry is bounded and reduced motion wins.
@@ -27,7 +27,7 @@ export interface SelectItem {
  * @tagname en-select
  * @cssprop --en-input-bottom-border-color - Optional resting bottom-border color for the select control frame; invalid, disabled and forced colors take precedence.
  * @cssprop --en-input-hover-bottom-border-color - Optional hover bottom-border color for the select control frame on hover-capable devices.
- * @slot - Direct en-select-option descriptors; their content supplies plain option labels.
+ * @slot - Direct en-choice-option descriptors; their content supplies plain option labels.
  * @csspart focus-frame - Noninteractive field frame supporting the supplemental focus accent.
  * @slot label - Visible field label; falls back to label.
  * @slot description - Supporting text; falls back to the description attribute/property.

@@ -3,7 +3,7 @@ import { EnButton } from '@en-reve/elements/button.js';
 import { EnTextField } from '@en-reve/elements/text-field.js';
 import { EnNavigation } from '@en-reve/elements/navigation.js';
 import { EnSegmentedControl } from '@en-reve/elements/segmented-control.js';
-import { EnSegmentedItem } from '@en-reve/elements/segmented-item.js';
+import { EnChoiceOption } from '@en-reve/elements/choice-option.js';
 
 class StyleCascadeProbe extends EnButton {
 	static styles = [...EnButton.styles, css`.en-button { border-top: 2px solid rgb(7, 9, 11); }`];
@@ -32,7 +32,7 @@ class FirstUpdatedStyleProbe extends EnButton {
 export function registerFixture() {
 	for (const [name, constructor] of [
 		['en-button', EnButton], ['en-text-field', EnTextField], ['en-navigation', EnNavigation],
-		['en-segmented-control', EnSegmentedControl], ['en-segmented-item', EnSegmentedItem],
+		['en-segmented-control', EnSegmentedControl], ['en-choice-option', EnChoiceOption],
 		['en-adopted-style-probe', StyleCascadeProbe], ['en-adopted-link-probe', LinkCascadeProbe],
 		['en-first-updated-style-probe', FirstUpdatedStyleProbe],
 	]) if (!customElements.get(name)) customElements.define(name, constructor);
@@ -48,8 +48,8 @@ export function fixtureTemplate() {
 	<en-navigation id="native-nav" label="Project sections"><a id="owned-link" href="#native-content"><strong>Project</strong> content</a></en-navigation>
 	<h2 id="native-content">Project content</h2>
 	<en-segmented-control id="layout-choice" label="Layout" name="layout" form="style-form" value="grid">
-		<en-segmented-item id="grid-label" value="grid"><strong id="rich-label">Grid</strong> layout</en-segmented-item>
-		<en-segmented-item id="list-label" value="list">List layout</en-segmented-item>
+		<en-choice-option id="grid-label" value="grid"><strong id="rich-label">Grid</strong> layout</en-choice-option>
+		<en-choice-option id="list-label" value="list">List layout</en-choice-option>
 	</en-segmented-control>
 	<en-adopted-style-probe id="style-probe">Styled template</en-adopted-style-probe>
 	<en-adopted-link-probe id="link-probe">Linked template</en-adopted-link-probe>

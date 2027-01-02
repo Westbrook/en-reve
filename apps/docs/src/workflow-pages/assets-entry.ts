@@ -1,5 +1,5 @@
 import { startWorkflowPage } from '../workflows-client.js';
-import '@en-reve/elements/define/search-input.js';
+import '@en-reve/elements/define/text-field.js';
 import '@en-reve/elements/define/icon.js';
 import '@en-reve/elements/define/table.js';
 import '@en-reve/elements/define/pagination.js';

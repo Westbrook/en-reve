@@ -690,7 +690,7 @@ export class SiteComponentPageApp extends EnSitePage {
 				<div class="comp-sidebar-inner">
 					<div class="comp-sidebar-head">
 						<a class="comp-sidebar-all" href=${this.href('/components/')}>← All ${COMPONENT_COUNT} components</a>
-						<en-search-input
+						<en-text-field type="search"
 							id="comp-sidebar-filter"
 							label="Filter sidebar"
 							size="small"
@@ -699,7 +699,7 @@ export class SiteComponentPageApp extends EnSitePage {
 								this.sidebarQuery = event.detail?.value ?? '';
 								this.requestUpdate();
 							}}
-						></en-search-input>
+						></en-text-field>
 					</div>
 					${this.renderSidebarList(activeSlug)}
 				</div>
@@ -741,7 +741,7 @@ export class SiteComponentPageApp extends EnSitePage {
 						<div class="comp-sidebar-inner">
 							<div class="comp-sidebar-head">
 								<a class="comp-sidebar-all" href=${this.href('/components/')}>← All ${COMPONENT_COUNT} components</a>
-								<en-search-input
+								<en-text-field type="search"
 									id="comp-drawer-filter"
 									label="Filter components"
 									size="small"
@@ -750,7 +750,7 @@ export class SiteComponentPageApp extends EnSitePage {
 										this.sidebarQuery = event.detail?.value ?? '';
 										this.requestUpdate();
 									}}
-								></en-search-input>
+								></en-text-field>
 							</div>
 							${this.renderSidebarList(activeSlug)}
 						</div>

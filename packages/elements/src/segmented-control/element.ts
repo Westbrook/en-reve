@@ -27,7 +27,7 @@ import type { SegmentedItem, SegmentedOptionView } from './template.js';
  * @cssprop --en-segmented-pressed-color - segmented held-state refinement; geometry is bounded and reduced motion wins.
  * @cssprop --en-segmented-pressed-border-color - segmented held-state refinement; geometry is bounded and reduced motion wins.
  * @tagname en-segmented-control
- * @slot - Direct en-segmented-item children; their noninteractive labels retain authored nodes.
+ * @slot - Direct en-choice-option children; their noninteractive labels retain authored nodes.
  * @slot label - The visible group label, falling back to the label attribute.
  * @slot description - Supporting text; falls back to the description attribute/property.
  * @csspart field - The semantic fieldset.

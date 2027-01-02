@@ -9,7 +9,7 @@ export const publicEntryPolicy = {
 /** Behavioral families, with intentional exceptions kept explicit and reviewable. */
 export function eventBehavior(tag: string, name: string) {
   const common = {bubbles: true, composed: true};
-  if (['en-change', 'en-page-change', 'en-selection-change', 'en-sort', 'en-collapse'].includes(name)) return {...common, cancelable: true, phase: 'tentative-change', authority: 'Author writes and accepted nested proposals supersede rollback.'};
+  if (['en-change', 'en-page-change', 'en-selection-change', 'en-snap-change', 'en-sort', 'en-collapse'].includes(name)) return {...common, cancelable: true, phase: 'tentative-change', authority: 'Author writes and accepted nested proposals supersede rollback.'};
   if (name === 'en-toolbar-request') return {bubbles: false, composed: false, cancelable: true, phase: 'direct-host-association'};
   if (name === 'en-reorder') return {...common, cancelable: true, phase: 'structural-proposal'};
   if (name === 'en-action') return {...common, cancelable: tag !== 'en-calendar', phase: tag === 'en-calendar' ? 'notification' : 'application-request', ...(tag === 'en-menu' ? {delivery: 'forwarded-original-item-event'} : {})};

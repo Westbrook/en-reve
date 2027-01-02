@@ -5,7 +5,7 @@ import { authorPaint, type CompanionPresentationRegistry } from './presentation.
  * actions and tabs, and bold vermilion structural selection indicators. */
 export const swissGridTargets = {
 	'swiss-action': ['en-button', 'en-toggle-button', '.en-button'],
-	'swiss-field': ['en-text-field', 'en-search-input', 'en-textarea', 'en-number-field', 'en-combobox', 'en-select', '.en-input', '.en-textarea', '.en-select'],
+	'swiss-field': ['en-text-field', 'en-textarea', 'en-number-field', 'en-combobox', 'en-select', '.en-input', '.en-textarea', '.en-select'],
 	'swiss-surface': ['en-card', 'en-dialog', 'en-drawer', 'en-popover', 'en-hover-card', 'en-menu', 'en-toast', '.en-card', '.en-menu', '.en-listbox'],
 	'swiss-tabs': ['en-tabs', 'en-tab'],
 	'swiss-badge': ['en-badge', 'en-tag'],

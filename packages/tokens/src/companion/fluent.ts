@@ -5,7 +5,7 @@ import { authorPaint, declarations, nativeSurface, type CompanionPresentationCon
  * packages/web-components/src/{checkbox,switch,dropdown}/*.styles.ts.
  * Event, validity, native editing and focus ownership remain in the component. */
 export const fluentTargets = {
-  'fluent-field': ['en-text-field', 'en-search-input', 'en-textarea', 'en-combobox', 'en-select', '.en-input', '.en-textarea', '.en-select'],
+  'fluent-field': ['en-text-field', 'en-textarea', 'en-combobox', 'en-select', '.en-input', '.en-textarea', '.en-select'],
   'fluent-number-field': ['en-number-field', '.en-number-group'],
   'fluent-checkbox': ['en-checkbox', '.en-checkbox'],
   'fluent-switch': ['en-switch', '.en-switch'],

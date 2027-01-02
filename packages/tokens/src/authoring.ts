@@ -63,7 +63,7 @@ const targets = {
   'segmented-control': ['en-segmented-control'],
   'reset-action': ['en-button[data-en-action="reset"]', '.en-button[data-en-action="reset"]'],
   'standalone-action': ['en-button[data-en-action="standalone"]', '.en-button[data-en-action="standalone"]'],
-  field: ['en-text-field','en-search-input','en-textarea','en-select','en-combobox','en-number-field','en-date-input','en-date-picker','en-multiselect','en-token-editor','.en-input','.en-textarea','.en-select'],
+  field: ['en-text-field','en-textarea','en-select','en-combobox','en-number-field','en-date-input','en-date-picker','en-multiselect','en-token-editor','.en-input','.en-textarea','.en-select'],
   ...controlTargets, ...displayTargets, ...feedbackTargets,
   ...navigationTargets, ...collectionsTargets, ...specializedTargets, ...typographyTargets,
   ...spectrumTargets, ...spectrumTabsTargets, ...fluentTargets, ...astryxTargets, ...sourceShapeTargets, ...radixTargets, ...sliderTargets, ...webAwesomeDetailsTargets, ...sourceAlertTargets,

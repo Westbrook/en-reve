@@ -41,8 +41,8 @@ export function optionalSlotsTemplate() {
           <h2 slot="header">Nested card</h2>
           <en-alert id="alert-nested">${icon('nested-icon')}Nested status.</en-alert>
           <en-select id="nested-select" label="Nested format" value="svg">
-            <en-select-option value="png">PNG</en-select-option>
-            <en-select-option value="svg">SVG</en-select-option>
+            <en-choice-option value="png">PNG</en-choice-option>
+            <en-choice-option value="svg">SVG</en-choice-option>
           </en-select>
           <en-breadcrumbs id="nested-path" label="Nested path"><a id="nested-home" href="#home">Home</a><span aria-current="page">Current</span></en-breadcrumbs>
           <button slot="footer" type="button">Nested action</button>

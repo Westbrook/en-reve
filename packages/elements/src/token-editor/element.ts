@@ -24,7 +24,7 @@ import {tokenEditorStyles} from '@en-reve/styles/token-editor.js';
 import type {EditorExtension,EditorChoice,EditorPickerSession,TokenRenderer,TokenRun,TokenOptions} from './extensions.js';
 export type {EditorExtension,EditorChoice,EditorPickerSession,TokenRenderer,TokenRun,TokenOptions} from './extensions.js';
 export type {Run,DocumentValue,Selection};
-interface Session {external:boolean;token?:TokenRun;manual:boolean;extension:EditorExtension;query:string;from:number;to:number;revision:number;controller:AbortController;choices:readonly EditorChoice[];active:number;loading:boolean;error:boolean}
+import type {EditorSession as Session} from '../internal/editor-session.js';
 export type TokenEditorChangeReason='edit'|'undo'|'redo';
 export type TokenEditorChangeEvent=ChangeEvent<DocumentValue,TokenEditorChangeReason>;
 export interface TokenEditorEventMap extends EditorEventMap {

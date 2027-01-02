@@ -7,12 +7,12 @@ import { authorPaint, declarations, nativeSurface, type CompanionPresentationCon
 export const spectrumTargets = {
   'spectrum-control': [
     'en-button', '.en-button', 'en-toggle-button',
-    'en-text-field', 'en-search-input', 'en-textarea', 'en-number-field', 'en-combobox', 'en-select',
+    'en-text-field', 'en-textarea', 'en-number-field', 'en-combobox', 'en-select',
     'en-checkbox', 'en-radio', 'en-switch',
     '.en-input', '.en-textarea', '.en-select', '.en-choice',
   ],
   'sized-choice': ['en-checkbox', 'en-radio', '.en-checkbox', '.en-radio'],
-  'spectrum-field': ['en-text-field', 'en-search-input', 'en-textarea', 'en-number-field', 'en-combobox', 'en-select', '.en-input', '.en-textarea', '.en-select', '.en-number-group'],
+  'spectrum-field': ['en-text-field', 'en-textarea', 'en-number-field', 'en-combobox', 'en-select', '.en-input', '.en-textarea', '.en-select', '.en-number-group'],
   'spectrum-checkbox': ['en-checkbox', '.en-checkbox'],
 } as const;
 

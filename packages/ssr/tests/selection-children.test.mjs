@@ -28,9 +28,9 @@ const parse = markup => parseFragment(markup, { sourceCodeLocationInfo: true });
 // These tests use ordinary package rendering, without caller-written plans or an adapter import.
 test('child select produces native labeled options and the parent selection before JavaScript', async () => {
 	const markup = await renderToString(html`<en-select label="Workspace" name="workspace" value="studio" required>
-		<en-select-option value="studio"><strong>Studio</strong> &amp; tools</en-select-option>
-		<en-select-option value="archive" disabled>Archive</en-select-option>
-		<en-select-option value="hidden" hidden>Hidden</en-select-option>
+		<en-choice-option value="studio"><strong>Studio</strong> &amp; tools</en-choice-option>
+		<en-choice-option value="archive" disabled>Archive</en-choice-option>
+		<en-choice-option value="hidden" hidden>Hidden</en-choice-option>
 	</en-select>`);
 	const host = all(parse(markup), 'en-select')[0];
 	const root = shadow(host);
@@ -46,15 +46,15 @@ test('child select produces native labeled options and the parent selection befo
 	assert.equal(attr(options[1], 'disabled'), '');
 	assert.equal(attr(options[2], 'hidden'), '');
 	assert.equal(plan(host).value, 'studio');
-	assert.equal(direct(host, 'en-select-option').every(child => attr(child, 'slot') === undefined), true);
+	assert.equal(direct(host, 'en-choice-option').every(child => attr(child, 'slot') === undefined), true);
 	assert.doesNotMatch(markup, /en-selection-ssr:/);
 });
 
 test('actual property-only snapshot, authored label priority and empty choice survive the buffered boundary', async () => {
 	const document = parse(await renderToString(html`<en-select .label=${'Property label'} .description=${'Property help'}
 		.name=${'workspace-id'} .value=${''} .placeholder=${''} .size=${'small'}>
-		<en-select-option value="" label="Fallback label"> \t </en-select-option>
-		<en-select-option value="a" label="Ignored fallback">Authored\n label</en-select-option>
+		<en-choice-option value="" label="Fallback label"> \t </en-choice-option>
+		<en-choice-option value="a" label="Ignored fallback">Authored\n label</en-choice-option>
 	</en-select>`));
 	const host = all(document, 'en-select')[0];
 	const root = shadow(host);
@@ -70,15 +70,15 @@ test('actual property-only snapshot, authored label priority and empty choice su
 
 test('segmented rich label remains original while native radios and slots share the parent root', async () => {
 	const content = html`<strong>${'Grid & detail'}</strong><!-- label marker --><span> view</span>`;
-	const bare = await renderToString(html`<en-segmented-item value="grid">${content}</en-segmented-item>`);
+	const bare = await renderToString(html`<en-choice-option value="grid">${content}</en-choice-option>`);
 	const markup = await renderToString(html`<en-segmented-control .label=${'View mode'} value="grid">
-		<en-segmented-item value="grid">${content}</en-segmented-item>
-		<en-segmented-item value="list" hidden>List</en-segmented-item>
+		<en-choice-option value="grid">${content}</en-choice-option>
+		<en-choice-option value="list" hidden>List</en-choice-option>
 	</en-segmented-control>`);
 	const host = all(parse(markup), 'en-segmented-control')[0];
 	const root = shadow(host);
 	const radios = all(root.content, 'input').filter(node => attr(node, 'type') === 'radio');
-	const children = direct(host, 'en-segmented-item');
+	const children = direct(host, 'en-choice-option');
 	assert.equal(radios.length, 2);
 	assert.equal(attr(radios[0], 'checked'), '');
 	assert.equal(attr(radios[1], 'checked'), undefined);
@@ -89,7 +89,7 @@ test('segmented rich label remains original while native radios and slots share 
 		assert.equal(all(root.content, 'slot').filter(slot => attr(slot, 'name') === name).length, 1);
 	}
 	assert.equal(plan(host).items[1].hidden, true);
-	const original = all(parse(bare), 'en-segmented-item')[0];
+	const original = all(parse(bare), 'en-choice-option')[0];
 	const inside = (source, node) => source.slice(node.sourceCodeLocation.startTag.endOffset, node.sourceCodeLocation.endTag.startOffset);
 	assert.equal(inside(markup, children[0]), inside(bare, original));
 });
@@ -97,7 +97,7 @@ test('segmented rich label remains original while native radios and slots share 
 test('recognized children override item data and item-only SSR retains its native choices without metadata', async () => {
 	const items = [{ value: 'data', label: 'Array fallback' }];
 	const document = parse(await renderToString(html`
-		<en-select .items=${items} value="child"><en-select-option value="child">Child source</en-select-option></en-select>
+		<en-select .items=${items} value="child"><en-choice-option value="child">Child source</en-choice-option></en-select>
 		<en-select .items=${items} value="data"><span slot="label">Named label</span></en-select>
 		<en-segmented-control .items=${items} value="data"></en-segmented-control>
 	`));
@@ -112,9 +112,9 @@ test('recognized children override item data and item-only SSR retains its nativ
 
 test('default medium is not reflected by deferred preparation', async () => {
 	const document = parse(await renderToString(html`
-		<en-select><en-select-option value="a">A</en-select-option></en-select>
-		<en-select .size=${'medium'}><en-select-option value="a">A</en-select-option></en-select>
-		<en-segmented-control><en-segmented-item value="a">A</en-segmented-item></en-segmented-control>
+		<en-select><en-choice-option value="a">A</en-choice-option></en-select>
+		<en-select .size=${'medium'}><en-choice-option value="a">A</en-choice-option></en-select>
+		<en-segmented-control><en-choice-option value="a">A</en-choice-option></en-segmented-control>
 	`));
 	assert.deepEqual(all(document, 'en-select').map(host => attr(host, 'size')), [undefined, 'medium']);
 	assert.equal(attr(all(document, 'en-segmented-control')[0], 'size'), undefined);
@@ -122,25 +122,25 @@ test('default medium is not reflected by deferred preparation', async () => {
 
 test('invalid recognized descriptors reject instead of rendering stale item data', async () => {
 	const invalid = [
-		html`<en-select .items=${[{value: 'a', label: 'Stale'}]}><en-select-option>Missing value</en-select-option></en-select>`,
-		html`<en-select><en-select-option value="a"></en-select-option><en-select-option value="a"></en-select-option></en-select>`,
-		html`<en-select><en-select-option value="a" selected>A</en-select-option></en-select>`,
-		html`<en-select><en-select-option value="a" slot="">A</en-select-option></en-select>`,
-		html`<en-select><en-select-option value="a" hidden="UNTIL-FOUND">A</en-select-option></en-select>`,
-		html`<en-select data-en-selection-children="{}"><en-select-option value="a">A</en-select-option></en-select>`,
-		html`<en-segmented-control><en-segmented-item value="">Empty</en-segmented-item></en-segmented-control>`,
-		html`<en-segmented-control><en-segmented-item value="a" checked>A</en-segmented-item></en-segmented-control>`,
-		html`<en-segmented-control><en-segmented-item value="a"><button>Nested action</button></en-segmented-item></en-segmented-control>`,
+		html`<en-select .items=${[{value: 'a', label: 'Stale'}]}><en-choice-option>Missing value</en-choice-option></en-select>`,
+		html`<en-select><en-choice-option value="a"></en-choice-option><en-choice-option value="a"></en-choice-option></en-select>`,
+		html`<en-select><en-choice-option value="a" selected>A</en-choice-option></en-select>`,
+		html`<en-select><en-choice-option value="a" slot="">A</en-choice-option></en-select>`,
+		html`<en-select><en-choice-option value="a" hidden="UNTIL-FOUND">A</en-choice-option></en-select>`,
+		html`<en-select data-en-selection-children="{}"><en-choice-option value="a">A</en-choice-option></en-select>`,
+		html`<en-segmented-control><en-choice-option value="">Empty</en-choice-option></en-segmented-control>`,
+		html`<en-segmented-control><en-choice-option value="a" checked>A</en-choice-option></en-segmented-control>`,
+		html`<en-segmented-control><en-choice-option value="a"><button>Nested action</button></en-choice-option></en-segmented-control>`,
 	];
 	for (const template of invalid) await assert.rejects(renderToString(template));
-	const valid = await renderToString(html`<en-select value="a"><en-select-option value="a">After failure</en-select-option></en-select>`);
+	const valid = await renderToString(html`<en-select value="a"><en-choice-option value="a">After failure</en-choice-option></en-select>`);
 	assert.match(valid, /After failure/);
 });
 
 class SelectionFrame extends LitElement {
 	static properties = { choice: {} };
 	constructor() { super(); this.choice = ''; }
-	render() { return html`<en-select .value=${this.choice} label="Nested choice"><en-select-option value=${this.choice}>${this.choice}</en-select-option></en-select><slot></slot>`; }
+	render() { return html`<en-select .value=${this.choice} label="Nested choice"><en-choice-option value=${this.choice}>${this.choice}</en-choice-option></en-select><slot></slot>`; }
 }
 customElements.define('en-ssr-selection-frame', SelectionFrame);
 
@@ -161,7 +161,7 @@ test('nested shadow rendering cooperates with breadcrumb and textarea finalizers
 });
 
 test('parallel requests have independent catalog snapshots and repeatable final bytes', async () => {
-	const template = snapshot => html`<en-select .value=${snapshot.value}><en-select-option value=${snapshot.value}>${snapshot.label}</en-select-option></en-select>`;
+	const template = snapshot => html`<en-select .value=${snapshot.value}><en-choice-option value=${snapshot.value}>${snapshot.label}</en-choice-option></en-select>`;
 	const requests = await Promise.all(['first', 'second', 'third'].map(value => renderRequest({ value, label: `Label ${value}` }, template)));
 	requests.forEach((markup, index) => {
 		const host = all(parse(markup), 'en-select')[0];
@@ -175,8 +175,8 @@ test('parallel requests have independent catalog snapshots and repeatable final 
 test('missing initial select choices have a private blank native default, never an implicit first selection', async () => {
 	for (const value of ['', 'missing']) {
 		const document = parse(await renderToString(html`<en-select .value=${value} required>
-			<en-select-option value="a">A</en-select-option>
-			<en-select-option value="b">B</en-select-option>
+			<en-choice-option value="a">A</en-choice-option>
+			<en-choice-option value="b">B</en-choice-option>
 		</en-select>`));
 		const host = all(document, 'en-select')[0];
 		const options = all(shadow(host).content, 'option');
@@ -194,15 +194,15 @@ test('missing initial select choices have a private blank native default, never 
 
 test('pasted generated segmented slots receive fresh per-response identities without duplicate attributes', async () => {
 	const markup = await renderToString(html`<en-segmented-control value="grid">
-		<en-segmented-item value="grid" slot="en-selection-ssr-7"><strong>${'Grid & detail'}</strong><!-- preserved --> view</en-segmented-item>
-		<en-segmented-item value="list" slot="en-selection-ssr-7">List</en-segmented-item>
-		<en-segmented-item value="cards" slot="en-selection-client-9">Cards</en-segmented-item>
+		<en-choice-option value="grid" slot="en-selection-ssr-7"><strong>${'Grid & detail'}</strong><!-- preserved --> view</en-choice-option>
+		<en-choice-option value="list" slot="en-selection-ssr-7">List</en-choice-option>
+		<en-choice-option value="cards" slot="en-selection-client-9">Cards</en-choice-option>
 	</en-segmented-control>`);
 	const parseErrors = [];
 	const document = parseFragment(markup, { sourceCodeLocationInfo: true, onParseError: error => parseErrors.push(error.code) });
 	assert.ok(!parseErrors.includes('duplicate-attribute'), 'replace existing slot rather than append a duplicate');
 	const host = all(document, 'en-segmented-control')[0];
-	const children = direct(host, 'en-segmented-item');
+	const children = direct(host, 'en-choice-option');
 	const names = children.map(child => attr(child, 'slot'));
 	assert.deepEqual(names, ['en-selection-ssr-0', 'en-selection-ssr-1', 'en-selection-ssr-2']);
 	assert.deepEqual(plan(host).items.map(item => item.key), ['ssr-0', 'ssr-1', 'ssr-2']);
@@ -216,9 +216,9 @@ test('pasted generated segmented slots receive fresh per-response identities wit
 
 test('copied-slot tolerance does not allow arbitrary slots or generated slots on select descriptors', async () => {
 	for (const slot of ['', 'custom', 'en-selection-custom-1', 'en-selection-ssr-01']) {
-		await assert.rejects(renderToString(html`<en-segmented-control><en-segmented-item value="a" slot=${slot}>A</en-segmented-item></en-segmented-control>`));
+		await assert.rejects(renderToString(html`<en-segmented-control><en-choice-option value="a" slot=${slot}>A</en-choice-option></en-segmented-control>`));
 	}
-	await assert.rejects(renderToString(html`<en-select><en-select-option value="a" slot="en-selection-ssr-1">A</en-select-option></en-select>`));
+	await assert.rejects(renderToString(html`<en-select><en-choice-option value="a" slot="en-selection-ssr-1">A</en-choice-option></en-select>`));
 });
 
 test('select option labels are escaped static text without clonable hydration markers', async () => {

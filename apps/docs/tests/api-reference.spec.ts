@@ -6,7 +6,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 test('application-owned API search accepts only its cancelable change and retains rejected drafts', async ({ page }) => {
 	await page.goto('/legacy/api-reference?component=en-combobox');
 	await expect(page.getByRole('heading', { name: 'en-combobox', exact: true })).toBeVisible();
-	const host = page.locator('en-search-input');
+	const host = page.locator('en-text-field[type="search"]');
 	const input = host.getByRole('searchbox');
 	const results = page.locator('.api-results');
 	const originalResults = await results.textContent();
@@ -59,7 +59,7 @@ test('filtering retains selection and search focus; choosing exposes the actual 
 	const host = page.locator('en-api-reference-app');
 	await expect(host).not.toHaveAttribute('data-ssr');
 	await expect(page.getByRole('heading', { name: 'en-combobox', exact: true })).toBeVisible();
-	const search = page.locator('en-search-input').getByRole('searchbox');
+	const search = page.locator('en-text-field[type="search"]').getByRole('searchbox');
 	const searchNode = await search.elementHandle();
 	await search.fill('EnNavigation');
 	await expect(search).toBeFocused();

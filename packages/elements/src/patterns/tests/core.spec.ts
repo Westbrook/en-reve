@@ -11,7 +11,7 @@ test('toggle native semantics, mixed, cancellation and authoritative writes',asy
 });
 for(const tag of ['en-toggle-group','en-checkbox-group','en-multiselect'])test(`${tag}: values, tentative form data, veto, reset and fieldset disabled`,async({page})=>{
  await mount(page,`<form><fieldset><${tag} name="choice" label="Choices" value='["a"]'></${tag}></fieldset><button type="reset">Reset</button></form>`);
- const host=page.locator(tag);await host.evaluate((el:any,items)=>{el.items=items;el.multiple=true},items);
+ const host=page.locator(tag);await host.evaluate((el:any,{items,tag})=>{el.items=items;if(tag==='en-toggle-group')el.multiple=true},{items,tag});
  const pick=async()=>{if(tag==='en-multiselect')await host.locator('#query').click();await (tag==='en-checkbox-group'?host.locator('label').filter({hasText:'Beta'}):host.getByRole(tag==='en-multiselect'?'option':'button',{name:'Beta',exact:true})).click()};
  await host.evaluate(el=>el.addEventListener('en-change',event=>{(window as any).tentative=new FormData(document.querySelector('form')!).getAll('choice');event.preventDefault()},{once:true}));await pick();
  expect(await page.evaluate(()=>(window as any).tentative)).toEqual(['a','b']);expect(await host.evaluate((el:any)=>el.value)).toEqual(['a']);

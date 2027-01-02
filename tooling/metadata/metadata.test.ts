@@ -234,7 +234,7 @@ test('painted controls inherit medium-default size metadata while selection desc
   assert.equal(JSON.parse(size.default), 'medium');
   assert.equal(size.elements.length, result.receipt.coverage.intendedTagCount);
   for (const element of size.elements) {
-    if (['en-select-option', 'en-segmented-item', 'en-progress-step', 'en-choice-option'].includes(element.tagName)) {
+    if (['en-choice-option', 'en-progress-step'].includes(element.tagName)) {
       assert.equal(element.property, false, element.tagName);
       assert.equal(element.attribute, false, element.tagName);
       continue;
@@ -253,7 +253,7 @@ test('painted controls inherit medium-default size metadata while selection desc
   const labels = result.receipt.coverage.sharedContracts.namedLabelSlotTags;
   assert.deepEqual(labels, [
     'en-accordion-item', 'en-badge', 'en-button', 'en-checkbox', 'en-color-field', 'en-color-slider', 'en-combobox', 'en-command-palette', 'en-date-input', 'en-date-picker', 'en-dialog',
-    'en-drawer', 'en-file-upload', 'en-hover-card', 'en-media-viewer', 'en-number-field', 'en-otp-field', 'en-popover', 'en-radio', 'en-radio-group', 'en-rating', 'en-rich-text-editor', 'en-search-input',
+    'en-drawer', 'en-file-upload', 'en-hover-card', 'en-media-viewer', 'en-number-field', 'en-otp-field', 'en-popover', 'en-radio', 'en-radio-group', 'en-rating', 'en-rich-text-editor',
     'en-segmented-control', 'en-select', 'en-sheet', 'en-slider', 'en-swatch', 'en-switch', 'en-text-field', 'en-textarea', 'en-time-field', 'en-toggle-button', 'en-token-editor', 'en-tree-item',
   ]);
 });

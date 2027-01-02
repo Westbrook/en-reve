@@ -173,8 +173,8 @@ export function settingsTemplate(state: SettingsState, refs: SettingsRefs, actio
 					<en-toolbar id="settings-output-controls" label="Output controls" keyboard-navigation="tab">
 						<en-select ${ref(refs.format)} name="format" label="Output format"
 							.value=${state.local.format} @en-change=${actions.format}>
-							<en-select-option value="png">PNG</en-select-option>
-							<en-select-option value="svg">SVG</en-select-option>
+							<en-choice-option value="png">PNG</en-choice-option>
+							<en-choice-option value="svg">SVG</en-choice-option>
 						</en-select>
 						<en-checkbox ${ref(refs.background)} name="background" .checked=${state.local.background}
 							@en-change=${actions.background}>Include background</en-checkbox>
@@ -182,8 +182,8 @@ export function settingsTemplate(state: SettingsState, refs: SettingsRefs, actio
 					</en-toolbar>
 					<en-segmented-control ${ref(refs.layout)} name="layout" label="Preview layout"
 						.value=${state.local.layout} @en-change=${actions.layout}>
-						<en-segmented-item value="portrait">Portrait</en-segmented-item>
-						<en-segmented-item value="landscape">Landscape</en-segmented-item>
+						<en-choice-option value="portrait">Portrait</en-choice-option>
+						<en-choice-option value="landscape">Landscape</en-choice-option>
 					</en-segmented-control>
 					<div class="settings-command-area">
 						<div class="settings-command-guidance">

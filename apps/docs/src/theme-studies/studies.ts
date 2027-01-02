@@ -204,7 +204,7 @@ const astryxStudy = (): TemplateResult => html`
 			<en-card>
 				<div class="study-stack">
 					<h3 class="study-card-title">Incident Search</h3>
-					<en-search-input label="Filter services" placeholder="gateway, billing, auth..."></en-search-input>
+					<en-text-field type="search" label="Filter services" placeholder="gateway, billing, auth..."></en-text-field>
 					<div class="study-row">
 						<en-button variant="primary">Run diagnostics</en-button>
 						<en-button variant="secondary">Drain node</en-button>
@@ -316,7 +316,7 @@ const webAwesomeStudy = (): TemplateResult => html`
 						<h3 class="study-card-title">Creator Kit & Icon Storefront</h3>
 						<en-badge variant="success">v3.13 Ready</en-badge>
 					</div>
-					<en-search-input label="Search components & icons" placeholder="badge, callout, sparkles..."></en-search-input>
+					<en-text-field type="search" label="Search components & icons" placeholder="badge, callout, sparkles..."></en-text-field>
 					<en-segmented-control label="Kit family" value="duotone" .items=${[
 						{ value: 'classic', label: 'Classic' },
 						{ value: 'duotone', label: 'Duotone' },
@@ -648,7 +648,7 @@ const sleeveStudy = (): TemplateResult => html`
 
 const airbnbStudy = (): TemplateResult => html`
 	<div class="study-shell" data-study="airbnb-inspired">
-		<en-search-input label="Search stays" placeholder="Where to? · Any week · Add guests"></en-search-input>
+		<en-text-field type="search" label="Search stays" placeholder="Where to? · Any week · Add guests"></en-text-field>
 		<div class="study-split-main">
 			<en-card>
 				<div class="study-stack">

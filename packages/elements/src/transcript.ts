@@ -17,9 +17,11 @@ export interface TranscriptMessage {
  * @csspart latest - Explicit return-to-latest control.
  */
 export class EnTranscript extends EnElement {
-    static override properties = { messages: { attribute: false }, label: {}, followLatest: { type: Boolean, attribute: 'follow-latest' }, latestLabel: { attribute: 'latest-label' } };
+    static override properties = { messages: { attribute: false }, renderMessage: { attribute: false }, label: {}, followLatest: { type: Boolean, attribute: 'follow-latest' }, latestLabel: { attribute: 'latest-label' } };
     static override styles = [foundationStyles, blockHostStyles, buttonStyles, css `.viewport{max-block-size:28rem;overflow:auto;overflow-anchor:none;border:var(--en-border-width) solid var(--en-color-boundary);border-radius:var(--en-radius-control);} .messages{display:grid;gap:var(--en-space-3);padding:var(--en-space-3);} .message{white-space:pre-wrap;} .footer{display:flex;gap:var(--en-space-3);align-items:center;margin-block-start:var(--en-space-2);}`];
     declare messages: readonly TranscriptMessage[];
+    /** Optional renderer for rich message body/slots inside the managed en-chat-message wrapper; do not return another en-chat-message. */
+    declare renderMessage?: (message: TranscriptMessage, index: number) => unknown;
     declare label: string;
     declare followLatest: boolean;
     declare latestLabel: string;
@@ -30,7 +32,7 @@ export class EnTranscript extends EnElement {
         top: number;
     };
     private seen = 0;
-    constructor() { super(); this.messages = []; this.label = 'Conversation'; this.followLatest = false; this.latestLabel = 'Latest messages'; }
+    constructor() { super(); this.messages = []; this.renderMessage = undefined; this.label = 'Conversation'; this.followLatest = false; this.latestLabel = 'Latest messages'; }
     private get viewport() { return this.renderRoot?.querySelector<HTMLElement>('.viewport'); }
     private bottom() { const viewport = this.viewport; if (viewport)
         viewport.scrollTop = viewport.scrollHeight; this.seen = this.messages.length; }
@@ -69,7 +71,7 @@ export class EnTranscript extends EnElement {
     override disconnectedCallback() { this.observer?.disconnect(); this.observer = undefined; super.disconnectedCallback(); }
     override connectedCallback() { super.connectedCallback(); if (this.hasUpdated)
         this.requestUpdate(); }
-    protected override render() { return html `<div class="viewport" part="viewport" tabindex="0" role="region" aria-label=${this.label} @scroll=${this.onScroll}><div class="messages" aria-live="off">${repeat(this.messages, m => m.id, m => html `<en-chat-message data-message=${m.id} author=${m.author} ?outgoing=${m.outgoing}><div class="message">${m.text}</div>${m.pending ? html `<span slot="status">Writing…</span>` : null}</en-chat-message>`)}</div></div><div class="footer"><button type="button" class="en-button" data-variant="secondary" part="latest" @click=${this.onLatestClick}>${this.latestLabel}</button><span role="status">${!this.following && this.messages.length > this.seen ? `${this.messages.length - this.seen} unread messages` : ''}</span></div>`; }
+    protected override render() { return html `<div class="viewport" part="viewport" tabindex="0" role="region" aria-label=${this.label} @scroll=${this.onScroll}><div class="messages" aria-live="off">${repeat(this.messages, m => m.id, (m, index) => html `<en-chat-message data-message=${m.id} author=${m.author} ?outgoing=${m.outgoing}>${this.renderMessage ? this.renderMessage(m, index) : html `<div class="message">${m.text}</div>`}${m.pending ? html `<span slot="status">Writing…</span>` : null}</en-chat-message>`)}</div></div><div class="footer"><button type="button" class="en-button" data-variant="secondary" part="latest" @click=${this.onLatestClick}>${this.latestLabel}</button><span role="status">${!this.following && this.messages.length > this.seen ? `${this.messages.length - this.seen} unread messages` : ''}</span></div>`; }
 }
 declare global {
     interface HTMLElementTagNameMap {

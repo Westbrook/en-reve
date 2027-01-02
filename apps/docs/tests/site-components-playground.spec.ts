@@ -1,26 +1,26 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('/components/ directory renders all 98 elements, filters via en-search-input, passes light+dark axe-core, and reflows at 320px', async ({ page }) => {
+test('/components/ directory renders all 95 elements, filters via en-text-field[type="search"], passes light+dark axe-core, and reflows at 320px', async ({ page }) => {
 	const errors: string[] = [];
 	page.on('pageerror', err => errors.push(err.message));
 
 	await page.goto('/components/');
 	await expect(page.locator('en-site-components')).not.toHaveAttribute('data-ssr');
-	await expect(page.locator('.comp-dir-card')).toHaveCount(98);
+	await expect(page.locator('.comp-dir-card')).toHaveCount(95);
 
 	// Clean URLs omit the en- prefix
 	await expect(page.locator('.comp-dir-card[href="/components/button/"]')).toBeVisible();
 	await expect(page.locator('.comp-dir-card[href="/components/tabs/"]')).toBeVisible();
 	await expect(page.locator('.comp-dir-card[href="/components/qr-code/"]')).toBeVisible();
 
-	// Live search filtering via dogfooded en-search-input
+	// Live search filtering via dogfooded en-text-field[type="search"]
 	const searchInput = page.getByLabel('Filter components');
 	await searchInput.fill('qr-code');
 	await expect(page.locator('.comp-dir-card')).toHaveCount(1);
 	await expect(page.locator('.comp-dir-card').first()).toContainText('QR Code');
 	await searchInput.fill('');
-	await expect(page.locator('.comp-dir-card')).toHaveCount(98);
+	await expect(page.locator('.comp-dir-card')).toHaveCount(95);
 
 	const lightAxe = await new AxeBuilder({ page }).analyze();
 	expect(lightAxe.violations, JSON.stringify(lightAxe.violations, null, 2)).toEqual([]);
@@ -192,14 +192,14 @@ test('/blocks/ renders 6 interactive multi-theme blocks with complete child impo
 
 	// Toggle Code view on Block 1 via dogfooded en-segmented-control and verify authored child import
 	await page.locator('#block-settings-form .block-card-controls en-segmented-control').getByText('Code', { exact: true }).click();
-	await expect(page.locator('#block-settings-form .site-code-box')).toContainText("@en-reve/elements/define/select-option.js");
+	await expect(page.locator('#block-settings-form .site-code-box')).toContainText("@en-reve/elements/define/choice-option.js");
 	await expect(page.locator('#block-settings-form .site-code-box code')).toContainText('const template = `');
 	await page.locator('#block-settings-form .block-card-controls en-segmented-control').getByText('Preview', { exact: true }).click();
 
 	// Verify Block 2 snippet includes segmented-item.js and switches cleanly between Sample JS, DOM, and Imports
 	await page.locator('#block-filter-toolbar .block-card-controls en-segmented-control').getByText('Code', { exact: true }).click();
 	const block2Code = page.locator('#block-filter-toolbar .site-code-box code');
-	await expect(block2Code).toContainText("@en-reve/elements/define/segmented-item.js");
+	await expect(block2Code).toContainText("@en-reve/elements/define/choice-option.js");
 	await expect(block2Code).toContainText('const template = `');
 
 	await page.locator('#block-filter-toolbar .site-code-box en-segmented-control').getByText('DOM', { exact: true }).click();
@@ -207,7 +207,7 @@ test('/blocks/ renders 6 interactive multi-theme blocks with complete child impo
 	await expect(block2Code).toContainText('<en-segmented-control');
 
 	await page.locator('#block-filter-toolbar .site-code-box en-segmented-control').getByText('Imports', { exact: true }).click();
-	await expect(block2Code).toContainText("@en-reve/elements/define/segmented-item.js");
+	await expect(block2Code).toContainText("@en-reve/elements/define/choice-option.js");
 	await expect(block2Code).not.toContainText('<en-segmented-control');
 
 	await page.locator('#block-filter-toolbar .site-code-box en-segmented-control').getByText('Sample JS', { exact: true }).click();
@@ -223,7 +223,7 @@ test.describe('Milestone 2 routes without JavaScript (SSR/DSD)', () => {
 
 	test('/components/, /components/button/, and /blocks/ deliver semantic HTML before hydration', async ({ page }) => {
 		await page.goto('/components/');
-		await expect(page.locator('.comp-dir-card')).toHaveCount(98);
+		await expect(page.locator('.comp-dir-card')).toHaveCount(95);
 		await page.goto('/components/button/');
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Button');
 		await expect(page.locator('#usage-guidance')).toContainText('When to use');

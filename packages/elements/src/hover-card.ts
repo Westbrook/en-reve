@@ -8,21 +8,23 @@ import { inHoverCorridor, type Point } from './tooltip/hover-corridor.js';
  * @tagname en-hover-card
  */
 export class EnHoverCard extends EnPopover {
-    static override properties = { ...EnPopover.properties, openDelay: { type: Number, attribute: 'open-delay' }, closeDelay: { type: Number, attribute: 'close-delay' } };
-    declare openDelay: number;
-    declare closeDelay: number;
+    static override properties = { ...EnPopover.properties, showDelay: { type: Number, attribute: 'show-delay' }, hideDelay: { type: Number, attribute: 'hide-delay' } };
+    /** Milliseconds of pointer hover before proposing to open the preview. */
+    declare showDelay: number;
+    /** Milliseconds after pointer exit before proposing to close the preview. */
+    declare hideDelay: number;
     private hoverOnly = false;
     private timer?: ReturnType<typeof setTimeout>;
     private origin?: Point;
     private destination?: HTMLElement;
     private boundSurface?: HTMLElement;
-    constructor() { super(); this.openDelay = 300; this.closeDelay = 200; }
+    constructor() { super(); this.showDelay = 300; this.hideDelay = 200; }
     private clear() { clearTimeout(this.timer); this.timer = undefined; this.origin = undefined; connectionDocument(this).removeEventListener('pointermove', this.transit); }
     private enter = () => { this.clear(); };
     private triggerEnter = (event: Event) => { if ((event as PointerEvent).pointerType === 'touch')
         return; this.clear(); if (!this.open)
         this.timer = setTimeout(() => { if (this.trigger?.isConnected)
-            this.show('hover'); }, Math.max(0, this.openDelay)); };
+            this.show('hover'); }, Math.max(0, this.showDelay)); };
     private leave = (event: Event) => {
         this.clear();
         if (!this.open)
@@ -33,11 +35,11 @@ export class EnHoverCard extends EnPopover {
         this.origin = { x: pointer.clientX, y: pointer.clientY };
         this.destination = event.currentTarget === this.trigger ? this.surface ?? undefined : this.trigger ?? undefined;
         this.ownerDocument.addEventListener('pointermove', this.transit);
-        this.timer = setTimeout(() => { this.clear(); this.hide('hover'); }, Math.max(1000, this.closeDelay));
+        this.timer = setTimeout(() => { this.clear(); this.hide('hover'); }, Math.max(1000, this.hideDelay));
     };
     private transit = (event: PointerEvent) => { if (!this.origin || !this.destination)
         return; if (inHoverCorridor({ x: event.clientX, y: event.clientY }, this.origin, this.destination.getBoundingClientRect()))
-        return; this.clear(); this.timer = setTimeout(() => this.hide('hover'), Math.max(0, this.closeDelay)); };
+        return; this.clear(); this.timer = setTimeout(() => this.hide('hover'), Math.max(0, this.hideDelay)); };
     override show(reason: OverlayReason = 'programmatic') { this.hoverOnly = reason === 'hover'; return super.show(reason); }
     override hide(reason: OverlayReason = 'programmatic') { this.clear(); return super.hide(reason); }
     protected override focusSurface() { if (!this.hoverOnly)

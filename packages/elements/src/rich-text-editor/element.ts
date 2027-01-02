@@ -38,7 +38,7 @@ export type {RichDocument, RichNode} from './document.js';
 export {richDocumentFromRuns};
 export type RichEditorCommand = 'bold'|'italic'|'paragraph'|'heading'|'bullet-list'|'ordered-list'|'link'|'unlink'|'undo'|'redo';
 export interface RichCommandState { readonly enabled: boolean; readonly active: boolean; readonly mixed: boolean; }
-interface Session {extension: EditorExtension; query: string; from: number; to: number; revision: number; manual: boolean; token?: TokenRun; controller: AbortController; choices: readonly EditorChoice[]; active: number; loading: boolean; error: boolean; external: boolean;}
+import type {EditorSession as Session} from '../internal/editor-session.js';
 export type RichTextEditorChangeReason='input'|'extension'|'paste'|'cut'|RichEditorCommand;
 export type RichTextEditorChangeEvent=ChangeEvent<RichDocument,RichTextEditorChangeReason>;
 export interface RichTextEditorEventMap extends EditorEventMap {

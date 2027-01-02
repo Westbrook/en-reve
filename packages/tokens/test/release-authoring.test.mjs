@@ -84,7 +84,7 @@ test('companions scope public typography to known families without opening arbit
  }
  assert.throws(()=>createThemeCompanion(theme,{...recipe,rules:[{target:'badge',variant:'primary',tokens:{}}]}),{code:'invalid-companion'});
  const field=createThemeCompanion(theme,{...recipe,rules:[{target:'field',tokens:{'--en-font-input-weight':'font.input.weight'}}]});
- for(const tag of ['en-textarea','en-search-input','en-date-input','en-multiselect']) assert.ok(field.css.includes(`:where(${tag})`));
+ for(const tag of ['en-textarea','en-date-input','en-multiselect']) assert.ok(field.css.includes(`:where(${tag})`));
  assert.doesNotMatch(field.css,/en-text-area/);
 });
 

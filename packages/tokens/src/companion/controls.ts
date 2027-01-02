@@ -3,8 +3,8 @@ import { sourceSizedRoles, sourceSizedValue } from './astryx.js';
 
 /** Finite control surfaces. Every shadow selector below addresses a documented Part. */
 export const controlTargets = {
-  'form-field': ['en-text-field', 'en-search-input', 'en-textarea', 'en-number-field', 'en-combobox', 'en-select', 'en-checkbox', 'en-radio', 'en-switch'],
-  'text-control': ['en-text-field', 'en-search-input', 'en-textarea', 'en-number-field', 'en-combobox', 'en-select'],
+  'form-field': ['en-text-field', 'en-textarea', 'en-number-field', 'en-combobox', 'en-select', 'en-checkbox', 'en-radio', 'en-switch'],
+  'text-control': ['en-text-field', 'en-textarea', 'en-number-field', 'en-combobox', 'en-select'],
   textarea: ['en-textarea', '.en-textarea'],
   'number-field': ['en-number-field'],
   combobox: ['en-combobox'],

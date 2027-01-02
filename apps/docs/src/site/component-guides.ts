@@ -50,8 +50,8 @@ const AUTHORED_CHILDREN_MAP: Readonly<Record<string, readonly string[]>> = Objec
 	'en-presence-group': ['en-presence'],
 	'en-progress-steps': ['en-progress-step'],
 	'en-radio-group': ['en-radio'],
-	'en-segmented-control': ['en-segmented-item'],
-	'en-select': ['en-select-option'],
+	'en-segmented-control': ['en-choice-option'],
+	'en-select': ['en-choice-option'],
 	'en-tabs': ['en-tab', 'en-tab-panel'],
 	'en-toast-region': ['en-toast'],
 	'en-toolbar': ['en-button', 'en-toggle-button'],
@@ -142,7 +142,7 @@ function resolveSemanticOwner(component: APIComponent): ComponentAnatomyInfo {
 			authoredChildren,
 		};
 	}
-	if (/^en-(text-field|textarea|search-input|number-field|otp-field|date-input|time-field|color-field)$/.test(tag)) {
+	if (/^en-(text-field|textarea|number-field|otp-field|date-input|time-field|color-field)$/.test(tag)) {
 		return {
 			semanticOwner: 'Native text/numeric <input> or <textarea> owned by EditingController (preserving live drafts, cursor selection, and IME composition) + ElementInternals Form-Associated Custom Element (FACE) + shadowRootOptions.referenceTarget = "control".',
 			childRegistration,
@@ -408,11 +408,10 @@ function resolveKeyboardTable(component: APIComponent): readonly KeyboardInterac
 			{ keys: 'Escape', behavior: 'Closes the popup list while keeping the previously accepted value.' },
 		];
 	}
-	if (/^en-(text-field|textarea|search-input|number-field|otp-field|date-input|time-field|color-field|token-editor|rich-text-editor|chat-composer)$/.test(tag)) {
+	if (/^en-(text-field|textarea|number-field|otp-field|date-input|time-field|color-field|token-editor|rich-text-editor|chat-composer)$/.test(tag)) {
 		return [
 			{ keys: 'Standard text & IME keys', behavior: 'Managed natively via EditingController; active IME composition is never clobbered by reactive updates.' },
 			...(tag === 'en-number-field' ? [{ keys: 'ArrowUp / ArrowDown', behavior: 'Increments or decrements the numeric value by step.' }] : []),
-			...(tag === 'en-search-input' ? [{ keys: 'Escape', behavior: 'Clears the current search query draft.' }] : []),
 			...(tag === 'en-rich-text-editor' ? [{ keys: 'Cmd/Ctrl + B / I / K, "/"', behavior: 'Applies inline formatting shortcuts or opens registered slash/mention trigger extensions.' }] : []),
 			{ keys: 'Enter / Blur', behavior: 'Commits tentative edits via synchronous cancelable en-change.' },
 		];

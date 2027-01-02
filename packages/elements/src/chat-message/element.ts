@@ -1,4 +1,4 @@
-import { html } from 'lit';
+import { entryTemplate } from '@en-reve/primitives/templates/entry.js';
 import { EnElement } from '../internal/en-element.js';
 import { foundationStyles, blockHostStyles } from '@en-reve/styles/foundations.js';
 import { chatStyles } from '@en-reve/styles/chat.js';
@@ -37,10 +37,10 @@ export class EnChatMessage extends EnElement {
  constructor(){super();this.author='Participant';this.label='';this.outgoing=false;}
  /** Focus this message's named article only when explicitly requested by the application. */
  override focus(options?:FocusOptions){const article=this.renderRoot.querySelector<HTMLElement>('article');if(article){article.tabIndex=-1;article.focus(options);}}
- protected override render(){return html`<article class="en-chat-message" part="base" aria-label=${this.label||this.author}>
-  <header class="en-chat-message__header" part="header"><slot name="avatar"></slot><span class="en-chat-message__author"><slot name="author">${this.author}</slot></span><span class="en-chat-message__metadata"><slot name="metadata"></slot></span></header>
-  <div class="en-chat-message__content" part="content"><slot></slot></div>
-  <div part="attachments"><slot name="attachments"></slot></div><div class="en-chat-actions" part="actions"><slot name="actions"></slot></div><div part="status"><slot name="status"></slot></div>
- </article>`;}
+ protected override render(){return entryTemplate({
+  articleClass:'en-chat-message',headerClass:'en-chat-message__header',authorClass:'en-chat-message__author',
+  metadataClass:'en-chat-message__metadata',contentClass:'en-chat-message__content',actionsClass:'en-chat-actions',
+  label:this.label||this.author,author:this.author,includeStatus:true,
+ });}
 }
 declare global {interface HTMLElementTagNameMap {'en-chat-message':EnChatMessage;}}

@@ -184,7 +184,7 @@ test('dialog modality stays inside the example while parent controls remain usab
 	await expect(dialog).toBeVisible();
 	const email = dialogHost.getByRole('textbox', { name: 'Email address', exact: true });
 	await email.fill('reviewer@example.com');
-	const search = page.locator('en-search-input').getByRole('searchbox', { name: 'Find a component', exact: true });
+	const search = page.locator('en-text-field[type="search"]').getByRole('searchbox', { name: 'Find a component', exact: true });
 	await search.fill('EnDialog');
 	await expect(search).toBeFocused();
 	await expect(dialog).toBeVisible();

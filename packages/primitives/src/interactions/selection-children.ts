@@ -32,7 +32,7 @@ export interface SelectionChildrenView {
   readonly error: string;
 }
 
-const tags = { select: 'en-select-option', segmented: 'en-segmented-item', choice: 'en-choice-option', checkbox: 'en-choice-option' } as const;
+const tags = { select: 'en-choice-option', segmented: 'en-choice-option', choice: 'en-choice-option', checkbox: 'en-choice-option' } as const;
 const whitespace = (value: string): string => value.replace(/[\t\n\f\r ]+/g, ' ').replace(/^ | $/g, '');
 
 /** Generated projection names are disposable metadata, not authored identity. */

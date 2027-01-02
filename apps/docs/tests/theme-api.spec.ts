@@ -12,7 +12,7 @@ async function fixture(page:Page,pins:Record<string,unknown>={},mode:'light'|'da
  <en-text-field id="field" label="Title" value="Keep this value"></en-text-field>
  <en-number-field id="number" label="Copies" value="2"></en-number-field>
  <en-combobox id="combo" label="Find"></en-combobox>
- <en-select id="select" label="Version"><en-select-option value="one">One</en-select-option></en-select>
+ <en-select id="select" label="Version"><en-choice-option value="one">One</en-choice-option></en-select>
  <en-date-picker id="date" label="Date"></en-date-picker>
  <en-token-editor id="editor" label="Notes"></en-token-editor>
  <en-card id="card"><h2 class="en-heading-large">Editorial heading</h2><p>Layered card</p></en-card>
@@ -182,7 +182,7 @@ test('no-hover pointer hold and touch activation retain target geometry',async({
 
 
 test('default discrete families visibly respond while held and disabled tabs do not',async({page},info)=>{
- await fixture(page);await page.locator('#fixture').evaluate(el=>el.insertAdjacentHTML('beforeend',`<button id="press-segment" class="en-segmented-item">Segment</button><button id="press-accordion" class="en-accordion-trigger">Expand</button><button id="press-rating" class="en-rating-item">Star</button><en-tab id="disabled-tab" disabled>Disabled tab</en-tab>`));
+ await fixture(page);await page.locator('#fixture').evaluate(el=>el.insertAdjacentHTML('beforeend',`<button id="press-segment" class="en-choice-option">Segment</button><button id="press-accordion" class="en-accordion-trigger">Expand</button><button id="press-rating" class="en-rating-item">Star</button><en-tab id="disabled-tab" disabled>Disabled tab</en-tab>`));
  for(const selector of ['#number .en-number-step','#combo .en-combobox-trigger','#option','#tab','#nav','#current','#press-segment','#press-accordion','#press-rating']){
   const target=page.locator(selector).first();await target.hover();const before=await paint(target);await page.mouse.down();
   await info.attach(selector.replace(/[^a-z]+/g,'-'),{body:JSON.stringify({before,held:await paint(target),active:await target.evaluate(el=>el.matches(':active'))}),contentType:'application/json'});

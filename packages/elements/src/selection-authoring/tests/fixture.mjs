@@ -14,15 +14,15 @@ export function selectionTemplate(propertyBound = false) {
   return html`<form id="selection-form">
     <label>Before selections<input id="before"></label>
     <en-select id="format" name="format" label="Export format" value="svg" required .value=${propertyBound ? 'svg' : noChange} .items=${fallbackFormats}>
-      <en-select-option id="format-png" value="png">PNG</en-select-option>
-      <en-select-option id="format-svg" value="svg">SVG</en-select-option>
-      <en-select-option id="format-avif" value="avif" disabled>AVIF</en-select-option>
+      <en-choice-option id="format-png" value="png">PNG</en-choice-option>
+      <en-choice-option id="format-svg" value="svg">SVG</en-choice-option>
+      <en-choice-option id="format-avif" value="avif" disabled>AVIF</en-choice-option>
     </en-select>
     <label>Before appearance<input id="between"></label>
     <en-segmented-control id="appearance" name="appearance" label="Appearance" value="dark" required .value=${propertyBound ? 'dark' : noChange} .items=${fallbackModes}>
-      <en-segmented-item id="appearance-light" value="light"><span id="rich-light"><strong>Light</strong> <span>mode</span></span></en-segmented-item>
-      <en-segmented-item id="appearance-dark" value="dark"><span id="rich-dark"><strong>Dark</strong> <span>mode</span></span></en-segmented-item>
-      <en-segmented-item id="appearance-sepia" value="sepia" disabled><span>Sepia mode</span></en-segmented-item>
+      <en-choice-option id="appearance-light" value="light"><span id="rich-light"><strong>Light</strong> <span>mode</span></span></en-choice-option>
+      <en-choice-option id="appearance-dark" value="dark"><span id="rich-dark"><strong>Dark</strong> <span>mode</span></span></en-choice-option>
+      <en-choice-option id="appearance-sepia" value="sepia" disabled><span>Sepia mode</span></en-choice-option>
     </en-segmented-control>
     <label>After appearance<input id="after"></label>
     <button type="reset">Reset selections</button>
@@ -34,12 +34,12 @@ export function selectionTemplate(propertyBound = false) {
 export function unselectedTemplate() {
   return html`<form id="selection-form">
     <en-select id="format" name="format" label="Export format" value="" required>
-      <en-select-option value="png">PNG</en-select-option>
-      <en-select-option value="svg">SVG</en-select-option>
+      <en-choice-option value="png">PNG</en-choice-option>
+      <en-choice-option value="svg">SVG</en-choice-option>
     </en-select>
     <en-segmented-control id="appearance" name="appearance" label="Appearance" value="" required>
-      <en-segmented-item value="light">Light mode</en-segmented-item>
-      <en-segmented-item value="dark">Dark mode</en-segmented-item>
+      <en-choice-option value="light">Light mode</en-choice-option>
+      <en-choice-option value="dark">Dark mode</en-choice-option>
     </en-segmented-control>
   </form>`;
 }
@@ -48,10 +48,10 @@ export function unselectedTemplate() {
 // Add `nothing` to that module's existing Lit import.
 export function rejectedSegmentedRootTemplate(attribute) {
   return html`<en-segmented-control label="Invalid authored label" value="one">
-    <en-segmented-item value="one"
+    <en-choice-option value="one"
       tabindex=${attribute === 'tabindex' ? '0' : nothing}
       contenteditable=${attribute === 'contenteditable' ? 'true' : nothing}
       ?inert=${attribute === 'inert'}
-      aria-hidden=${attribute === 'aria-hidden' ? 'true' : nothing}>One</en-segmented-item>
+      aria-hidden=${attribute === 'aria-hidden' ? 'true' : nothing}>One</en-choice-option>
   </en-segmented-control>`;
 }

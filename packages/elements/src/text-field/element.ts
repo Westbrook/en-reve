@@ -57,7 +57,7 @@ export class EnTextField extends EditableFieldElement {
   static properties = {
     ...EditableFieldElement.properties,
     adorned: { type: Boolean, reflect: true },
-    type: { type: String },
+    type: { type: String, reflect: true },
     minLength: { type: Number, attribute: 'minlength' },
     maxLength: { type: Number, attribute: 'maxlength' },
     pattern: { type: String },
@@ -67,7 +67,7 @@ export class EnTextField extends EditableFieldElement {
 
   /** Opt into prefix/suffix/help-action composition with one field boundary. */
   declare adorned: boolean;
-  declare type: 'text' | 'email' | 'password' | 'url' | 'tel';
+  declare type: 'text' | 'email' | 'password' | 'url' | 'tel' | 'search';
   declare minLength: number | undefined;
   declare maxLength: number | undefined;
   declare pattern: string;
@@ -86,7 +86,7 @@ export class EnTextField extends EditableFieldElement {
   }
 
   protected renderControl() {
-    const inputType = ['text', 'email', 'password', 'url', 'tel'].includes(this.type) ? this.type : 'text';
+    const inputType = ['text', 'email', 'password', 'url', 'tel', 'search'].includes(this.type) ? this.type : 'text';
     return html`<input id="control" class="en-input en-text-input" part=${this.visibleError ? 'control control-invalid' : 'control'}
       type=${inputType} name=${this.name} value=${this.defaultControlValue}
       placeholder=${this.placeholder || nothing} autocomplete=${this.autocomplete || nothing}

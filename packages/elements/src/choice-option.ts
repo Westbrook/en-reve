@@ -1,8 +1,8 @@
 import { css, html } from 'lit';
 import { SelectionItemElement } from './internal/selection-item.js';
-/** Parent-owned choice metadata for toggle groups, checkbox groups and multiselect.
+/** Parent-owned choice metadata for select, segmented controls, checkbox groups, toggle groups and multiselect.
  * @tagname en-choice-option
- * @slot - Noninteractive rich label in checkbox groups; plain text metadata in other choice owners. Falls back to label.
+ * @slot - Noninteractive rich label in projected owners (segmented controls, checkbox groups); plain text metadata in select, toggle groups and multiselect. Falls back to label.
  * @slot description - Noninteractive supporting content for checkbox groups; falls back to description.
  * @csspart label - Rich label content.
  * @csspart description - Supporting content.

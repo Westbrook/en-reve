@@ -27,10 +27,8 @@ export { EnSkeleton } from './skeleton.js';
 export { EnStack } from './stack.js';
 export { EnTextField } from './text-field.js';
 export { EnTextarea } from './textarea.js';
-export { EnSearchInput } from './search-input.js';
 export { EnDateInput } from './date-input.js';
 export { EnSelect } from './select.js';
-export { EnSelectOption } from './select-option.js';
 export { EnCombobox } from './combobox.js';
 export type { ComboboxItem } from './combobox.js';
 export { EnNumberField } from './number-field.js';
@@ -56,7 +54,6 @@ export { EnTree, type TreeSnapshot } from './tree.js';
 export { EnTreeItem } from './tree-item.js';
 export { EnColorField } from './color-field.js';
 export { EnSegmentedControl } from './segmented-control.js';
-export { EnSegmentedItem } from './segmented-item.js';
 export { EnSwatch } from './swatch.js';
 export { EnFileUpload, type FileSelectionReason, type FileRejection, type FileRejectionDetail } from './file-upload.js';
 export { EnCalendar } from './calendar.js';
@@ -108,6 +105,7 @@ export type { TokenEditorEventMap, TokenEditorChangeEvent, TokenEditorChangeReas
 export type { RichTextEditorEventMap, RichTextEditorChangeEvent, RichTextEditorChangeReason } from './rich-text-editor.js';
 
 export type {ColorChannel, ColorMessages, ColorPickerMessages} from './color-picker/messages.js';
+export type {DatePickerMessages} from './date-picker/messages.js';
 
 export * from './context.js';
 

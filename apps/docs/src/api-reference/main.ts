@@ -4,7 +4,6 @@ import '@en-reve/elements/define/button.js';
 import '@en-reve/elements/define/checkbox.js';
 import '@en-reve/elements/define/text-field.js';
 import '@en-reve/elements/define/segmented-control.js';
-import '@en-reve/elements/define/search-input.js';
 import '@en-reve/elements/define/select.js';
 import { APIReferenceApp } from './app.js';
 customElements.define('en-api-reference-app', APIReferenceApp);

@@ -21,7 +21,7 @@ await mkdir(output, { recursive: true });
 function facts() {
 	const app = document.querySelector('en-api-example-app');
 	const specimen = app?.querySelector('[data-specimen]');
-	const statefulTags = new Set(['en-text-field', 'en-textarea', 'en-search-input', 'en-date-input', 'en-number-field', 'en-select', 'en-combobox', 'en-checkbox', 'en-radio', 'en-switch', 'en-slider', 'en-rating', 'en-segmented-control']);
+	const statefulTags = new Set(['en-text-field', 'en-textarea', 'en-date-input', 'en-number-field', 'en-select', 'en-combobox', 'en-checkbox', 'en-radio', 'en-switch', 'en-slider', 'en-rating', 'en-segmented-control']);
 	const elements = [...(specimen?.querySelectorAll('*') ?? [])].filter(element => element.localName.startsWith('en-'));
 	// The select's private empty reset sentinel is not a catalogue choice.
 	// Keep every authored option, including disabled/hidden choices with a public Part.
@@ -43,7 +43,7 @@ function facts() {
 		privateResetOptions: elements.filter(element => element.localName === 'en-select').map(element => [...(element.shadowRoot?.querySelector('select')?.options ?? [])].filter(privateResetOption).map(option => ({ value: option.value, disabled: option.disabled, hidden: option.hidden, selected: option.selected, controlValue: option.parentElement.value }))),
 		upgrades: elements.map(element => ({ tag: element.localName, upgraded: element.constructor === customElements.get(element.localName) })),
 		collections: elements.filter(element => ['en-select', 'en-combobox', 'en-segmented-control'].includes(element.localName)).map(element => {
-			const childTag = element.localName === 'en-select' ? 'en-select-option' : element.localName === 'en-segmented-control' ? 'en-segmented-item' : null;
+			const childTag = element.localName === 'en-select' ? 'en-choice-option' : element.localName === 'en-segmented-control' ? 'en-choice-option' : null;
 			const children = [...element.children].filter(child => child.localName === childTag).map(child => ({
 				value: child.getAttribute('value'), label: child.textContent.trim() || child.getAttribute('label') || '',
 				disabled: child.hasAttribute('disabled'), selected: child.hasAttribute('selected'), checked: child.hasAttribute('checked'),

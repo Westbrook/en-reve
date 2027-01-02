@@ -57,7 +57,7 @@ async function openThemeReview(page: Page) {
 	await page.goto('/legacy/theme-review');
 	await expect(page.getByRole('heading', { name: 'Theme Review', exact: true })).toBeVisible();
 	await page.waitForFunction(() => {
-		const host = document.querySelector('en-search-input[label="Find a token"]');
+		const host = document.querySelector('en-text-field[type="search"][label="Find a token"]');
 		return Boolean(host && customElements.get(host.localName) && (host as any).hasUpdated);
 	});
 	await expect(page.getByRole('button', { name: 'Export candidate', exact: true })).toBeEnabled();
@@ -528,7 +528,7 @@ test('Theme Review keeps its registrations separate from preview pages', async (
 	await expect(page.locator('iframe')).toHaveCount(0);
 	const required = [
 		'en-alert', 'en-badge', 'en-button', 'en-color-field', 'en-number-field',
-		'en-search-input', 'en-segmented-control', 'en-select', 'en-text-field', 'en-textarea',
+		'en-segmented-control', 'en-select', 'en-text-field', 'en-textarea',
 	];
 	expect(await page.evaluate(tags => tags.map(tag => Boolean(customElements.get(tag))), required)).toEqual(required.map(() => true));
 	const unrelated = ['en-combobox', 'en-dialog'];

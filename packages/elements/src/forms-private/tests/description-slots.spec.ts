@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const fixture = `/@fs${fileURLToPath(new URL('./description-slots.html', import.meta.url))}`;
 const families = [
-  ['en-text-field', 'control'], ['en-textarea', 'control'], ['en-search-input', 'control'],
+  ['en-text-field', 'control'], ['en-textarea', 'control'],
   ['en-date-input', 'control'], ['en-select', 'control'], ['en-number-field', 'control'],
   ['en-color-field', 'control'], ['en-checkbox', 'control'], ['en-switch', 'control'],
   ['en-radio', 'control'], ['en-radio-group', 'radiogroup'], ['en-segmented-control', 'group'],

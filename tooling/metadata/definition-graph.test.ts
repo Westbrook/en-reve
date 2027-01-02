@@ -11,9 +11,9 @@ function closure(root: SourceDefinition): string[] {
 
 test('all catalog and define entries consume canonical component definitions', async () => {
   const graph = await verifyDefinitionEntries(new URL('../../packages/elements/', import.meta.url).pathname);
-  assert.equal(graph.length, 96);
+  assert.equal(graph.length, 95);
   const byTag = new Map(graph.map(item => [item.tagName, item]));
-  assert.deepEqual(closure(byTag.get('en-color-picker')!), ['en-button', 'en-color-picker', 'en-color-plane', 'en-color-slider', 'en-select', 'en-select-option', 'en-switch', 'en-text-field']);
+  assert.deepEqual(closure(byTag.get('en-color-picker')!), ['en-button', 'en-choice-option', 'en-color-picker', 'en-color-plane', 'en-color-slider', 'en-select', 'en-switch', 'en-text-field']);
   assert.deepEqual(closure(byTag.get('en-date-picker')!), ['en-button', 'en-calendar', 'en-date-picker', 'en-dialog', 'en-icon']);
   // Authored children and compatible editor implementations remain explicit imports.
   for (const tag of ['en-menu', 'en-radio-group', 'en-accordion', 'en-tabs', 'en-editor-trigger']) assert.deepEqual(closure(byTag.get(tag)!), [tag]);

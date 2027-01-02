@@ -27,13 +27,13 @@ const BLOCKS: readonly BlockMeta[] = [
 		id: 'settings-form',
 		title: 'Project Settings Form',
 		summary: 'Native <form> participation via ElementInternals (FACE) with explicit save/reset controls and live FormData serialization.',
-		tags: ['en-text-field', 'en-select', 'en-select-option', 'en-slider', 'en-switch', 'en-checkbox', 'en-button-group', 'en-button'],
+		tags: ['en-text-field', 'en-select', 'en-choice-option', 'en-slider', 'en-switch', 'en-checkbox', 'en-button-group', 'en-button'],
 		imports: [
 			'@en-reve/elements/define/button.js',
 			'@en-reve/elements/define/button-group.js',
 			'@en-reve/elements/define/checkbox.js',
 			'@en-reve/elements/define/select.js',
-			'@en-reve/elements/define/select-option.js',
+			'@en-reve/elements/define/choice-option.js',
 			'@en-reve/elements/define/slider.js',
 			'@en-reve/elements/define/switch.js',
 			'@en-reve/elements/define/text-field.js',
@@ -41,9 +41,9 @@ const BLOCKS: readonly BlockMeta[] = [
 		html: `<form id="project-settings">
   <en-text-field name="title" label="Publication title" value="Autumn Monograph" required></en-text-field>
   <en-select name="colorProfile" label="Color profile" value="p3">
-    <en-select-option value="srgb">sRGB (Web standard)</en-select-option>
-    <en-select-option value="p3">Display P3 (Wide gamut)</en-select-option>
-    <en-select-option value="cmyk">CMYK Proof</en-select-option>
+    <en-choice-option value="srgb">sRGB (Web standard)</en-choice-option>
+    <en-choice-option value="p3">Display P3 (Wide gamut)</en-choice-option>
+    <en-choice-option value="cmyk">CMYK Proof</en-choice-option>
   </en-select>
   <en-slider name="quality" label="Export quality" min="50" max="100" value="92" show-value></en-slider>
   <en-switch name="autoSync" label="Sync tokens on save" checked></en-switch>
@@ -58,20 +58,20 @@ const BLOCKS: readonly BlockMeta[] = [
 		id: 'filter-toolbar',
 		title: 'Command & Filter Toolbar',
 		summary: 'Composable search, segmented view switch, joined formatting toggles, and removable active filter tags with zero layout shift.',
-		tags: ['en-search-input', 'en-segmented-control', 'en-segmented-item', 'en-button-group', 'en-toggle-button', 'en-tag'],
+		tags: ['en-text-field', 'en-segmented-control', 'en-choice-option', 'en-button-group', 'en-toggle-button', 'en-tag'],
 		imports: [
 			'@en-reve/elements/define/button-group.js',
-			'@en-reve/elements/define/search-input.js',
+			'@en-reve/elements/define/text-field.js',
 			'@en-reve/elements/define/segmented-control.js',
-			'@en-reve/elements/define/segmented-item.js',
+			'@en-reve/elements/define/choice-option.js',
 			'@en-reve/elements/define/tag.js',
 			'@en-reve/elements/define/toggle-button.js',
 		],
 		html: `<section aria-label="Asset filters">
-  <en-search-input label="Search assets" placeholder="Filter by token or owner…"></en-search-input>
+  <en-text-field type="search" label="Search assets" placeholder="Filter by token or owner…"></en-text-field>
   <en-segmented-control label="Layout view" value="grid">
-    <en-segmented-item value="grid">Grid</en-segmented-item>
-    <en-segmented-item value="list">List</en-segmented-item>
+    <en-choice-option value="grid">Grid</en-choice-option>
+    <en-choice-option value="list">List</en-choice-option>
   </en-segmented-control>
   <en-button-group label="Status filter" joined>
     <en-toggle-button variant="secondary" pressed>Qualified</en-toggle-button>
@@ -338,7 +338,7 @@ export class SiteBlocksApp extends EnSitePage {
 				return html`
 					<div style="display:grid;gap:0.9rem">
 						<div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:flex-end;justify-content:space-between">
-							<en-search-input
+							<en-text-field type="search"
 								label="Search assets"
 								size="small"
 								placeholder="Filter presets…"
@@ -347,7 +347,7 @@ export class SiteBlocksApp extends EnSitePage {
 									this.filterQuery = e.detail?.value ?? '';
 									this.requestUpdate();
 								}}
-							></en-search-input>
+							></en-text-field>
 							<en-segmented-control
 								label="Layout view"
 								size="small"

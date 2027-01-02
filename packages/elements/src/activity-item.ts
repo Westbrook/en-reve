@@ -1,4 +1,5 @@
 import {html,nothing} from 'lit';
+import {entryTemplate} from '@en-reve/primitives/templates/entry.js';
 import {EnElement} from './internal/en-element.js';
 import {foundationStyles,blockHostStyles} from '@en-reve/styles/foundations.js';
 import {collaborationStyles} from '@en-reve/styles/collaboration.js';
@@ -36,9 +37,10 @@ export class EnActivityItem extends EnElement{
  constructor(){super();this.embedded=false;this.author='';this.label='';this.datetime='';this.timeLabel='';}
  /** Explicitly focus the article without adding every entry to the Tab order. */
  override focus(options?:FocusOptions){this.renderRoot.querySelector<HTMLElement>('article')?.focus(options);}
- protected override render(){return html`<div role=${this.embedded?nothing:'listitem'} part="item"><article class="item" part="base" tabindex="-1" aria-label=${this.label||nothing}>
-  <header part="header"><span aria-hidden="true"><slot name="avatar"></slot></span><span class="author" part="author"><slot name="author">${this.author||nothing}</slot></span><span part="metadata"><slot name="metadata"><time part="time" datetime=${this.datetime||nothing}>${this.timeLabel||nothing}</time></slot></span></header>
-  <div class="body" part="content"><slot></slot></div><div class="extra" part="attachments"><slot name="attachments"></slot></div><div class="extra" part="actions"><slot name="actions"></slot></div>
- </article></div>`;}
+ protected override render(){return html`<div role=${this.embedded?nothing:'listitem'} part="item">${entryTemplate({
+  articleClass:'item',authorClass:'author',authorPart:'author',metadataPart:'metadata',contentClass:'body',attachmentsClass:'extra',actionsClass:'extra',
+  label:this.label,author:this.author,hideAvatar:true,tabIndex:-1,
+  metadataFallback:html`<time part="time" datetime=${this.datetime||nothing}>${this.timeLabel||nothing}</time>`,
+ })}</div>`;}
 }
 declare global{interface HTMLElementTagNameMap{'en-activity-item':EnActivityItem;}}

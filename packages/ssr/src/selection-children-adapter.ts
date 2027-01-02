@@ -132,8 +132,8 @@ function capture(element: ChoiceElement): Capture {
 		items: Array.isArray(element.items) ? Object.freeze(element.items.map(item => Object.freeze({ ...item }))) : element.items,
 	});
 }
-function sourceChildren(host: TreeElement, _placeholder: TreeElement, kind: SelectionChildKind): TreeElement[] {
-	const descriptor = kind === 'select' ? 'en-select-option' : kind === 'choice' || kind === 'checkbox' ? 'en-choice-option' : 'en-segmented-item';
+function sourceChildren(host: TreeElement, _placeholder: TreeElement, _kind: SelectionChildKind): TreeElement[] {
+	const descriptor = 'en-choice-option';
 	// Match the browser controller's recognized direct-child boundary. Other
 	// content keeps its authored bytes and ordinary named-slot semantics.
 	return host.childNodes.filter((child): child is TreeElement => isElement(child)

@@ -434,8 +434,8 @@ export function mixedToolbarExample() {
 			<en-toolbar id="specimen-mixed-toolbar" label="Study export controls" keyboard-navigation="tab">
 				<en-text-field data-study-title label="Study title" value="Studio study" required></en-text-field>
 				<en-select data-study-format label="Study output format" value="png">
-					<en-select-option value="png">PNG</en-select-option>
-					<en-select-option value="svg">SVG</en-select-option>
+					<en-choice-option value="png">PNG</en-choice-option>
+					<en-choice-option value="svg">SVG</en-choice-option>
 				</en-select>
 				<en-checkbox data-study-background checked>Include study background</en-checkbox>
 				<en-button @click=${apply}>Apply preview settings</en-button>
@@ -570,10 +570,10 @@ export function longTextSearchExample() {
 		>
 			<span slot="description">A little context for the <em>next person</em>.</span>
 		</en-textarea>
-		<en-search-input
+		<en-text-field type="search"
 			label="Find an asset"
 			placeholder="Search by name or tag"
-		></en-search-input>
+		></en-text-field>
 	`;
 }
 // example-end:long-text-search
@@ -1785,8 +1785,8 @@ export function childAuthoredChoicesExample() {
 			const root = button.closest('.child-authored-choice-example')!;
 			const document = button.ownerDocument;
 			for (const choice of [
-				{ parent: '#authored-format', tag: 'en-select-option', value: 'pdf', label: 'PDF · Document' },
-				{ parent: '#authored-layout', tag: 'en-segmented-item', value: 'square', label: 'Square' },
+				{ parent: '#authored-format', tag: 'en-choice-option', value: 'pdf', label: 'PDF · Document' },
+				{ parent: '#authored-layout', tag: 'en-choice-option', value: 'square', label: 'Square' },
 			]) {
 				const parent = root.querySelector(choice.parent)!;
 				const existing = parent.querySelector(`:scope > ${choice.tag}[data-added-choice="${choice.value}"]`);
@@ -1828,12 +1828,12 @@ export function childAuthoredChoicesExample() {
 			<p>Choose an export format and canvas layout, then submit their values. Select labels stay plain text; segmented labels keep their inline emphasis.</p>
 			<form aria-label="Child-authored export choices" @submit=${submit}>
 				<en-select id="authored-format" name="exportFormat" label="Authored export format" value="png" required>
-					<en-select-option value="png">PNG · Raster image</en-select-option>
-					<en-select-option id="authored-svg-option" value="svg">SVG · Vector image</en-select-option>
+					<en-choice-option value="png">PNG · Raster image</en-choice-option>
+					<en-choice-option id="authored-svg-option" value="svg">SVG · Vector image</en-choice-option>
 				</en-select>
 				<en-segmented-control id="authored-layout" name="canvasLayout" label="Authored canvas layout" value="portrait" required>
-					<en-segmented-item value="portrait"><strong>Portrait</strong><span class="child-choice-caption"> · Tall canvas</span></en-segmented-item>
-					<en-segmented-item id="authored-landscape-item" value="landscape"><strong>Landscape</strong><span class="child-choice-caption"> · Wide canvas</span></en-segmented-item>
+					<en-choice-option value="portrait"><strong>Portrait</strong><span class="child-choice-caption"> · Tall canvas</span></en-choice-option>
+					<en-choice-option id="authored-landscape-item" value="landscape"><strong>Landscape</strong><span class="child-choice-caption"> · Wide canvas</span></en-choice-option>
 				</en-segmented-control>
 				<en-button @click=${requestSubmit}>Use these choices</en-button>
 				<p data-choice-receipt role="status" aria-atomic="true">No choices submitted yet.</p>
@@ -2222,7 +2222,7 @@ export const specimens: readonly Specimen[] = [
 	{ id: "command-surfaces", title: "Command surfaces", tags: "en-toolbar / en-menu / en-menu-item / en-command-palette", render: commandSurfacesExample, interactive: true, wide: true },
 	{ id: "button-scale", title: "Scale & icon actions", tags: "en-button / en-icon", render: buttonScaleExample, interactive: true, wide: false },
 	{ id: "text-fields", title: "Text fields", tags: "en-text-field", render: textFieldsExample, interactive: true, wide: false },
-	{ id: "long-text-search", title: "Longer text & search", tags: "en-textarea / en-search-input", render: longTextSearchExample, interactive: true, wide: false },
+	{ id: "long-text-search", title: "Longer text & search", tags: "en-textarea / en-text-field", render: longTextSearchExample, interactive: true, wide: false },
 	{ id: "composable-chat", title: "Composable editor extensions", tags: "en-token-editor / en-editor-trigger", render: composableChatExample, interactive: true, wide: true },
 	{ id: "rich-text", title: "Rich text and shared editor extensions", tags: "en-rich-text-editor / en-editor-toolbar", render: richTextExample, interactive: true, wide: true },
 	{ id: "navigation-sidebar", title: "Nested navigation and responsive sidebar", tags: "en-navigation / en-navigation-group", render: navigationSidebarExample, interactive: true, wide: true },
@@ -2261,7 +2261,7 @@ export const specimens: readonly Specimen[] = [
 	{ id: "theme-scopes", title: "Independent theme scopes", tags: "data-en-theme", render: themeScopesExample, interactive: false, wide: true },
 	{ id: "local-override", title: "A focused override", tags: "CSS custom properties", render: localOverrideExample, interactive: false, wide: false },
 	{ id: "family-geometry", title: "Family geometry", tags: "Buttons · Fields · Segmented controls", render: familyGeometryExample, interactive: true, wide: true },
-	{ id: "child-authored-choices", title: "Child-authored choices", tags: "en-select / en-select-option / en-segmented-control / en-segmented-item", render: childAuthoredChoicesExample, interactive: true, wide: true },
+	{ id: "child-authored-choices", title: "Child-authored choices", tags: "en-select / en-choice-option / en-segmented-control / en-choice-option", render: childAuthoredChoicesExample, interactive: true, wide: true },
 	{ id: "focus-motion", title: "Focus and motion", tags: "Focus recipes", render: focusMotionExample, interactive: true, wide: true },
 	{ id: "popup-motion", title: "Popup entry and exit", tags: "Native surface motion", render: popupMotionExample, interactive: true, wide: true },
 	{ id: "authored-table", title: "Authored asset table", tags: "en-table / native table", render: authoredTableExample, interactive: true, wide: true },

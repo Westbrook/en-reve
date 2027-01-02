@@ -771,12 +771,12 @@ test('web-awesome-inspired: joined controls preserve keyboard, hidden endpoints,
  await expect(host.getByRole('radio',{name:'Six months',exact:true})).toBeChecked();
  await page.getByRole('combobox',{name:'Reading direction',exact:true}).selectOption('rtl');
  const rtl=await host.locator('[part~=option-start]').evaluate(el=>{const s=getComputedStyle(el);return [s.borderTopRightRadius,s.borderTopLeftRadius]});expect(rtl).toEqual(['6px','0px']);
- await host.evaluate(el=>{el.querySelector('en-segmented-item')!.setAttribute('hidden','');const item=document.createElement('en-segmented-item');item.setAttribute('value','disabled');item.setAttribute('disabled','');item.textContent='Unavailable';el.append(item);});
+ await host.evaluate(el=>{el.querySelector('en-choice-option')!.setAttribute('hidden','');const item=document.createElement('en-choice-option');item.setAttribute('value','disabled');item.setAttribute('disabled','');item.textContent='Unavailable';el.append(item);});
  await expect(host.locator('[part~=option-start]').getByRole('radio', {name:'Six months', exact:true})).toHaveCount(1);
  await expect(host.locator('[part~=option-end]').getByRole('radio', {name:'Unavailable', exact:true})).toHaveCount(1);
  await expect(host.getByRole('radio',{name:'Unavailable',exact:true})).toBeDisabled();
  await host.getByRole('radio',{name:'Six months',exact:true}).press('End');await expect(host.getByRole('radio',{name:'Six months',exact:true})).toBeChecked();
- await host.locator('en-segmented-item[value="disabled"]').evaluate(el=>el.setAttribute('hidden',''));
+ await host.locator('en-choice-option[value="disabled"]').evaluate(el=>el.setAttribute('hidden',''));
  await expect(host.locator('[part~=option-start][part~=option-end]').getByRole('radio', {name:'Six months', exact:true})).toHaveCount(1);
  await page.emulateMedia({forcedColors:'active'});
  expect(await host.locator('[part~=option-selected]').evaluate(el=>getComputedStyle(el).borderTopStyle)).toBe('solid');

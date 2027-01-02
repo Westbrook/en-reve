@@ -118,6 +118,7 @@ export class SiteGuidesApp extends EnSitePage {
 					<a href="#quickstart">Explicit Registration</a>
 					<a href="#transactions">Transactional State</a>
 					<a href="#ssr">SSR &amp; DSD Hydration</a>
+					<a href="#choosing-components">Choosing a Component</a>
 					<a href="#theming">Three-Tier Theming</a>
 					<a href="#frameworks">Framework Integration</a>
 					<a href="#agents">Skills &amp; Machine Contracts</a>
@@ -154,7 +155,7 @@ npm install ./vendor/en-reve-tokens-0.1.0.tgz \\
 					<section id="quickstart" class="site-doc-section" aria-labelledby="qs-title">
 						<h2 id="qs-title" class="site-h2">Explicit Registration &amp; Authored Children</h2>
 						<p>
-							Class, definition, catalog, and barrel imports register nothing implicitly. Import dedicated <code>define/&lt;name&gt;.js</code> modules for the elements you render. Generated internal child dependencies register automatically, whereas authored child elements (<code>en-tab</code>, <code>en-tab-panel</code>, <code>en-select-option</code>, <code>en-segmented-item</code>, <code>en-menu-item</code>, <code>en-accordion-item</code>, <code>en-radio</code>, <code>en-tree-item</code>) keep explicit registration:
+							Class, definition, catalog, and barrel imports register nothing implicitly. Import dedicated <code>define/&lt;name&gt;.js</code> modules for the elements you render. Generated internal child dependencies register automatically, whereas authored child elements (<code>en-tab</code>, <code>en-tab-panel</code>, <code>en-choice-option</code>, <code>en-choice-option</code>, <code>en-menu-item</code>, <code>en-accordion-item</code>, <code>en-radio</code>, <code>en-tree-item</code>) keep explicit registration:
 						</p>
 						${this.renderCodeBox('registration.ts', `import '@en-reve/tokens/default.css';
 import '@en-reve/elements/define/tabs.js';
@@ -252,6 +253,21 @@ const markup = await renderToString(html\`<en-button variant="primary">Launch</e
 								`;
 							})}
 						</en-tabs>
+					</section>
+
+					<section id="choosing-components" class="site-doc-section" aria-labelledby="choosing-title">
+						<h2 id="choosing-title" class="site-h2">Choosing a Component</h2>
+						<p>
+							When two components look similar at a glance, their accessibility role, form participation, or ownership boundary determines which one fits. Use these six decision tables to pick the right element:
+						</p>
+						<ul class="site-list">
+							<li><strong>Selection &amp; Choice</strong>: Use <code>en-segmented-control</code> for compact single-value mutually exclusive switching (native radio semantics, string value) and <code>en-radio-group</code> for vertical/slotted single-choice forms. Use <code>en-toggle-group</code> for persistent toolbar-style toggle actions (<code>aria-pressed</code>, optional icons, multi or optional-empty single selection). Use <code>en-checkbox-group</code> for multi-choice form fields (with optional <code>cards</code>), <code>en-multiselect</code> for searchable multi-value catalogs, <code>en-combobox</code> for searchable single-value catalogs, and <code>en-selection-collection</code> when items need independent per-row and bulk action buttons. Author declarative choices across all choice/select owners with <code>en-choice-option</code>.</li>
+							<li><strong>Text &amp; Numeric Inputs</strong>: Use <code>en-text-field</code> for single-line text, email, password, URL, telephone, and search (<code>type="search"</code>, with optional <code>adorned</code> prefix/suffix/help-action slots). Use <code>en-otp-field</code> for fixed-length verification codes, <code>en-textarea</code> for plain multiline text, <code>en-token-editor</code> for atomic mentions/tokens without ProseMirror, and <code>en-rich-text-editor</code> for full formatted documents. Use <code>en-slider</code> for a single numeric value and <code>en-range-slider</code> for a bounded two-endpoint interval.</li>
+							<li><strong>Modals &amp; Floating Overlays</strong>: Use <code>en-dialog</code> for centered modal dialogs (or responsive mobile sheets), <code>en-drawer</code> for edge-attached modal panels with <code>placement</code>, and <code>en-sheet</code> for resizable bottom sheets with discrete snap points (<code>en-snap-change</code>). Use <code>en-tooltip</code> for non-interactive text on hover/focus, <code>en-popover</code> for click-triggered interactive nonmodal dialogs, <code>en-hover-card</code> for hover-triggered interactive previews (sharing <code>show-delay</code> / <code>hide-delay</code> with <code>en-tooltip</code>), <code>en-menu</code> for command menu buttons, and <code>en-context-menu</code> for right-click / Shift+F10 / long-press invocation.</li>
+							<li><strong>Action Containers</strong>: Use <code>en-button-group</code> for visual clustering (<code>joined</code>, <code>justified</code>, <code>orientation</code>) with natural Tab order; use <code>en-toolbar</code> for roving arrow-key command bars (including nested <code>en-button-group</code> clusters); use <code>en-action-overflow</code> for width-measured responsive overflow into a disclosure; and use <code>en-menubar</code> for desktop-style nested command menus.</li>
+							<li><strong>Status &amp; Feedback</strong>: Use <code>en-badge</code> for read-only semantic status indicators and counts (<code>variant</code>, <code>prefix</code> slot), and <code>en-tag</code> for user-applied or removable collection tokens (<code>en-action</code>). Use <code>en-alert</code> for inline contextual status, <code>en-toast</code> + <code>en-toast-region</code> for queued viewport notifications, and <code>en-validation-summary</code> for form-level error links.</li>
+							<li><strong>Feeds &amp; Messaging</strong>: Use <code>en-activity-feed</code> + <code>en-activity-item</code> for historical or paginated audit/activity logs, and <code>en-transcript</code> + <code>en-chat-message</code> (with optional <code>renderMessage</code>) for live streaming conversations with scroll-pinning and unread counts.</li>
+						</ul>
 					</section>
 
 					<section id="agents" class="site-doc-section" aria-labelledby="agents-title">

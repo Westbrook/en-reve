@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url';
 const fixture = `/@fs${fileURLToPath(new URL('./index.html', import.meta.url))}`;
 const cases = [
   { tag: 'en-text-field', value: 'Accepted text', draft: 'A preserved editing draft' },
-  { tag: 'en-search-input', value: 'accepted', draft: 'preserved query' },
   { tag: 'en-otp-field', value: '012345', draft: '987654' },
   { tag: 'en-textarea', value: 'Accepted notes', draft: 'Preserved draft\nSecond line' },
   { tag: 'en-number-field', value: '12', draft: '14', frame: 'stepper' },

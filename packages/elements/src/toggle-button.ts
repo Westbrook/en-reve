@@ -2,13 +2,16 @@ import { toggleButtonStyles } from '@en-reve/styles/patterns.js';
 import { EnButton } from './button/element.js';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import { declareElementKind } from './internal/element-kind.js';
+const { pressedSemantics: _pressedSemantics, ...toggleButtonBaseProperties } = EnButton.properties;
+
 /** A persistent toggle action. Native click covers pointer, Enter and Space.
+ * @omit-attr aria-pressed
  * @tagname en-toggle-button
  * @fires {import('@en-reve/primitives/interactions/events.js').ChangeEvent<boolean | 'mixed'>} en-change - Tentative pressed state; cancel to restore, author writes win.
  */
 export class EnToggleButton extends EnButton<{'en-change': import('@en-reve/primitives/interactions/events.js').ChangeEvent<boolean|'mixed'>}> {
     static override properties = {
-        ...EnButton.properties,
+        ...toggleButtonBaseProperties,
         pressed: { noAccessor: true, reflect: true, converter: {
                 fromAttribute: (value: string | null) => value === 'mixed' ? 'mixed' : value !== null && value !== 'false',
                 toAttribute: (value: boolean | 'mixed') => String(value),

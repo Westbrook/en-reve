@@ -1,16 +1,22 @@
 import { html, css, type PropertyValues } from 'lit';
-import { EnDrawer } from './drawer/drawer.js';
+import { EnDialog } from './dialog/dialog.js';
 import { dialogTemplate } from './dialog/template.js';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
+
+const { presentation: _presentation, responsiveQuery: _responsiveQuery, ...sheetBaseProperties } = EnDialog.properties;
+
 /** Bottom modal sheet with discrete viewport-fraction snap points. Only the handle
  * captures dragging, so scrolling and selection in content retain native behavior.
+ * @omit-attr presentation
+ * @omit-attr responsive-query
  * @tagname en-sheet
  * @csspart handle - Keyboard and pointer resize control.
- * @fires {import('@en-reve/primitives/interactions/events.js').ChangeEvent<boolean | number>} en-change - Boolean open change or numeric snap proposal (reason snap).
+ * @fires {import('./dialog/types.js').OverlayChangeEvent} en-change - Cancelable tentative open state: {previous, proposed, reason}.
+ * @fires {import('@en-reve/primitives/interactions/events.js').ChangeEvent<number, 'snap'>} en-snap-change - Cancelable tentative viewport-fraction snap proposal.
  */
-export class EnSheet extends EnDrawer<{'en-change': import('@en-reve/primitives/interactions/events.js').ChangeEvent<boolean|number>}> {
-    static override properties = { ...EnDrawer.properties, snapPoints: { attribute: false }, snap: { type: Number, noAccessor: true }, resizeLabel: { attribute: 'resize-label' } };
-    static override styles = [...EnDrawer.styles, css `.handle{touch-action:none;inline-size:100%;cursor:ns-resize;} .sheet-actions{display:flex;gap:var(--en-space-2);margin-block:var(--en-space-2);} .en-drawer{max-block-size:95dvh;box-sizing:border-box;}`];
+export class EnSheet extends EnDialog<import('./dialog/types.js').OverlayEventMap & {'en-snap-change': import('@en-reve/primitives/interactions/events.js').ChangeEvent<number, 'snap'>}> {
+    static override properties = { ...sheetBaseProperties, snapPoints: { attribute: false }, snap: { type: Number, noAccessor: true }, resizeLabel: { attribute: 'resize-label' } };
+    static override styles = [...EnDialog.styles, css `.handle{touch-action:none;inline-size:100%;cursor:ns-resize;} .sheet-actions{display:flex;gap:var(--en-space-2);margin-block:var(--en-space-2);} .en-drawer{max-block-size:95dvh;box-sizing:border-box;}`];
     declare snapPoints: readonly number[];
     declare resizeLabel: string;
     private current = .65;
@@ -21,14 +27,15 @@ export class EnSheet extends EnDrawer<{'en-change': import('@en-reve/primitives/
         height: number;
         revision: number;
     };
-    constructor() { super(); this.placement = 'bottom'; this.snapPoints = [.35, .65, .9]; this.resizeLabel = 'Sheet height'; }
+    protected override get surfaceClass(): string { return 'en-drawer'; }
+    constructor() { super(); this.snapPoints = [.35, .65, .9]; this.resizeLabel = 'Sheet height'; }
     private get points() { const values = [...new Set(this.snapPoints.filter(n => Number.isFinite(n) && n >= .15 && n <= .95))].sort((a, b) => a - b); return values.length ? values : [.65]; }
     private nearest(value: number) { return this.points.reduce((a, b) => Math.abs(a - value) <= Math.abs(b - value) ? a : b); }
     get snap() { return this.current; }
     set snap(value: number) { const previous = this.current; this.current = this.nearest(Number(value)); this.revision++; this.requestUpdate('snap', previous); }
     private apply(value = this.current) { if (this.dialog)
         this.dialog.style.blockSize = `${Math.max(.15, Math.min(.95, value)) * 100}dvh`; }
-    requestSnap(value: number) { const previous = this.current, proposed = this.nearest(value); const stage = (n: number) => { this.current = n; this.requestUpdate(); }; return dispatchChange(this, { previous, proposed, reason: 'snap', getRevision: () => this.revision, stage, rollback: stage, canCommit: () => this.isConnected && this.open && this.points.includes(proposed), commit: () => this.apply() }); }
+    requestSnap(value: number) { const previous = this.current, proposed = this.nearest(value); const stage = (n: number) => { this.current = n; this.requestUpdate(); }; return dispatchChange(this, { previous, proposed, reason: 'snap', getRevision: () => this.revision, stage, rollback: stage, canCommit: () => this.isConnected && this.open && this.points.includes(proposed), commit: () => this.apply() }, { eventName: 'en-snap-change' }); }
     private down = (event: PointerEvent) => { if (!event.isPrimary || event.button !== 0)
         return; event.preventDefault(); (event.currentTarget as HTMLElement).focus(); this.drag = { id: event.pointerId, y: event.clientY, height: this.current, revision: this.revision }; (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId); };
     private move = (event: PointerEvent) => { if (this.drag?.id === event.pointerId)

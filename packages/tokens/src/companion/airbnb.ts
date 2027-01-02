@@ -7,7 +7,7 @@ import { authorPaint, type CompanionPresentationRegistry } from './presentation.
  * ink star ratings. All hover rules are gated on (hover: hover). */
 export const airbnbTargets = {
 	'airbnb-action': ['en-button', 'en-toggle-button', '.en-button'],
-	'airbnb-field': ['en-text-field', 'en-search-input', 'en-textarea', 'en-number-field', 'en-combobox', 'en-select', '.en-input', '.en-textarea', '.en-select'],
+	'airbnb-field': ['en-text-field', 'en-text-field[type="search"]', 'en-textarea', 'en-number-field', 'en-combobox', 'en-select', '.en-input', '.en-textarea', '.en-select'],
 	'airbnb-surface': ['en-card', 'en-dialog', 'en-drawer', 'en-popover', 'en-hover-card', 'en-menu', 'en-toast', '.en-card', '.en-menu', '.en-listbox'],
 	'airbnb-tabs': ['en-tabs', 'en-tab'],
 	'airbnb-rating': ['en-rating'],
@@ -45,9 +45,10 @@ export const airbnbPresentations = {
 				const shadow = isDark
 					? 'rgba(0, 0, 0, 0.24) 0 0 0 1px, rgba(0, 0, 0, 0.36) 0 2px 6px, rgba(0, 0, 0, 0.48) 0 4px 8px'
 					: 'rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px, rgba(0, 0, 0, 0.1) 0 4px 8px';
-				const controls = ctx.selectors.filter(s => !/\ben-search-input\b/.test(s)).map(s => /:where\(\.en-/.test(s) ? s : `${s}::part(control)`);
+				const isSearch = (s: string) => /\ben-text-field\[type="search"\]/.test(s);
+				const controls = ctx.selectors.filter(s => !isSearch(s)).map(s => /:where\(\.en-/.test(s) ? s : `${s}::part(control)`);
 				const focused = controls.map(s => `${s}:focus-visible`);
-				const searchHosts = ctx.selectors.filter(s => /\ben-search-input\b/.test(s));
+				const searchHosts = ctx.selectors.filter(isSearch);
 				const searchControls = searchHosts.map(s => `${s}::part(control)`);
 				const searchFocused = searchHosts.map(s => `${s}::part(control):focus-visible`);
 				return authorPaint([

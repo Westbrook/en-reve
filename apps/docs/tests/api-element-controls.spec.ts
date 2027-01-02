@@ -187,7 +187,7 @@ test('every authored Controls target is unique and available after its real exam
 		} else {
 			// Authored choice descriptors have no independent visual size. Exercise
 			// their real public availability property instead of skipping the target.
-			expect(['en-select-option', 'en-segmented-item', 'en-progress-step'], `${tag} is an unstyled choice descriptor`).toContain(tag);
+			expect(['en-choice-option', 'en-progress-step'], `${tag} is an unstyled choice descriptor`).toContain(tag);
 			expect(definition.controls.some(control => control.property === 'disabled' && control.kind === 'boolean')).toBe(true);
 			await expect(row(page, 'disabled'), `${tag} exposes its availability editor`).toBeVisible();
 			await row(page, 'disabled').getByRole('checkbox', { name: 'disabled', exact: true }).check();

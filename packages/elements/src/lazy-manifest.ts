@@ -66,13 +66,11 @@ export const elementLoaders = Object.freeze({
   'en-stack': () => import('./definitions/stack.js').then(module => module.stackDefinition),
   'en-text-field': () => import('./definitions/text-field.js').then(module => module.textFieldDefinition),
   'en-textarea': () => import('./definitions/textarea.js').then(module => module.textareaDefinition),
-  'en-search-input': () => import('./definitions/search-input.js').then(module => module.searchInputDefinition),
   'en-time-field': () => import('./definitions/time-field.js').then(module => module.timeFieldDefinition),
   'en-date-input': () => import('./definitions/date-input.js').then(module => module.dateInputDefinition),
   'en-calendar': () => import('./definitions/calendar.js').then(module => module.calendarDefinition),
   'en-date-picker': () => import('./definitions/date-picker.js').then(module => module.datePickerDefinition),
   'en-select': () => import('./definitions/select.js').then(module => module.selectDefinition),
-  'en-select-option': () => import('./definitions/select-option.js').then(module => module.selectOptionDefinition),
   'en-combobox': () => import('./definitions/combobox.js').then(module => module.comboboxDefinition),
   'en-number-field': () => import('./definitions/number-field.js').then(module => module.numberFieldDefinition),
   'en-checkbox': () => import('./definitions/checkbox.js').then(module => module.checkboxDefinition),
@@ -98,7 +96,6 @@ export const elementLoaders = Object.freeze({
   'en-color-plane': () => import('./definitions/color-plane.js').then(module => module.colorPlaneDefinition),
   'en-color-picker': () => import('./definitions/color-picker.js').then(module => module.colorPickerDefinition),
   'en-segmented-control': () => import('./definitions/segmented-control.js').then(module => module.segmentedControlDefinition),
-  'en-segmented-item': () => import('./definitions/segmented-item.js').then(module => module.segmentedItemDefinition),
 });
 
 export type LazyElementTag = keyof typeof elementLoaders;

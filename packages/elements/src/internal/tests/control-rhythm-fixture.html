@@ -9,7 +9,7 @@
   <en-color-field id="color" label="Accent" name="accent" value="#2457d6"></en-color-field>
   <en-number-field id="number" label="Scale" name="scale" value="2" min="0" max="10"></en-number-field>
   <en-date-input id="date" label="Review date" name="date" value="2026-09-08"></en-date-input>
-  <en-search-input id="search" label="Find layers" name="search" value="Sky"></en-search-input>
+  <en-text-field type="search" id="search" label="Find layers" name="search" value="Sky"></en-text-field>
   <en-segmented-control id="segmented" label="Appearance" name="appearance" value="light"></en-segmented-control>
 </form>
 <script type="module">
@@ -20,11 +20,10 @@
   import { EnColorField } from '../../color-field/index.js';
   import { EnNumberField } from '../../number-field/index.js';
   import { EnDateInput } from '../../date-input/index.js';
-  import { EnSearchInput } from '../../search-input/index.js';
   import { EnSegmentedControl } from '../../segmented-control/index.js';
   for (const [tag, element] of [['en-button',EnButton],['en-text-field',EnTextField],['en-select',EnSelect],
     ['en-color-field',EnColorField],['en-number-field',EnNumberField],['en-date-input',EnDateInput],
-    ['en-search-input',EnSearchInput],['en-segmented-control',EnSegmentedControl]]) customElements.define(tag,element);
+    ['en-segmented-control',EnSegmentedControl]]) customElements.define(tag,element);
   document.querySelector('#select').items=[{value:'comfortable',label:'Comfortable'},{value:'compact',label:'Compact'}];
   document.querySelector('#segmented').items=[{value:'light',label:'Light'},{value:'dark',label:'Dark'}];
   window.configureControlRhythm=async ({density,rhythm,size,pins={}}) => {

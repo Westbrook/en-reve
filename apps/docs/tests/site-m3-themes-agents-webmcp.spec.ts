@@ -50,8 +50,8 @@ test('serves /llms.txt, /llms-full.txt, and populated sibling /components/<slug>
 	expect(tabsMd).toContain("@en-reve/elements/define/tab-panel.js");
 
 	const selectMd = await (await request.get('/components/select.md')).text();
-	expect(selectMd).toContain("@en-reve/elements/define/select-option.js");
-	expect(selectMd).toContain('<en-select-option ');
+	expect(selectMd).toContain("@en-reve/elements/define/choice-option.js");
+	expect(selectMd).toContain('<en-choice-option ');
 
 	await page.goto('/components/button/');
 	await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute('href', /\/components\/button\.md$/);

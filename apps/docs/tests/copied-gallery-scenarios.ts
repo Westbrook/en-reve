@@ -38,7 +38,7 @@ export const copiedGalleryScenarios: Array<{
 		},
 	},
 	{
-		id: 'mixed-toolbar', entry: 'mixedToolbarExample', elements: ['toolbar', 'text-field', 'select', 'select-option', 'checkbox', 'button'],
+		id: 'mixed-toolbar', entry: 'mixedToolbarExample', elements: ['toolbar', 'text-field', 'select', 'choice-option', 'checkbox', 'button'],
 		contract: 'Native editing keys and authored application output from mixed controls',
 		async run(page) {
 			const title = page.getByRole('textbox', { name: 'Study title', exact: true });
@@ -93,14 +93,14 @@ export const copiedGalleryScenarios: Array<{
 		},
 	},
 	{
-		id: 'long-text-search', entry: 'longTextSearchExample', elements: ['textarea', 'search-input'],
+		id: 'long-text-search', entry: 'longTextSearchExample', elements: ['textarea', 'text-field'],
 		contract: 'Multiline draft editing and independent native search value',
 		async run(page) {
 			const draft = page.getByRole('textbox', { name: 'Creative direction', exact: true });
 			await draft.fill('First line\nSecond line'); await expect(page.locator('en-textarea')).toHaveJSProperty('value', 'First line\nSecond line');
 			const search = page.getByRole('searchbox', { name: 'Find an asset', exact: true });
-			await search.fill('cover'); await expect(page.locator('en-search-input')).toHaveJSProperty('value', 'cover');
-			await search.fill(''); await expect(page.locator('en-search-input')).toHaveJSProperty('value', '');
+			await search.fill('cover'); await expect(page.locator('en-text-field[type="search"]')).toHaveJSProperty('value', 'cover');
+			await search.fill(''); await expect(page.locator('en-text-field[type="search"]')).toHaveJSProperty('value', '');
 			await expect(draft).toHaveValue('First line\nSecond line');
 		},
 	},
@@ -139,12 +139,12 @@ export const copiedGalleryScenarios: Array<{
 		},
 	},
 	{
-		id: 'child-authored-choices', entry: 'childAuthoredChoicesExample', elements: ['select', 'select-option', 'segmented-control', 'segmented-item', 'button', 'text-field'],
+		id: 'child-authored-choices', entry: 'childAuthoredChoicesExample', elements: ['select', 'choice-option', 'segmented-control', 'choice-option', 'button', 'text-field'],
 		contract: 'Authored dynamic choices submit native FormData with preserved value identity',
 		async run(page) {
 			await page.getByRole('button', { name: 'Add PDF and Square', exact: true }).click();
 			await page.getByRole('combobox', { name: 'Authored export format', exact: true }).selectOption('pdf');
-			await page.locator('en-segmented-item[data-added-choice="square"]').click();
+			await page.locator('en-choice-option[data-added-choice="square"]').click();
             await expect(page.getByRole('radio', { name: 'Square', exact: true })).toBeChecked();
 			await page.getByRole('button', { name: 'Use these choices', exact: true }).click();
 			await expect(page.locator('[data-choice-receipt]')).toHaveText('Submitted format: pdf; layout: square.');
@@ -239,7 +239,7 @@ for (const [id, elements] of Object.entries({
 	calendar: ['button', 'calendar', 'checkbox', 'date-picker', 'select', 'time-field'],
 	carousel: ['button', 'carousel', 'carousel-slide'],
 	'multi-step': ['alert', 'button', 'checkbox', 'date-picker', 'progress-step', 'progress-steps', 'text-field', 'validation-summary'],
-	'rich-text': ['button', 'chat-composer', 'editor-toolbar', 'editor-trigger', 'rich-text-editor', 'select', 'select-option', 'token-editor'],
+	'rich-text': ['button', 'chat-composer', 'editor-toolbar', 'editor-trigger', 'rich-text-editor', 'select', 'choice-option', 'token-editor'],
 	'virtual-collection': ['button', 'checkbox', 'pagination', 'select', 'table', 'text-field', 'icon'],
 })) {
 	const scenario = copiedAPIScenarios.find(item => item.id === `api-${id}`)!;

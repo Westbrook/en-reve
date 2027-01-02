@@ -9,7 +9,7 @@ export const sleeveTargets = {
 	'sleeve-stamp': [
 		'en-badge', 'en-tag', 'en-pagination', 'en-accordion-item',
 		'en-checkbox', 'en-switch', 'en-radio', 'en-slider',
-		'en-text-field', 'en-select', 'en-combobox', 'en-textarea', 'en-search-input', 'en-number-field',
+		'en-text-field', 'en-select', 'en-combobox', 'en-textarea', 'en-number-field',
 	],
 } as const;
 
@@ -205,7 +205,7 @@ export const sleevePresentations = {
 				const accordion = ctx.selectors.filter(s => /\ben-accordion-item\b/.test(s));
 				const choices = ctx.selectors.filter(s => /\ben-(?:checkbox|radio)\b/.test(s));
 				const switches = ctx.selectors.filter(s => /\ben-switch\b/.test(s));
-				const fields = ctx.selectors.filter(s => /\ben-(?:text-field|select|combobox|textarea|search-input|number-field)\b/.test(s));
+				const fields = ctx.selectors.filter(s => /\ben-(?:text-field|select|combobox|textarea|number-field)\b/.test(s));
 				return authorPaint([
 					badges.length ? ctx.style(
 						badges.map(s => `${s}::part(base)`),

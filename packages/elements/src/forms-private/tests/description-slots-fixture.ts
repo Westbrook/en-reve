@@ -1,6 +1,5 @@
 import { EnTextField } from '../../text-field/element.js';
 import { EnTextarea } from '../../textarea/element.js';
-import { EnSearchInput } from '../../search-input/element.js';
 import { EnDateInput } from '../../date-input/element.js';
 import { EnSelect } from '../../select/element.js';
 import { EnNumberField } from '../../number-field/element.js';
@@ -14,7 +13,7 @@ import { EnSlider } from '../../slider/index.js';
 import { EnRating } from '../../rating/index.js';
 
 for (const [name, constructor] of [
-  ['en-text-field', EnTextField], ['en-textarea', EnTextarea], ['en-search-input', EnSearchInput],
+  ['en-text-field', EnTextField], ['en-textarea', EnTextarea],
   ['en-date-input', EnDateInput], ['en-select', EnSelect], ['en-number-field', EnNumberField],
   ['en-color-field', EnColorField], ['en-checkbox', EnCheckbox], ['en-switch', EnSwitch],
   ['en-radio', EnRadio], ['en-radio-group', EnRadioGroup], ['en-segmented-control', EnSegmentedControl],

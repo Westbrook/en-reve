@@ -260,19 +260,19 @@ test('child-authored-choices: add and remove actual descriptors without replacin
 	await expect(catalogStatus).toHaveText('PDF and Square are available.');
 	await expect(add).toBeFocused();
 	await add.press('Enter');
-	await expect(format.locator(':scope > en-select-option')).toHaveCount(3);
-	await expect(layout.locator(':scope > en-segmented-item')).toHaveCount(3);
+	await expect(format.locator(':scope > en-choice-option')).toHaveCount(3);
+	await expect(layout.locator(':scope > en-choice-option')).toHaveCount(3);
 	await expect(format).toHaveJSProperty('value', 'png');
 	await expect(layout).toHaveJSProperty('value', 'portrait');
 	await select.selectOption('pdf');
-	await layout.locator('en-segmented-item[data-added-choice="square"]').click();
+	await layout.locator('en-choice-option[data-added-choice="square"]').click();
 	await expect(square).toBeChecked();
 	await submit.click();
 	await expect(receipt).toHaveText('Submitted format: pdf; layout: square.');
 
 	await remove.focus(); await remove.press('Enter');
-	await expect(format.locator(':scope > en-select-option')).toHaveCount(2);
-	await expect(layout.locator(':scope > en-segmented-item')).toHaveCount(2);
+	await expect(format.locator(':scope > en-choice-option')).toHaveCount(2);
+	await expect(layout.locator(':scope > en-choice-option')).toHaveCount(2);
 	await expect(select.locator('option[value="pdf"]')).toHaveCount(0);
 	await expect(square).toHaveCount(0);
 	await expect(catalogStatus).toHaveText('PDF and Square removed.');
@@ -300,8 +300,8 @@ test('child-authored-choices: add and remove actual descriptors without replacin
 	const reset = page.getByRole('group', { name: 'Review controls', exact: true }).getByRole('button', { name: 'Reset example', exact: true });
 	await reset.focus(); await reset.press('Enter');
 	await expect(reset).toBeFocused();
-	await expect(format.locator(':scope > en-select-option')).toHaveCount(2);
-	await expect(layout.locator(':scope > en-segmented-item')).toHaveCount(2);
+	await expect(format.locator(':scope > en-choice-option')).toHaveCount(2);
+	await expect(layout.locator(':scope > en-choice-option')).toHaveCount(2);
 	await expect(select).toHaveValue('png');
 	await expect(layout).toHaveJSProperty('value', 'portrait');
 	await expect(select.locator('option[value="svg"]')).toHaveText('SVG · Vector image');

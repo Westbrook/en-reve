@@ -47,7 +47,9 @@
         "definition": "@en-reve/elements/definitions/tag.js",
         "define": "@en-reve/elements/define/tag.js"
       },
-      "canonicalDependencies": ["en-icon"],
+      "canonicalDependencies": [
+        "en-icon"
+      ],
       "features": [
         {
           "id": "en-reve/en-tag/remove-action",
@@ -463,7 +465,7 @@
             }
           ],
           "codeDelivery": "canonical static imports; no feature-level async code split in inspected source",
-          "dataDelivery": "Complete questions array and retained answer map; persistence/submission belong to app (source lines 23\u201324).",
+          "dataDelivery": "Complete questions array and retained answer map; persistence/submission belong to app (source lines 23–24).",
           "construction": "already conditional current-step editor construction",
           "virtualization": "none in inspected feature",
           "consumer": "Consumers of this tag under its existing contract; no measured adoption/unused-frequency claim is made by this source audit.",
@@ -480,7 +482,7 @@
             "construction": "already conditional current-step editor construction",
             "optionalCode": "canonical static imports; no feature-level async code split in inspected source",
             "hydration": "Separate SSR/client owner; not ordinary feature materialization.",
-            "data": "Complete questions array and retained answer map; persistence/submission belong to app (source lines 23\u201324).",
+            "data": "Complete questions array and retained answer map; persistence/submission belong to app (source lines 23–24).",
             "virtualization": "none in inspected feature"
           }
         },
@@ -829,7 +831,7 @@
           "trigger": "No new opt-in is delivered. Existing eager rendering and synchronous opening behavior remain in effect.",
           "fallback": "Retain the current eager component behavior for this consumer; no new failure or asynchronous fallback is introduced.",
           "prerequisites": [],
-          "rationale": "The generated inactive menus provide an optimistic 94-node bound (69.630% of the component), but only 3.455\u20133.467% of the actual route, below the frozen 5% route gate. Even removing the entire host would save only 4.961\u20134.980%. This rejects rollout for the current consumer despite a material component subtree; it does not reject future menubar construction capability for other workloads.",
+          "rationale": "The generated inactive menus provide an optimistic 94-node bound (69.630% of the component), but only 3.455–3.467% of the actual route, below the frozen 5% route gate. Even removing the entire host would save only 4.961–4.980%. This rejects rollout for the current consumer despite a material component subtree; it does not reject future menubar construction capability for other workloads.",
           "qualification": "Deterministic eligibility rejection for the unchanged named consumer only: all six Chromium/Firefox/WebKit desktop and 390px viewport observations agree. No new runtime implementation, timing, retention, package saving or manual acceptance is claimed. The original aborted readiness run contributes no pooled results.",
           "evidence": [
             {
@@ -954,7 +956,7 @@
           "trigger": "No new opt-in is delivered. Existing eager rendering and synchronous opening behavior remain in effect.",
           "fallback": "Retain the current eager component behavior for this consumer; no new failure or asynchronous fallback is introduced.",
           "prerequisites": [],
-          "rationale": "The settled closed extra area contains 0 desktop or 16 phone-width nodes (0\u20130.588% of route nodes). More decisively, deleting the entire host could remove only 2.249\u20132.574%, below the frozen 5% route gate. That whole-host bound rejects current-route adoption for either proposed construction variant. Variant B initial constructor savings remain unmeasured; count=Infinity alone does not reject its distinct algorithm or future larger consumers.",
+          "rationale": "The settled closed extra area contains 0 desktop or 16 phone-width nodes (0–0.588% of route nodes). More decisively, deleting the entire host could remove only 2.249–2.574%, below the frozen 5% route gate. That whole-host bound rejects current-route adoption for either proposed construction variant. Variant B initial constructor savings remain unmeasured; count=Infinity alone does not reject its distinct algorithm or future larger consumers.",
           "qualification": "Deterministic eligibility rejection for the unchanged named consumer only: all six Chromium/Firefox/WebKit desktop and 390px viewport observations agree. No new runtime implementation, timing, retention, package saving or manual acceptance is claimed. The original aborted readiness run contributes no pooled results.",
           "evidence": [
             {
@@ -8077,172 +8079,6 @@
       ]
     },
     {
-      "tag": "en-search-input",
-      "componentDelivery": {
-        "disposition": "implemented",
-        "entry": "@en-reve/elements/definitions/search-input.js",
-        "loader": "Canonical elementLoaders + DefinitionLoader load/ensure",
-        "registration": "Explicit dependencies-first ensure; load-only never registers.",
-        "evidence": [
-          {
-            "path": "packages/elements/src/lazy-manifest.ts",
-            "startLine": 67,
-            "endLine": 67,
-            "sha256": "b969737a1bb026084c77b79815e2e94c9cd31909cd628eddf69cb3ae46379839"
-          },
-          {
-            "path": "packages/elements/src/definitions/search-input.ts",
-            "startLine": 1,
-            "endLine": 8,
-            "sha256": "49d5e27922a07f7a19c5606d21610c743578f65c4345a56f515c6758ce53ec89"
-          }
-        ]
-      },
-      "publicEntries": {
-        "class": "@en-reve/elements/search-input.js",
-        "definition": "@en-reve/elements/definitions/search-input.js",
-        "define": "@en-reve/elements/define/search-input.js"
-      },
-      "canonicalDependencies": [],
-      "features": [
-        {
-          "id": "en-reve/en-search-input/native-search-editor",
-          "version": 1,
-          "disposition": "essential-eager",
-          "support": "eager",
-          "deferredCosts": [],
-          "owner": "en-search-input",
-          "trigger": "Existing component state; see rationale and source evidence.",
-          "fallback": "Existing eager behavior remains available; no new async feature fallback is introduced by this source audit.",
-          "prerequisites": [],
-          "rationale": "One native search input; applications own results, network state and query execution, so there is no internal results surface to defer.",
-          "qualification": "source-verified",
-          "evidence": [
-            {
-              "path": "packages/elements/src/search-input/element.ts",
-              "startLine": 4,
-              "endLine": 7,
-              "sha256": "23f4787b4091176934120d450db9e973b7ec014e314e72862b55f16bc3437993",
-              "claim": "Application owns execution/results/network state."
-            },
-            {
-              "path": "packages/elements/src/search-input/element.ts",
-              "startLine": 37,
-              "endLine": 43,
-              "sha256": "23f4787b4091176934120d450db9e973b7ec014e314e72862b55f16bc3437993",
-              "claim": "Single native search input."
-            },
-            {
-              "path": "packages/elements/src/forms-private/editable-field.ts",
-              "startLine": 19,
-              "endLine": 41,
-              "sha256": "cabc230c62f13800323b5e2e999023169acf01036950534cc2466d91695b23c6",
-              "claim": "EditingController owns native input/textarea draft and commits; select() stays synchronous."
-            },
-            {
-              "path": "packages/elements/src/forms-private/form-field.ts",
-              "startLine": 78,
-              "endLine": 150,
-              "sha256": "0962086c61c18e98818ed658aaab8efe76f5204af42aff0e3b340e1efafffc49",
-              "claim": "FormController, native focus/blur/check/report validity, reset/restoration are synchronous owner contracts."
-            }
-          ],
-          "codeDelivery": "canonical static imports; no feature-level async code split in inspected source",
-          "dataDelivery": "local authored properties/descriptors; no internal network delivery",
-          "construction": "essential-eager",
-          "virtualization": "none in inspected feature",
-          "consumer": "Consumers of this tag under its existing contract; no measured adoption/unused-frequency claim is made by this source audit.",
-          "semanticDependencies": [],
-          "synchronousConstraints": [
-            "Preserve the existing component transaction, focus and native-gesture contracts; no asynchronous semantic API is added by this disposition."
-          ],
-          "ssr": "Existing rendering/hydration contract remains unchanged. These source anchors do not establish new SSR, no-JavaScript or pre-hydration editing qualification.",
-          "retention": "Existing instance lifetime remains unchanged. This disposition adds no detach/recreate/eviction policy and makes no new heap or listener-retention claim.",
-          "reopeningTrigger": "Reassess only for a named independently useful generated feature with material unused cost, a usable fallback, and qualified ownership/discovery behavior.",
-          "deliveryAxes": {
-            "componentLoading": "Canonical tag loader is supported; see componentDelivery.",
-            "registration": "Explicit canonical dependency graph, separate from loading and readiness.",
-            "construction": "essential-eager",
-            "optionalCode": "canonical static imports; no feature-level async code split in inspected source",
-            "hydration": "Separate SSR/client owner; not ordinary feature materialization.",
-            "data": "local authored properties/descriptors; no internal network delivery",
-            "virtualization": "none in inspected feature"
-          }
-        },
-        {
-          "id": "en-reve/en-search-input/validation-feedback",
-          "version": 1,
-          "disposition": "already-conditional",
-          "support": "existing-conditional",
-          "deferredCosts": [],
-          "owner": "en-search-input",
-          "trigger": "Existing component state; see rationale and source evidence.",
-          "fallback": "Existing eager behavior remains available; no new async feature fallback is introduced by this source audit.",
-          "prerequisites": [],
-          "rationale": "Generated feedback is already conditional on current visible error/validation state. It is a small semantic consequence of validation, not a useful feature code boundary.",
-          "qualification": "source-verified",
-          "evidence": [
-            {
-              "path": "packages/elements/src/forms-private/form-field.ts",
-              "startLine": 264,
-              "endLine": 270,
-              "sha256": "0962086c61c18e98818ed658aaab8efe76f5204af42aff0e3b340e1efafffc49",
-              "claim": "Shared field error branch."
-            },
-            {
-              "path": "packages/elements/src/checkbox/template.ts",
-              "startLine": 29,
-              "endLine": 30,
-              "sha256": "22777a84d91536603a6dc424a72c7cbafa5a31ddb777bce7ef6c7934e1a0a1d1",
-              "claim": "Choice error branch."
-            },
-            {
-              "path": "packages/elements/src/internal/multiple-choice.ts",
-              "startLine": 288,
-              "endLine": 289,
-              "sha256": "ae49ba3c72d03fa523f1bd101d80b3416662a582965221c7b381c1e5ad1b0e89",
-              "claim": "Multi-choice error branch."
-            },
-            {
-              "path": "packages/elements/src/slider/template.ts",
-              "startLine": 53,
-              "endLine": 54,
-              "sha256": "408e4d4e11ebf804de56327deb0c5a10d7e1099d10c40b2000e419086dd38e8c",
-              "claim": "Slider error branch."
-            },
-            {
-              "path": "packages/elements/src/segmented-control/template.ts",
-              "startLine": 50,
-              "endLine": 51,
-              "sha256": "f196f3c9747105d596b39030ac685cf737e525bbce6badf27c4c278a909d6e0c",
-              "claim": "Segmented error branch."
-            }
-          ],
-          "codeDelivery": "canonical static imports; no feature-level async code split in inspected source",
-          "dataDelivery": "local authored properties/descriptors; no internal network delivery",
-          "construction": "already-conditional",
-          "virtualization": "none in inspected feature",
-          "consumer": "Consumers of this tag under its existing contract; no measured adoption/unused-frequency claim is made by this source audit.",
-          "semanticDependencies": [],
-          "synchronousConstraints": [
-            "Preserve the existing component transaction, focus and native-gesture contracts; no asynchronous semantic API is added by this disposition."
-          ],
-          "ssr": "Existing rendering/hydration contract remains unchanged. These source anchors do not establish new SSR, no-JavaScript or pre-hydration editing qualification.",
-          "retention": "Existing instance lifetime remains unchanged. This disposition adds no detach/recreate/eviction policy and makes no new heap or listener-retention claim.",
-          "reopeningTrigger": "Reassess only for a named independently useful generated feature with material unused cost, a usable fallback, and qualified ownership/discovery behavior.",
-          "deliveryAxes": {
-            "componentLoading": "Canonical tag loader is supported; see componentDelivery.",
-            "registration": "Explicit canonical dependency graph, separate from loading and readiness.",
-            "construction": "already-conditional",
-            "optionalCode": "canonical static imports; no feature-level async code split in inspected source",
-            "hydration": "Separate SSR/client owner; not ordinary feature materialization.",
-            "data": "local authored properties/descriptors; no internal network delivery",
-            "virtualization": "none in inspected feature"
-          }
-        }
-      ]
-    },
-    {
       "tag": "en-time-field",
       "componentDelivery": {
         "disposition": "implemented",
@@ -8878,7 +8714,7 @@
         "define": "@en-reve/elements/define/select.js"
       },
       "canonicalDependencies": [
-        "en-select-option"
+        "en-choice-option"
       ],
       "features": [
         {
@@ -9012,87 +8848,6 @@
             "componentLoading": "Canonical tag loader is supported; see componentDelivery.",
             "registration": "Explicit canonical dependency graph, separate from loading and readiness.",
             "construction": "already-conditional",
-            "optionalCode": "canonical static imports; no feature-level async code split in inspected source",
-            "hydration": "Separate SSR/client owner; not ordinary feature materialization.",
-            "data": "local authored properties/descriptors; no internal network delivery",
-            "virtualization": "none in inspected feature"
-          }
-        }
-      ]
-    },
-    {
-      "tag": "en-select-option",
-      "componentDelivery": {
-        "disposition": "implemented",
-        "entry": "@en-reve/elements/definitions/select-option.js",
-        "loader": "Canonical elementLoaders + DefinitionLoader load/ensure",
-        "registration": "Explicit dependencies-first ensure; load-only never registers.",
-        "evidence": [
-          {
-            "path": "packages/elements/src/lazy-manifest.ts",
-            "startLine": 73,
-            "endLine": 73,
-            "sha256": "b969737a1bb026084c77b79815e2e94c9cd31909cd628eddf69cb3ae46379839"
-          },
-          {
-            "path": "packages/elements/src/definitions/select-option.ts",
-            "startLine": 1,
-            "endLine": 8,
-            "sha256": "84e125435f9219f0279b0e7c271e80c614516a47eb618399b606aa0db243d9cd"
-          }
-        ]
-      },
-      "publicEntries": {
-        "class": "@en-reve/elements/select-option.js",
-        "definition": "@en-reve/elements/definitions/select-option.js",
-        "define": "@en-reve/elements/define/select-option.js"
-      },
-      "canonicalDependencies": [],
-      "features": [
-        {
-          "id": "en-reve/en-select-option/option-descriptor",
-          "version": 1,
-          "disposition": "not-applicable",
-          "support": "not-applicable",
-          "deferredCosts": [],
-          "owner": "en-select-option",
-          "trigger": "Existing component state; see rationale and source evidence.",
-          "fallback": "Existing eager behavior remains available; no new async feature fallback is introduced by this source audit.",
-          "prerequisites": [],
-          "rationale": "This tag contains metadata only and renders nothing; its parent owns native options and the form entry.",
-          "qualification": "source-verified",
-          "evidence": [
-            {
-              "path": "packages/elements/src/select-option/element.ts",
-              "startLine": 4,
-              "endLine": 11,
-              "sha256": "9c49f32d28bd69b2741fde41981b018828d16b6a96aeae799d0e190326c72bea",
-              "claim": "Explicit noninteractive descriptor contract and render nothing."
-            },
-            {
-              "path": "packages/elements/src/internal/selection-item.ts",
-              "startLine": 4,
-              "endLine": 38,
-              "sha256": "57bf15ac671691add2e3e89a53c17a17eb72ccf48cb0527afd701f789ef0dd6c",
-              "claim": "Reflects metadata for consistent browser/SSR reading."
-            }
-          ],
-          "codeDelivery": "canonical static imports; no feature-level async code split in inspected source",
-          "dataDelivery": "local authored properties/descriptors; no internal network delivery",
-          "construction": "not-applicable",
-          "virtualization": "none in inspected feature",
-          "consumer": "Consumers of this tag under its existing contract; no measured adoption/unused-frequency claim is made by this source audit.",
-          "semanticDependencies": [],
-          "synchronousConstraints": [
-            "Preserve the existing component transaction, focus and native-gesture contracts; no asynchronous semantic API is added by this disposition."
-          ],
-          "ssr": "Existing rendering/hydration contract remains unchanged. These source anchors do not establish new SSR, no-JavaScript or pre-hydration editing qualification.",
-          "retention": "Existing instance lifetime remains unchanged. This disposition adds no detach/recreate/eviction policy and makes no new heap or listener-retention claim.",
-          "reopeningTrigger": "Reassess only for a named independently useful generated feature with material unused cost, a usable fallback, and qualified ownership/discovery behavior.",
-          "deliveryAxes": {
-            "componentLoading": "Canonical tag loader is supported; see componentDelivery.",
-            "registration": "Explicit canonical dependency graph, separate from loading and readiness.",
-            "construction": "not-applicable",
             "optionalCode": "canonical static imports; no feature-level async code split in inspected source",
             "hydration": "Separate SSR/client owner; not ordinary feature materialization.",
             "data": "local authored properties/descriptors; no internal network delivery",
@@ -10585,7 +10340,7 @@
               "startLine": 36,
               "endLine": 61,
               "sha256": "cf1114b0d5c0b2e04fb64cf9bbd2ac160bcc31e153e2a1d111aa0532f79b733e",
-              "claim": "Max bounded 1\u201310, selected-control focus and render."
+              "claim": "Max bounded 1–10, selected-control focus and render."
             },
             {
               "path": "packages/elements/src/rating/template.ts",
@@ -12390,7 +12145,7 @@
         "define": "@en-reve/elements/define/segmented-control.js"
       },
       "canonicalDependencies": [
-        "en-segmented-item"
+        "en-choice-option"
       ],
       "features": [
         {
@@ -12526,80 +12281,6 @@
             "componentLoading": "Canonical tag loader is supported; see componentDelivery.",
             "registration": "Explicit canonical dependency graph, separate from loading and readiness.",
             "construction": "already-conditional",
-            "optionalCode": "canonical static imports; no feature-level async code split in inspected source",
-            "hydration": "Separate SSR/client owner; not ordinary feature materialization.",
-            "data": "local authored properties/descriptors; no internal network delivery",
-            "virtualization": "none in inspected feature"
-          }
-        }
-      ]
-    },
-    {
-      "tag": "en-segmented-item",
-      "componentDelivery": {
-        "disposition": "implemented",
-        "entry": "@en-reve/elements/definitions/segmented-item.js",
-        "loader": "Canonical elementLoaders + DefinitionLoader load/ensure",
-        "registration": "Explicit dependencies-first ensure; load-only never registers.",
-        "evidence": [
-          {
-            "path": "packages/elements/src/lazy-manifest.ts",
-            "startLine": 99,
-            "endLine": 99,
-            "sha256": "b969737a1bb026084c77b79815e2e94c9cd31909cd628eddf69cb3ae46379839"
-          },
-          {
-            "path": "packages/elements/src/definitions/segmented-item.ts",
-            "startLine": 1,
-            "endLine": 8,
-            "sha256": "007fa36c061111388525a6459e5ee1985739ab71526c9731658c2c7e4fe791ec"
-          }
-        ]
-      },
-      "publicEntries": {
-        "class": "@en-reve/elements/segmented-item.js",
-        "definition": "@en-reve/elements/definitions/segmented-item.js",
-        "define": "@en-reve/elements/define/segmented-item.js"
-      },
-      "canonicalDependencies": [],
-      "features": [
-        {
-          "id": "en-reve/en-segmented-item/segmented-label-descriptor",
-          "version": 1,
-          "disposition": "not-applicable",
-          "support": "not-applicable",
-          "deferredCosts": [],
-          "owner": "en-segmented-item",
-          "trigger": "Existing component state; see rationale and source evidence.",
-          "fallback": "Existing eager behavior remains available; no new async feature fallback is introduced by this source audit.",
-          "prerequisites": [],
-          "rationale": "Noninteractive label/metadata descriptor renders one slot; parent owns the radio and form state. No meaningful generated feature exists.",
-          "qualification": "source-verified",
-          "evidence": [
-            {
-              "path": "packages/elements/src/segmented-item/element.ts",
-              "startLine": 4,
-              "endLine": 12,
-              "sha256": "c7824d7376f773d09f844c64b911abe2712fce977ba101b14785a8b725b985f1",
-              "claim": "Explicit descriptor-only ownership and one-slot render."
-            }
-          ],
-          "codeDelivery": "canonical static imports; no feature-level async code split in inspected source",
-          "dataDelivery": "local authored properties/descriptors; no internal network delivery",
-          "construction": "not-applicable",
-          "virtualization": "none in inspected feature",
-          "consumer": "Consumers of this tag under its existing contract; no measured adoption/unused-frequency claim is made by this source audit.",
-          "semanticDependencies": [],
-          "synchronousConstraints": [
-            "Preserve the existing component transaction, focus and native-gesture contracts; no asynchronous semantic API is added by this disposition."
-          ],
-          "ssr": "Existing rendering/hydration contract remains unchanged. These source anchors do not establish new SSR, no-JavaScript or pre-hydration editing qualification.",
-          "retention": "Existing instance lifetime remains unchanged. This disposition adds no detach/recreate/eviction policy and makes no new heap or listener-retention claim.",
-          "reopeningTrigger": "Reassess only for a named independently useful generated feature with material unused cost, a usable fallback, and qualified ownership/discovery behavior.",
-          "deliveryAxes": {
-            "componentLoading": "Canonical tag loader is supported; see componentDelivery.",
-            "registration": "Explicit canonical dependency graph, separate from loading and readiness.",
-            "construction": "not-applicable",
             "optionalCode": "canonical static imports; no feature-level async code split in inspected source",
             "hydration": "Separate SSR/client owner; not ordinary feature materialization.",
             "data": "local authored properties/descriptors; no internal network delivery",

@@ -115,7 +115,7 @@ customElements.define('en-ssr-tree-frame', TreeFrame);
 test('tree finalization coexists with other adapters and ordinary custom shadow roots', async () => {
   const document = parse(await renderToString(html`<en-card><h2 slot="header">Heading</h2>
     <en-ssr-tree-frame></en-ssr-tree-frame>
-    <en-select value="a"><en-select-option value="a">Choice</en-select-option></en-select>
+    <en-select value="a"><en-choice-option value="a">Choice</en-choice-option></en-select>
     <en-breadcrumbs><a href="/">Home</a><span>Here</span></en-breadcrumbs>
     <en-textarea value="Text"></en-textarea>
   </en-card>`));

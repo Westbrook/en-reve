@@ -32,7 +32,7 @@ export interface SiteThemeSummary {
 
 const CATEGORY_RULES: readonly [string, RegExp][] = [
 	['Actions', /^en-(button|button-group|toggle-button|toggle-group|link|action-overflow|toolbar)/],
-	['Forms & Input', /^en-(text-field|input|textarea|checkbox|switch|radio|field|search-input|number-field|otp-field|slider|range-slider|rating|file-upload|validation-summary|date-input|questionnaire)/],
+	['Forms & Input', /^en-(text-field|input|textarea|checkbox|switch|radio|field|number-field|otp-field|slider|range-slider|rating|file-upload|validation-summary|date-input|questionnaire)/],
 	['Selection & Pickers', /^en-(select|combobox|multiselect|choice-option|segmented-|calendar|date-picker|time-field|color-)/],
 	['Navigation', /^en-(tabs|tab|navigation|breadcrumb|pagination|tree|progress-step)/],
 	['Overlays & Menus', /^en-(dialog|drawer|sheet|popover|tooltip|hover-card|menu|menubar|command|toast|context-menu)/],

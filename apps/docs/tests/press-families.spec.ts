@@ -7,14 +7,14 @@ const families=['segmented','accordion','tab','rating','combobox-trigger','navig
 async function mount(page:Page,mode:'light'|'dark'='light'){
  await page.goto('/legacy/showcase');await expect(page.getByRole('button',{name:'Download JSON',exact:true})).toBeEnabled();
  await page.evaluate(()=>{document.body.innerHTML=`<main class="en-foundation" data-en-theme="press-test" data-en-appearance="light" style="padding:40px;display:grid;gap:16px;max-width:650px">
- <en-segmented-control id="segments" label="View" value="one"><en-segmented-item value="one">One</en-segmented-item><en-segmented-item value="two">Two</en-segmented-item><en-segmented-item value="three" disabled>Disabled</en-segmented-item></en-segmented-control>
+ <en-segmented-control id="segments" label="View" value="one"><en-choice-option value="one">One</en-choice-option><en-choice-option value="two">Two</en-choice-option><en-choice-option value="three" disabled>Disabled</en-choice-option></en-segmented-control>
  <en-segmented-control id="items" label="Items"></en-segmented-control>
  <en-accordion><en-accordion-item id="accordion" value="details" label="More">Content</en-accordion-item></en-accordion>
  <en-tabs><en-tab id="tab" slot="tab" value="tab">Tab</en-tab><en-tab-panel slot="panel" value="tab">Panel</en-tab-panel></en-tabs>
  <en-rating id="rating" label="Rating" value="2"></en-rating>
  <en-combobox id="combo" label="Search"></en-combobox>
  <en-switch id="switch" checked>Switch</en-switch><en-checkbox id="checkbox" checked>Checkbox</en-checkbox><en-radio id="radio" checked>Radio</en-radio>
- <en-select id="select" label="Select"><en-select-option value="one">One</en-select-option></en-select>
+ <en-select id="select" label="Select"><en-choice-option value="one">One</en-choice-option></en-select>
  <en-number-field id="number" label="Count" value="2"></en-number-field>
  <a id="navigation" class="en-navigation-link" href="#target" aria-current="page">Current page</a>
  <button id="editor-token" data-token>Editable chip</button>

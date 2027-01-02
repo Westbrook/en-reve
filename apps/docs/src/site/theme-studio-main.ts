@@ -4,7 +4,6 @@ import '@en-reve/elements/define/alert.js';
 import '@en-reve/elements/define/badge.js';
 import '@en-reve/elements/define/card.js';
 import '@en-reve/elements/define/checkbox.js';
-import '@en-reve/elements/define/search-input.js';
 import '@en-reve/elements/define/segmented-control.js';
 import '@en-reve/elements/define/switch.js';
 import '@en-reve/elements/define/text-field.js';

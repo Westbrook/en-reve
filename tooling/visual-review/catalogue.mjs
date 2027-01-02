@@ -27,7 +27,7 @@ export const authoredStates=[
  {id:'mixed-toolbar',state:'validation',actions:[fill('[data-study-title] input',''),click('[data-specimen="mixed-toolbar"] en-button:has-text("Apply preview settings")')],checks:[attribute('[data-study-title] input','aria-invalid','true')]},
  {id:'mixed-toolbar',state:'applied',actions:[fill('[data-study-title] input','Review study'),click('[data-specimen="mixed-toolbar"] en-button:has-text("Apply preview settings")')],checks:[text('[data-study-result]','Review study: PNG')]},
  {id:'text-fields',state:'editing',actions:[fill('[data-specimen="text-fields"] en-text-field[label="Project name"] input','Shared review draft')],checks:[check('value','[data-specimen="text-fields"] en-text-field[label="Project name"] input','Shared review draft')]},
- {id:'long-text-search',state:'multiline-and-query',actions:[fill('[data-specimen="long-text-search"] textarea','First direction\nSecond direction\nThird direction'),fill('[data-specimen="long-text-search"] en-search-input input','studio')],checks:[check('value','[data-specimen="long-text-search"] textarea','First direction\nSecond direction\nThird direction')]},
+ {id:'long-text-search',state:'multiline-and-query',actions:[fill('[data-specimen="long-text-search"] textarea','First direction\nSecond direction\nThird direction'),fill('[data-specimen="long-text-search"] en-text-field[type="search"] input','studio')],checks:[check('value','[data-specimen="long-text-search"] textarea','First direction\nSecond direction\nThird direction')]},
  {id:'checkboxes-switches',state:'checked-and-focused',actions:[click('#example-include-drafts input')],checks:[check('checked','#example-include-drafts input')]},
  {id:'radio-group',state:'highest-quality',actions:[click('[data-specimen="radio-group"] en-radio[value="best"] input')],checks:[check('checked','[data-specimen="radio-group"] en-radio[value="best"] input')]},
  {id:'tabs',state:'layout',actions:[click('#inspector-tab-layout')],checks:[attribute('#inspector-tab-layout','aria-selected','true'),visible('#inspector-panel-layout')]},
@@ -38,7 +38,7 @@ export const authoredStates=[
  {id:'popover-tooltip',state:'tooltip-focus',capture:'viewport',actions:[action('focus','#context-help-trigger button')],checks:[visible('en-tooltip[for="context-help-trigger"] [role="tooltip"]')]},
  {id:'workflow:sso',page:'sso',state:'validation',actions:[click('[data-sso-form="account"] en-button')],checks:[visible('[data-sso-validation]')]},
  {id:'workflow:sso',page:'sso',state:'provider-step',actions:[fill('#sso-workspace input','Studio'),fill('#sso-email input','review@example.com'),click('[data-sso-form="account"] en-button')],checks:[visible('[data-sso-form="provider"]')]},
- {id:'workflow:assets',page:'assets',state:'empty-search',actions:[fill('en-search-input[label="Find assets"] input','no-matching-asset')],checks:[text('[data-assets-count]','0 of')]},
+ {id:'workflow:assets',page:'assets',state:'empty-search',actions:[fill('en-text-field[type="search"][label="Find assets"] input','no-matching-asset')],checks:[text('[data-assets-count]','0 of')]},
  ...[
   {
     "id": "color-wheel",

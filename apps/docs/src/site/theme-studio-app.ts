@@ -330,7 +330,7 @@ export class SiteThemeStudioApp extends EnSitePage {
 						</div>
 
 						<div class="studio-token-picker">
-							<en-search-input
+							<en-text-field type="search"
 								id="studio-token-search"
 								label="Filter tokens"
 								size="small"
@@ -339,7 +339,7 @@ export class SiteThemeStudioApp extends EnSitePage {
 									this.tokenSearch = e.detail?.value ?? '';
 									this.requestUpdate();
 								}}
-							></en-search-input>
+							></en-text-field>
 
 							<en-select
 								id="studio-token-select"

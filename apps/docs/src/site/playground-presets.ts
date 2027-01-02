@@ -99,10 +99,6 @@ if (el && 'items' in el) {
 		html: `<en-textarea id="demo-target" label="Release notes" rows="3" value="Zero-CLS SSR/DSD hydration verified across 180 samples." style="inline-size:min(100%,24rem)"></en-textarea>`,
 		targetSelector: '#demo-target',
 	},
-	'en-search-input': {
-		html: `<en-search-input id="demo-target" label="Filter tokens" placeholder="Search color, radius, or motion…" style="inline-size:min(100%,22rem)"></en-search-input>`,
-		targetSelector: '#demo-target',
-	},
 	'en-number-field': {
 		html: `<en-number-field id="demo-target" label="Grid columns" value="12" min="1" max="24" step="1"></en-number-field>`,
 		targetSelector: '#demo-target',
@@ -124,99 +120,10 @@ if (el && 'items' in el) {
 		targetSelector: '#demo-target',
 	},
 	'en-choice-option': {
-		html: `<en-checkbox-group label="Review disciplines" cards value='["a11y"]' style="inline-size:min(100%,24rem)">
-  <en-choice-option id="demo-target" value="a11y" description="Verify keyboard focus, labels, and contrast.">Accessibility review</en-choice-option>
-  <en-choice-option value="perf" description="Check cold LCP, INP, and zero-CLS hydration.">Performance gate</en-choice-option>
-</en-checkbox-group>`,
-		targetSelector: '#demo-target',
-	},
-	'en-switch': {
-		html: `<en-switch id="demo-target" label="Sync design tokens automatically" checked></en-switch>`,
-		targetSelector: '#demo-target',
-	},
-	'en-radio-group': {
-		html: `<en-radio-group id="demo-target" label="Color profile" value="p3">
-  <en-radio value="srgb" label="sRGB (Standard web)"></en-radio>
-  <en-radio value="p3" label="Display P3 (Wide gamut)"></en-radio>
-  <en-radio value="cmyk" label="CMYK Proof"></en-radio>
-</en-radio-group>`,
-		targetSelector: '#demo-target',
-	},
-	'en-radio': {
-		html: `<en-radio-group label="Publish cadence" value="weekly">
-  <en-radio id="demo-target" value="weekly" label="Weekly release"></en-radio>
-  <en-radio value="manual" label="Manual approval"></en-radio>
-</en-radio-group>`,
-		targetSelector: '#demo-target',
-	},
-	'en-slider': {
-		html: `<en-slider id="demo-target" label="Layer opacity" min="0" max="100" value="78" show-value style="inline-size:min(100%,22rem)"></en-slider>`,
-		targetSelector: '#demo-target',
-	},
-	'en-range-slider': {
-		html: `<en-range-slider id="demo-target" label="Frame range" min="0" max="120" start="24" end="96" style="inline-size:min(100%,22rem)"></en-range-slider>`,
-		targetSelector: '#demo-target',
-	},
-	'en-rating': {
-		html: `<en-rating id="demo-target" label="Review clarity" value="4" max="5"></en-rating>`,
-		targetSelector: '#demo-target',
-	},
-	'en-select': {
-		html: `<en-select id="demo-target" label="Density preset" value="comfortable" style="inline-size:min(100%,18rem)">
-  <en-select-option value="compact">Compact</en-select-option>
-  <en-select-option value="comfortable">Comfortable</en-select-option>
-  <en-select-option value="spacious">Spacious</en-select-option>
-</en-select>`,
-		targetSelector: '#demo-target',
-	},
-	'en-select-option': {
-		html: `<en-select label="Export codec" value="avif" style="inline-size:min(100%,18rem)">
-  <en-select-option id="demo-target" value="avif">AVIF</en-select-option>
-  <en-select-option value="webp">WebP</en-select-option>
-  <en-select-option value="png">PNG</en-select-option>
-</en-select>`,
-		targetSelector: '#demo-target',
-	},
-	'en-combobox': {
-		html: `<en-combobox id="demo-target" label="Assign reviewer" placeholder="Type a name…" style="inline-size:min(100%,20rem)"></en-combobox>`,
-		js: `const el = stage.querySelector('#demo-target');
-if (el && 'items' in el) {
-  el.items = [
-    { value: 'ada', label: 'Ada Lovelace' },
-    { value: 'grace', label: 'Grace Hopper' },
-    { value: 'alan', label: 'Alan Turing' },
-    { value: 'margaret', label: 'Margaret Hamilton' },
-  ];
-}`,
-		targetSelector: '#demo-target',
-	},
-	'en-multiselect': {
-		html: `<en-multiselect id="demo-target" label="Target platforms" style="inline-size:min(100%,22rem)"></en-multiselect>`,
-		js: `const el = stage.querySelector('#demo-target');
-if (el && 'items' in el) {
-  el.items = [
-    { value: 'web', label: 'Web' },
-    { value: 'ios', label: 'iOS' },
-    { value: 'android', label: 'Android' },
-    { value: 'desktop', label: 'Desktop' },
-  ];
-  el.value = ['web'];
-}`,
-		targetSelector: '#demo-target',
-	},
-	'en-segmented-control': {
-		html: `<en-segmented-control id="demo-target" label="Canvas view" value="design">
-  <en-segmented-item value="design">Design</en-segmented-item>
-  <en-segmented-item value="prototype">Prototype</en-segmented-item>
-  <en-segmented-item value="inspect">Inspect</en-segmented-item>
-</en-segmented-control>`,
-		targetSelector: '#demo-target',
-	},
-	'en-segmented-item': {
 		html: `<en-segmented-control label="Alignment" value="start">
-  <en-segmented-item id="demo-target" value="start">Start</en-segmented-item>
-  <en-segmented-item value="center">Center</en-segmented-item>
-  <en-segmented-item value="end">End</en-segmented-item>
+  <en-choice-option id="demo-target" value="start">Start</en-choice-option>
+  <en-choice-option value="center">Center</en-choice-option>
+  <en-choice-option value="end">End</en-choice-option>
 </en-segmented-control>`,
 		targetSelector: '#demo-target',
 	},
@@ -1166,7 +1073,7 @@ export function buildComponentAccessibilityNotes(component: APIComponent): reado
 			detail: 'Supports Arrow, Home, and End navigation with predictable Tab stops and preserved focus when items update.',
 		});
 	}
-	if (events.has('en-input') || /text-field|textarea|search-input|number-field|otp|rich-text|token-editor/.test(tag)) {
+	if (events.has('en-input') || /text-field|textarea|number-field|otp|rich-text|token-editor/.test(tag)) {
 		notes.push({
 			title: 'EditingController IME & draft preservation',
 			detail: 'Owns the live native input without competing Lit .value writes — preserving IME composition, selection range, and drafts on canceled en-change.',

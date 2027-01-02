@@ -246,6 +246,26 @@ export async function generateCandidateCem(options: GenerateOptions) {
     manifest = result.manifest; topology = result.proofs.topology; localConstructorProofs = result.proofs;
     constructorComposition = {version: 1, route: 'exact-declaration-hybrid', proofs: portableConstructorProofs(parsed, sourceFiles, sourceRoot, result.proofs)};
   }
+  for (const source of sourceFiles) for (const node of source.statements) {
+    if (!ts.isClassDeclaration(node) || !node.name) continue;
+    const omittedAttrs = parseCemClassTags(node).omitInherited?.attributes;
+    if (!omittedAttrs?.length) continue;
+    const omittedSet = new Set(omittedAttrs);
+    const mod = manifest.modules.find((item: any) => item.path === sourcePath(source));
+    const decl = mod?.declarations?.find((item: any) => item.kind === 'class' && item.name === node.name!.text);
+    if (!decl) continue;
+    const omittedFields = new Set<string>();
+    if (Array.isArray(decl.attributes)) {
+      decl.attributes = decl.attributes.filter((attr: any) => {
+        if (!omittedSet.has(attr.name)) return true;
+        if (attr.fieldName) omittedFields.add(attr.fieldName);
+        return false;
+      });
+    }
+    if (Array.isArray(decl.members) && omittedFields.size) {
+      decl.members = decl.members.filter((m: any) => !(m.kind === 'field' && omittedFields.has(m.name) && m.inheritedFrom));
+    }
+  }
   const literalTypeAliases = sourceFiles.flatMap(source => source.statements.flatMap(statement => {
     if (!ts.isTypeAliasDeclaration(statement) || !ts.isUnionTypeNode(statement.type)) return [];
     const members = statement.type.types;

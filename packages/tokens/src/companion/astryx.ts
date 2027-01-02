@@ -66,7 +66,7 @@ export const astryxTargets = {
   'stateful-switch': ['en-switch', '.en-switch'],
   'overlay-checkbox': ['en-checkbox', '.en-checkbox'],
   'inset-tab': ['en-tab', '.en-tab'],
-  'inset-field': ['en-text-field', 'en-search-input', 'en-textarea', 'en-combobox', 'en-select', 'en-number-field', 'en-token-editor', '.en-input', '.en-textarea', '.en-select', '.en-number-group'],
+  'inset-field': ['en-text-field', 'en-textarea', 'en-combobox', 'en-select', 'en-number-field', 'en-token-editor', '.en-input', '.en-textarea', '.en-select', '.en-number-group'],
   'raised-segments': ['en-segmented-control', '.en-segmented-control'],
   'dialog-surface': ['en-dialog', '.en-dialog'],
   'token-text': ['en-token-editor'],

@@ -24,20 +24,20 @@ export const assetsStyles = css`
 	   Empty descriptions collapse instead of mirroring the label's height. */
 	.assets-filters > * { display:grid; grid-row:span 3; grid-template-rows:subgrid; row-gap:0; min-inline-size:0; margin-block-start:var(--en-space-4); }
 	.assets-filters > :first-child { margin-block-start:0; }
-	.assets-filters > :is(en-search-input,en-select,en-segmented-control)::part(field) { display:contents; }
-	.assets-filters > :is(en-search-input,en-select,en-segmented-control)::part(label) { grid-row:1; align-self:end; margin:0; padding-block-end:var(--en-field-gap,var(--en-space-label-control)); }
-	.assets-filters > :is(en-search-input,en-select)::part(focus-frame),
+	.assets-filters > :is(en-text-field,en-select,en-segmented-control)::part(field) { display:contents; }
+	.assets-filters > :is(en-text-field,en-select,en-segmented-control)::part(label) { grid-row:1; align-self:end; margin:0; padding-block-end:var(--en-field-gap,var(--en-space-label-control)); }
+	.assets-filters > :is(en-text-field,en-select)::part(focus-frame),
 	.assets-filters > en-segmented-control::part(options),
 	.assets-filters > en-button::part(control) { grid-row:2; align-self:center; margin-block:0; }
-	.assets-filters > :is(en-search-input,en-select,en-segmented-control)::part(description) { grid-row:3; align-self:start; margin:0; }
+	.assets-filters > :is(en-text-field,en-select,en-segmented-control)::part(description) { grid-row:3; align-self:start; margin:0; }
 	.assets-filters > en-button { justify-self:start; }
 	@container en-assets (inline-size >= ${pairedFiltersWidth}) {
 		.assets-filters { grid-template-columns:minmax(0,1fr) minmax(0,max-content); }
-		.assets-filters > :is(en-search-input,en-button) { grid-column:1 / -1; }
+		.assets-filters > :is(en-text-field,en-button) { grid-column:1 / -1; }
 	}
 	@container en-assets (inline-size >= calc(2 * ${fullFiltersWidth})) {
 		.assets-filters { grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,max-content) minmax(0,max-content); }
-		.assets-filters > :is(en-search-input,en-select,en-segmented-control,en-button) { grid-column:auto; margin-block-start:0; }
+		.assets-filters > :is(en-text-field,en-select,en-segmented-control,en-button) { grid-column:auto; margin-block-start:0; }
 	}
 	.assets-results-heading,.assets-actions { display:flex; gap:var(--en-space-3); align-items:center; flex-wrap:wrap; }
 	.assets-results-heading { justify-content:space-between; }

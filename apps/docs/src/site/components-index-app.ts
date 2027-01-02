@@ -1,5 +1,5 @@
 import { html, nothing } from 'lit';
-import type { EnSearchInput } from '@en-reve/elements/search-input.js';
+import type { EnTextField } from '@en-reve/elements/text-field.js';
 import { acceptValueChange } from '../change-consumption.js';
 import { COMPONENT_CATEGORIES, COMPONENT_COUNT, SITE_COMPONENTS } from './catalog-data.js';
 import { EnSitePage, type SiteNavSection } from './shell.js';
@@ -20,7 +20,7 @@ export class SiteComponentsIndexApp extends EnSitePage {
 	private resetFilters() {
 		this.filterCategory = 'all';
 		this.filterQuery = '';
-		const searchEl = this.querySelector<EnSearchInput>('#comp-directory-search');
+		const searchEl = this.querySelector<EnTextField>('#comp-directory-search');
 		if (searchEl) searchEl.value = '';
 		this.requestUpdate();
 	}
@@ -52,7 +52,7 @@ export class SiteComponentsIndexApp extends EnSitePage {
 
 				<div class="comp-filter-bar">
 					<div class="comp-filter-controls">
-						<en-search-input
+						<en-text-field type="search"
 							id="comp-directory-search"
 							class="comp-directory-search"
 							label="Filter components"
@@ -69,7 +69,7 @@ export class SiteComponentsIndexApp extends EnSitePage {
 									return val;
 								});
 							}}
-						></en-search-input>
+						></en-text-field>
 
 						<en-select
 							id="comp-directory-category"

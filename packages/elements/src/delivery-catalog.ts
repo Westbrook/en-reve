@@ -2021,39 +2021,6 @@ export const deliveryCatalog: DeliveryCatalog = freezeDeliveryData<DeliveryCatal
       ]
     },
     {
-      "tag": "en-search-input",
-      "entry": "@en-reve/elements/definitions/search-input.js",
-      "dependencies": [],
-      "profiles": [
-        "en-reve/eager",
-        "en-reve/date-picker-single-deferred"
-      ],
-      "features": [
-        {
-          "id": "en-reve/en-search-input/native-search-editor",
-          "version": "1",
-          "disposition": "essential-eager",
-          "support": "eager",
-          "owner": "en-search-input",
-          "deferredCosts": [],
-          "trigger": "Existing component state; see rationale and source evidence.",
-          "fallback": "Existing eager behavior remains available; no new async feature fallback is introduced by this source audit.",
-          "prerequisites": []
-        },
-        {
-          "id": "en-reve/en-search-input/validation-feedback",
-          "version": "1",
-          "disposition": "already-conditional",
-          "support": "existing-conditional",
-          "owner": "en-search-input",
-          "deferredCosts": [],
-          "trigger": "Existing component state; see rationale and source evidence.",
-          "fallback": "Existing eager behavior remains available; no new async feature fallback is introduced by this source audit.",
-          "prerequisites": []
-        }
-      ]
-    },
-    {
       "tag": "en-time-field",
       "entry": "@en-reve/elements/definitions/time-field.js",
       "dependencies": [],
@@ -2183,7 +2150,7 @@ export const deliveryCatalog: DeliveryCatalog = freezeDeliveryData<DeliveryCatal
       "tag": "en-select",
       "entry": "@en-reve/elements/definitions/select.js",
       "dependencies": [
-        "en-select-option"
+        "en-choice-option"
       ],
       "profiles": [
         "en-reve/eager",
@@ -2207,28 +2174,6 @@ export const deliveryCatalog: DeliveryCatalog = freezeDeliveryData<DeliveryCatal
           "disposition": "already-conditional",
           "support": "existing-conditional",
           "owner": "en-select",
-          "deferredCosts": [],
-          "trigger": "Existing component state; see rationale and source evidence.",
-          "fallback": "Existing eager behavior remains available; no new async feature fallback is introduced by this source audit.",
-          "prerequisites": []
-        }
-      ]
-    },
-    {
-      "tag": "en-select-option",
-      "entry": "@en-reve/elements/definitions/select-option.js",
-      "dependencies": [],
-      "profiles": [
-        "en-reve/eager",
-        "en-reve/date-picker-single-deferred"
-      ],
-      "features": [
-        {
-          "id": "en-reve/en-select-option/option-descriptor",
-          "version": "1",
-          "disposition": "not-applicable",
-          "support": "not-applicable",
-          "owner": "en-select-option",
           "deferredCosts": [],
           "trigger": "Existing component state; see rationale and source evidence.",
           "fallback": "Existing eager behavior remains available; no new async feature fallback is introduced by this source audit.",
@@ -3005,7 +2950,7 @@ export const deliveryCatalog: DeliveryCatalog = freezeDeliveryData<DeliveryCatal
       "tag": "en-segmented-control",
       "entry": "@en-reve/elements/definitions/segmented-control.js",
       "dependencies": [
-        "en-segmented-item"
+        "en-choice-option"
       ],
       "profiles": [
         "en-reve/eager",
@@ -3029,28 +2974,6 @@ export const deliveryCatalog: DeliveryCatalog = freezeDeliveryData<DeliveryCatal
           "disposition": "already-conditional",
           "support": "existing-conditional",
           "owner": "en-segmented-control",
-          "deferredCosts": [],
-          "trigger": "Existing component state; see rationale and source evidence.",
-          "fallback": "Existing eager behavior remains available; no new async feature fallback is introduced by this source audit.",
-          "prerequisites": []
-        }
-      ]
-    },
-    {
-      "tag": "en-segmented-item",
-      "entry": "@en-reve/elements/definitions/segmented-item.js",
-      "dependencies": [],
-      "profiles": [
-        "en-reve/eager",
-        "en-reve/date-picker-single-deferred"
-      ],
-      "features": [
-        {
-          "id": "en-reve/en-segmented-item/segmented-label-descriptor",
-          "version": "1",
-          "disposition": "not-applicable",
-          "support": "not-applicable",
-          "owner": "en-segmented-item",
           "deferredCosts": [],
           "trigger": "Existing component state; see rationale and source evidence.",
           "fallback": "Existing eager behavior remains available; no new async feature fallback is introduced by this source audit.",

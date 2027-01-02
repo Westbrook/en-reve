@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 const shared = '--en-control-background:rgb(235,235,235);--en-control-color:rgb(50,50,50);--en-control-inline-padding:28px;--en-control-radius:18px';
 const input = '--en-input-background:rgb(230,220,250);--en-input-color:rgb(55,25,90);--en-input-inline-padding:12px';
-const fieldTags = ['text-field','search-input','date-input','textarea','select','number-field','color-field','file-upload','combobox'];
+const fieldTags = ['text-field','date-input','textarea','select','number-field','color-field','file-upload','combobox'];
 
 async function mount(page: Page, tags: string[], style = shared) {
   await page.evaluate(async ({tags,style}) => {

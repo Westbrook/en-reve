@@ -13,7 +13,7 @@ export function invalidPartsTemplate() {
         <en-radio id=${`${mode}-radio`} data-invalid-case required value="alpha" ?checked=${application} error=${error} label="Radio"></en-radio>
       </en-radio-group>
       <en-switch id=${`${mode}-switch`} data-invalid-case required ?checked=${application} error=${error} label="Switch"></en-switch>
-      <en-search-input id=${`${mode}-search`} data-invalid-case required value=${application ? 'Server search' : ''} error=${error} label="Search"></en-search-input>
+      <en-text-field type="search" id=${`${mode}-search`} data-invalid-case required value=${application ? 'Server search' : ''} error=${error} label="Search"></en-text-field>
       <en-otp-field id=${`${mode}-otp`} data-invalid-case required value=${application ? '012345' : ''} error=${error} label="Verification code"></en-otp-field>
       <en-textarea id=${`${mode}-textarea`} data-invalid-case required value=${application ? 'Server notes' : ''} error=${error} label="Notes"></en-textarea>
       <en-number-field id=${`${mode}-number`} data-invalid-case required value=${application ? '12' : ''} error=${error} label="Quantity"></en-number-field>

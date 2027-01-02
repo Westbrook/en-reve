@@ -206,7 +206,7 @@ export class APIReferenceApp extends LitElement {
 				<div class="page-heading"><div><h1>API reference</h1><p class="lede">Find a component, its imports, and the public API recorded in this build.</p></div><en-badge>${reference.components.length} components</en-badge></div>
 				<p><a href="#api-content-recipes">Layout and content recipes</a> · <a href="/reviews/framework-consumption.md">Framework consumption and SSR ownership</a></p>
 				<div class="api-chooser">
-					<en-search-input label="Find a component" placeholder="Tag, class or API name" .value=${this.query} @en-change=${this.search}></en-search-input>
+					<en-text-field type="search" label="Find a component" placeholder="Tag, class or API name" .value=${this.query} @en-change=${this.search}></en-text-field>
 					<en-select label="Component" .items=${options} .value=${component?.tagName ?? ''} @en-change=${this.choose}></en-select>
 				</div>
 				<p class="api-results" role="status" aria-live="polite">${matches.length} matching component${matches.length === 1 ? '' : 's'}.${selectedOutsideSearch ? ` ${component.tagName} remains selected.` : nothing}</p>

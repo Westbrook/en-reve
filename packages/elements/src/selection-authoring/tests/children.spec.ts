@@ -1,8 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 
 const fields = [
-	{ id: 'format', tag: 'en-select-option', initial: 'svg', proposed: 'png', disabled: 'avif', fallback: 'fallback-svg' },
-	{ id: 'appearance', tag: 'en-segmented-item', initial: 'dark', proposed: 'light', disabled: 'sepia', fallback: 'fallback-dark' },
+	{ id: 'format', tag: 'en-choice-option', initial: 'svg', proposed: 'png', disabled: 'avif', fallback: 'fallback-svg' },
+	{ id: 'appearance', tag: 'en-choice-option', initial: 'dark', proposed: 'light', disabled: 'sepia', fallback: 'fallback-dark' },
 ] as const;
 type Field = typeof fields[number];
 
@@ -320,7 +320,7 @@ test('select child edits update private option labels, values and availability; 
 	await expect(page.locator('#format option[value="svg"]')).toHaveText('Attribute fallback');
 	await expect(page.locator('#format select')).toBeFocused();
 	await page.locator('#format').evaluate(host => {
-		const child = document.createElement('en-select-option') as any;
+		const child = document.createElement('en-choice-option') as any;
 		child.id = 'format-webp'; child.value = 'webp'; child.textContent = 'WebP'; host.append(child);
 	});
 	await expect(page.locator('#format option[value="webp"]')).toHaveText('WebP');
@@ -348,7 +348,7 @@ test('segmented labels retain their authored rich nodes while additions, renamin
 	await page.locator('#rich-light strong').evaluate(node => { node.textContent = 'Bright'; });
 	await expect(page.getByRole('radio', { name: 'Bright mode', exact: true })).toBeChecked();
 	await page.locator('#appearance').evaluate(host => {
-		const child = document.createElement('en-segmented-item') as any;
+		const child = document.createElement('en-choice-option') as any;
 		child.id = 'appearance-auto'; child.value = 'auto'; child.label = 'Automatic'; host.append(child);
 	});
 	// Playwright's name calculator omits fallback text through these nested slots.
@@ -682,9 +682,9 @@ test('same-turn transfer between segmented parents preserves the receiving proje
 		const donor = document.createElement('en-segmented-control') as any;
 		donor.id = 'donor'; donor.setAttribute('name', 'donor'); donor.setAttribute('value', 'donor-stay');
 		const donorLabel = document.createElement('span'); donorLabel.slot = 'label'; donorLabel.textContent = 'Donor choices'; donor.append(donorLabel);
-		const moving = document.createElement('en-segmented-item'); moving.id = 'moving-choice'; moving.setAttribute('value', 'moving');
+		const moving = document.createElement('en-choice-option'); moving.id = 'moving-choice'; moving.setAttribute('value', 'moving');
 		const rich = document.createElement('strong'); rich.id = 'moving-rich'; rich.textContent = 'Moving item'; moving.append(rich);
-		const stay = document.createElement('en-segmented-item'); stay.setAttribute('value', 'donor-stay'); stay.textContent = 'Donor stay';
+		const stay = document.createElement('en-choice-option'); stay.setAttribute('value', 'donor-stay'); stay.textContent = 'Donor stay';
 		donor.append(moving, stay); form.append(donor);
 		(window as any).movingNodes = { child: moving, rich };
 	});

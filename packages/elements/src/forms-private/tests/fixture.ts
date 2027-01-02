@@ -1,7 +1,6 @@
 import { html, render } from 'lit';
 import { EnTextField } from '../../text-field/element.js';
 import { EnTextarea } from '../../textarea/element.js';
-import { EnSearchInput } from '../../search-input/element.js';
 import { EnDateInput } from '../../date-input/element.js';
 import { EnSelect } from '../../select/element.js';
 import { EnNumberField } from '../../number-field/element.js';
@@ -9,7 +8,7 @@ import { EnColorField } from '../../color-field/element.js';
 import { EnOtpField } from '../../otp-field.js';
 
 for (const [name, constructor] of [
-  ['en-text-field', EnTextField], ['en-textarea', EnTextarea], ['en-search-input', EnSearchInput],
+  ['en-text-field', EnTextField], ['en-textarea', EnTextarea],
   ['en-date-input', EnDateInput], ['en-select', EnSelect], ['en-number-field', EnNumberField],
   ['en-color-field', EnColorField], ['en-otp-field', EnOtpField],
 ] as const) customElements.define(name, constructor);
@@ -25,7 +24,7 @@ render(html`
       <legend>Document settings</legend>
       <en-text-field id="email" label="Contact email" description="Use your work email." name="email" type="email" required value="first@example.com"></en-text-field>
       <en-textarea id="notes" label="Project notes" name="notes" value="Initial notes"></en-textarea>
-      <en-search-input id="search" label="Asset search" name="search" value="linen"></en-search-input>
+      <en-text-field type="search" id="search" label="Asset search" name="search" value="linen"></en-text-field>
       <en-date-input id="date" label="Publish date" name="date" value="2026-09-18" min="2026-09-01" max="2026-10-31"></en-date-input>
       <en-select id="format" label="Export format" name="format" value="png" .items=${items}></en-select>
       <en-number-field id="number" label="Corner radius" name="radius" value="12" min="0" max="48" step="2"></en-number-field>
@@ -55,5 +54,5 @@ document.querySelector('#managed-form')!.addEventListener('submit', event => {
 });
 
 Object.assign(window, { formFixture: { events, get submissions() { return submissions; } } });
-await Promise.all(Array.from(document.querySelectorAll('en-text-field,en-textarea,en-search-input,en-date-input,en-select,en-number-field,en-color-field'), element => (element as EnTextField).updateComplete));
+await Promise.all(Array.from(document.querySelectorAll('en-text-field,en-textarea,en-date-input,en-select,en-number-field,en-color-field'), element => (element as EnTextField).updateComplete));
 document.body.dataset.ready = 'true';

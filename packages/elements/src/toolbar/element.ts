@@ -64,15 +64,27 @@ export class EnToolbar extends EnElement {
     });
   }
 
+  private directParticipants(container: Element = this): Element[] {
+    const out: Element[] = [];
+    for (const child of Array.from(container.children ?? [])) {
+      if (child.getAttribute('slot')) continue;
+      if (hasElementKind(child, 'button-group')) {
+        if (!child.matches('[hidden], [inert]')) out.push(...this.directParticipants(child));
+        continue;
+      }
+      out.push(child);
+    }
+    return out;
+  }
+
   private usesNativeNavigation(): boolean {
     if (this.keyboardNavigation === 'tab') return true;
     // Lit's server shim has no authored children collection. Explicit tab mode
     // is the SSR contract; automatic discovery starts after browser connection.
     if (!this.children) return false;
     const interactive = 'button, input:not([type="hidden"]), select, textarea, a[href], area[href], summary, iframe, audio[controls], video[controls], [tabindex], [contenteditable]:not([contenteditable="false"]), [role="button"], [role="checkbox"], [role="radio"], [role="switch"], [role="textbox"], [role="combobox"], [role="slider"], [role="spinbutton"], [role="tree"], [role="grid"], [role="listbox"], [role="tablist"]';
-    return Array.from(this.children).some(child => {
-      if (child.getAttribute('slot')) return false;
-      // Supported direct buttons own their encapsulated label/icon content.
+    return this.directParticipants().some(child => {
+      // Supported direct buttons (including inside en-button-group) own their encapsulated label/icon content.
       if (isNativeButton(child) || hasElementKind(child, 'button')) return false;
       // Unknown custom children may own a private interactive tree. Never assume
       // they are decorative or reach through that tree to take its tab stops.
@@ -93,9 +105,10 @@ export class EnToolbar extends EnElement {
     // Establish the initial composite only once its authored custom controls
     // can participate, otherwise an intervening native button would become the
     // remembered entry before an earlier custom button finishes upgrading.
-    if (!this.initialized && Array.from(this.children).some(child => !child.getAttribute('slot') && child.localName.includes('-') && !child.matches(':defined'))) return [];
-    const items = Array.from(this.children).filter((child): child is HTMLElement =>
-      !child.getAttribute('slot') && (isNativeButton(child) || (hasElementKind(child, 'button') && 'updateComplete' in child)));
+    const participants = this.directParticipants();
+    if (!this.initialized && participants.some(child => child.localName.includes('-') && !child.matches(':defined'))) return [];
+    const items = participants.filter((child): child is HTMLElement =>
+      isNativeButton(child) || (hasElementKind(child, 'button') && 'updateComplete' in child));
     if (items.length) this.initialized = true;
     return items;
   }
@@ -136,7 +149,16 @@ export class EnToolbar extends EnElement {
   };
 
   private observeButtonUpgrade(): void {
-    this.upgrades.watch(Array.from(this.children).filter(item => item.localName.includes('-')));
+    const custom: Element[] = [];
+    for (const child of Array.from(this.children ?? [])) {
+      if (child.localName.includes('-')) custom.push(child);
+      if (hasElementKind(child, 'button-group')) {
+        for (const inner of this.directParticipants(child)) {
+          if (inner.localName.includes('-')) custom.push(inner);
+        }
+      }
+    }
+    this.upgrades.watch(custom);
   }
 
   override disconnectedCallback(): void {

@@ -8,7 +8,7 @@ export const observatoryTargets = {
 	],
 	'observatory-control': [
 		'en-button', 'en-toggle-button', 'en-segmented-control', 'en-badge', 'en-tag',
-		'en-text-field', 'en-select', 'en-textarea', 'en-combobox', 'en-search-input', 'en-number-field',
+		'en-text-field', 'en-select', 'en-textarea', 'en-combobox', 'en-number-field',
 	],
 } as const;
 
@@ -72,7 +72,7 @@ export const observatoryPresentations = {
 				const segmented = ctx.selectors.filter(s => /\ben-segmented-control\b/.test(s));
 				const badges = ctx.selectors.filter(s => /\ben-badge\b/.test(s));
 				const tags = ctx.selectors.filter(s => /\ben-tag\b/.test(s));
-				const fields = ctx.selectors.filter(s => /\ben-(?:text-field|select|textarea|combobox|search-input|number-field)\b/.test(s));
+				const fields = ctx.selectors.filter(s => /\ben-(?:text-field|select|textarea|combobox|number-field)\b/.test(s));
 				const primaryBtn = buttons.map(s => `${s}:not([variant="secondary"]):not([variant="ghost"]):not([variant="danger"])::part(control)`);
 				const secondaryBtn = [
 					...buttons.map(s => `${s}[variant="secondary"]::part(control)`),

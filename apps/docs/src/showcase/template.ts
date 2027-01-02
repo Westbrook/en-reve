@@ -78,7 +78,7 @@ function activityCard(app: ShowcaseApp) {
 	const maximum = Math.max(...rows.map(row => row.value));
 	return card(app, 'activity', 'Creative momentum', html`
 		<p>A few small steps, every day.</p>
-		<en-segmented-control label="Activity period" value="week" @en-change=${(event: Event) => app.change<string>(event, host => host.value, value => app.patch({ activityRange: value === 'month' ? 'month' : 'week' }))}><en-segmented-item value="week">This week</en-segmented-item><en-segmented-item value="month">Six months</en-segmented-item></en-segmented-control>
+		<en-segmented-control label="Activity period" value="week" @en-change=${(event: Event) => app.change<string>(event, host => host.value, value => app.patch({ activityRange: value === 'month' ? 'month' : 'week' }))}><en-choice-option value="week">This week</en-choice-option><en-choice-option value="month">Six months</en-choice-option></en-segmented-control>
 		<figure class="showcase-chart"><div class="showcase-bars" aria-hidden="true">${rows.map(row => html`<div><div class="showcase-bar" style=${styleMap({ '--bar-size': `${row.value / maximum * 100}%` })}></div><span>${row.label}</span></div>`)}</div><figcaption>Contributions to studio projects · sample data</figcaption></figure>
 		<details><summary>View activity data</summary><table><caption>Contributions per period</caption><thead><tr><th scope="col">Period</th><th scope="col">Contributions</th></tr></thead><tbody>${rows.map(row => html`<tr><th scope="row">${row.label}</th><td>${row.value}</td></tr>`)}</tbody></table></details>
 		<div class="showcase-summary-pair"><div><span>Total contributions</span><strong>${rows.reduce((sum, row) => sum + row.value, 0)}</strong></div><div><span>Next review</span><strong>Friday</strong></div></div>
@@ -121,7 +121,7 @@ function project(app: ShowcaseApp) {
 		<p>Give an idea a name, a team, and a little momentum.</p>
 		<form @submit=${(event: Event) => { event.preventDefault(); app.createProject(); }}>
 			<en-text-field id="project-title" label="Project name" placeholder="A fresh perspective" required></en-text-field>
-			<div class="showcase-field-pair"><en-select id="project-kind" label="Project type" value="campaign"><en-select-option value="campaign">Campaign</en-select-option><en-select-option value="identity">Identity</en-select-option><en-select-option value="product">Product</en-select-option></en-select><en-date-picker id="project-date" label="Review date" value="2026-09-18" today="2026-09-14" required></en-date-picker></div>
+			<div class="showcase-field-pair"><en-select id="project-kind" label="Project type" value="campaign"><en-choice-option value="campaign">Campaign</en-choice-option><en-choice-option value="identity">Identity</en-choice-option><en-choice-option value="product">Product</en-choice-option></en-select><en-date-picker id="project-date" label="Review date" value="2026-09-18" today="2026-09-14" required></en-date-picker></div>
 			<en-button @click=${() => app.createProject()}>Create project</en-button>
 		</form>
 		<p class="showcase-status" role="status">${app.data.projectStatus}</p>
@@ -131,7 +131,7 @@ function project(app: ShowcaseApp) {
 function output(app: ShowcaseApp) {
 	return card(app, 'output', 'Every little detail', html`
 		<p>Shape the output to fit the idea.</p>
-		<en-select label="Export format" value="png"><en-select-option value="png">PNG · Raster image</en-select-option><en-select-option value="svg">SVG · Vector image</en-select-option><en-select-option value="pdf">PDF · Document</en-select-option></en-select>
+		<en-select label="Export format" value="png"><en-choice-option value="png">PNG · Raster image</en-choice-option><en-choice-option value="svg">SVG · Vector image</en-choice-option><en-choice-option value="pdf">PDF · Document</en-choice-option></en-select>
 		<en-slider label="Artwork opacity" .value=${app.data.opacity} min="0" max="100" step="1" editable @en-change=${(event: Event) => app.change<number>(event, host => Number(host.value), opacity => app.patch({ opacity }))}></en-slider>
 		<en-number-field label="Export scale" .value=${String(app.data.scale)} min="25" max="400" step="25" @en-change=${(event: Event) => app.change<string>(event, host => host.value, scale => app.patch({ scale: Number(scale) }))}></en-number-field>
 		<en-checkbox checked>Include transparent background</en-checkbox>
@@ -165,7 +165,7 @@ function team(app: ShowcaseApp) {
 		<p>A small team with room for another perspective.</p>
 		<ul class="showcase-people">${repeat(app.data.members, name => name, (name, index) => html`<li><en-avatar name=${name}></en-avatar><div><strong>${name}</strong><span>${index === 0 ? 'Designer · Owner' : 'Collaborator'}</span></div><en-badge>${index === 0 ? 'You' : 'Member'}</en-badge></li>`)}</ul>
 		<en-combobox id="team-person" label="Add a teammate" placeholder="Search people…" .items=${people}></en-combobox>
-		<en-select id="team-role" label="Access level" value="editor"><en-select-option value="editor">Editor</en-select-option><en-select-option value="reviewer">Reviewer</en-select-option><en-select-option value="viewer">Viewer</en-select-option></en-select>
+		<en-select id="team-role" label="Access level" value="editor"><en-choice-option value="editor">Editor</en-choice-option><en-choice-option value="reviewer">Reviewer</en-choice-option><en-choice-option value="viewer">Viewer</en-choice-option></en-select>
 		<en-button data-en-action="standalone" @click=${() => app.invite()}>Add to demo team<en-icon slot="suffix" name="plus"></en-icon></en-button>
 		<p class="showcase-status" role="status">${app.data.invitationStatus}</p>
 	`);

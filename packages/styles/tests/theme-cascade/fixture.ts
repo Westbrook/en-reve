@@ -6,7 +6,6 @@ import '@en-reve/styles/selection.css';
 import '@en-reve/styles/surfaces.css';
 import '@en-reve/styles/file-upload.css';
 import '@en-reve/elements/define/text-field.js';
-import '@en-reve/elements/define/search-input.js';
 import '@en-reve/elements/define/date-input.js';
 import '@en-reve/elements/define/textarea.js';
 import '@en-reve/elements/define/select.js';

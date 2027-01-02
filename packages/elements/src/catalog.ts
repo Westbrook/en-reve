@@ -63,13 +63,11 @@ import {skeletonDefinition} from './definitions/skeleton.js';
 import {stackDefinition} from './definitions/stack.js';
 import {textFieldDefinition} from './definitions/text-field.js';
 import {textareaDefinition} from './definitions/textarea.js';
-import {searchInputDefinition} from './definitions/search-input.js';
 import {timeFieldDefinition} from './definitions/time-field.js';
 import {dateInputDefinition} from './definitions/date-input.js';
 import {calendarDefinition} from './definitions/calendar.js';
 import {datePickerDefinition} from './definitions/date-picker.js';
 import {selectDefinition} from './definitions/select.js';
-import {selectOptionDefinition} from './definitions/select-option.js';
 import {comboboxDefinition} from './definitions/combobox.js';
 import {numberFieldDefinition} from './definitions/number-field.js';
 import {checkboxDefinition} from './definitions/checkbox.js';
@@ -95,7 +93,6 @@ import {colorWheelDefinition} from './definitions/color-wheel.js';
 import {colorPlaneDefinition} from './definitions/color-plane.js';
 import {colorPickerDefinition} from './definitions/color-picker.js';
 import {segmentedControlDefinition} from './definitions/segmented-control.js';
-import {segmentedItemDefinition} from './definitions/segmented-item.js';
 import {registerDefinitions} from '@en-reve/primitives/interactions/registration.js';
 
 /** All catalog roots, including explicitly authored children. No registration on import. */
@@ -165,13 +162,11 @@ export const definitions = [
   stackDefinition,
   textFieldDefinition,
   textareaDefinition,
-  searchInputDefinition,
   timeFieldDefinition,
   dateInputDefinition,
   calendarDefinition,
   datePickerDefinition,
   selectDefinition,
-  selectOptionDefinition,
   comboboxDefinition,
   numberFieldDefinition,
   checkboxDefinition,
@@ -197,7 +192,6 @@ export const definitions = [
   colorPlaneDefinition,
   colorPickerDefinition,
   segmentedControlDefinition,
-  segmentedItemDefinition,
 ] as const;
 
 /** Explicit catalog registration for documentation and specimen applications. */

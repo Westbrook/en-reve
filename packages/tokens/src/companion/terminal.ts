@@ -5,7 +5,7 @@ import { authorPaint, type CompanionPresentationRegistry } from './presentation.
  * and high-visibility phosphor selection indicators across dark CRT & light teletype. */
 export const terminalTargets = {
 	'terminal-action': ['en-button', 'en-toggle-button', '.en-button'],
-	'terminal-field': ['en-text-field', 'en-search-input', 'en-textarea', 'en-number-field', 'en-combobox', 'en-select', '.en-input', '.en-textarea', '.en-select'],
+	'terminal-field': ['en-text-field', 'en-textarea', 'en-number-field', 'en-combobox', 'en-select', '.en-input', '.en-textarea', '.en-select'],
 	'terminal-surface': ['en-card', 'en-dialog', 'en-drawer', 'en-popover', 'en-hover-card', 'en-menu', 'en-toast', '.en-card', '.en-menu', '.en-listbox'],
 	'terminal-tabs': ['en-tabs', 'en-tab'],
 	'terminal-badge': ['en-badge', 'en-tag'],

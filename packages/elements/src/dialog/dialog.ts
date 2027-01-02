@@ -2,7 +2,7 @@ import type { OverlayEventMap } from './types.js';
 import { setNativeSurfaceOpen } from '../internal/native-surface.js';
 import { EnElement } from '../internal/en-element.js';
 import { declareElementKind } from '../internal/element-kind.js';
-import type { PropertyValues } from 'lit';
+import type { PropertyDeclarations, PropertyValues } from 'lit';
 import { dispatchChange } from '@en-reve/primitives/interactions/events.js';
 import type { ChangeOutcome } from '@en-reve/primitives/interactions/events.js';
 import { foundationStyles, typographyStyles } from '@en-reve/styles/foundations.js';
@@ -65,7 +65,7 @@ export type { DialogClosedBy, OverlayReason } from './types.js';
  * @cssprop --en-overlay-border-color - Surface border.
  */
 export class EnDialog<Events extends { [K in keyof Events]: Event } = OverlayEventMap> extends EnElement<Events> {
-  static override properties = {
+  static override properties: PropertyDeclarations = {
     for: { type: String, reflect: true },
     kind: { reflect: true }, description: {}, initialFocus: { attribute: 'initial-focus' },
     open: { type: Boolean, reflect: true, noAccessor: true },
